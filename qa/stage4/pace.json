@@ -1,0 +1,7829 @@
+{
+  "strategies": {
+    "quick": {
+      "interval": 2,
+      "first": "wrap",
+      "approach": "Send the first available bouquet."
+    },
+    "casual": {
+      "interval": 20,
+      "first": "basket",
+      "approach": "Check the shop every 20 s and send the best ready offer."
+    },
+    "premium": {
+      "interval": 5,
+      "first": "basket",
+      "approach": "Wait for large bouquets. Clear excess with small orders."
+    },
+    "trade": {
+      "interval": 10,
+      "first": "retail",
+      "approach": "Sell surplus flowers beyond the next large order."
+    },
+    "control": {
+      "interval": 6,
+      "first": "retail",
+      "approach": "Retail upgrades first, but always store all varieties."
+    },
+    "demand": {
+      "interval": 6,
+      "first": "retail",
+      "approach": "As in control, but sell new popular stems at 3 in stock and resume storage below 2."
+    },
+    "returning": {
+      "interval": 15,
+      "first": "retail",
+      "approach": "Five minutes of retail, then return to bouquets."
+    }
+  },
+  "scenarios": [
+    {
+      "orientation": "landscape",
+      "style": "quick",
+      "completed": true,
+      "timeSec": 1450,
+      "firstBouquetSec": 14,
+      "maxActionGapSec": 28,
+      "sent": 79,
+      "differentRecipes": 6,
+      "delivered": 413,
+      "retailCount": 25,
+      "demandSales": 0,
+      "demandBonus": 0,
+      "flowersPerMinute": 18.29,
+      "toggles": 0,
+      "spent": 11940,
+      "earned": 12609,
+      "retailRevenue": 551,
+      "bouquetRevenue": 10923,
+      "bonuses": 1135,
+      "coins": 729,
+      "voyages": [
+        {
+          "at": 0,
+          "stars": 1,
+          "delivered": 0,
+          "earned": 0,
+          "sent": 0
+        },
+        {
+          "at": 86,
+          "stars": 2,
+          "delivered": 24,
+          "earned": 491,
+          "sent": 8
+        },
+        {
+          "at": 472,
+          "stars": 3,
+          "delivered": 114,
+          "earned": 3279,
+          "sent": 28
+        },
+        {
+          "at": 938,
+          "stars": 4,
+          "delivered": 257,
+          "earned": 7613,
+          "sent": 53
+        },
+        {
+          "at": 1450,
+          "stars": 5,
+          "delivered": 413,
+          "earned": 12609,
+          "sent": 79
+        }
+      ],
+      "purchases": [
+        {
+          "at": 0,
+          "branch": "wrap",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 28,
+          "branch": "basket",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 38,
+          "branch": "retail",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 120,
+          "branch": "wrap",
+          "level": 2,
+          "cost": 490
+        },
+        {
+          "at": 180,
+          "branch": "basket",
+          "level": 2,
+          "cost": 390
+        },
+        {
+          "at": 258,
+          "branch": "retail",
+          "level": 2,
+          "cost": 460
+        },
+        {
+          "at": 448,
+          "branch": "wrap",
+          "level": 3,
+          "cost": 1380
+        },
+        {
+          "at": 526,
+          "branch": "basket",
+          "level": 3,
+          "cost": 920
+        },
+        {
+          "at": 640,
+          "branch": "retail",
+          "level": 3,
+          "cost": 1030
+        },
+        {
+          "at": 850,
+          "branch": "basket",
+          "level": 4,
+          "cost": 1650
+        },
+        {
+          "at": 1176,
+          "branch": "wrap",
+          "level": 4,
+          "cost": 2990
+        },
+        {
+          "at": 1450,
+          "branch": "retail",
+          "level": 4,
+          "cost": 2450
+        }
+      ],
+      "bouquets": [
+        {
+          "at": 14,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 26,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 36,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 46,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 56,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 66,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 76,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 86,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 98,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 118,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 138,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 158,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 178,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 196,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 216,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 236,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 256,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 276,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 294,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 314,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 334,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 354,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 374,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 392,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 412,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 432,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 452,
+          "id": 3,
+          "stems": 4,
+          "price": 99
+        },
+        {
+          "at": 472,
+          "id": 4,
+          "stems": 5,
+          "price": 154
+        },
+        {
+          "at": 494,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 510,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 524,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 550,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 560,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 582,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 598,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 612,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 638,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 648,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 670,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 694,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 704,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 730,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 752,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 762,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 788,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 810,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 820,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 848,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 870,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 880,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 906,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 928,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 938,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 958,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 978,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 998,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1016,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1036,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1056,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1076,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1096,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1114,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1134,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1154,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1174,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1194,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1212,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1232,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1252,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1272,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1292,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1310,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1330,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1350,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1370,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1390,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1408,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1428,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1448,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        }
+      ]
+    },
+    {
+      "orientation": "landscape",
+      "style": "casual",
+      "completed": true,
+      "timeSec": 1540,
+      "firstBouquetSec": 20,
+      "maxActionGapSec": 40,
+      "sent": 73,
+      "differentRecipes": 10,
+      "delivered": 442,
+      "retailCount": 11,
+      "demandSales": 0,
+      "demandBonus": 0,
+      "flowersPerMinute": 18.31,
+      "toggles": 0,
+      "spent": 11940,
+      "earned": 12591,
+      "retailRevenue": 239,
+      "bouquetRevenue": 11217,
+      "bonuses": 1135,
+      "coins": 711,
+      "voyages": [
+        {
+          "at": 0,
+          "stars": 1,
+          "delivered": 0,
+          "earned": 0,
+          "sent": 0
+        },
+        {
+          "at": 120,
+          "stars": 2,
+          "delivered": 27,
+          "earned": 670,
+          "sent": 6
+        },
+        {
+          "at": 420,
+          "stars": 3,
+          "delivered": 113,
+          "earned": 3064,
+          "sent": 21
+        },
+        {
+          "at": 920,
+          "stars": 4,
+          "delivered": 261,
+          "earned": 7303,
+          "sent": 43
+        },
+        {
+          "at": 1540,
+          "stars": 5,
+          "delivered": 442,
+          "earned": 12591,
+          "sent": 73
+        }
+      ],
+      "purchases": [
+        {
+          "at": 0,
+          "branch": "basket",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 40,
+          "branch": "wrap",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 60,
+          "branch": "retail",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 120,
+          "branch": "basket",
+          "level": 2,
+          "cost": 390
+        },
+        {
+          "at": 180,
+          "branch": "retail",
+          "level": 2,
+          "cost": 460
+        },
+        {
+          "at": 240,
+          "branch": "wrap",
+          "level": 2,
+          "cost": 490
+        },
+        {
+          "at": 360,
+          "branch": "basket",
+          "level": 3,
+          "cost": 920
+        },
+        {
+          "at": 500,
+          "branch": "retail",
+          "level": 3,
+          "cost": 1030
+        },
+        {
+          "at": 700,
+          "branch": "basket",
+          "level": 4,
+          "cost": 1650
+        },
+        {
+          "at": 880,
+          "branch": "wrap",
+          "level": 3,
+          "cost": 1380
+        },
+        {
+          "at": 1160,
+          "branch": "retail",
+          "level": 4,
+          "cost": 2450
+        },
+        {
+          "at": 1540,
+          "branch": "wrap",
+          "level": 4,
+          "cost": 2990
+        }
+      ],
+      "bouquets": [
+        {
+          "at": 20,
+          "id": 1,
+          "stems": 4,
+          "price": 70
+        },
+        {
+          "at": 40,
+          "id": 2,
+          "stems": 5,
+          "price": 121
+        },
+        {
+          "at": 60,
+          "id": 1,
+          "stems": 4,
+          "price": 81
+        },
+        {
+          "at": 80,
+          "id": 2,
+          "stems": 5,
+          "price": 121
+        },
+        {
+          "at": 100,
+          "id": 2,
+          "stems": 5,
+          "price": 121
+        },
+        {
+          "at": 120,
+          "id": 1,
+          "stems": 4,
+          "price": 81
+        },
+        {
+          "at": 140,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 160,
+          "id": 5,
+          "stems": 10,
+          "price": 253
+        },
+        {
+          "at": 180,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 200,
+          "id": 5,
+          "stems": 10,
+          "price": 253
+        },
+        {
+          "at": 220,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 240,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 260,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 280,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 300,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 320,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 340,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 360,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 380,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 400,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 420,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 460,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 480,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 500,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 520,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 540,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 560,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 580,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 600,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 640,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 660,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 680,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 700,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 720,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 760,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 780,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 800,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 820,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 840,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 860,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 880,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 900,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 920,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 940,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 960,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 980,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1000,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1020,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1040,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1060,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1080,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1100,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1120,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1140,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1160,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1180,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1200,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1220,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1240,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1260,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1280,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1300,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1320,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1340,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1360,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1380,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1400,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1420,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1440,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1460,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1480,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1500,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1520,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        }
+      ]
+    },
+    {
+      "orientation": "landscape",
+      "style": "premium",
+      "completed": true,
+      "timeSec": 1300,
+      "firstBouquetSec": 30,
+      "maxActionGapSec": 65,
+      "sent": 41,
+      "differentRecipes": 8,
+      "delivered": 392,
+      "retailCount": 0,
+      "demandSales": 0,
+      "demandBonus": 0,
+      "flowersPerMinute": 18.32,
+      "toggles": 0,
+      "spent": 11940,
+      "earned": 13530,
+      "retailRevenue": 0,
+      "bouquetRevenue": 12395,
+      "bonuses": 1135,
+      "coins": 1650,
+      "voyages": [
+        {
+          "at": 0,
+          "stars": 1,
+          "delivered": 0,
+          "earned": 0,
+          "sent": 0
+        },
+        {
+          "at": 95,
+          "stars": 2,
+          "delivered": 27,
+          "earned": 670,
+          "sent": 6
+        },
+        {
+          "at": 390,
+          "stars": 3,
+          "delivered": 117,
+          "earned": 3244,
+          "sent": 18
+        },
+        {
+          "at": 860,
+          "stars": 4,
+          "delivered": 257,
+          "earned": 7753,
+          "sent": 31
+        },
+        {
+          "at": 1300,
+          "stars": 5,
+          "delivered": 392,
+          "earned": 13530,
+          "sent": 41
+        }
+      ],
+      "purchases": [
+        {
+          "at": 0,
+          "branch": "basket",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 35,
+          "branch": "wrap",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 45,
+          "branch": "retail",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 100,
+          "branch": "basket",
+          "level": 2,
+          "cost": 390
+        },
+        {
+          "at": 150,
+          "branch": "retail",
+          "level": 2,
+          "cost": 460
+        },
+        {
+          "at": 240,
+          "branch": "wrap",
+          "level": 2,
+          "cost": 490
+        },
+        {
+          "at": 345,
+          "branch": "basket",
+          "level": 3,
+          "cost": 920
+        },
+        {
+          "at": 450,
+          "branch": "retail",
+          "level": 3,
+          "cost": 1030
+        },
+        {
+          "at": 635,
+          "branch": "basket",
+          "level": 4,
+          "cost": 1650
+        },
+        {
+          "at": 795,
+          "branch": "wrap",
+          "level": 3,
+          "cost": 1380
+        },
+        {
+          "at": 1015,
+          "branch": "retail",
+          "level": 4,
+          "cost": 2450
+        },
+        {
+          "at": 1280,
+          "branch": "wrap",
+          "level": 4,
+          "cost": 2990
+        }
+      ],
+      "bouquets": [
+        {
+          "at": 30,
+          "id": 1,
+          "stems": 4,
+          "price": 70
+        },
+        {
+          "at": 40,
+          "id": 2,
+          "stems": 5,
+          "price": 121
+        },
+        {
+          "at": 60,
+          "id": 1,
+          "stems": 4,
+          "price": 81
+        },
+        {
+          "at": 70,
+          "id": 2,
+          "stems": 5,
+          "price": 121
+        },
+        {
+          "at": 90,
+          "id": 1,
+          "stems": 4,
+          "price": 81
+        },
+        {
+          "at": 95,
+          "id": 2,
+          "stems": 5,
+          "price": 121
+        },
+        {
+          "at": 140,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 145,
+          "id": 5,
+          "stems": 10,
+          "price": 253
+        },
+        {
+          "at": 190,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 195,
+          "id": 5,
+          "stems": 10,
+          "price": 253
+        },
+        {
+          "at": 235,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 245,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 285,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 295,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 335,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 340,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 385,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 390,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 445,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 490,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 515,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 560,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 585,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 630,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 655,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 700,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 720,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 765,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 790,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 835,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 860,
+          "id": 8,
+          "stems": 14,
+          "price": 510
+        },
+        {
+          "at": 925,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 945,
+          "id": 11,
+          "stems": 20,
+          "price": 784
+        },
+        {
+          "at": 1010,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1035,
+          "id": 11,
+          "stems": 20,
+          "price": 784
+        },
+        {
+          "at": 1100,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1125,
+          "id": 11,
+          "stems": 20,
+          "price": 784
+        },
+        {
+          "at": 1190,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1210,
+          "id": 11,
+          "stems": 20,
+          "price": 784
+        },
+        {
+          "at": 1275,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1300,
+          "id": 11,
+          "stems": 20,
+          "price": 931
+        }
+      ]
+    },
+    {
+      "orientation": "landscape",
+      "style": "trade",
+      "completed": true,
+      "timeSec": 1510,
+      "firstBouquetSec": 20,
+      "maxActionGapSec": 30,
+      "sent": 80,
+      "differentRecipes": 8,
+      "delivered": 421,
+      "retailCount": 32,
+      "demandSales": 11,
+      "demandBonus": 251,
+      "flowersPerMinute": 18.32,
+      "toggles": 16,
+      "spent": 11940,
+      "earned": 12522,
+      "retailRevenue": 1008,
+      "bouquetRevenue": 10379,
+      "bonuses": 1135,
+      "coins": 642,
+      "voyages": [
+        {
+          "at": 0,
+          "stars": 1,
+          "delivered": 0,
+          "earned": 0,
+          "sent": 0
+        },
+        {
+          "at": 90,
+          "stars": 2,
+          "delivered": 25,
+          "earned": 509,
+          "sent": 8
+        },
+        {
+          "at": 470,
+          "stars": 3,
+          "delivered": 110,
+          "earned": 3311,
+          "sent": 27
+        },
+        {
+          "at": 960,
+          "stars": 4,
+          "delivered": 258,
+          "earned": 7696,
+          "sent": 53
+        },
+        {
+          "at": 1510,
+          "stars": 5,
+          "delivered": 421,
+          "earned": 12522,
+          "sent": 80
+        }
+      ],
+      "purchases": [
+        {
+          "at": 0,
+          "branch": "retail",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 30,
+          "branch": "wrap",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 40,
+          "branch": "basket",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 120,
+          "branch": "retail",
+          "level": 2,
+          "cost": 460
+        },
+        {
+          "at": 190,
+          "branch": "basket",
+          "level": 2,
+          "cost": 390
+        },
+        {
+          "at": 270,
+          "branch": "wrap",
+          "level": 2,
+          "cost": 490
+        },
+        {
+          "at": 400,
+          "branch": "retail",
+          "level": 3,
+          "cost": 1030
+        },
+        {
+          "at": 500,
+          "branch": "basket",
+          "level": 3,
+          "cost": 920
+        },
+        {
+          "at": 670,
+          "branch": "wrap",
+          "level": 3,
+          "cost": 1380
+        },
+        {
+          "at": 960,
+          "branch": "retail",
+          "level": 4,
+          "cost": 2450
+        },
+        {
+          "at": 1130,
+          "branch": "basket",
+          "level": 4,
+          "cost": 1650
+        },
+        {
+          "at": 1510,
+          "branch": "wrap",
+          "level": 4,
+          "cost": 2990
+        }
+      ],
+      "bouquets": [
+        {
+          "at": 20,
+          "id": 1,
+          "stems": 4,
+          "price": 70
+        },
+        {
+          "at": 30,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 40,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 50,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 60,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 70,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 80,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 90,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 110,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 130,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 150,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 170,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 190,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 210,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 230,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 250,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 270,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 290,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 310,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 330,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 350,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 370,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 390,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 410,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 430,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 450,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 470,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 490,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 500,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 520,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 540,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 550,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 580,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 600,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 610,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 640,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 660,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 670,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 690,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 720,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 730,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 750,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 780,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 790,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 810,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 830,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 840,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 870,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 890,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 900,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 930,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 950,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 960,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 980,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1000,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1020,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1040,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1060,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1080,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1100,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1120,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1140,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1160,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1180,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1200,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1220,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1240,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1260,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1280,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1300,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1320,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1340,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1360,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1380,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1400,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1420,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1440,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1460,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1480,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1500,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        }
+      ]
+    },
+    {
+      "orientation": "landscape",
+      "style": "control",
+      "completed": true,
+      "timeSec": 1542,
+      "firstBouquetSec": 18,
+      "maxActionGapSec": 30,
+      "sent": 83,
+      "differentRecipes": 8,
+      "delivered": 439,
+      "retailCount": 25,
+      "demandSales": 0,
+      "demandBonus": 0,
+      "flowersPerMinute": 18.33,
+      "toggles": 0,
+      "spent": 11940,
+      "earned": 12481,
+      "retailRevenue": 605,
+      "bouquetRevenue": 10741,
+      "bonuses": 1135,
+      "coins": 601,
+      "voyages": [
+        {
+          "at": 0,
+          "stars": 1,
+          "delivered": 0,
+          "earned": 0,
+          "sent": 0
+        },
+        {
+          "at": 90,
+          "stars": 2,
+          "delivered": 25,
+          "earned": 502,
+          "sent": 8
+        },
+        {
+          "at": 462,
+          "stars": 3,
+          "delivered": 110,
+          "earned": 3069,
+          "sent": 27
+        },
+        {
+          "at": 948,
+          "stars": 4,
+          "delivered": 258,
+          "earned": 7193,
+          "sent": 53
+        },
+        {
+          "at": 1542,
+          "stars": 5,
+          "delivered": 439,
+          "earned": 12481,
+          "sent": 83
+        }
+      ],
+      "purchases": [
+        {
+          "at": 0,
+          "branch": "retail",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 36,
+          "branch": "wrap",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 48,
+          "branch": "basket",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 138,
+          "branch": "retail",
+          "level": 2,
+          "cost": 460
+        },
+        {
+          "at": 198,
+          "branch": "basket",
+          "level": 2,
+          "cost": 390
+        },
+        {
+          "at": 276,
+          "branch": "wrap",
+          "level": 2,
+          "cost": 490
+        },
+        {
+          "at": 414,
+          "branch": "retail",
+          "level": 3,
+          "cost": 1030
+        },
+        {
+          "at": 510,
+          "branch": "basket",
+          "level": 3,
+          "cost": 920
+        },
+        {
+          "at": 702,
+          "branch": "wrap",
+          "level": 3,
+          "cost": 1380
+        },
+        {
+          "at": 972,
+          "branch": "retail",
+          "level": 4,
+          "cost": 2450
+        },
+        {
+          "at": 1170,
+          "branch": "basket",
+          "level": 4,
+          "cost": 1650
+        },
+        {
+          "at": 1542,
+          "branch": "wrap",
+          "level": 4,
+          "cost": 2990
+        }
+      ],
+      "bouquets": [
+        {
+          "at": 18,
+          "id": 0,
+          "stems": 3,
+          "price": 45
+        },
+        {
+          "at": 30,
+          "id": 1,
+          "stems": 4,
+          "price": 70
+        },
+        {
+          "at": 42,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 54,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 60,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 72,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 84,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 90,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 108,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 132,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 150,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 168,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 192,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 210,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 228,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 246,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 270,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 288,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 306,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 324,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 348,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 366,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 384,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 402,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 426,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 444,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 462,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 474,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 504,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 510,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 534,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 552,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 564,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 588,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 600,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 624,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 642,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 654,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 684,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 696,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 714,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 744,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 756,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 768,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 798,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 810,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 828,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 858,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 870,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 888,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 918,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 930,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 948,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 966,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 984,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1008,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1026,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1050,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1068,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1086,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1104,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1128,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1146,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1164,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1188,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1206,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1224,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1242,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1266,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1284,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1302,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1320,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1344,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1362,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1380,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1398,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1422,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1440,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1458,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1482,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1500,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1518,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1536,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        }
+      ]
+    },
+    {
+      "orientation": "landscape",
+      "style": "demand",
+      "completed": true,
+      "timeSec": 1440,
+      "firstBouquetSec": 18,
+      "maxActionGapSec": 24,
+      "sent": 74,
+      "differentRecipes": 8,
+      "delivered": 382,
+      "retailCount": 56,
+      "demandSales": 47,
+      "demandBonus": 1130,
+      "flowersPerMinute": 18.29,
+      "toggles": 48,
+      "spent": 11940,
+      "earned": 13105,
+      "retailRevenue": 2487,
+      "bouquetRevenue": 9483,
+      "bonuses": 1135,
+      "coins": 1225,
+      "voyages": [
+        {
+          "at": 0,
+          "stars": 1,
+          "delivered": 0,
+          "earned": 0,
+          "sent": 0
+        },
+        {
+          "at": 90,
+          "stars": 2,
+          "delivered": 25,
+          "earned": 502,
+          "sent": 8
+        },
+        {
+          "at": 486,
+          "stars": 3,
+          "delivered": 114,
+          "earned": 3688,
+          "sent": 28
+        },
+        {
+          "at": 1014,
+          "stars": 4,
+          "delivered": 255,
+          "earned": 8783,
+          "sent": 53
+        },
+        {
+          "at": 1440,
+          "stars": 5,
+          "delivered": 382,
+          "earned": 13105,
+          "sent": 74
+        }
+      ],
+      "purchases": [
+        {
+          "at": 0,
+          "branch": "retail",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 36,
+          "branch": "wrap",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 48,
+          "branch": "basket",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 120,
+          "branch": "retail",
+          "level": 2,
+          "cost": 460
+        },
+        {
+          "at": 156,
+          "branch": "basket",
+          "level": 2,
+          "cost": 390
+        },
+        {
+          "at": 264,
+          "branch": "wrap",
+          "level": 2,
+          "cost": 490
+        },
+        {
+          "at": 384,
+          "branch": "retail",
+          "level": 3,
+          "cost": 1030
+        },
+        {
+          "at": 492,
+          "branch": "basket",
+          "level": 3,
+          "cost": 920
+        },
+        {
+          "at": 624,
+          "branch": "wrap",
+          "level": 3,
+          "cost": 1380
+        },
+        {
+          "at": 894,
+          "branch": "retail",
+          "level": 4,
+          "cost": 2450
+        },
+        {
+          "at": 1044,
+          "branch": "basket",
+          "level": 4,
+          "cost": 1650
+        },
+        {
+          "at": 1386,
+          "branch": "wrap",
+          "level": 4,
+          "cost": 2990
+        }
+      ],
+      "bouquets": [
+        {
+          "at": 18,
+          "id": 0,
+          "stems": 3,
+          "price": 45
+        },
+        {
+          "at": 30,
+          "id": 1,
+          "stems": 4,
+          "price": 70
+        },
+        {
+          "at": 42,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 54,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 60,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 72,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 84,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 90,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 108,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 132,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 150,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 168,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 192,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 210,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 228,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 246,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 270,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 288,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 306,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 324,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 348,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 366,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 384,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 402,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 426,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 444,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 462,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 486,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 504,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 522,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 534,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 564,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 582,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 594,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 618,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 636,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 654,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 684,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 696,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 732,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 750,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 762,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 792,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 822,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 840,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 858,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 888,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 900,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 918,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 948,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 978,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1002,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 1014,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1038,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1056,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1080,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1098,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1122,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1140,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1158,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1182,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1200,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1224,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1242,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1260,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1278,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1302,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1320,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1338,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1356,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1380,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1398,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1416,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1440,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        }
+      ]
+    },
+    {
+      "orientation": "landscape",
+      "style": "returning",
+      "completed": true,
+      "timeSec": 1605,
+      "firstBouquetSec": 315,
+      "maxActionGapSec": 75,
+      "sent": 65,
+      "differentRecipes": 10,
+      "delivered": 382,
+      "retailCount": 98,
+      "demandSales": 30,
+      "demandBonus": 473,
+      "flowersPerMinute": 18.32,
+      "toggles": 6,
+      "spent": 11940,
+      "earned": 13895,
+      "retailRevenue": 2111,
+      "bouquetRevenue": 10649,
+      "bonuses": 1135,
+      "coins": 2015,
+      "voyages": [
+        {
+          "at": 0,
+          "stars": 1,
+          "delivered": 0,
+          "earned": 0,
+          "sent": 0
+        },
+        {
+          "at": 390,
+          "stars": 2,
+          "delivered": 26,
+          "earned": 2695,
+          "sent": 6
+        },
+        {
+          "at": 690,
+          "stars": 3,
+          "delivered": 113,
+          "earned": 5229,
+          "sent": 20
+        },
+        {
+          "at": 1170,
+          "stars": 4,
+          "delivered": 258,
+          "earned": 9607,
+          "sent": 45
+        },
+        {
+          "at": 1605,
+          "stars": 5,
+          "delivered": 382,
+          "earned": 13895,
+          "sent": 65
+        }
+      ],
+      "purchases": [
+        {
+          "at": 0,
+          "branch": "retail",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 30,
+          "branch": "wrap",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 45,
+          "branch": "basket",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 120,
+          "branch": "retail",
+          "level": 2,
+          "cost": 460
+        },
+        {
+          "at": 165,
+          "branch": "basket",
+          "level": 2,
+          "cost": 390
+        },
+        {
+          "at": 240,
+          "branch": "wrap",
+          "level": 2,
+          "cost": 490
+        },
+        {
+          "at": 405,
+          "branch": "retail",
+          "level": 3,
+          "cost": 1030
+        },
+        {
+          "at": 510,
+          "branch": "basket",
+          "level": 3,
+          "cost": 920
+        },
+        {
+          "at": 690,
+          "branch": "wrap",
+          "level": 3,
+          "cost": 1380
+        },
+        {
+          "at": 945,
+          "branch": "retail",
+          "level": 4,
+          "cost": 2450
+        },
+        {
+          "at": 1140,
+          "branch": "basket",
+          "level": 4,
+          "cost": 1650
+        },
+        {
+          "at": 1485,
+          "branch": "wrap",
+          "level": 4,
+          "cost": 2990
+        }
+      ],
+      "bouquets": [
+        {
+          "at": 315,
+          "id": 0,
+          "stems": 3,
+          "price": 61
+        },
+        {
+          "at": 330,
+          "id": 2,
+          "stems": 5,
+          "price": 142
+        },
+        {
+          "at": 345,
+          "id": 1,
+          "stems": 4,
+          "price": 95
+        },
+        {
+          "at": 360,
+          "id": 2,
+          "stems": 5,
+          "price": 142
+        },
+        {
+          "at": 375,
+          "id": 1,
+          "stems": 4,
+          "price": 95
+        },
+        {
+          "at": 390,
+          "id": 2,
+          "stems": 5,
+          "price": 142
+        },
+        {
+          "at": 405,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 420,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 435,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 465,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 495,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 510,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 540,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 555,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 570,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 600,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 630,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 660,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 675,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 690,
+          "id": 4,
+          "stems": 5,
+          "price": 154
+        },
+        {
+          "at": 720,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 735,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 750,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 765,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 780,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 810,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 825,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 840,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 855,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 870,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 900,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 915,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 930,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 945,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 960,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 990,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 1005,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1020,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1050,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 1065,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1080,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1110,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 1125,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1140,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1170,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 1185,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1215,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1245,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1275,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1305,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1335,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1350,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1365,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1395,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1410,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1425,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1455,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1470,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1485,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1500,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1530,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1545,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1560,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1590,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1605,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        }
+      ]
+    },
+    {
+      "orientation": "portrait",
+      "style": "quick",
+      "completed": true,
+      "timeSec": 1420,
+      "firstBouquetSec": 14,
+      "maxActionGapSec": 26,
+      "sent": 79,
+      "differentRecipes": 6,
+      "delivered": 413,
+      "retailCount": 25,
+      "demandSales": 0,
+      "demandBonus": 0,
+      "flowersPerMinute": 18.68,
+      "toggles": 0,
+      "spent": 11940,
+      "earned": 12609,
+      "retailRevenue": 551,
+      "bouquetRevenue": 10923,
+      "bonuses": 1135,
+      "coins": 729,
+      "voyages": [
+        {
+          "at": 0,
+          "stars": 1,
+          "delivered": 0,
+          "earned": 0,
+          "sent": 0
+        },
+        {
+          "at": 86,
+          "stars": 2,
+          "delivered": 24,
+          "earned": 491,
+          "sent": 8
+        },
+        {
+          "at": 462,
+          "stars": 3,
+          "delivered": 114,
+          "earned": 3279,
+          "sent": 28
+        },
+        {
+          "at": 920,
+          "stars": 4,
+          "delivered": 257,
+          "earned": 7613,
+          "sent": 53
+        },
+        {
+          "at": 1420,
+          "stars": 5,
+          "delivered": 413,
+          "earned": 12609,
+          "sent": 79
+        }
+      ],
+      "purchases": [
+        {
+          "at": 0,
+          "branch": "wrap",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 26,
+          "branch": "basket",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 40,
+          "branch": "retail",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 120,
+          "branch": "wrap",
+          "level": 2,
+          "cost": 490
+        },
+        {
+          "at": 176,
+          "branch": "basket",
+          "level": 2,
+          "cost": 390
+        },
+        {
+          "at": 254,
+          "branch": "retail",
+          "level": 2,
+          "cost": 460
+        },
+        {
+          "at": 440,
+          "branch": "wrap",
+          "level": 3,
+          "cost": 1380
+        },
+        {
+          "at": 516,
+          "branch": "basket",
+          "level": 3,
+          "cost": 920
+        },
+        {
+          "at": 628,
+          "branch": "retail",
+          "level": 3,
+          "cost": 1030
+        },
+        {
+          "at": 832,
+          "branch": "basket",
+          "level": 4,
+          "cost": 1650
+        },
+        {
+          "at": 1152,
+          "branch": "wrap",
+          "level": 4,
+          "cost": 2990
+        },
+        {
+          "at": 1420,
+          "branch": "retail",
+          "level": 4,
+          "cost": 2450
+        }
+      ],
+      "bouquets": [
+        {
+          "at": 14,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 24,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 38,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 46,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 56,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 66,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 76,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 86,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 98,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 118,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 136,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 156,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 174,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 194,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 214,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 232,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 252,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 270,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 290,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 308,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 328,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 348,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 366,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 386,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 404,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 424,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 444,
+          "id": 3,
+          "stems": 4,
+          "price": 99
+        },
+        {
+          "at": 462,
+          "id": 4,
+          "stems": 5,
+          "price": 154
+        },
+        {
+          "at": 484,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 500,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 514,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 540,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 548,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 572,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 588,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 600,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 626,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 634,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 658,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 680,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 690,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 716,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 738,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 748,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 772,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 794,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 804,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 830,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 852,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 862,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 888,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 910,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 920,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 938,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 958,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 978,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 996,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1016,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1034,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1054,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1074,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1092,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1112,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1130,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1150,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1168,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1188,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1208,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1226,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1246,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1264,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1284,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1304,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1322,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1342,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1360,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1380,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1400,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1418,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        }
+      ]
+    },
+    {
+      "orientation": "portrait",
+      "style": "casual",
+      "completed": true,
+      "timeSec": 1480,
+      "firstBouquetSec": 20,
+      "maxActionGapSec": 40,
+      "sent": 69,
+      "differentRecipes": 11,
+      "delivered": 435,
+      "retailCount": 9,
+      "demandSales": 0,
+      "demandBonus": 0,
+      "flowersPerMinute": 18.69,
+      "toggles": 0,
+      "spent": 11940,
+      "earned": 12573,
+      "retailRevenue": 157,
+      "bouquetRevenue": 11281,
+      "bonuses": 1135,
+      "coins": 693,
+      "voyages": [
+        {
+          "at": 0,
+          "stars": 1,
+          "delivered": 0,
+          "earned": 0,
+          "sent": 0
+        },
+        {
+          "at": 120,
+          "stars": 2,
+          "delivered": 26,
+          "earned": 643,
+          "sent": 6
+        },
+        {
+          "at": 400,
+          "stars": 3,
+          "delivered": 113,
+          "earned": 3028,
+          "sent": 20
+        },
+        {
+          "at": 880,
+          "stars": 4,
+          "delivered": 258,
+          "earned": 7263,
+          "sent": 40
+        },
+        {
+          "at": 1480,
+          "stars": 5,
+          "delivered": 435,
+          "earned": 12573,
+          "sent": 69
+        }
+      ],
+      "purchases": [
+        {
+          "at": 0,
+          "branch": "basket",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 60,
+          "branch": "wrap",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 80,
+          "branch": "retail",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 140,
+          "branch": "basket",
+          "level": 2,
+          "cost": 390
+        },
+        {
+          "at": 180,
+          "branch": "retail",
+          "level": 2,
+          "cost": 460
+        },
+        {
+          "at": 240,
+          "branch": "wrap",
+          "level": 2,
+          "cost": 490
+        },
+        {
+          "at": 340,
+          "branch": "basket",
+          "level": 3,
+          "cost": 920
+        },
+        {
+          "at": 480,
+          "branch": "retail",
+          "level": 3,
+          "cost": 1030
+        },
+        {
+          "at": 680,
+          "branch": "basket",
+          "level": 4,
+          "cost": 1650
+        },
+        {
+          "at": 840,
+          "branch": "wrap",
+          "level": 3,
+          "cost": 1380
+        },
+        {
+          "at": 1100,
+          "branch": "retail",
+          "level": 4,
+          "cost": 2450
+        },
+        {
+          "at": 1480,
+          "branch": "wrap",
+          "level": 4,
+          "cost": 2990
+        }
+      ],
+      "bouquets": [
+        {
+          "at": 20,
+          "id": 0,
+          "stems": 3,
+          "price": 45
+        },
+        {
+          "at": 40,
+          "id": 1,
+          "stems": 4,
+          "price": 70
+        },
+        {
+          "at": 60,
+          "id": 2,
+          "stems": 5,
+          "price": 121
+        },
+        {
+          "at": 80,
+          "id": 2,
+          "stems": 5,
+          "price": 121
+        },
+        {
+          "at": 100,
+          "id": 1,
+          "stems": 4,
+          "price": 81
+        },
+        {
+          "at": 120,
+          "id": 2,
+          "stems": 5,
+          "price": 121
+        },
+        {
+          "at": 140,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 160,
+          "id": 5,
+          "stems": 10,
+          "price": 253
+        },
+        {
+          "at": 180,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 200,
+          "id": 5,
+          "stems": 10,
+          "price": 253
+        },
+        {
+          "at": 220,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 240,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 260,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 280,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 300,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 320,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 340,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 360,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 380,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 400,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 440,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 460,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 480,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 500,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 540,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 560,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 580,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 600,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 620,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 640,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 660,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 700,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 720,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 740,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 760,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 800,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 820,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 840,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 860,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 880,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 900,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 920,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 940,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 960,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 980,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1000,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1020,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1040,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1060,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1080,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1100,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1120,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1140,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1160,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1180,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1200,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1220,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1240,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1260,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1280,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1300,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1320,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1340,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1360,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1380,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1400,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1420,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1440,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1460,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        }
+      ]
+    },
+    {
+      "orientation": "portrait",
+      "style": "premium",
+      "completed": true,
+      "timeSec": 1275,
+      "firstBouquetSec": 35,
+      "maxActionGapSec": 65,
+      "sent": 41,
+      "differentRecipes": 8,
+      "delivered": 392,
+      "retailCount": 0,
+      "demandSales": 0,
+      "demandBonus": 0,
+      "flowersPerMinute": 18.68,
+      "toggles": 0,
+      "spent": 11940,
+      "earned": 13530,
+      "retailRevenue": 0,
+      "bouquetRevenue": 12395,
+      "bonuses": 1135,
+      "coins": 1650,
+      "voyages": [
+        {
+          "at": 0,
+          "stars": 1,
+          "delivered": 0,
+          "earned": 0,
+          "sent": 0
+        },
+        {
+          "at": 95,
+          "stars": 2,
+          "delivered": 27,
+          "earned": 670,
+          "sent": 6
+        },
+        {
+          "at": 385,
+          "stars": 3,
+          "delivered": 117,
+          "earned": 3244,
+          "sent": 18
+        },
+        {
+          "at": 840,
+          "stars": 4,
+          "delivered": 257,
+          "earned": 7753,
+          "sent": 31
+        },
+        {
+          "at": 1275,
+          "stars": 5,
+          "delivered": 392,
+          "earned": 13530,
+          "sent": 41
+        }
+      ],
+      "purchases": [
+        {
+          "at": 0,
+          "branch": "basket",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 40,
+          "branch": "wrap",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 45,
+          "branch": "retail",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 100,
+          "branch": "basket",
+          "level": 2,
+          "cost": 390
+        },
+        {
+          "at": 150,
+          "branch": "retail",
+          "level": 2,
+          "cost": 460
+        },
+        {
+          "at": 240,
+          "branch": "wrap",
+          "level": 2,
+          "cost": 490
+        },
+        {
+          "at": 340,
+          "branch": "basket",
+          "level": 3,
+          "cost": 920
+        },
+        {
+          "at": 445,
+          "branch": "retail",
+          "level": 3,
+          "cost": 1030
+        },
+        {
+          "at": 620,
+          "branch": "basket",
+          "level": 4,
+          "cost": 1650
+        },
+        {
+          "at": 780,
+          "branch": "wrap",
+          "level": 3,
+          "cost": 1380
+        },
+        {
+          "at": 995,
+          "branch": "retail",
+          "level": 4,
+          "cost": 2450
+        },
+        {
+          "at": 1255,
+          "branch": "wrap",
+          "level": 4,
+          "cost": 2990
+        }
+      ],
+      "bouquets": [
+        {
+          "at": 35,
+          "id": 1,
+          "stems": 4,
+          "price": 70
+        },
+        {
+          "at": 40,
+          "id": 2,
+          "stems": 5,
+          "price": 121
+        },
+        {
+          "at": 60,
+          "id": 1,
+          "stems": 4,
+          "price": 81
+        },
+        {
+          "at": 70,
+          "id": 2,
+          "stems": 5,
+          "price": 121
+        },
+        {
+          "at": 90,
+          "id": 1,
+          "stems": 4,
+          "price": 81
+        },
+        {
+          "at": 95,
+          "id": 2,
+          "stems": 5,
+          "price": 121
+        },
+        {
+          "at": 140,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 145,
+          "id": 5,
+          "stems": 10,
+          "price": 253
+        },
+        {
+          "at": 185,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 190,
+          "id": 5,
+          "stems": 10,
+          "price": 253
+        },
+        {
+          "at": 235,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 240,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 280,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 290,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 330,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 335,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 380,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 385,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 440,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 485,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 505,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 550,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 575,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 615,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 640,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 685,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 705,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 750,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 775,
+          "id": 8,
+          "stems": 14,
+          "price": 431
+        },
+        {
+          "at": 820,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 840,
+          "id": 8,
+          "stems": 14,
+          "price": 510
+        },
+        {
+          "at": 905,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 925,
+          "id": 11,
+          "stems": 20,
+          "price": 784
+        },
+        {
+          "at": 990,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1015,
+          "id": 11,
+          "stems": 20,
+          "price": 784
+        },
+        {
+          "at": 1075,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1100,
+          "id": 11,
+          "stems": 20,
+          "price": 784
+        },
+        {
+          "at": 1165,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1185,
+          "id": 11,
+          "stems": 20,
+          "price": 784
+        },
+        {
+          "at": 1250,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1275,
+          "id": 11,
+          "stems": 20,
+          "price": 931
+        }
+      ]
+    },
+    {
+      "orientation": "portrait",
+      "style": "trade",
+      "completed": true,
+      "timeSec": 1480,
+      "firstBouquetSec": 20,
+      "maxActionGapSec": 30,
+      "sent": 78,
+      "differentRecipes": 9,
+      "delivered": 415,
+      "retailCount": 39,
+      "demandSales": 8,
+      "demandBonus": 207,
+      "flowersPerMinute": 18.69,
+      "toggles": 20,
+      "spent": 11940,
+      "earned": 12573,
+      "retailRevenue": 1159,
+      "bouquetRevenue": 10279,
+      "bonuses": 1135,
+      "coins": 693,
+      "voyages": [
+        {
+          "at": 0,
+          "stars": 1,
+          "delivered": 0,
+          "earned": 0,
+          "sent": 0
+        },
+        {
+          "at": 90,
+          "stars": 2,
+          "delivered": 25,
+          "earned": 506,
+          "sent": 8
+        },
+        {
+          "at": 450,
+          "stars": 3,
+          "delivered": 112,
+          "earned": 3288,
+          "sent": 26
+        },
+        {
+          "at": 960,
+          "stars": 4,
+          "delivered": 258,
+          "earned": 7901,
+          "sent": 52
+        },
+        {
+          "at": 1480,
+          "stars": 5,
+          "delivered": 415,
+          "earned": 12573,
+          "sent": 78
+        }
+      ],
+      "purchases": [
+        {
+          "at": 0,
+          "branch": "retail",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 40,
+          "branch": "wrap",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 50,
+          "branch": "basket",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 120,
+          "branch": "retail",
+          "level": 2,
+          "cost": 460
+        },
+        {
+          "at": 190,
+          "branch": "basket",
+          "level": 2,
+          "cost": 390
+        },
+        {
+          "at": 260,
+          "branch": "wrap",
+          "level": 2,
+          "cost": 490
+        },
+        {
+          "at": 400,
+          "branch": "retail",
+          "level": 3,
+          "cost": 1030
+        },
+        {
+          "at": 480,
+          "branch": "basket",
+          "level": 3,
+          "cost": 920
+        },
+        {
+          "at": 670,
+          "branch": "wrap",
+          "level": 3,
+          "cost": 1380
+        },
+        {
+          "at": 960,
+          "branch": "retail",
+          "level": 4,
+          "cost": 2450
+        },
+        {
+          "at": 1110,
+          "branch": "basket",
+          "level": 4,
+          "cost": 1650
+        },
+        {
+          "at": 1480,
+          "branch": "wrap",
+          "level": 4,
+          "cost": 2990
+        }
+      ],
+      "bouquets": [
+        {
+          "at": 20,
+          "id": 0,
+          "stems": 3,
+          "price": 45
+        },
+        {
+          "at": 30,
+          "id": 0,
+          "stems": 3,
+          "price": 45
+        },
+        {
+          "at": 40,
+          "id": 1,
+          "stems": 4,
+          "price": 81
+        },
+        {
+          "at": 50,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 60,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 70,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 80,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 90,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 110,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 130,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 150,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 170,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 190,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 210,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 230,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 250,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 270,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 290,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 310,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 330,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 350,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 370,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 390,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 410,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 430,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 450,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 470,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 500,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 530,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 540,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 560,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 580,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 600,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 610,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 640,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 660,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 670,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 700,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 720,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 730,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 760,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 780,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 790,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 810,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 840,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 850,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 870,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 890,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 900,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 930,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 950,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 960,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 980,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1000,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1020,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1040,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1060,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1080,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1100,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1120,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1140,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1160,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1180,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1200,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1220,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1240,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1260,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1280,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1300,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1320,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1340,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1350,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1370,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1390,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1410,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1430,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1450,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1470,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        }
+      ]
+    },
+    {
+      "orientation": "portrait",
+      "style": "control",
+      "completed": true,
+      "timeSec": 1530,
+      "firstBouquetSec": 18,
+      "maxActionGapSec": 30,
+      "sent": 83,
+      "differentRecipes": 7,
+      "delivered": 441,
+      "retailCount": 26,
+      "demandSales": 0,
+      "demandBonus": 0,
+      "flowersPerMinute": 18.71,
+      "toggles": 0,
+      "spent": 11940,
+      "earned": 12596,
+      "retailRevenue": 633,
+      "bouquetRevenue": 10828,
+      "bonuses": 1135,
+      "coins": 716,
+      "voyages": [
+        {
+          "at": 0,
+          "stars": 1,
+          "delivered": 0,
+          "earned": 0,
+          "sent": 0
+        },
+        {
+          "at": 90,
+          "stars": 2,
+          "delivered": 25,
+          "earned": 506,
+          "sent": 8
+        },
+        {
+          "at": 456,
+          "stars": 3,
+          "delivered": 111,
+          "earned": 3119,
+          "sent": 27
+        },
+        {
+          "at": 948,
+          "stars": 4,
+          "delivered": 261,
+          "earned": 7376,
+          "sent": 53
+        },
+        {
+          "at": 1530,
+          "stars": 5,
+          "delivered": 441,
+          "earned": 12596,
+          "sent": 83
+        }
+      ],
+      "purchases": [
+        {
+          "at": 0,
+          "branch": "retail",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 30,
+          "branch": "wrap",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 48,
+          "branch": "basket",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 132,
+          "branch": "retail",
+          "level": 2,
+          "cost": 460
+        },
+        {
+          "at": 192,
+          "branch": "basket",
+          "level": 2,
+          "cost": 390
+        },
+        {
+          "at": 270,
+          "branch": "wrap",
+          "level": 2,
+          "cost": 490
+        },
+        {
+          "at": 402,
+          "branch": "retail",
+          "level": 3,
+          "cost": 1030
+        },
+        {
+          "at": 498,
+          "branch": "basket",
+          "level": 3,
+          "cost": 920
+        },
+        {
+          "at": 678,
+          "branch": "wrap",
+          "level": 3,
+          "cost": 1380
+        },
+        {
+          "at": 954,
+          "branch": "retail",
+          "level": 4,
+          "cost": 2450
+        },
+        {
+          "at": 1146,
+          "branch": "basket",
+          "level": 4,
+          "cost": 1650
+        },
+        {
+          "at": 1530,
+          "branch": "wrap",
+          "level": 4,
+          "cost": 2990
+        }
+      ],
+      "bouquets": [
+        {
+          "at": 18,
+          "id": 0,
+          "stems": 3,
+          "price": 45
+        },
+        {
+          "at": 24,
+          "id": 0,
+          "stems": 3,
+          "price": 45
+        },
+        {
+          "at": 42,
+          "id": 1,
+          "stems": 4,
+          "price": 81
+        },
+        {
+          "at": 54,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 60,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 72,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 78,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 90,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 108,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 126,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 150,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 168,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 186,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 204,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 222,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 246,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 264,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 282,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 300,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 318,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 342,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 360,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 378,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 396,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 414,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 438,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 456,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 486,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 492,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 516,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 534,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 546,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 570,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 582,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 600,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 618,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 630,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 660,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 672,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 690,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 720,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 732,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 744,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 774,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 786,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 804,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 834,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 846,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 858,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 888,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 900,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 918,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 948,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 972,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 990,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1008,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1026,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1044,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1068,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1086,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1104,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1122,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1140,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1158,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1182,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1200,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1218,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1236,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1254,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1278,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1296,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1314,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1332,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1350,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1374,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1392,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1410,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1428,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1446,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1470,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1488,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1506,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1524,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        }
+      ]
+    },
+    {
+      "orientation": "portrait",
+      "style": "demand",
+      "completed": true,
+      "timeSec": 1446,
+      "firstBouquetSec": 18,
+      "maxActionGapSec": 30,
+      "sent": 74,
+      "differentRecipes": 7,
+      "delivered": 384,
+      "retailCount": 67,
+      "demandSales": 58,
+      "demandBonus": 1402,
+      "flowersPerMinute": 18.71,
+      "toggles": 40,
+      "spent": 11940,
+      "earned": 13819,
+      "retailRevenue": 3031,
+      "bouquetRevenue": 9653,
+      "bonuses": 1135,
+      "coins": 1939,
+      "voyages": [
+        {
+          "at": 0,
+          "stars": 1,
+          "delivered": 0,
+          "earned": 0,
+          "sent": 0
+        },
+        {
+          "at": 90,
+          "stars": 2,
+          "delivered": 25,
+          "earned": 506,
+          "sent": 8
+        },
+        {
+          "at": 456,
+          "stars": 3,
+          "delivered": 110,
+          "earned": 3433,
+          "sent": 27
+        },
+        {
+          "at": 1044,
+          "stars": 4,
+          "delivered": 258,
+          "earned": 9453,
+          "sent": 53
+        },
+        {
+          "at": 1446,
+          "stars": 5,
+          "delivered": 384,
+          "earned": 13819,
+          "sent": 74
+        }
+      ],
+      "purchases": [
+        {
+          "at": 0,
+          "branch": "retail",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 30,
+          "branch": "wrap",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 48,
+          "branch": "basket",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 114,
+          "branch": "retail",
+          "level": 2,
+          "cost": 460
+        },
+        {
+          "at": 156,
+          "branch": "basket",
+          "level": 2,
+          "cost": 390
+        },
+        {
+          "at": 252,
+          "branch": "wrap",
+          "level": 2,
+          "cost": 490
+        },
+        {
+          "at": 372,
+          "branch": "retail",
+          "level": 3,
+          "cost": 1030
+        },
+        {
+          "at": 462,
+          "branch": "basket",
+          "level": 3,
+          "cost": 920
+        },
+        {
+          "at": 624,
+          "branch": "wrap",
+          "level": 3,
+          "cost": 1380
+        },
+        {
+          "at": 888,
+          "branch": "retail",
+          "level": 4,
+          "cost": 2450
+        },
+        {
+          "at": 1038,
+          "branch": "basket",
+          "level": 4,
+          "cost": 1650
+        },
+        {
+          "at": 1320,
+          "branch": "wrap",
+          "level": 4,
+          "cost": 2990
+        }
+      ],
+      "bouquets": [
+        {
+          "at": 18,
+          "id": 0,
+          "stems": 3,
+          "price": 45
+        },
+        {
+          "at": 24,
+          "id": 0,
+          "stems": 3,
+          "price": 45
+        },
+        {
+          "at": 42,
+          "id": 1,
+          "stems": 4,
+          "price": 81
+        },
+        {
+          "at": 54,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 60,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 72,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 78,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 90,
+          "id": 0,
+          "stems": 3,
+          "price": 52
+        },
+        {
+          "at": 108,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 126,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 150,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 168,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 186,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 204,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 222,
+          "id": 3,
+          "stems": 4,
+          "price": 71
+        },
+        {
+          "at": 246,
+          "id": 4,
+          "stems": 5,
+          "price": 110
+        },
+        {
+          "at": 264,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 282,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 300,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 318,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 342,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 360,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 378,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 396,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 414,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 438,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 456,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 486,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 492,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 522,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 534,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 558,
+          "id": 7,
+          "stems": 7,
+          "price": 180
+        },
+        {
+          "at": 570,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 594,
+          "id": 6,
+          "stems": 5,
+          "price": 108
+        },
+        {
+          "at": 624,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 648,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 672,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 684,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 720,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 732,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 744,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 774,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 804,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 834,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 846,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 882,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 894,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 906,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 936,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 966,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 996,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 1008,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1044,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 1068,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1086,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1104,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1122,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1140,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1158,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1182,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1200,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1218,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1236,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1254,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1278,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1296,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1314,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1332,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1350,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1374,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1392,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1410,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1428,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1446,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        }
+      ]
+    },
+    {
+      "orientation": "portrait",
+      "style": "returning",
+      "completed": true,
+      "timeSec": 1575,
+      "firstBouquetSec": 315,
+      "maxActionGapSec": 75,
+      "sent": 64,
+      "differentRecipes": 10,
+      "delivered": 381,
+      "retailCount": 102,
+      "demandSales": 33,
+      "demandBonus": 527,
+      "flowersPerMinute": 18.7,
+      "toggles": 6,
+      "spent": 11940,
+      "earned": 14119,
+      "retailRevenue": 2250,
+      "bouquetRevenue": 10734,
+      "bonuses": 1135,
+      "coins": 2239,
+      "voyages": [
+        {
+          "at": 0,
+          "stars": 1,
+          "delivered": 0,
+          "earned": 0,
+          "sent": 0
+        },
+        {
+          "at": 390,
+          "stars": 2,
+          "delivered": 25,
+          "earned": 2739,
+          "sent": 6
+        },
+        {
+          "at": 690,
+          "stars": 3,
+          "delivered": 113,
+          "earned": 5436,
+          "sent": 19
+        },
+        {
+          "at": 1155,
+          "stars": 4,
+          "delivered": 256,
+          "earned": 9701,
+          "sent": 44
+        },
+        {
+          "at": 1575,
+          "stars": 5,
+          "delivered": 381,
+          "earned": 14119,
+          "sent": 64
+        }
+      ],
+      "purchases": [
+        {
+          "at": 0,
+          "branch": "retail",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 30,
+          "branch": "wrap",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 45,
+          "branch": "basket",
+          "level": 1,
+          "cost": 60
+        },
+        {
+          "at": 120,
+          "branch": "retail",
+          "level": 2,
+          "cost": 460
+        },
+        {
+          "at": 165,
+          "branch": "basket",
+          "level": 2,
+          "cost": 390
+        },
+        {
+          "at": 240,
+          "branch": "wrap",
+          "level": 2,
+          "cost": 490
+        },
+        {
+          "at": 390,
+          "branch": "retail",
+          "level": 3,
+          "cost": 1030
+        },
+        {
+          "at": 510,
+          "branch": "basket",
+          "level": 3,
+          "cost": 920
+        },
+        {
+          "at": 660,
+          "branch": "wrap",
+          "level": 3,
+          "cost": 1380
+        },
+        {
+          "at": 915,
+          "branch": "retail",
+          "level": 4,
+          "cost": 2450
+        },
+        {
+          "at": 1110,
+          "branch": "basket",
+          "level": 4,
+          "cost": 1650
+        },
+        {
+          "at": 1425,
+          "branch": "wrap",
+          "level": 4,
+          "cost": 2990
+        }
+      ],
+      "bouquets": [
+        {
+          "at": 315,
+          "id": 0,
+          "stems": 3,
+          "price": 61
+        },
+        {
+          "at": 330,
+          "id": 1,
+          "stems": 4,
+          "price": 95
+        },
+        {
+          "at": 345,
+          "id": 2,
+          "stems": 5,
+          "price": 142
+        },
+        {
+          "at": 360,
+          "id": 1,
+          "stems": 4,
+          "price": 95
+        },
+        {
+          "at": 375,
+          "id": 2,
+          "stems": 5,
+          "price": 142
+        },
+        {
+          "at": 390,
+          "id": 1,
+          "stems": 4,
+          "price": 95
+        },
+        {
+          "at": 405,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 435,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 465,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 480,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 495,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 510,
+          "id": 3,
+          "stems": 4,
+          "price": 84
+        },
+        {
+          "at": 540,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 570,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 600,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 615,
+          "id": 4,
+          "stems": 5,
+          "price": 130
+        },
+        {
+          "at": 645,
+          "id": 5,
+          "stems": 10,
+          "price": 297
+        },
+        {
+          "at": 675,
+          "id": 4,
+          "stems": 5,
+          "price": 154
+        },
+        {
+          "at": 690,
+          "id": 4,
+          "stems": 5,
+          "price": 154
+        },
+        {
+          "at": 705,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 735,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 750,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 765,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 780,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 795,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 810,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 825,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 840,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 855,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 870,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 900,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 915,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 930,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 960,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 975,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 990,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1020,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 1035,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1050,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1080,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 1095,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1110,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1140,
+          "id": 7,
+          "stems": 7,
+          "price": 213
+        },
+        {
+          "at": 1155,
+          "id": 6,
+          "stems": 5,
+          "price": 128
+        },
+        {
+          "at": 1170,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1200,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1230,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1245,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1275,
+          "id": 10,
+          "stems": 7,
+          "price": 222
+        },
+        {
+          "at": 1305,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1320,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1335,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1350,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1380,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1395,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1410,
+          "id": 9,
+          "stems": 6,
+          "price": 154
+        },
+        {
+          "at": 1440,
+          "id": 10,
+          "stems": 7,
+          "price": 264
+        },
+        {
+          "at": 1470,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1485,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1500,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1530,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1545,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1560,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        },
+        {
+          "at": 1575,
+          "id": 9,
+          "stems": 6,
+          "price": 182
+        }
+      ]
+    }
+  ]
+}

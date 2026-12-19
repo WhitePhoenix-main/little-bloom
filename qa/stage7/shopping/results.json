@@ -1,0 +1,50 @@
+{
+  "errors": [],
+  "scenarios": [
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "ru",
+      "cost": 550,
+      "levels": {
+        "basket": 0,
+        "wrap": 2,
+        "retail": 1
+      }
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "lang": "en",
+      "cost": 550,
+      "levels": {
+        "basket": 0,
+        "wrap": 2,
+        "retail": 1
+      }
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "lang": "ru",
+      "cost": 550,
+      "levels": {
+        "basket": 0,
+        "wrap": 2,
+        "retail": 1
+      }
+    },
+    {
+      "width": 1031,
+      "height": 580,
+      "lang": "en",
+      "cost": 550,
+      "levels": {
+        "basket": 0,
+        "wrap": 2,
+        "retail": 1
+      }
+    }
+  ],
+  "passed": true
+}

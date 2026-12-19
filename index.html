@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#fff0cf" />
+    <title>Little Bloom · Цветочная лавка</title>
+    <link rel="icon" type="image/svg+xml" href="./bloom.svg" />
+  </head>
+  <body>
+    <template id="postcard">
+      <svg class="lake" viewBox="0 0 320 66" aria-hidden="true">
+        <rect width="320" height="66" fill="#ffe5ae" />
+        <circle cx="103" cy="27" r="20" fill="#fff9cd" />
+        <path fill="#b1d684" d="M0 9Q29 5 61 24T134 18Q170 1 211 23Q255 0 320 11V46H0Z" />
+        <path fill="#74bf88" d="M0 22Q22 10 54 28T154 26Q182 13 209 25T320 13V46H0Z" />
+        <path fill="#82dbd0" d="M0 36H320V66H0Z" />
+        <path fill="#ffe6aa" d="M93 36H114L140 66H65Z" opacity=".58" />
+        <g stroke="#faffde" stroke-width="2.7" stroke-linecap="round">
+          <path d="M45 47h18m23-6h31m-21 8h20m-39 9h43m30-13h12m26 10h16m75-5h19" />
+        </g>
+        <path d="M0 26Q50 27 53 40T0 55M320 16Q294 30 255 31T210 45Q207 56 320 56" fill="#a0cf63" />
+        <path d="M250 36v9m-64-7v9" stroke="#966035" stroke-width="5" />
+        <rect x="177" y="34" width="79" height="6" rx="3" fill="#d08a4d" />
+        <rect x="203" y="17" width="40" height="17" fill="#ab673f" />
+        <path d="M199 21l6-12h36l6 12z" fill="#fff9d6" />
+        <path
+          d="M199 21l6-12h7l-4 12Q204 26 199 21M218 21l1-12h8l1 12Q223 26 218 21M238 21l-4-12h7l6 12Q243 26 238 21"
+          fill="#ff7958"
+        />
+        <rect x="201" y="28" width="44" height="6" rx="1" fill="#ffbc66" />
+        <g fill="#86ac52">
+          <circle cx="10" cy="16" r="20" />
+          <circle cx="314" cy="13" r="27" />
+        </g>
+        <g fill="#bae169">
+          <circle cx="27" cy="19" r="13" />
+          <circle cx="299" cy="17" r="16" />
+        </g>
+        <path fill="#f3714d" d="M132 45h28l-6 7h-16Z" />
+        <path fill="#fffaf0" d="M146 24v19h-12Zm2 5v14h9Z" />
+      </svg>
+    </template>
+    <main>
+      <canvas
+        aria-label="Цветочная лавка. Нажмите на грядку, чтобы вырастить цветы. Медвежонок сам отнесёт их покупателю."
+      ></canvas>
+      <div id="plots"></div>
+      <header>
+        <button id="wallet" class="tile" aria-label="Монеты и сохранение" title="Сохранение и перенос игры">
+          <i class="coin"></i><b id="money">0</b>
+          <svg id="disk" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M4 2h12l6 6v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2" />
+            <path fill="#fff7df" d="M7 2h8v6H7zm-1 12a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8H6z" />
+            <path stroke="currentColor" stroke-width="2" d="M9 16h6m-6 3h6" />
+          </svg>
+        </button>
+        <button id="dew" class="tile" hidden></button>
+        <button id="rank" class="tile" aria-label="Уровень лавки и приглашение"></button>
+      </header>
+      <button id="settings" class="tile" aria-label="Настройки" aria-haspopup="dialog">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <g fill="#b47140">
+            <path d="M12 2Q16 0 20 2L21 6L25 6L29 11L27 15L30 19L27 25L22 25L19 30L12 30L10 26L5 25L2 19L5 15L3 11L7 6L11 6Z"/>
+            <circle cx="16" cy="16" r="7" fill="#fff3d3"/>
+            <circle cx="16" cy="16" r="3.8" fill="#faa835"/>
+          </g>
+        </svg>
+        <b id="sun-time" hidden></b>
+      </button>
+      <output id="meter" hidden></output>
+      <button id="garden-link" class="tile" hidden></button>
+      <button id="glasshouse" class="tile" hidden></button>
+      <div id="festival" hidden>
+        <div id="fest-left"></div>
+        <div id="fest-field"><div id="fest-grid"></div><div id="fest-notice" hidden role="status"></div></div>
+        <div id="fest-right"></div>
+        <dialog id="fest-dialog" aria-labelledby="fest-title"></dialog>
+      </div>
+      <div id="park" hidden>
+        <div id="park-brief"></div>
+        <div id="park-field"><div id="park-grid"></div><div id="park-message" role="status" hidden></div></div>
+        <div id="park-tools"></div>
+        <dialog id="park-dialog" aria-labelledby="park-title"></dialog>
+      </div>
+      <div id="craft" hidden>
+        <div id="craft-order"></div>
+        <div id="craft-field"></div>
+        <div id="craft-panel"></div>
+        <dialog id="craft-dialog" aria-labelledby="craft-title"></dialog>
+      </div>
+      <div id="mail" hidden>
+        <div id="mail-left"></div>
+        <div id="mail-field"><div id="islands"></div></div>
+        <div id="mail-right"></div>
+        <dialog id="mail-dialog" aria-labelledby="mail-title"></dialog>
+      </div>
+      <div id="terraces" hidden>
+        <div id="stream-top">
+          <button id="stream-map" class="tile" aria-haspopup="dialog"></button>
+          <div id="forecast"></div>
+        </div>
+        <div id="stream-field"><div id="water-targets"></div></div>
+        <div id="flow-panel"></div>
+        <dialog id="stream-dialog" aria-labelledby="stream-title"></dialog>
+      </div>
+      <div id="nursery" hidden>
+        <div id="nursery-top">
+          <button id="commissions" class="tile" aria-haspopup="dialog"></button>
+          <button id="wish-list" aria-haspopup="dialog"></button>
+        </div>
+        <div id="pot-zone">
+          <div id="pot-targets">
+            <button id="base-pot"></button>
+            <div id="new-pot" role="status"></div>
+            <button id="donor-pot"></button>
+          </div>
+        </div>
+        <div id="nursery-tools"></div>
+        <dialog id="lab-sheet" aria-labelledby="sheet-title"></dialog>
+      </div>
+      <div id="flight" hidden>
+        <button id="atlas" class="tile" aria-haspopup="dialog"></button>
+        <div id="flight-stats" class="tile"></div>
+        <div id="flight-footer">
+          <div id="flight-tip" role="status"></div>
+          <div id="flight-actions"></div>
+          <div id="flight-win" hidden></div>
+        </div>
+        <dialog id="album" aria-labelledby="album-title"></dialog>
+      </div>
+      <dialog id="options" aria-labelledby="prefs-title">
+        <div class="heading">
+          <h2 id="prefs-title"></h2>
+          <button id="prefs-close">×</button>
+        </div>
+        <div id="options-body"></div>
+      </dialog>
+      <nav>
+        <button id="orders" class="tile"></button>
+        <button id="improve" class="tile"></button>
+      </nav>
+      <section id="panel" hidden>
+        <div class="heading">
+          <h2></h2>
+          <button id="close" aria-label="Закрыть">×</button>
+        </div>
+        <div id="contents"></div>
+      </section>
+      <div id="toast" role="status" hidden></div>
+      <div id="effects" aria-hidden="true"></div>
+      <dialog id="vault" aria-labelledby="vault-title">
+        <div class="heading">
+          <h2 id="vault-title">Сохранение</h2>
+          <button id="dismiss" aria-label="Закрыть">×</button>
+        </div>
+        <div class="vault-body">
+          <p id="save-status" role="status"></p>
+          <div id="save-summary"></div>
+          <button class="continue" id="save-now">Сохранить сейчас</button>
+          <button class="continue" id="sync" hidden>Загрузить свежую игру</button>
+          <div class="file-actions">
+            <button id="export">Скачать копию</button>
+            <button id="import">Из файла</button>
+            <input id="save-file" type="file" accept=".json,application/json" hidden />
+          </div>
+          <p id="file-result" role="status"></p>
+          <button class="continue" id="confirm-load" hidden>Заменить прогресс</button>
+          <p class="save-hint">
+            Игра хранится в этом браузере. Для другого устройства или адреса скачайте копию. Пока окно
+            открыто, время остановлено.
+          </p>
+        </div>
+      </dialog>
+      <div id="loading"><img src="./bloom.svg" width="72" height="72" alt="Загрузка сада" /></div>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

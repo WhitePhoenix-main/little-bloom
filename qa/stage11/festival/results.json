@@ -1,0 +1,151 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "shows": [
+    {
+      "stars": 3,
+      "medals": 18,
+      "matches": 8,
+      "props": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "stars": 3,
+      "medals": 16,
+      "matches": 3,
+      "props": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "stars": 3,
+      "medals": 18,
+      "matches": 4,
+      "props": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "placements": 27,
+  "reloads": 15,
+  "hitTests": 84,
+  "bytes": 40234,
+  "mobile": [
+    {
+      "name": "parade",
+      "cpu": 1,
+      "dpr": 3,
+      "mode": "auto",
+      "mobile": true,
+      "width": 624,
+      "height": 1350,
+      "pixels": 842400,
+      "shadowSize": 1024,
+      "samples": 4,
+      "aoPairs": 8,
+      "calls": 135,
+      "triangles": 367860,
+      "adaptiveScale": 1,
+      "median": 16.7,
+      "p95": 16.9
+    },
+    {
+      "name": "parade",
+      "cpu": 4,
+      "dpr": 3,
+      "mode": "eco",
+      "mobile": true,
+      "width": 484,
+      "height": 1047,
+      "pixels": 506748,
+      "shadowSize": 768,
+      "samples": 0,
+      "aoPairs": 5,
+      "calls": 135,
+      "triangles": 367950,
+      "adaptiveScale": 1,
+      "median": 16.7,
+      "p95": 33.4
+    },
+    {
+      "name": "regatta",
+      "cpu": 1,
+      "dpr": 3,
+      "mode": "auto",
+      "mobile": true,
+      "width": 624,
+      "height": 1350,
+      "pixels": 842400,
+      "shadowSize": 1024,
+      "samples": 4,
+      "aoPairs": 8,
+      "calls": 135,
+      "triangles": 321842,
+      "adaptiveScale": 1,
+      "median": 16.7,
+      "p95": 16.9
+    },
+    {
+      "name": "regatta",
+      "cpu": 4,
+      "dpr": 3,
+      "mode": "eco",
+      "mobile": true,
+      "width": 484,
+      "height": 1047,
+      "pixels": 506748,
+      "shadowSize": 768,
+      "samples": 0,
+      "aoPairs": 5,
+      "calls": 135,
+      "triangles": 322062,
+      "adaptiveScale": 1,
+      "median": 16.7,
+      "p95": 33.4
+    },
+    {
+      "name": "ball",
+      "cpu": 1,
+      "dpr": 3,
+      "mode": "auto",
+      "mobile": true,
+      "width": 624,
+      "height": 1350,
+      "pixels": 842400,
+      "shadowSize": 1024,
+      "samples": 4,
+      "aoPairs": 8,
+      "calls": 135,
+      "triangles": 338898,
+      "adaptiveScale": 1,
+      "median": 16.7,
+      "p95": 16.8
+    },
+    {
+      "name": "ball",
+      "cpu": 4,
+      "dpr": 3,
+      "mode": "eco",
+      "mobile": true,
+      "width": 484,
+      "height": 1047,
+      "pixels": 506748,
+      "shadowSize": 768,
+      "samples": 0,
+      "aoPairs": 5,
+      "calls": 135,
+      "triangles": 337684,
+      "adaptiveScale": 1,
+      "median": 16.7,
+      "p95": 33.4
+    }
+  ]
+}

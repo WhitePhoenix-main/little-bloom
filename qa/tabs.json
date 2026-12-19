@@ -1,0 +1,16 @@
+{
+  "states": [
+    [
+      "hidden",
+      true
+    ],
+    [
+      "visible",
+      false
+    ]
+  ],
+  "phase": "give",
+  "elapsed": 0,
+  "frozenCoins": 0,
+  "coins": 5
+}

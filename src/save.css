@@ -1,0 +1,103 @@
+#wallet {
+  padding-right: 0.45em;
+  gap: 0.3em;
+}
+#disk {
+  width: 0.67em;
+  flex: none;
+  color: #66af8a;
+}
+.unsaved #disk {
+  color: #dc6437;
+}
+#vault,
+#options {
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(15px, 2.1vmin, 19px);
+  width: min(24em, 94vw);
+  max-height: 93dvh;
+  padding: 0;
+  border: 3px solid #fffef4;
+  border-radius: 1.55em;
+  background: #fff5da;
+  box-shadow:
+    0 6px #cc8844,
+    0 1.4em 3em #51240042;
+  overflow: auto;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+}
+#vault::backdrop,
+#options::backdrop {
+  background: #53290055;
+  backdrop-filter: blur(4px);
+}
+#dismiss,
+#prefs-close {
+  background: #f8dfaf;
+  color: #935329;
+  border-radius: 50%;
+  width: 1.5em;
+  height: 1.5em;
+  font-size: 1.36em;
+  padding-bottom: 0.11em;
+}
+.vault-body {
+  padding: 0 1.1em 1em;
+}
+.vault-body p {
+  font-size: 0.87em;
+  line-height: 1.4;
+  white-space: pre-line;
+}
+#save-summary {
+  white-space: pre-line;
+  padding: 0.75em 1em;
+  border-radius: 1em;
+  background: #fffef1;
+  font-size: 0.95em;
+  line-height: 1.7;
+  margin-bottom: 1em;
+}
+#save-status {
+  color: #43825c;
+}
+#save-status.warning {
+  color: #ae452c;
+}
+.save-hint {
+  color: #88582d;
+  margin-bottom: 0;
+}
+.file-actions {
+  display: flex;
+  gap: 0.56em;
+  margin: 1em 0;
+}
+.file-actions button {
+  flex: 1;
+  background: #ffe5af;
+  box-shadow: 0 3px #dca35a;
+  border-radius: 0.9em;
+  padding: 0.8em 0.22em;
+  font-size: 0.86em;
+}
+#confirm-load {
+  color: #803815;
+  background: #ffbc83;
+  box-shadow: 0 3px #db8752;
+}
+#sail {
+  margin-top: 0.75em;
+  background: linear-gradient(#98e6ce, #65d0bf);
+  color: #205848;
+  box-shadow: 0 3px #42a194;
+}
+@media (max-width: 390px) {
+  #wallet {
+    gap: 0.22em;
+    padding-right: 0.38em;
+    font-size: clamp(16px, 5vw, 20px);
+  }
+}

@@ -1,0 +1,449 @@
+{
+  "sdk": "Local test doubles only. No live ads or external traffic.",
+  "archives": [
+    {
+      "target": "yandex",
+      "bytes": 281929,
+      "sha256": "0a46e27c76699f12ec230c961ccb1ea633f1b4e8535df97027afe7fbb0f186b1"
+    },
+    {
+      "target": "poki",
+      "bytes": 281949,
+      "sha256": "0c159e233ca0e43912cdfd79c4eb7e7ddef89dec1269c003394646b2b0178562"
+    },
+    {
+      "target": "crazygames-basic",
+      "bytes": 281955,
+      "sha256": "4bfbe0a839d73160ed34d014423a2bc0512bd0277d922820d6b42a1590f5b957"
+    },
+    {
+      "target": "crazygames",
+      "bytes": 281951,
+      "sha256": "ead21d648c1661748830cbb98e286b5af1b749ff6b818ca785e5bb12bd663475"
+    }
+  ],
+  "scenarios": [
+    {
+      "target": "yandex",
+      "mode": "mock",
+      "locale": "en-US",
+      "expected": "ru",
+      "ads": true,
+      "sdkRequests": 2,
+      "passed": true,
+      "startup": [
+        "init",
+        "ready",
+        "start"
+      ],
+      "sdkPause": true,
+      "offerChecks": [
+        {
+          "sales": 0,
+          "offered": false
+        },
+        {
+          "sales": 1,
+          "offered": false
+        },
+        {
+          "sales": 2,
+          "offered": false
+        },
+        {
+          "sales": 3,
+          "offered": true
+        }
+      ],
+      "switched": "en",
+      "pausedDuringAd": true,
+      "noCreditOnCancelOrError": true,
+      "credit": {
+        "writes": 1,
+        "seconds": 60,
+        "remaining": 58.980000000000004,
+        "elapsed": 1.019999999999996,
+        "gameSeconds": 1.525,
+        "rate": 1.495098039215692
+      },
+      "calls": [
+        "init",
+        "ready",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "request",
+        "start",
+        "stop",
+        "request",
+        "start",
+        "stop",
+        "request",
+        "start",
+        "stop"
+      ],
+      "reload": {
+        "remaining": 58.757999999999996,
+        "language": "en"
+      }
+    },
+    {
+      "target": "yandex",
+      "mode": "no-sdk",
+      "locale": "en-US",
+      "expected": "en",
+      "ads": false,
+      "sdkRequests": 1,
+      "passed": true,
+      "startup": [],
+      "offerChecks": [
+        {
+          "sales": 0,
+          "offered": false
+        },
+        {
+          "sales": 1,
+          "offered": false
+        },
+        {
+          "sales": 2,
+          "offered": false
+        },
+        {
+          "sales": 3,
+          "offered": false
+        }
+      ],
+      "switched": "ru",
+      "calls": []
+    },
+    {
+      "target": "poki",
+      "mode": "mock",
+      "locale": "ru-RU",
+      "expected": "ru",
+      "ads": true,
+      "sdkRequests": 2,
+      "passed": true,
+      "startup": [
+        "init",
+        "ready"
+      ],
+      "offerChecks": [
+        {
+          "sales": 0,
+          "offered": false
+        },
+        {
+          "sales": 1,
+          "offered": false
+        },
+        {
+          "sales": 2,
+          "offered": false
+        },
+        {
+          "sales": 3,
+          "offered": true
+        }
+      ],
+      "switched": "en",
+      "pausedDuringAd": true,
+      "noCreditOnCancelOrError": true,
+      "credit": {
+        "writes": 1,
+        "seconds": 60,
+        "remaining": 58.94399999999997,
+        "elapsed": 1.056000000000033,
+        "gameSeconds": 1.5833333333333333,
+        "rate": 1.49936868686864
+      },
+      "calls": [
+        "init",
+        "ready",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "request",
+        "start",
+        "stop",
+        "request",
+        "start",
+        "stop",
+        "request",
+        "start",
+        "stop"
+      ],
+      "reload": {
+        "remaining": 58.78999999999997,
+        "language": "en"
+      }
+    },
+    {
+      "target": "poki",
+      "mode": "no-sdk",
+      "locale": "ru-RU",
+      "expected": "ru",
+      "ads": false,
+      "sdkRequests": 1,
+      "passed": true,
+      "startup": [],
+      "offerChecks": [
+        {
+          "sales": 0,
+          "offered": false
+        },
+        {
+          "sales": 1,
+          "offered": false
+        },
+        {
+          "sales": 2,
+          "offered": false
+        },
+        {
+          "sales": 3,
+          "offered": false
+        }
+      ],
+      "switched": "en",
+      "calls": []
+    },
+    {
+      "target": "crazygames-basic",
+      "mode": "mock",
+      "locale": "en-US",
+      "expected": "en",
+      "ads": false,
+      "sdkRequests": 1,
+      "passed": true,
+      "startup": [
+        "init",
+        "loading",
+        "ready",
+        "start"
+      ],
+      "offerChecks": [
+        {
+          "sales": 0,
+          "offered": false
+        },
+        {
+          "sales": 1,
+          "offered": false
+        },
+        {
+          "sales": 2,
+          "offered": false
+        },
+        {
+          "sales": 3,
+          "offered": false
+        }
+      ],
+      "switched": "ru",
+      "freeStar": {
+        "claimed": 1,
+        "seconds": 60
+      },
+      "calls": [
+        "init",
+        "loading",
+        "ready",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start"
+      ]
+    },
+    {
+      "target": "crazygames",
+      "mode": "mock",
+      "locale": "en-US",
+      "expected": "en",
+      "ads": true,
+      "sdkRequests": 2,
+      "passed": true,
+      "startup": [
+        "init",
+        "loading",
+        "ready",
+        "start"
+      ],
+      "offerChecks": [
+        {
+          "sales": 0,
+          "offered": false
+        },
+        {
+          "sales": 1,
+          "offered": false
+        },
+        {
+          "sales": 2,
+          "offered": false
+        },
+        {
+          "sales": 3,
+          "offered": true
+        }
+      ],
+      "switched": "ru",
+      "pausedDuringAd": true,
+      "noCreditOnCancelOrError": true,
+      "credit": {
+        "writes": 1,
+        "seconds": 60,
+        "remaining": 58.97499999999999,
+        "elapsed": 1.0250000000000128,
+        "gameSeconds": 1.5416666666666667,
+        "rate": 1.5040650406503877
+      },
+      "calls": [
+        "init",
+        "loading",
+        "ready",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "request",
+        "start",
+        "stop",
+        "request",
+        "start",
+        "stop",
+        "request",
+        "start",
+        "stop"
+      ],
+      "reload": {
+        "remaining": 58.905999999999985,
+        "language": "ru"
+      }
+    },
+    {
+      "target": "crazygames",
+      "mode": "no-sdk",
+      "locale": "en-US",
+      "expected": "en",
+      "ads": false,
+      "sdkRequests": 1,
+      "passed": true,
+      "startup": [],
+      "offerChecks": [
+        {
+          "sales": 0,
+          "offered": false
+        },
+        {
+          "sales": 1,
+          "offered": false
+        },
+        {
+          "sales": 2,
+          "offered": false
+        },
+        {
+          "sales": 3,
+          "offered": false
+        }
+      ],
+      "switched": "ru",
+      "calls": []
+    },
+    {
+      "target": "crazygames",
+      "mode": "no-storage",
+      "locale": "en-US",
+      "expected": "en",
+      "ads": true,
+      "sdkRequests": 1,
+      "passed": true,
+      "startup": [
+        "init",
+        "loading",
+        "ready"
+      ],
+      "storageWarning": true,
+      "offerChecks": [
+        {
+          "sales": 0,
+          "offered": false
+        },
+        {
+          "sales": 1,
+          "offered": false
+        },
+        {
+          "sales": 2,
+          "offered": false
+        },
+        {
+          "sales": 3,
+          "offered": true
+        }
+      ],
+      "switched": "ru",
+      "disabledRespected": true,
+      "calls": [
+        "init",
+        "loading",
+        "ready",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "start",
+        "stop",
+        "request",
+        "start",
+        "stop"
+      ]
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.59",
+  "passed": true
+}

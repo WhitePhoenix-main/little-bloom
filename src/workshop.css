@@ -1,0 +1,282 @@
+main.harbor {
+  --shadow: 0 3px #79b5a8, 0 6px 12px #164c4e42;
+  --paper: linear-gradient(#fffdf1, #e8ffef);
+  --text: #23534f;
+  color: var(--text);
+}
+.harbor #panel {
+  background: #e2f5e8;
+  border-color: #f5fff3;
+  box-shadow:
+    0 5px #70af9d,
+    0 11px 40px #214c4c57;
+}
+.harbor #panel[data-page='orders'] {
+  width: min(23.4em, 100% - var(--edge) * 2);
+}
+.harbor #dew {
+  font-size: 0.87em;
+  padding: 0.47em 0.76em 0.44em 0.55em;
+  background: #d9f9ee;
+}
+.harbor #dew svg {
+  width: 1.55em;
+  background: #5ebbb7;
+  border-radius: 0.58em;
+}
+.harbor #close {
+  background: #cae5d7;
+  color: #23534f;
+}
+.harbor #rank small,
+.harbor nav small,
+.harbor #contents p,
+.harbor #contents small,
+.harbor #contents em {
+  color: #37605b;
+}
+.harbor .icon {
+  background: linear-gradient(130deg, #6bdcd6, #328d91);
+}
+.harbor .kind-wrap {
+  background: linear-gradient(#ffe49e, #ffb678);
+}
+.harbor .kind-basket {
+  background: linear-gradient(#c9e8a4, #80c991);
+}
+.harbor .kind-retail {
+  background: #bee6ec;
+}
+.harbor #contents .row {
+  box-shadow: 0 2px #c5dfd1;
+}
+.harbor .numbers {
+  margin-top: 0.65em;
+  background: #c0e8d9;
+}
+.harbor .cargo {
+  padding: 0.32em 0.64em 0.32em 0.41em;
+  border-radius: 1em;
+  font-size: clamp(13px, 2.1vmin, 22px);
+  box-shadow:
+    0 0.17em #3e8e83,
+    0 0.31em 0.5em #33402942;
+  background: linear-gradient(#fffef2, #c7f5de);
+}
+.harbor .cargo svg {
+  width: 1.5em;
+}
+.harbor .cash {
+  color: #805525;
+  background: #ffedc8;
+  box-shadow: 0 0.17em #d09753;
+  padding: 0.45em 0.67em;
+}
+.journey {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 0.81em;
+  background: #c4eadb;
+  padding: 0.72em 0.83em;
+  border-radius: 1em;
+  margin-bottom: 0.75em;
+}
+.journey strong {
+  font-size: 1.18em;
+}
+.journey .coin {
+  font-size: 0.8em;
+}
+.journey .meter {
+  grid-column: span 2;
+  margin: 0.1em 0;
+  background: #f8ffed;
+}
+.journey .meter i {
+  background: linear-gradient(90deg, #35bb99, #93d95f);
+}
+.bins {
+  display: flex;
+  gap: 0.45em;
+  margin-bottom: 0.5em;
+}
+.bin {
+  flex: 1;
+  background: #fffef0;
+  border-radius: 0.84em;
+  border: 2px solid #fffef2;
+  box-shadow: 0 2px #89bfa8;
+  padding: 0.27em 0;
+}
+.bin.selling {
+  background: #ffe5a7;
+  box-shadow: 0 2px #e6a862;
+}
+.bin.hot {
+  border-color: #ffae40;
+}
+#contents .market b {
+  color: #8f4e1a;
+}
+.market .coin {
+  font-size: 0.77em;
+}
+.harbor .cargo.wanted {
+  padding-right: 0.36em;
+}
+.wanted small {
+  font-size: 0.79em;
+  letter-spacing: -0.02em;
+  color: #80400e;
+  background: #ffcd63;
+  box-shadow: 0 1px #df9143;
+  border-radius: 0.72em;
+  padding: 0.35em 0.53em;
+  font-variant-numeric: tabular-nums;
+}
+.wanted.cash small {
+  background: #ff9553;
+  color: #662a16;
+}
+.bin strong,
+.harbor #contents .bin small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em;
+}
+.bin svg {
+  width: 1.36em;
+}
+.shipment {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr auto;
+  row-gap: 0.36em;
+  align-items: center;
+  background: #fffcf0;
+  box-shadow: 0 2px #b1d5bc;
+  padding: 0.73em;
+  border-radius: 0.92em;
+  text-align: left;
+}
+.shipment:enabled {
+  background: #f9ffde;
+  box-shadow:
+    inset 0 0 0 2px #87c568,
+    0 2px #80b453;
+}
+.shipment + .shipment {
+  margin-top: 0.55em;
+}
+.shipment strong {
+  font-size: 1.03em;
+}
+.shipment .recipe {
+  font-size: 0.81em;
+  gap: 0.37em;
+}
+.shipment .recipe > span {
+  gap: 0.06em;
+}
+.shipment .recipe .met {
+  color: #36814c;
+}
+.shipment .buy {
+  flex-direction: column;
+  grid-column: 2;
+  grid-row: 1/3;
+  min-width: 6.4em;
+  font-size: 0.96em;
+  padding: 0.5em;
+}
+.harbor #contents .shipment small {
+  font-size: 0.7em;
+  margin: 0;
+}
+.shipment:disabled .buy {
+  background: #f4e8d0;
+  color: #986a42;
+  box-shadow: none;
+}
+.shipment:disabled {
+  cursor: default;
+}
+.stop {
+  display: flex;
+  gap: 0.73em;
+  align-items: center;
+  padding: 0.35em 0.6em;
+  border-radius: 0.78em;
+  font-size: 0.94em;
+}
+.stop:last-of-type {
+  margin-bottom: 1em;
+}
+.stop.here {
+  background: #ffefb3;
+}
+.stop i {
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 0.55em;
+  background: #fffef0;
+  color: #3d8176;
+  font-style: normal;
+}
+.stop svg {
+  color: #ffb124;
+  width: 1.4em;
+}
+.harbor #contents .note {
+  margin-top: 0.93em;
+}
+.harbor #effects .stock-up {
+  color: #37605b;
+  font-size: clamp(15px, 2.4vmin, 24px);
+}
+.stock-up svg {
+  width: 1.28em;
+}
+@media (max-width: 730px), (max-aspect-ratio: 89/100) {
+  .harbor #dew {
+    font-size: 12px;
+    padding: 0.47em 0.6em;
+  }
+  .harbor #orders,
+  .harbor #improve {
+    min-width: 0;
+  }
+  .harbor .cargo {
+    font-size: clamp(12px, 3.55vw, 17px);
+  }
+  .shipment .recipe {
+    font-size: 0.74em;
+  }
+  .shipment {
+    padding: 0.65em 0.54em;
+  }
+}
+@media (max-width: 370px) {
+  .harbor #dew svg {
+    display: none;
+  }
+  .shipment .buy {
+    font-size: 0.87em;
+  }
+  .shipment .recipe {
+    gap: 0.18em;
+  }
+  .harbor #improve {
+    gap: 0.26em;
+  }
+}
+@media (max-height: 520px) {
+  .harbor .cargo {
+    font-size: 11px;
+  }
+}

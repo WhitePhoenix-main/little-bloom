@@ -1,0 +1,2844 @@
+[
+  {
+    "id": 1,
+    "story": 1,
+    "mode": "open",
+    "targets": 1,
+    "premieres": [],
+    "length": 1,
+    "paths": 1,
+    "first": 1,
+    "nodes": 1,
+    "branching": [
+      8
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        0,
+        13,
+        1
+      ],
+      [
+        10,
+        4,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "story": 1,
+    "mode": "open",
+    "targets": 1,
+    "premieres": [],
+    "length": 1,
+    "paths": 1,
+    "first": 1,
+    "nodes": 1,
+    "branching": [
+      3
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        16,
+        10,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "story": 1,
+    "mode": "open",
+    "targets": 1,
+    "premieres": [],
+    "length": 1,
+    "paths": 1,
+    "first": 1,
+    "nodes": 1,
+    "branching": [
+      5
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        18,
+        17,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "story": 1,
+    "mode": "open",
+    "targets": 1,
+    "premieres": [],
+    "length": 2,
+    "paths": 3,
+    "first": 3,
+    "nodes": 5,
+    "branching": [
+      4,
+      4
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        19,
+        10,
+        2
+      ],
+      [
+        18,
+        9,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "story": 1,
+    "mode": "open",
+    "targets": 2,
+    "premieres": [],
+    "length": 2,
+    "paths": 2,
+    "first": 2,
+    "nodes": 3,
+    "branching": [
+      9,
+      8
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        11,
+        16,
+        0
+      ],
+      [
+        16,
+        19,
+        1
+      ],
+      [
+        0,
+        19,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "story": 2,
+    "mode": "open",
+    "targets": 2,
+    "premieres": [],
+    "length": 2,
+    "paths": 2,
+    "first": 2,
+    "nodes": 3,
+    "branching": [
+      5,
+      4
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        16,
+        3,
+        0
+      ],
+      [
+        16,
+        3,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "story": 2,
+    "mode": "open",
+    "targets": 2,
+    "premieres": [],
+    "length": 3,
+    "paths": 12,
+    "first": 5,
+    "nodes": 20,
+    "branching": [
+      8,
+      8,
+      7
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        0,
+        10,
+        1
+      ],
+      [
+        13,
+        10,
+        2
+      ],
+      [
+        2,
+        13,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "story": 2,
+    "mode": "open",
+    "targets": 2,
+    "premieres": [],
+    "length": 3,
+    "paths": 12,
+    "first": 5,
+    "nodes": 18,
+    "branching": [
+      7,
+      7,
+      6
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        12,
+        11,
+        2
+      ],
+      [
+        0,
+        11,
+        0
+      ],
+      [
+        13,
+        0,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "story": 2,
+    "mode": "open",
+    "targets": 3,
+    "premieres": [],
+    "length": 3,
+    "paths": 6,
+    "first": 3,
+    "nodes": 7,
+    "branching": [
+      5,
+      4,
+      3
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        5,
+        10,
+        0
+      ],
+      [
+        10,
+        13,
+        1
+      ],
+      [
+        5,
+        12,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "story": 2,
+    "mode": "open",
+    "targets": 3,
+    "premieres": [],
+    "length": 4,
+    "paths": 42,
+    "first": 5,
+    "nodes": 34,
+    "branching": [
+      6,
+      6,
+      6,
+      5
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        4,
+        3,
+        1
+      ],
+      [
+        1,
+        2,
+        2
+      ],
+      [
+        13,
+        0,
+        1
+      ],
+      [
+        2,
+        9,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "story": 3,
+    "mode": "kin",
+    "targets": 1,
+    "premieres": [],
+    "length": 1,
+    "paths": 1,
+    "first": 1,
+    "nodes": 1,
+    "branching": [
+      4
+    ],
+    "effects": {
+      "kin": 4,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        10,
+        16,
+        0
+      ],
+      [
+        3,
+        18,
+        0
+      ],
+      [
+        10,
+        19,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "story": 3,
+    "mode": "kin",
+    "targets": 1,
+    "premieres": [],
+    "length": 2,
+    "paths": 2,
+    "first": 2,
+    "nodes": 7,
+    "branching": [
+      6,
+      6
+    ],
+    "effects": {
+      "kin": 3,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        4,
+        8,
+        1
+      ],
+      [
+        5,
+        0,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 13,
+    "story": 3,
+    "mode": "kin",
+    "targets": 2,
+    "premieres": [],
+    "length": 3,
+    "paths": 2,
+    "first": 2,
+    "nodes": 8,
+    "branching": [
+      4,
+      3,
+      3
+    ],
+    "effects": {
+      "kin": 13,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        18,
+        11,
+        2
+      ],
+      [
+        1,
+        19,
+        0
+      ],
+      [
+        18,
+        17,
+        1
+      ],
+      [
+        11,
+        17,
+        1
+      ],
+      [
+        16,
+        9,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 14,
+    "story": 3,
+    "mode": "kin",
+    "targets": 2,
+    "premieres": [],
+    "length": 3,
+    "paths": 4,
+    "first": 3,
+    "nodes": 11,
+    "branching": [
+      5,
+      4,
+      5
+    ],
+    "effects": {
+      "kin": 6,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        8,
+        17,
+        2
+      ],
+      [
+        8,
+        18,
+        1
+      ],
+      [
+        9,
+        10,
+        1
+      ],
+      [
+        17,
+        11,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "story": 3,
+    "mode": "kin",
+    "targets": 3,
+    "premieres": [],
+    "length": 4,
+    "paths": 2,
+    "first": 2,
+    "nodes": 9,
+    "branching": [
+      4,
+      3,
+      3,
+      4
+    ],
+    "effects": {
+      "kin": 11,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        11,
+        5,
+        1
+      ],
+      [
+        8,
+        13,
+        1
+      ],
+      [
+        11,
+        12,
+        2
+      ],
+      [
+        5,
+        12,
+        2
+      ],
+      [
+        10,
+        4,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 16,
+    "story": 4,
+    "mode": "relay",
+    "targets": 2,
+    "premieres": [],
+    "length": 2,
+    "paths": 2,
+    "first": 2,
+    "nodes": 3,
+    "branching": [
+      5,
+      1
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 3,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        10,
+        5,
+        2
+      ],
+      [
+        2,
+        11,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 17,
+    "story": 4,
+    "mode": "relay",
+    "targets": 2,
+    "premieres": [],
+    "length": 3,
+    "paths": 2,
+    "first": 2,
+    "nodes": 14,
+    "branching": [
+      5,
+      2,
+      3
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 2,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        16,
+        11,
+        1
+      ],
+      [
+        11,
+        18,
+        2
+      ],
+      [
+        16,
+        10,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 18,
+    "story": 4,
+    "mode": "relay",
+    "targets": 2,
+    "premieres": [],
+    "length": 3,
+    "paths": 2,
+    "first": 2,
+    "nodes": 20,
+    "branching": [
+      8,
+      2,
+      3
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 8,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        8,
+        1,
+        0
+      ],
+      [
+        18,
+        0,
+        1
+      ],
+      [
+        16,
+        3,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 19,
+    "story": 4,
+    "mode": "relay",
+    "targets": 3,
+    "premieres": [],
+    "length": 4,
+    "paths": 4,
+    "first": 3,
+    "nodes": 23,
+    "branching": [
+      4,
+      4,
+      2,
+      2
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 1,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        9,
+        12,
+        1
+      ],
+      [
+        13,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        1
+      ],
+      [
+        9,
+        4,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 20,
+    "story": 4,
+    "mode": "relay",
+    "targets": 3,
+    "premieres": [],
+    "length": 5,
+    "paths": 10,
+    "first": 4,
+    "nodes": 134,
+    "branching": [
+      8,
+      2,
+      1,
+      2,
+      3
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 15,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        17,
+        2,
+        0
+      ],
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        3,
+        8,
+        0
+      ],
+      [
+        8,
+        11,
+        1
+      ],
+      [
+        17,
+        10,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 21,
+    "story": 5,
+    "mode": "cycle",
+    "targets": 1,
+    "premieres": [],
+    "length": 2,
+    "paths": 3,
+    "first": 3,
+    "nodes": 4,
+    "branching": [
+      3,
+      4
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 10
+    },
+    "alternate": [
+      [
+        10,
+        1,
+        0
+      ],
+      [
+        17,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 22,
+    "story": 5,
+    "mode": "cycle",
+    "targets": 2,
+    "premieres": [],
+    "length": 3,
+    "paths": 2,
+    "first": 2,
+    "nodes": 9,
+    "branching": [
+      3,
+      4,
+      7
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 8
+    },
+    "alternate": [
+      [
+        1,
+        19,
+        1
+      ],
+      [
+        3,
+        8,
+        2
+      ],
+      [
+        1,
+        19,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 23,
+    "story": 5,
+    "mode": "cycle",
+    "targets": 2,
+    "premieres": [],
+    "length": 3,
+    "paths": 4,
+    "first": 4,
+    "nodes": 13,
+    "branching": [
+      4,
+      4,
+      4
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 7
+    },
+    "alternate": [
+      [
+        17,
+        0,
+        2
+      ],
+      [
+        17,
+        0,
+        0
+      ],
+      [
+        1,
+        18,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 24,
+    "story": 5,
+    "mode": "cycle",
+    "targets": 3,
+    "premieres": [],
+    "length": 4,
+    "paths": 12,
+    "first": 4,
+    "nodes": 22,
+    "branching": [
+      4,
+      4,
+      4,
+      3
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 8
+    },
+    "alternate": [
+      [
+        2,
+        9,
+        0
+      ],
+      [
+        5,
+        9,
+        1
+      ],
+      [
+        5,
+        10,
+        2
+      ],
+      [
+        4,
+        10,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 25,
+    "story": 5,
+    "mode": "cycle",
+    "targets": 3,
+    "premieres": [],
+    "length": 5,
+    "paths": 40,
+    "first": 2,
+    "nodes": 55,
+    "branching": [
+      2,
+      5,
+      6,
+      3,
+      2
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 12
+    },
+    "alternate": [
+      [
+        12,
+        1,
+        2
+      ],
+      [
+        12,
+        1,
+        0
+      ],
+      [
+        12,
+        3,
+        1
+      ],
+      [
+        4,
+        3,
+        2
+      ],
+      [
+        1,
+        13,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 26,
+    "story": 6,
+    "mode": "open",
+    "targets": 3,
+    "premieres": [],
+    "length": 4,
+    "paths": 48,
+    "first": 6,
+    "nodes": 40,
+    "branching": [
+      8,
+      7,
+      7,
+      6
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        5,
+        11,
+        1
+      ],
+      [
+        5,
+        8,
+        0
+      ],
+      [
+        8,
+        13,
+        1
+      ],
+      [
+        3,
+        12,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 27,
+    "story": 6,
+    "mode": "kin",
+    "targets": 2,
+    "premieres": [],
+    "length": 4,
+    "paths": 8,
+    "first": 3,
+    "nodes": 18,
+    "branching": [
+      4,
+      3,
+      3,
+      4
+    ],
+    "effects": {
+      "kin": 11,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        13,
+        10,
+        1
+      ],
+      [
+        0,
+        10,
+        1
+      ],
+      [
+        11,
+        2,
+        0
+      ],
+      [
+        13,
+        3,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 28,
+    "story": 6,
+    "mode": "relay",
+    "targets": 3,
+    "premieres": [
+      21
+    ],
+    "length": 4,
+    "paths": 2,
+    "first": 2,
+    "nodes": 20,
+    "branching": [
+      5,
+      2,
+      1,
+      1
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 5,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        5,
+        17,
+        1
+      ],
+      [
+        11,
+        1,
+        1
+      ],
+      [
+        5,
+        9,
+        0
+      ],
+      [
+        17,
+        13,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 29,
+    "story": 6,
+    "mode": "cycle",
+    "targets": 3,
+    "premieres": [],
+    "length": 5,
+    "paths": 42,
+    "first": 2,
+    "nodes": 55,
+    "branching": [
+      2,
+      5,
+      6,
+      3,
+      4
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 10
+    },
+    "alternate": [
+      [
+        8,
+        3,
+        1
+      ],
+      [
+        1,
+        18,
+        2
+      ],
+      [
+        1,
+        18,
+        0
+      ],
+      [
+        18,
+        1,
+        1
+      ],
+      [
+        8,
+        3,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 30,
+    "story": 6,
+    "mode": "kin",
+    "targets": 3,
+    "premieres": [],
+    "length": 5,
+    "paths": 18,
+    "first": 3,
+    "nodes": 28,
+    "branching": [
+      4,
+      3,
+      3,
+      4,
+      3
+    ],
+    "effects": {
+      "kin": 12,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        0,
+        17,
+        0
+      ],
+      [
+        11,
+        1,
+        0
+      ],
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        11,
+        2,
+        2
+      ],
+      [
+        16,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 31,
+    "story": 7,
+    "mode": "kin-relay",
+    "targets": 2,
+    "premieres": [
+      20
+    ],
+    "length": 3,
+    "paths": 2,
+    "first": 2,
+    "nodes": 13,
+    "branching": [
+      6,
+      2,
+      2
+    ],
+    "effects": {
+      "kin": 5,
+      "relay": 7,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        18,
+        3,
+        2
+      ],
+      [
+        13,
+        19,
+        0
+      ],
+      [
+        18,
+        21,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 32,
+    "story": 7,
+    "mode": "kin-relay",
+    "targets": 3,
+    "premieres": [],
+    "length": 4,
+    "paths": 2,
+    "first": 2,
+    "nodes": 20,
+    "branching": [
+      6,
+      2,
+      1,
+      1
+    ],
+    "effects": {
+      "kin": 4,
+      "relay": 11,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        20,
+        5,
+        2
+      ],
+      [
+        11,
+        21,
+        1
+      ],
+      [
+        20,
+        13,
+        0
+      ],
+      [
+        5,
+        12,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 33,
+    "story": 7,
+    "mode": "kin-relay",
+    "targets": 2,
+    "premieres": [],
+    "length": 4,
+    "paths": 2,
+    "first": 2,
+    "nodes": 29,
+    "branching": [
+      6,
+      2,
+      1,
+      1
+    ],
+    "effects": {
+      "kin": 4,
+      "relay": 11,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        21,
+        4,
+        2
+      ],
+      [
+        8,
+        20,
+        1
+      ],
+      [
+        21,
+        12,
+        0
+      ],
+      [
+        4,
+        13,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 34,
+    "story": 7,
+    "mode": "kin-relay",
+    "targets": 3,
+    "premieres": [],
+    "length": 5,
+    "paths": 2,
+    "first": 2,
+    "nodes": 38,
+    "branching": [
+      6,
+      2,
+      1,
+      2,
+      1
+    ],
+    "effects": {
+      "kin": 6,
+      "relay": 12,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        16,
+        19,
+        1
+      ],
+      [
+        4,
+        18,
+        0
+      ],
+      [
+        5,
+        20,
+        0
+      ],
+      [
+        16,
+        21,
+        2
+      ],
+      [
+        5,
+        17,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 35,
+    "story": 7,
+    "mode": "kin-relay",
+    "targets": 4,
+    "premieres": [],
+    "length": 6,
+    "paths": 2,
+    "first": 2,
+    "nodes": 31,
+    "branching": [
+      4,
+      1,
+      3,
+      3,
+      3,
+      3
+    ],
+    "effects": {
+      "kin": 20,
+      "relay": 15,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        13,
+        1,
+        0
+      ],
+      [
+        12,
+        5,
+        0
+      ],
+      [
+        18,
+        4,
+        0
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        18,
+        3,
+        2
+      ],
+      [
+        13,
+        19,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 36,
+    "story": 8,
+    "mode": "kin-cycle",
+    "targets": 2,
+    "premieres": [],
+    "length": 3,
+    "paths": 2,
+    "first": 2,
+    "nodes": 9,
+    "branching": [
+      4,
+      3,
+      3
+    ],
+    "effects": {
+      "kin": 2,
+      "relay": 0,
+      "cycle": 3
+    },
+    "alternate": [
+      [
+        4,
+        21,
+        0
+      ],
+      [
+        21,
+        1,
+        1
+      ],
+      [
+        17,
+        20,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 37,
+    "story": 8,
+    "mode": "kin-cycle",
+    "targets": 3,
+    "premieres": [
+      6,
+      7
+    ],
+    "length": 4,
+    "paths": 4,
+    "first": 3,
+    "nodes": 9,
+    "branching": [
+      3,
+      2,
+      2,
+      3
+    ],
+    "effects": {
+      "kin": 3,
+      "relay": 0,
+      "cycle": 4
+    },
+    "alternate": [
+      [
+        16,
+        19,
+        2
+      ],
+      [
+        17,
+        0,
+        0
+      ],
+      [
+        16,
+        19,
+        1
+      ],
+      [
+        22,
+        17,
+        2
+      ],
+      [
+        23,
+        1,
+        0
+      ],
+      [
+        0,
+        7,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 38,
+    "story": 8,
+    "mode": "kin-cycle",
+    "targets": 2,
+    "premieres": [],
+    "length": 4,
+    "paths": 8,
+    "first": 3,
+    "nodes": 24,
+    "branching": [
+      4,
+      2,
+      3,
+      4
+    ],
+    "effects": {
+      "kin": 4,
+      "relay": 0,
+      "cycle": 3
+    },
+    "alternate": [
+      [
+        18,
+        6,
+        1
+      ],
+      [
+        6,
+        23,
+        2
+      ],
+      [
+        18,
+        4,
+        0
+      ],
+      [
+        7,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 39,
+    "story": 8,
+    "mode": "kin-cycle",
+    "targets": 3,
+    "premieres": [],
+    "length": 5,
+    "paths": 2,
+    "first": 1,
+    "nodes": 10,
+    "branching": [
+      1,
+      2,
+      3,
+      2,
+      3
+    ],
+    "effects": {
+      "kin": 3,
+      "relay": 0,
+      "cycle": 4
+    },
+    "alternate": [
+      [
+        17,
+        3,
+        0
+      ],
+      [
+        16,
+        19,
+        1
+      ],
+      [
+        1,
+        16,
+        2
+      ],
+      [
+        22,
+        0,
+        0
+      ],
+      [
+        1,
+        6,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 40,
+    "story": 8,
+    "mode": "kin-cycle",
+    "targets": 4,
+    "premieres": [],
+    "length": 6,
+    "paths": 3,
+    "first": 1,
+    "nodes": 18,
+    "branching": [
+      2,
+      3,
+      2,
+      2,
+      2,
+      3
+    ],
+    "effects": {
+      "kin": 4,
+      "relay": 0,
+      "cycle": 3
+    },
+    "alternate": [
+      [
+        1,
+        16,
+        2
+      ],
+      [
+        1,
+        16,
+        0
+      ],
+      [
+        0,
+        7,
+        1
+      ],
+      [
+        3,
+        0,
+        2
+      ],
+      [
+        6,
+        16,
+        0
+      ],
+      [
+        16,
+        2,
+        1
+      ],
+      [
+        22,
+        7,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 41,
+    "story": 9,
+    "mode": "relay-cycle",
+    "targets": 2,
+    "premieres": [],
+    "length": 3,
+    "paths": 2,
+    "first": 2,
+    "nodes": 6,
+    "branching": [
+      3,
+      1,
+      2
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 2,
+      "cycle": 5
+    },
+    "alternate": [
+      [
+        17,
+        0,
+        0
+      ],
+      [
+        1,
+        22,
+        1
+      ],
+      [
+        22,
+        7,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 42,
+    "story": 9,
+    "mode": "relay-cycle",
+    "targets": 2,
+    "premieres": [],
+    "length": 4,
+    "paths": 4,
+    "first": 2,
+    "nodes": 22,
+    "branching": [
+      5,
+      4,
+      1,
+      3
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 4,
+      "cycle": 7
+    },
+    "alternate": [
+      [
+        23,
+        0,
+        1
+      ],
+      [
+        4,
+        17,
+        2
+      ],
+      [
+        23,
+        5,
+        0
+      ],
+      [
+        0,
+        7,
+        1
+      ],
+      [
+        23,
+        6,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 43,
+    "story": 9,
+    "mode": "relay-cycle",
+    "targets": 3,
+    "premieres": [],
+    "length": 5,
+    "paths": 2,
+    "first": 2,
+    "nodes": 27,
+    "branching": [
+      4,
+      2,
+      3,
+      3,
+      1
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 11,
+      "cycle": 10
+    },
+    "alternate": [
+      [
+        4,
+        7,
+        2
+      ],
+      [
+        5,
+        22,
+        0
+      ],
+      [
+        21,
+        2,
+        1
+      ],
+      [
+        2,
+        19,
+        2
+      ],
+      [
+        22,
+        3,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 44,
+    "story": 9,
+    "mode": "relay-cycle",
+    "targets": 3,
+    "premieres": [],
+    "length": 6,
+    "paths": 4,
+    "first": 3,
+    "nodes": 120,
+    "branching": [
+      4,
+      5,
+      4,
+      3,
+      2,
+      3
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 18,
+      "cycle": 17
+    },
+    "alternate": [
+      [
+        17,
+        6,
+        0
+      ],
+      [
+        1,
+        20,
+        1
+      ],
+      [
+        18,
+        5,
+        2
+      ],
+      [
+        19,
+        6,
+        0
+      ],
+      [
+        6,
+        3,
+        1
+      ],
+      [
+        1,
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 45,
+    "story": 9,
+    "mode": "relay-cycle",
+    "targets": 4,
+    "premieres": [],
+    "length": 7,
+    "paths": 4,
+    "first": 3,
+    "nodes": 319,
+    "branching": [
+      5,
+      2,
+      3,
+      2,
+      4,
+      3,
+      2
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 18,
+      "cycle": 17
+    },
+    "alternate": [
+      [
+        11,
+        20,
+        1
+      ],
+      [
+        0,
+        13,
+        2
+      ],
+      [
+        1,
+        20,
+        0
+      ],
+      [
+        20,
+        17,
+        1
+      ],
+      [
+        11,
+        16,
+        2
+      ],
+      [
+        20,
+        10,
+        0
+      ],
+      [
+        1,
+        12,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 46,
+    "story": 10,
+    "mode": "kin",
+    "targets": 4,
+    "premieres": [],
+    "length": 5,
+    "paths": 5,
+    "first": 2,
+    "nodes": 12,
+    "branching": [
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "effects": {
+      "kin": 16,
+      "relay": 0,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        4,
+        1,
+        2
+      ],
+      [
+        17,
+        5,
+        1
+      ],
+      [
+        4,
+        21,
+        0
+      ],
+      [
+        17,
+        20,
+        2
+      ],
+      [
+        12,
+        5,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 47,
+    "story": 10,
+    "mode": "relay",
+    "targets": 4,
+    "premieres": [
+      14
+    ],
+    "length": 5,
+    "paths": 4,
+    "first": 4,
+    "nodes": 52,
+    "branching": [
+      8,
+      3,
+      2,
+      2,
+      2
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 13,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        10,
+        6,
+        1
+      ],
+      [
+        16,
+        14,
+        1
+      ],
+      [
+        12,
+        22,
+        0
+      ],
+      [
+        6,
+        20,
+        1
+      ],
+      [
+        16,
+        4,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 48,
+    "story": 10,
+    "mode": "cycle",
+    "targets": 4,
+    "premieres": [],
+    "length": 6,
+    "paths": 216,
+    "first": 4,
+    "nodes": 464,
+    "branching": [
+      8,
+      5,
+      9,
+      8,
+      6,
+      9
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 20
+    },
+    "alternate": [
+      [
+        18,
+        0,
+        1
+      ],
+      [
+        5,
+        0,
+        2
+      ],
+      [
+        4,
+        18,
+        0
+      ],
+      [
+        9,
+        18,
+        1
+      ],
+      [
+        16,
+        5,
+        2
+      ],
+      [
+        4,
+        9,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 49,
+    "story": 10,
+    "mode": "kin-relay",
+    "targets": 3,
+    "premieres": [],
+    "length": 6,
+    "paths": 2,
+    "first": 2,
+    "nodes": 43,
+    "branching": [
+      6,
+      2,
+      2,
+      1,
+      1,
+      2
+    ],
+    "effects": {
+      "kin": 10,
+      "relay": 14,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        5,
+        23,
+        1
+      ],
+      [
+        2,
+        7,
+        1
+      ],
+      [
+        20,
+        6,
+        1
+      ],
+      [
+        2,
+        22,
+        0
+      ],
+      [
+        23,
+        18,
+        1
+      ],
+      [
+        5,
+        19,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 50,
+    "story": 10,
+    "mode": "kin-cycle",
+    "targets": 4,
+    "premieres": [],
+    "length": 7,
+    "paths": 84,
+    "first": 3,
+    "nodes": 256,
+    "branching": [
+      4,
+      7,
+      5,
+      5,
+      7,
+      5,
+      5
+    ],
+    "effects": {
+      "kin": 6,
+      "relay": 0,
+      "cycle": 13
+    },
+    "alternate": [
+      [
+        19,
+        20,
+        2
+      ],
+      [
+        20,
+        5,
+        0
+      ],
+      [
+        5,
+        17,
+        1
+      ],
+      [
+        1,
+        4,
+        2
+      ],
+      [
+        18,
+        4,
+        0
+      ],
+      [
+        11,
+        1,
+        1
+      ],
+      [
+        9,
+        0,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 51,
+    "story": 11,
+    "mode": "relay",
+    "targets": 4,
+    "premieres": [],
+    "length": 6,
+    "paths": 54,
+    "first": 8,
+    "nodes": 643,
+    "branching": [
+      12,
+      6,
+      5,
+      5,
+      4,
+      6
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 19,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        0,
+        23,
+        0
+      ],
+      [
+        23,
+        16,
+        2
+      ],
+      [
+        5,
+        22,
+        0
+      ],
+      [
+        0,
+        21,
+        2
+      ],
+      [
+        1,
+        18,
+        1
+      ],
+      [
+        22,
+        3,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 52,
+    "story": 11,
+    "mode": "kin-relay",
+    "targets": 3,
+    "premieres": [],
+    "length": 6,
+    "paths": 2,
+    "first": 2,
+    "nodes": 37,
+    "branching": [
+      3,
+      1,
+      2,
+      2,
+      1,
+      1
+    ],
+    "effects": {
+      "kin": 9,
+      "relay": 9,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        16,
+        19,
+        2
+      ],
+      [
+        22,
+        17,
+        2
+      ],
+      [
+        3,
+        23,
+        1
+      ],
+      [
+        22,
+        7,
+        0
+      ],
+      [
+        3,
+        6,
+        2
+      ],
+      [
+        16,
+        2,
+        1
+      ]
+    ]
+  },
+  {
+    "id": 53,
+    "story": 11,
+    "mode": "kin-cycle",
+    "targets": 3,
+    "premieres": [],
+    "length": 7,
+    "paths": 60,
+    "first": 4,
+    "nodes": 418,
+    "branching": [
+      7,
+      7,
+      3,
+      6,
+      5,
+      4,
+      7
+    ],
+    "effects": {
+      "kin": 11,
+      "relay": 0,
+      "cycle": 8
+    },
+    "alternate": [
+      [
+        18,
+        11,
+        0
+      ],
+      [
+        11,
+        5,
+        1
+      ],
+      [
+        17,
+        18,
+        2
+      ],
+      [
+        17,
+        5,
+        0
+      ],
+      [
+        10,
+        16,
+        1
+      ],
+      [
+        13,
+        8,
+        2
+      ],
+      [
+        16,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 54,
+    "story": 11,
+    "mode": "relay-cycle",
+    "targets": 4,
+    "premieres": [],
+    "length": 7,
+    "paths": 5,
+    "first": 2,
+    "nodes": 254,
+    "branching": [
+      4,
+      4,
+      4,
+      2,
+      4,
+      3,
+      2
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 20,
+      "cycle": 21
+    },
+    "alternate": [
+      [
+        11,
+        0,
+        2
+      ],
+      [
+        0,
+        10,
+        0
+      ],
+      [
+        8,
+        21,
+        1
+      ],
+      [
+        12,
+        21,
+        2
+      ],
+      [
+        13,
+        0,
+        0
+      ],
+      [
+        5,
+        11,
+        1
+      ],
+      [
+        8,
+        3,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 55,
+    "story": 11,
+    "mode": "kin-relay",
+    "targets": 4,
+    "premieres": [],
+    "length": 8,
+    "paths": 8,
+    "first": 3,
+    "nodes": 157,
+    "branching": [
+      5,
+      3,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "effects": {
+      "kin": 21,
+      "relay": 22,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        3,
+        0,
+        2
+      ],
+      [
+        22,
+        2,
+        1
+      ],
+      [
+        3,
+        18,
+        0
+      ],
+      [
+        22,
+        19,
+        2
+      ],
+      [
+        3,
+        23,
+        1
+      ],
+      [
+        0,
+        7,
+        2
+      ],
+      [
+        23,
+        1,
+        1
+      ],
+      [
+        20,
+        17,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 56,
+    "story": 12,
+    "mode": "cycle",
+    "targets": 4,
+    "premieres": [
+      15
+    ],
+    "length": 6,
+    "paths": 156,
+    "first": 8,
+    "nodes": 457,
+    "branching": [
+      8,
+      10,
+      4,
+      8,
+      10,
+      5
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 0,
+      "cycle": 21
+    },
+    "alternate": [
+      [
+        23,
+        10,
+        0
+      ],
+      [
+        23,
+        13,
+        1
+      ],
+      [
+        10,
+        23,
+        2
+      ],
+      [
+        11,
+        6,
+        0
+      ],
+      [
+        10,
+        23,
+        1
+      ],
+      [
+        21,
+        10,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 57,
+    "story": 12,
+    "mode": "kin-relay",
+    "targets": 4,
+    "premieres": [],
+    "length": 7,
+    "paths": 2,
+    "first": 2,
+    "nodes": 89,
+    "branching": [
+      5,
+      3,
+      2,
+      3,
+      1,
+      1,
+      3
+    ],
+    "effects": {
+      "kin": 13,
+      "relay": 15,
+      "cycle": 0
+    },
+    "alternate": [
+      [
+        8,
+        22,
+        1
+      ],
+      [
+        20,
+        14,
+        0
+      ],
+      [
+        11,
+        12,
+        1
+      ],
+      [
+        8,
+        13,
+        2
+      ],
+      [
+        14,
+        9,
+        2
+      ],
+      [
+        22,
+        15,
+        2
+      ],
+      [
+        9,
+        23,
+        0
+      ],
+      [
+        20,
+        17,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 58,
+    "story": 12,
+    "mode": "relay-cycle",
+    "targets": 4,
+    "premieres": [],
+    "length": 8,
+    "paths": 14,
+    "first": 4,
+    "nodes": 611,
+    "branching": [
+      4,
+      4,
+      2,
+      1,
+      2,
+      3,
+      1,
+      4
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 26,
+      "cycle": 21
+    },
+    "alternate": [
+      [
+        5,
+        6,
+        2
+      ],
+      [
+        4,
+        17,
+        0
+      ],
+      [
+        9,
+        20,
+        1
+      ],
+      [
+        6,
+        13,
+        2
+      ],
+      [
+        17,
+        7,
+        0
+      ],
+      [
+        6,
+        1,
+        1
+      ],
+      [
+        13,
+        0,
+        2
+      ],
+      [
+        7,
+        12,
+        0
+      ]
+    ]
+  },
+  {
+    "id": 59,
+    "story": 12,
+    "mode": "kin-cycle",
+    "targets": 4,
+    "premieres": [],
+    "length": 8,
+    "paths": 370,
+    "first": 5,
+    "nodes": 633,
+    "branching": [
+      7,
+      3,
+      5,
+      6,
+      3,
+      4,
+      4,
+      3
+    ],
+    "effects": {
+      "kin": 10,
+      "relay": 0,
+      "cycle": 15
+    },
+    "alternate": [
+      [
+        12,
+        18,
+        1
+      ],
+      [
+        18,
+        21,
+        2
+      ],
+      [
+        12,
+        21,
+        0
+      ],
+      [
+        12,
+        6,
+        1
+      ],
+      [
+        10,
+        19,
+        2
+      ],
+      [
+        18,
+        6,
+        0
+      ],
+      [
+        11,
+        14,
+        1
+      ],
+      [
+        2,
+        19,
+        2
+      ]
+    ]
+  },
+  {
+    "id": 60,
+    "story": 12,
+    "mode": "relay-cycle",
+    "targets": 4,
+    "premieres": [],
+    "length": 9,
+    "paths": 193,
+    "first": 4,
+    "nodes": 6286,
+    "branching": [
+      8,
+      3,
+      6,
+      5,
+      3,
+      3,
+      4,
+      3,
+      3
+    ],
+    "effects": {
+      "kin": 0,
+      "relay": 41,
+      "cycle": 39
+    },
+    "alternate": [
+      [
+        11,
+        16,
+        1
+      ],
+      [
+        16,
+        9,
+        2
+      ],
+      [
+        15,
+        17,
+        0
+      ],
+      [
+        4,
+        23,
+        1
+      ],
+      [
+        9,
+        6,
+        2
+      ],
+      [
+        4,
+        8,
+        0
+      ],
+      [
+        17,
+        12,
+        1
+      ],
+      [
+        4,
+        21,
+        2
+      ],
+      [
+        11,
+        5,
+        0
+      ]
+    ]
+  }
+]

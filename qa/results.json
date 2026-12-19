@@ -1,0 +1,174 @@
+{
+  "scenarios": {
+    "landscape": {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "deviceScaleFactor": 1,
+      "input": "mouse",
+      "errors": [],
+      "warnings": [],
+      "sales": [
+        {
+          "coins": 5,
+          "buyer": 0,
+          "flower": 0,
+          "at": 6.983333333333333
+        },
+        {
+          "coins": 14,
+          "buyer": 1,
+          "flower": 1,
+          "at": 11.733333333333333
+        },
+        {
+          "coins": 28,
+          "buyer": 2,
+          "flower": 2,
+          "at": 17.566666666666666
+        },
+        {
+          "coins": 19,
+          "buyer": 3,
+          "flower": 0,
+          "at": 24.025
+        },
+        {
+          "coins": 28,
+          "buyer": 4,
+          "flower": 1,
+          "at": 28.008333333333333
+        },
+        {
+          "coins": 42,
+          "buyer": 5,
+          "flower": 2,
+          "at": 32.69166666666667
+        },
+        {
+          "coins": 9,
+          "buyer": 6,
+          "flower": 0,
+          "at": 39.225
+        },
+        {
+          "coins": 18,
+          "buyer": 7,
+          "flower": 1,
+          "at": 43.208333333333336
+        }
+      ],
+      "device": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "gpu": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (16GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "carry": {
+        "time": 7.9,
+        "fraction": 0.5067763353244604,
+        "beds": [
+          "ready",
+          "empty",
+          "growing"
+        ]
+      },
+      "timers": [
+        2.25,
+        4.25,
+        6.25
+      ],
+      "visibility": "simulated document.hidden + visibilitychange",
+      "render": {
+        "frames": 265,
+        "milliseconds": 2500,
+        "fps": 106
+      }
+    },
+    "portrait": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 1,
+      "input": "emulated touch",
+      "errors": [],
+      "warnings": [],
+      "sales": [
+        {
+          "coins": 5,
+          "buyer": 0,
+          "flower": 0,
+          "at": 8.758333333333333
+        },
+        {
+          "coins": 14,
+          "buyer": 1,
+          "flower": 1,
+          "at": 14.916666666666666
+        },
+        {
+          "coins": 28,
+          "buyer": 2,
+          "flower": 2,
+          "at": 19.483333333333334
+        },
+        {
+          "coins": 19,
+          "buyer": 3,
+          "flower": 0,
+          "at": 27.35
+        },
+        {
+          "coins": 28,
+          "buyer": 4,
+          "flower": 1,
+          "at": 32.24166666666667
+        },
+        {
+          "coins": 42,
+          "buyer": 5,
+          "flower": 2,
+          "at": 36.11666666666667
+        },
+        {
+          "coins": 9,
+          "buyer": 6,
+          "flower": 0,
+          "at": 43.75
+        },
+        {
+          "coins": 18,
+          "buyer": 7,
+          "flower": 1,
+          "at": 48.641666666666666
+        }
+      ],
+      "device": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "gpu": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (16GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "carry": {
+        "time": 7.2,
+        "fraction": 0.34553876114224025,
+        "beds": [
+          "ready",
+          "empty",
+          "growing"
+        ]
+      },
+      "timers": [
+        2.25,
+        4.25,
+        6.25
+      ],
+      "visibility": "simulated document.hidden + visibilitychange",
+      "render": {
+        "frames": 300,
+        "milliseconds": 2508,
+        "fps": 119.6
+      }
+    }
+  },
+  "chrome": "159.0.8154.59",
+  "passed": true
+}

@@ -1,0 +1,283 @@
+{
+  "device": "Настольный Chrome с сенсорной эмуляцией и DPR 3",
+  "checks": [
+    {
+      "name": "start-ru",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "settings-ru",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "settings-ru-small",
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "name": "settings-en",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "settings-en-small",
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "name": "settings-en-wide",
+      "width": 667,
+      "height": 375,
+      "issues": []
+    },
+    {
+      "name": "forest-portrait",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "forest-portrait-improve",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "forest-portrait-orders",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "forest-portrait-rank",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "forest-portrait-save",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "forest-landscape",
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "name": "forest-landscape-improve",
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "name": "forest-landscape-orders",
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "name": "forest-landscape-rank",
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "name": "forest-landscape-save",
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "name": "lake-portrait",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "lake-portrait-improve",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "lake-portrait-orders",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "lake-portrait-rank",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "lake-portrait-save",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "lake-landscape",
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "name": "lake-landscape-improve",
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "name": "lake-landscape-orders",
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "name": "lake-landscape-rank",
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "name": "lake-landscape-save",
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "name": "meter-live",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "meter-finished",
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "name": "measurement-landscape",
+      "width": 568,
+      "height": 320,
+      "issues": []
+    },
+    {
+      "name": "measurement-portrait",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    },
+    {
+      "name": "forest-orders-unlocked",
+      "width": 320,
+      "height": 568,
+      "issues": []
+    }
+  ],
+  "soundStates": [
+    "suspended",
+    "running",
+    "suspended",
+    "suspended",
+    "running",
+    "suspended",
+    "running",
+    "suspended",
+    "suspended",
+    "running",
+    "suspended",
+    "running",
+    "suspended",
+    "running",
+    "suspended",
+    "running",
+    "suspended",
+    "running",
+    "suspended",
+    "running"
+  ],
+  "issues": [],
+  "errors": [],
+  "chrome": "159.0.8154.59",
+  "graphics": {
+    "auto": {
+      "mode": "auto",
+      "mobile": true,
+      "width": 512,
+      "height": 909,
+      "pixels": 465408,
+      "shadowSize": 1024,
+      "samples": 4,
+      "aoPairs": 8,
+      "calls": 162,
+      "triangles": 336890,
+      "adaptiveScale": 1
+    },
+    "high": {
+      "mode": "high",
+      "mobile": true,
+      "width": 640,
+      "height": 1136,
+      "pixels": 727040,
+      "shadowSize": 2048,
+      "samples": 4,
+      "aoPairs": 16,
+      "calls": 162,
+      "triangles": 650044,
+      "adaptiveScale": 1
+    },
+    "eco": {
+      "mode": "eco",
+      "mobile": true,
+      "width": 397,
+      "height": 704,
+      "pixels": 279488,
+      "shadowSize": 768,
+      "samples": 0,
+      "aoPairs": 5,
+      "calls": 162,
+      "triangles": 336890,
+      "adaptiveScale": 1
+    }
+  },
+  "persisted": {
+    "music": false,
+    "effects": false,
+    "quality": "eco",
+    "language": "en"
+  },
+  "measurement": {
+    "result": "59.4 FPS · P95 16.8 ms · 909×512 · auto",
+    "wallSeconds": 16.373,
+    "simulationSeconds": 15.13333333333333,
+    "graphics": {
+      "mode": "auto",
+      "mobile": true,
+      "width": 909,
+      "height": 512,
+      "pixels": 465408,
+      "shadowSize": 1024,
+      "samples": 4,
+      "aoPairs": 8,
+      "calls": 187,
+      "triangles": 445794,
+      "adaptiveScale": 1
+    },
+    "pausedReading": "60.0 FPS · 14 s"
+  },
+  "passed": true
+}

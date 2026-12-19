@@ -1,0 +1,152 @@
+{
+  "base": {
+    "mode": "auto",
+    "mobile": true,
+    "width": 624,
+    "height": 1350,
+    "pixels": 842400,
+    "shadowSize": 1024,
+    "samples": 4,
+    "aoPairs": 8,
+    "calls": 3,
+    "triangles": 4,
+    "adaptiveScale": 1
+  },
+  "mixed": {
+    "path": 14,
+    "bridge": 1,
+    "decor": 21,
+    "spring": {
+      "mode": "auto",
+      "mobile": true,
+      "width": 624,
+      "height": 1350,
+      "pixels": 842400,
+      "shadowSize": 1024,
+      "samples": 4,
+      "aoPairs": 8,
+      "calls": 15,
+      "triangles": 41918,
+      "adaptiveScale": 1
+    }
+  },
+  "stress": [
+    {
+      "quality": "auto",
+      "stats": {
+        "mode": "auto",
+        "mobile": true,
+        "width": 624,
+        "height": 1350,
+        "pixels": 842400,
+        "shadowSize": 1024,
+        "samples": 4,
+        "aoPairs": 8,
+        "calls": 15,
+        "triangles": 44486,
+        "adaptiveScale": 1
+      },
+      "initial": {
+        "geometries": 10,
+        "textures": 6,
+        "programs": 7
+      },
+      "after": {
+        "geometries": 10,
+        "textures": 6,
+        "programs": 7
+      },
+      "upperTriangles": [
+        16744,
+        113390,
+        125934,
+        66742,
+        108294,
+        52728,
+        116918,
+        99180,
+        79286,
+        98494
+      ]
+    },
+    {
+      "quality": "eco",
+      "stats": {
+        "mode": "eco",
+        "mobile": true,
+        "width": 484,
+        "height": 1047,
+        "pixels": 506748,
+        "shadowSize": 768,
+        "samples": 0,
+        "aoPairs": 5,
+        "calls": 15,
+        "triangles": 44486,
+        "adaptiveScale": 1
+      },
+      "initial": {
+        "geometries": 10,
+        "textures": 6,
+        "programs": 8
+      },
+      "after": {
+        "geometries": 10,
+        "textures": 6,
+        "programs": 8
+      },
+      "upperTriangles": [
+        16744,
+        113390,
+        125934,
+        66742,
+        108294,
+        52728,
+        116918,
+        99180,
+        79286,
+        98494
+      ]
+    },
+    {
+      "quality": "high",
+      "stats": {
+        "mode": "high",
+        "mobile": true,
+        "width": 780,
+        "height": 1688,
+        "pixels": 1316640,
+        "shadowSize": 2048,
+        "samples": 4,
+        "aoPairs": 16,
+        "calls": 15,
+        "triangles": 44486,
+        "adaptiveScale": 1
+      },
+      "initial": {
+        "geometries": 10,
+        "textures": 6,
+        "programs": 9
+      },
+      "after": {
+        "geometries": 10,
+        "textures": 6,
+        "programs": 9
+      },
+      "upperTriangles": [
+        16744,
+        113390,
+        125934,
+        66742,
+        108294,
+        52728,
+        116918,
+        99180,
+        79286,
+        98494
+      ]
+    }
+  ],
+  "meshCount": 9,
+  "bufferBytes": 289884,
+  "checks": "7200 edits, stable object references, CPU buffer capacity, finite transforms"
+}

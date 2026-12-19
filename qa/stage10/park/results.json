@@ -1,0 +1,269 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "designs": [
+    {
+      "i": 0,
+      "b": 0,
+      "placed": 7,
+      "stars": 3,
+      "spent": 12,
+      "budget": 18
+    },
+    {
+      "i": 0,
+      "b": 1,
+      "placed": 9,
+      "stars": 3,
+      "spent": 17,
+      "budget": 22
+    },
+    {
+      "i": 1,
+      "b": 0,
+      "placed": 14,
+      "stars": 3,
+      "spent": 25,
+      "budget": 31
+    },
+    {
+      "i": 1,
+      "b": 1,
+      "placed": 13,
+      "stars": 3,
+      "spent": 20,
+      "budget": 26
+    },
+    {
+      "i": 2,
+      "b": 0,
+      "placed": 16,
+      "stars": 3,
+      "spent": 26,
+      "budget": 31
+    },
+    {
+      "i": 2,
+      "b": 1,
+      "placed": 15,
+      "stars": 3,
+      "spent": 27,
+      "budget": 34
+    },
+    {
+      "i": 3,
+      "b": 0,
+      "placed": 17,
+      "stars": 3,
+      "spent": 29,
+      "budget": 36
+    },
+    {
+      "i": 3,
+      "b": 1,
+      "placed": 20,
+      "stars": 3,
+      "spent": 36,
+      "budget": 41
+    },
+    {
+      "i": 4,
+      "b": 0,
+      "placed": 13,
+      "stars": 3,
+      "spent": 25,
+      "budget": 30
+    },
+    {
+      "i": 4,
+      "b": 1,
+      "placed": 14,
+      "stars": 3,
+      "spent": 26,
+      "budget": 30
+    },
+    {
+      "i": 5,
+      "b": 0,
+      "placed": 13,
+      "stars": 3,
+      "spent": 23,
+      "budget": 29
+    },
+    {
+      "i": 5,
+      "b": 1,
+      "placed": 16,
+      "stars": 3,
+      "spent": 31,
+      "budget": 36
+    },
+    {
+      "i": 6,
+      "b": 0,
+      "placed": 16,
+      "stars": 3,
+      "spent": 29,
+      "budget": 34
+    },
+    {
+      "i": 6,
+      "b": 1,
+      "placed": 15,
+      "stars": 3,
+      "spent": 27,
+      "budget": 30
+    },
+    {
+      "i": 7,
+      "b": 0,
+      "placed": 17,
+      "stars": 3,
+      "spent": 35,
+      "budget": 41
+    },
+    {
+      "i": 7,
+      "b": 1,
+      "placed": 25,
+      "stars": 3,
+      "spent": 45,
+      "budget": 50
+    },
+    {
+      "i": 8,
+      "b": 0,
+      "placed": 18,
+      "stars": 3,
+      "spent": 32,
+      "budget": 36
+    },
+    {
+      "i": 8,
+      "b": 1,
+      "placed": 20,
+      "stars": 3,
+      "spent": 38,
+      "budget": 42
+    },
+    {
+      "i": 9,
+      "b": 0,
+      "placed": 14,
+      "stars": 3,
+      "spent": 34,
+      "budget": 42
+    },
+    {
+      "i": 9,
+      "b": 1,
+      "placed": 23,
+      "stars": 3,
+      "spent": 48,
+      "budget": 52
+    },
+    {
+      "i": 10,
+      "b": 0,
+      "placed": 17,
+      "stars": 3,
+      "spent": 27,
+      "budget": 34
+    },
+    {
+      "i": 10,
+      "b": 1,
+      "placed": 19,
+      "stars": 3,
+      "spent": 33,
+      "budget": 38
+    },
+    {
+      "i": 11,
+      "b": 0,
+      "placed": 23,
+      "stars": 3,
+      "spent": 43,
+      "budget": 47
+    },
+    {
+      "i": 11,
+      "b": 1,
+      "placed": 23,
+      "stars": 3,
+      "spent": 45,
+      "budget": 49
+    },
+    {
+      "i": 12,
+      "b": 0,
+      "placed": 20,
+      "stars": 3,
+      "spent": 34,
+      "budget": 38
+    },
+    {
+      "i": 12,
+      "b": 1,
+      "placed": 16,
+      "stars": 3,
+      "spent": 26,
+      "budget": 31
+    },
+    {
+      "i": 13,
+      "b": 0,
+      "placed": 19,
+      "stars": 3,
+      "spent": 34,
+      "budget": 42
+    },
+    {
+      "i": 13,
+      "b": 1,
+      "placed": 31,
+      "stars": 3,
+      "spent": 55,
+      "budget": 62
+    },
+    {
+      "i": 14,
+      "b": 0,
+      "placed": 21,
+      "stars": 3,
+      "spent": 42,
+      "budget": 49
+    },
+    {
+      "i": 14,
+      "b": 1,
+      "placed": 22,
+      "stars": 3,
+      "spent": 42,
+      "budget": 49
+    },
+    {
+      "i": 15,
+      "b": 0,
+      "placed": 24,
+      "stars": 3,
+      "spent": 46,
+      "budget": 53
+    },
+    {
+      "i": 15,
+      "b": 1,
+      "placed": 31,
+      "stars": 3,
+      "spent": 55,
+      "budget": 59
+    }
+  ],
+  "placements": 581,
+  "reloads": 10,
+  "hitTests": 87,
+  "bonus": 4,
+  "saveBytes": 29838,
+  "offline": true
+}

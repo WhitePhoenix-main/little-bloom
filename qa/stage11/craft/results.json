@@ -1,0 +1,436 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "jobs": [
+    {
+      "id": 1,
+      "done": true,
+      "stars": 3,
+      "hero": 0,
+      "branch": -1,
+      "work": 4,
+      "limit": 6,
+      "market": true
+    },
+    {
+      "id": 2,
+      "done": true,
+      "stars": 3,
+      "hero": 0,
+      "branch": 0,
+      "work": 5,
+      "limit": 7,
+      "market": true
+    },
+    {
+      "id": 3,
+      "done": true,
+      "stars": 3,
+      "hero": 0,
+      "branch": 0,
+      "work": 4,
+      "limit": 6,
+      "market": true
+    },
+    {
+      "id": 4,
+      "done": true,
+      "stars": 3,
+      "hero": 0,
+      "branch": 0,
+      "work": 4,
+      "limit": 6,
+      "market": true
+    },
+    {
+      "id": 5,
+      "done": true,
+      "stars": 3,
+      "hero": 0,
+      "branch": -1,
+      "work": 5,
+      "limit": 7,
+      "market": true
+    },
+    {
+      "id": 6,
+      "done": true,
+      "stars": 3,
+      "hero": 0,
+      "branch": 0,
+      "work": 8,
+      "limit": 10,
+      "market": true
+    },
+    {
+      "id": 7,
+      "done": true,
+      "stars": 3,
+      "hero": 1,
+      "branch": -1,
+      "work": 6,
+      "limit": 8,
+      "market": true
+    },
+    {
+      "id": 8,
+      "done": true,
+      "stars": 3,
+      "hero": 1,
+      "branch": 1,
+      "work": 4,
+      "limit": 6,
+      "market": true
+    },
+    {
+      "id": 9,
+      "done": true,
+      "stars": 3,
+      "hero": 1,
+      "branch": 1,
+      "work": 7,
+      "limit": 9,
+      "market": true
+    },
+    {
+      "id": 10,
+      "done": true,
+      "stars": 3,
+      "hero": 0,
+      "branch": 0,
+      "work": 8,
+      "limit": 10,
+      "market": true
+    },
+    {
+      "id": 11,
+      "done": true,
+      "stars": 3,
+      "hero": 1,
+      "branch": -1,
+      "work": 7,
+      "limit": 9,
+      "market": true
+    },
+    {
+      "id": 12,
+      "done": true,
+      "stars": 3,
+      "hero": 1,
+      "branch": 1,
+      "work": 8,
+      "limit": 10,
+      "market": true
+    },
+    {
+      "id": 13,
+      "done": true,
+      "stars": 3,
+      "hero": 2,
+      "branch": -1,
+      "work": 5,
+      "limit": 6,
+      "market": true
+    },
+    {
+      "id": 14,
+      "done": true,
+      "stars": 3,
+      "hero": 2,
+      "branch": 1,
+      "work": 10,
+      "limit": 11,
+      "market": true
+    },
+    {
+      "id": 15,
+      "done": true,
+      "stars": 3,
+      "hero": 2,
+      "branch": 1,
+      "work": 10,
+      "limit": 11,
+      "market": true
+    },
+    {
+      "id": 16,
+      "done": true,
+      "stars": 3,
+      "hero": 1,
+      "branch": 1,
+      "work": 10,
+      "limit": 11,
+      "market": true
+    },
+    {
+      "id": 17,
+      "done": true,
+      "stars": 3,
+      "hero": 2,
+      "branch": -1,
+      "work": 10,
+      "limit": 11,
+      "market": true
+    },
+    {
+      "id": 18,
+      "done": true,
+      "stars": 3,
+      "hero": 2,
+      "branch": 1,
+      "work": 17,
+      "limit": 18,
+      "market": true
+    },
+    {
+      "id": 19,
+      "done": true,
+      "stars": 3,
+      "hero": 3,
+      "branch": -1,
+      "work": 8,
+      "limit": 9,
+      "market": true
+    },
+    {
+      "id": 20,
+      "done": true,
+      "stars": 3,
+      "hero": 3,
+      "branch": 0,
+      "work": 10,
+      "limit": 11,
+      "market": true
+    },
+    {
+      "id": 21,
+      "done": true,
+      "stars": 3,
+      "hero": 3,
+      "branch": 0,
+      "work": 12,
+      "limit": 13,
+      "market": true
+    },
+    {
+      "id": 22,
+      "done": true,
+      "stars": 3,
+      "hero": 2,
+      "branch": 1,
+      "work": 13,
+      "limit": 14,
+      "market": true
+    },
+    {
+      "id": 23,
+      "done": true,
+      "stars": 3,
+      "hero": 3,
+      "branch": -1,
+      "work": 14,
+      "limit": 15,
+      "market": true
+    },
+    {
+      "id": 24,
+      "done": true,
+      "stars": 3,
+      "hero": 3,
+      "branch": 0,
+      "work": 19,
+      "limit": 20,
+      "market": true
+    },
+    {
+      "id": 25,
+      "done": true,
+      "stars": 3,
+      "hero": 4,
+      "branch": -1,
+      "work": 8,
+      "limit": 9,
+      "market": true
+    },
+    {
+      "id": 26,
+      "done": true,
+      "stars": 3,
+      "hero": 4,
+      "branch": 1,
+      "work": 12,
+      "limit": 13,
+      "market": true
+    },
+    {
+      "id": 27,
+      "done": true,
+      "stars": 3,
+      "hero": 4,
+      "branch": 1,
+      "work": 19,
+      "limit": 20,
+      "market": true
+    },
+    {
+      "id": 28,
+      "done": true,
+      "stars": 3,
+      "hero": 3,
+      "branch": 0,
+      "work": 14,
+      "limit": 15,
+      "market": true
+    },
+    {
+      "id": 29,
+      "done": true,
+      "stars": 3,
+      "hero": 4,
+      "branch": -1,
+      "work": 16,
+      "limit": 17,
+      "market": true
+    },
+    {
+      "id": 30,
+      "done": true,
+      "stars": 3,
+      "hero": 4,
+      "branch": 1,
+      "work": 23,
+      "limit": 24,
+      "market": true
+    },
+    {
+      "id": 31,
+      "done": true,
+      "stars": 3,
+      "hero": 5,
+      "branch": -1,
+      "work": 11,
+      "limit": 12,
+      "market": true
+    },
+    {
+      "id": 32,
+      "done": true,
+      "stars": 3,
+      "hero": 5,
+      "branch": 1,
+      "work": 16,
+      "limit": 17,
+      "market": true
+    },
+    {
+      "id": 33,
+      "done": true,
+      "stars": 3,
+      "hero": 5,
+      "branch": 1,
+      "work": 19,
+      "limit": 20,
+      "market": true
+    },
+    {
+      "id": 34,
+      "done": true,
+      "stars": 3,
+      "hero": 4,
+      "branch": 1,
+      "work": 19,
+      "limit": 20,
+      "market": true
+    },
+    {
+      "id": 35,
+      "done": true,
+      "stars": 3,
+      "hero": 5,
+      "branch": -1,
+      "work": 19,
+      "limit": 20,
+      "market": true
+    },
+    {
+      "id": 36,
+      "done": true,
+      "stars": 3,
+      "hero": 5,
+      "branch": 1,
+      "work": 24,
+      "limit": 25,
+      "market": true
+    },
+    {
+      "id": 37,
+      "done": true,
+      "stars": 3,
+      "hero": 0,
+      "branch": 0,
+      "work": 21,
+      "limit": 21,
+      "market": true
+    },
+    {
+      "id": 38,
+      "done": true,
+      "stars": 3,
+      "hero": 1,
+      "branch": 1,
+      "work": 18,
+      "limit": 18,
+      "market": true
+    },
+    {
+      "id": 39,
+      "done": true,
+      "stars": 3,
+      "hero": 2,
+      "branch": 1,
+      "work": 23,
+      "limit": 23,
+      "market": true
+    },
+    {
+      "id": 40,
+      "done": true,
+      "stars": 3,
+      "hero": 3,
+      "branch": 0,
+      "work": 19,
+      "limit": 19,
+      "market": true
+    },
+    {
+      "id": 41,
+      "done": true,
+      "stars": 3,
+      "hero": 4,
+      "branch": 1,
+      "work": 23,
+      "limit": 23,
+      "market": true
+    },
+    {
+      "id": 42,
+      "done": true,
+      "stars": 3,
+      "hero": 5,
+      "branch": 1,
+      "work": 33,
+      "limit": 33,
+      "market": true
+    }
+  ],
+  "work": 545,
+  "trades": 37,
+  "batches": 110,
+  "reloads": 12,
+  "hitTests": 160,
+  "chrome": "159.0.8154.59",
+  "bonus": 6,
+  "saveBytes": 14863,
+  "offline": true
+}

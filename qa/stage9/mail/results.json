@@ -1,0 +1,488 @@
+{
+  "passed": true,
+  "errors": [],
+  "warnings": [],
+  "jobs": [
+    {
+      "id": 1,
+      "state": {
+        "at": 4,
+        "turn": 4,
+        "status": [
+          4,
+          4,
+          4
+        ],
+        "cost": 4,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 0,
+      "solved": 1,
+      "chapters": 0
+    },
+    {
+      "id": 2,
+      "state": {
+        "at": 1,
+        "turn": 5,
+        "status": [
+          4,
+          4,
+          4
+        ],
+        "cost": 5,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 0,
+      "solved": 2,
+      "chapters": 0
+    },
+    {
+      "id": 3,
+      "state": {
+        "at": 5,
+        "turn": 5,
+        "status": [
+          4,
+          4,
+          4
+        ],
+        "cost": 7,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 0,
+      "solved": 3,
+      "chapters": 0
+    },
+    {
+      "id": 4,
+      "state": {
+        "at": 0,
+        "turn": 6,
+        "status": [
+          4,
+          4,
+          4
+        ],
+        "cost": 6,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 0,
+      "solved": 4,
+      "chapters": 0
+    },
+    {
+      "id": 5,
+      "state": {
+        "at": 1,
+        "turn": 6,
+        "status": [
+          4,
+          4,
+          4
+        ],
+        "cost": 6,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 1,
+      "solved": 5,
+      "chapters": 0
+    },
+    {
+      "id": 6,
+      "state": {
+        "at": 0,
+        "turn": 6,
+        "status": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 8,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 0,
+      "solved": 6,
+      "chapters": 1
+    },
+    {
+      "id": 7,
+      "state": {
+        "at": 0,
+        "turn": 7,
+        "status": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 7,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 0,
+      "solved": 7,
+      "chapters": 1
+    },
+    {
+      "id": 8,
+      "state": {
+        "at": 1,
+        "turn": 7,
+        "status": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 8,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 2,
+      "solved": 8,
+      "chapters": 1
+    },
+    {
+      "id": 9,
+      "state": {
+        "at": 2,
+        "turn": 6,
+        "status": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 9,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 0,
+      "solved": 9,
+      "chapters": 1
+    },
+    {
+      "id": 10,
+      "state": {
+        "at": 0,
+        "turn": 8,
+        "status": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 9,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 1,
+      "solved": 10,
+      "chapters": 1
+    },
+    {
+      "id": 11,
+      "state": {
+        "at": 5,
+        "turn": 9,
+        "status": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 10,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 2,
+      "solved": 11,
+      "chapters": 1
+    },
+    {
+      "id": 12,
+      "state": {
+        "at": 4,
+        "turn": 10,
+        "status": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 12,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 0,
+      "solved": 12,
+      "chapters": 2
+    },
+    {
+      "id": 13,
+      "state": {
+        "at": 1,
+        "turn": 9,
+        "status": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 14,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 0,
+      "solved": 13,
+      "chapters": 2
+    },
+    {
+      "id": 14,
+      "state": {
+        "at": 4,
+        "turn": 11,
+        "status": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 13,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 2,
+      "solved": 14,
+      "chapters": 2
+    },
+    {
+      "id": 15,
+      "state": {
+        "at": 1,
+        "turn": 11,
+        "status": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 15,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 0,
+      "solved": 15,
+      "chapters": 2
+    },
+    {
+      "id": 16,
+      "state": {
+        "at": 2,
+        "turn": 12,
+        "status": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 15,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 0,
+      "solved": 16,
+      "chapters": 2
+    },
+    {
+      "id": 17,
+      "state": {
+        "at": 3,
+        "turn": 10,
+        "status": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 15,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 2,
+      "solved": 17,
+      "chapters": 2
+    },
+    {
+      "id": 18,
+      "state": {
+        "at": 3,
+        "turn": 13,
+        "status": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 14,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 1,
+      "solved": 18,
+      "chapters": 3
+    },
+    {
+      "id": 19,
+      "state": {
+        "at": 0,
+        "turn": 12,
+        "status": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 16,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 0,
+      "solved": 19,
+      "chapters": 3
+    },
+    {
+      "id": 20,
+      "state": {
+        "at": 1,
+        "turn": 11,
+        "status": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 19,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 1,
+      "solved": 20,
+      "chapters": 3
+    },
+    {
+      "id": 21,
+      "state": {
+        "at": 2,
+        "turn": 15,
+        "status": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 18,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 0,
+      "solved": 21,
+      "chapters": 3
+    },
+    {
+      "id": 22,
+      "state": {
+        "at": 0,
+        "turn": 13,
+        "status": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 17,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 1,
+      "solved": 22,
+      "chapters": 3
+    },
+    {
+      "id": 23,
+      "state": {
+        "at": 2,
+        "turn": 12,
+        "status": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 17,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 2,
+      "solved": 23,
+      "chapters": 3
+    },
+    {
+      "id": 24,
+      "state": {
+        "at": 3,
+        "turn": 15,
+        "status": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "cost": 21,
+        "damage": 0
+      },
+      "stars": 3,
+      "crew": 0,
+      "solved": 24,
+      "chapters": 4
+    }
+  ],
+  "turns": 223,
+  "cost": 285,
+  "transfers": 40,
+  "reloads": 11,
+  "hitTests": 283,
+  "chrome": "159.0.8154.59",
+  "controls": true,
+  "timetable": true,
+  "crewComparison": true,
+  "bonus": 4,
+  "saveBytes": 12590,
+  "offline": true
+}

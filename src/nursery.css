@@ -1,0 +1,684 @@
+#glasshouse {
+  position: absolute;
+  left: var(--side);
+  top: calc(var(--flight-top) + var(--fh) + 10px);
+  font-size: clamp(13px, 1.9vmin, 18px);
+  padding: 0.38em 0.7em;
+  min-height: 44px;
+  background: linear-gradient(#fbffe4, #d6f1ad);
+  color: #365d39;
+  justify-content: center;
+  gap: 0.22em;
+}
+#glasshouse svg {
+  width: 1.75em;
+}
+main:has(#meter:not([hidden])) #glasshouse {
+  display: none;
+}
+#album-lab {
+  margin: 0.65em 0;
+  min-height: 44px;
+  font-size: 0.88em;
+}
+#album-lab:disabled {
+  background: #e8d9bf;
+  color: #855936;
+  box-shadow: none;
+  cursor: default;
+}
+@media (max-width: 550px) {
+  #glasshouse {
+    width: clamp(66px, 22vw, 104px);
+    font-size: clamp(10px, 2.95vw, 13px);
+    padding: 0;
+    flex-direction: column;
+    gap: 0;
+  }
+}
+main.breeding #wallet:before {
+  content: '✿';
+  color: #ff8280;
+  text-shadow: 0 2px #cf5654;
+}
+.breeding canvas {
+  cursor: default;
+}
+#nursery {
+  --leaf: linear-gradient(#e9ffc7, #b6e686);
+  --lawn: #386031;
+  --ink: #905934;
+  --border: #fffdf0;
+  --honey: linear-gradient(#fff4c0, #ffd583);
+  position: absolute;
+  inset: var(--flight-top) max(8px, env(safe-area-inset-right)) var(--floor)
+    max(8px, env(safe-area-inset-left));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: 100%;
+  text-align: center;
+  pointer-events: none;
+  font-size: clamp(14px, 2.12vmin, 21px);
+}
+#nursery :is(button, dialog) {
+  pointer-events: auto;
+}
+#nursery svg {
+  display: block;
+  flex-shrink: 0;
+  width: 2em;
+}
+#nursery :disabled {
+  cursor: default;
+}
+#nursery small {
+  display: block;
+  font-size: 0.78em;
+  color: var(--ink);
+  margin-top: 0.17em;
+}
+#nursery-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65em;
+}
+#commissions {
+  height: var(--fh);
+  padding: 0 1em 0 0.65em;
+  gap: 0.43em;
+  max-width: 54vw;
+  justify-content: center;
+}
+#commissions svg {
+  width: 1.8em;
+}
+#commissions small {
+  letter-spacing: 0.015em;
+}
+#wish-list,
+.lab-paper,
+.pot-tag {
+  background: var(--paper);
+  border: 2px solid var(--border);
+  border-radius: 1.32em;
+  box-shadow: var(--shadow);
+}
+#wish-list {
+  display: flex;
+  align-items: center;
+  padding: 0.34em 0.87em;
+  gap: 0.74em;
+  font-size: 0.94em;
+  max-width: 100%;
+}
+.order-caption {
+  color: #884820;
+}
+.order-caption b {
+  color: #af6926;
+}
+.wanted-blooms,
+.wish-chip,
+.forecast-label,
+.forecast,
+.lab-line,
+.sample-choice,
+.recipe-line,
+.recipe-line span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48em;
+}
+.wish-chip {
+  font-size: 0.94em;
+  border-radius: 0.9em;
+  text-align: left;
+  padding: 0.25em 0.48em;
+  gap: 0.3em;
+  background: #ffdea378;
+}
+.wish-chip small {
+  white-space: nowrap;
+}
+.wish-chip.obtained {
+  background: #d5eea1;
+  color: #396023;
+}
+#pot-zone {
+  position: relative;
+  --label: 52px;
+}
+#pot-targets {
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 3px;
+  font-size: clamp(11px, 3.35vw, 1em);
+}
+#pot-targets > * {
+  height: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+}
+.pot-tag {
+  padding: 0.49em 0.8em;
+  border-radius: 1em;
+  min-width: 78%;
+  overflow-wrap: anywhere;
+  line-height: 1.05;
+}
+#pot-targets small {
+  font-size: 0.89em;
+}
+#new-pot .pot-tag {
+  background: var(--honey);
+}
+#pot-targets.grown #new-pot .pot-tag,
+#pot-targets.inspect .pot-tag {
+  background: var(--leaf);
+  color: var(--lawn);
+}
+#pot-targets.inspect button {
+  display: none;
+}
+#pot-targets.inspect #new-pot {
+  grid-column: 1/-1;
+}
+#pot-targets.inspect .pot-tag {
+  min-width: 0;
+}
+#nursery-tools {
+  justify-self: center;
+  display: grid;
+  gap: 0.67em;
+  width: min(34em, 100%);
+}
+.lab-paper {
+  padding: 0.61em 0.72em 0.7em;
+  display: grid;
+  gap: 0.59em;
+}
+#lab-status,
+.lab-note {
+  font-size: 0.88em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+#lab-status.caution {
+  color: #af422a;
+}
+#lab-status b,
+.contract-list b {
+  color: #ed9020;
+}
+#gene-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5em;
+}
+#gene-row button,
+.lab-line button:not(.continue),
+#use-hybrid,
+.sample-choice,
+.story-grid button,
+.contract-list button,
+.journal-grid button {
+  background: #fffdf0;
+  box-shadow:
+    0 3px #e0b376,
+    inset 0 0 0 1px #f4d395;
+  border-radius: 0.92em;
+  min-height: 44px;
+  line-height: 1.07;
+  padding: 0.36em 0.54em;
+}
+#gene-row button {
+  display: grid;
+  place-items: center;
+  gap: 0.15em;
+}
+#gene-row span {
+  color: var(--ink);
+  font-size: 0.78em;
+}
+#nursery button[aria-pressed='true'],
+#use-hybrid,
+#nursery .mastered {
+  background: var(--leaf);
+  color: var(--lawn);
+  box-shadow:
+    0 3px #81ac55,
+    inset 0 0 0 2px #92c456;
+}
+#nursery button[aria-pressed='true'] span:not(.sample-choice span) {
+  color: var(--lawn);
+}
+#gene-row button:disabled,
+.lab-line button:disabled,
+.contract-list button:disabled,
+#pollinate:disabled {
+  color: #96734c;
+  box-shadow: 0 2px #c5a57a;
+  background: #eedcbf;
+}
+#gene-row button:disabled {
+  opacity: 0.63;
+}
+.forecast {
+  justify-content: space-between;
+  text-align: left;
+  gap: 0.15em;
+}
+.forecast-label b {
+  color: #307c37;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+#nursery .forecast svg {
+  width: 2.65em;
+}
+#pollinate,
+#use-hybrid {
+  width: auto;
+  min-width: 34%;
+  padding: 0.55em 0.88em;
+  font-size: 1.07em;
+  min-height: 47px;
+}
+.lab-line button {
+  font-size: 0.9em;
+  flex: 1;
+}
+#lab-next {
+  flex: 2;
+  min-height: 45px;
+  padding: 0.42em;
+}
+.shortcuts {
+  gap: 0.42em;
+}
+.shortcuts button {
+  box-shadow: var(--shadow) !important;
+  font-size: 0.82em;
+  flex: auto;
+  white-space: nowrap;
+}
+#nursery #herbarium {
+  background: var(--honey);
+}
+#nursery :is(#to-stream, #map-stream):enabled {
+  color: #18545e;
+  background: linear-gradient(#e2fff7, #96dfec);
+}
+#lab-help {
+  flex: 0 0 44px;
+}
+#lab-sheet {
+  color: var(--text);
+  background: var(--paper);
+  border: 3px solid #fffef4;
+  border-radius: 1.45em;
+  padding: 0;
+  width: min(94vw, 29em);
+  max-height: 92dvh;
+  overflow: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  box-shadow:
+    0 5px #d59450,
+    0 1em 2em #52240055;
+  font-size: clamp(15px, 2.25vmin, 20px);
+}
+#lab-sheet::backdrop {
+  background: #41290e68;
+  backdrop-filter: blur(4px);
+}
+#lab-sheet .heading {
+  position: sticky;
+  top: 0;
+  padding: 0.59em 0.85em;
+  background: #fffbee;
+  z-index: 1;
+}
+#sheet-close {
+  border-radius: 50%;
+  background: #ffe5b5;
+  font-size: 1.35em;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.sheet-content {
+  padding: 0.2em 0.91em 1em;
+  display: grid;
+  gap: 0.72em;
+}
+#lab-sheet p {
+  font-size: 0.89em;
+  line-height: 1.35;
+  margin: 0;
+  color: #87502a;
+}
+#lab-sheet h3 {
+  margin: 0.11em 0 0;
+}
+.sample-list,
+.journal-grid,
+.contract-list,
+.story-grid {
+  display: grid;
+  gap: 0.52em;
+}
+.sample-list {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 186px), 1fr));
+}
+.sample-choice {
+  text-align: left;
+  justify-content: flex-start;
+  gap: 0.45em;
+  font-size: 0.94em;
+  min-height: 3.85em;
+}
+#nursery .sample-choice svg {
+  width: 2.34em;
+}
+.sample-choice b {
+  margin-left: auto;
+  color: #518c30;
+}
+.sample-choice.latest {
+  border: 2px dashed #db8528;
+}
+.journal-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.journal-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 0.4em 0.1em;
+  min-height: 5.2em;
+}
+.journal-grid b {
+  position: absolute;
+  right: 0.4em;
+  color: #567c2d;
+}
+#nursery .journal-grid svg {
+  width: 2.72em;
+}
+#nursery .journal-grid small {
+  font-size: clamp(10px, 2.8vw, 0.74em);
+  overflow-wrap: anywhere;
+}
+.unknown svg {
+  filter: grayscale(1);
+  opacity: 0.39;
+}
+#nursery .specimen svg {
+  margin: 0 auto 0.32em;
+  width: 4.7em;
+}
+.recipe-line {
+  font-size: 0.81em;
+  background: #ffdfaa85;
+  padding: 0.5em;
+  line-height: 1.22;
+  border-radius: 0.75em;
+}
+.recipe-line span {
+  flex-direction: column;
+}
+.recipe-line button {
+  background: var(--leaf);
+  color: var(--lawn);
+  border-radius: 1em;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.45em;
+  box-shadow: 0 2px #81ac55;
+}
+.story-grid {
+  grid-template-columns: repeat(6, 1fr);
+}
+.story-grid .cleared {
+  background: var(--honey);
+}
+.contract-list button {
+  display: flex;
+  align-items: center;
+  gap: 0.66em;
+  padding: 0.6em 1em;
+}
+.contract-list b {
+  margin-left: auto;
+  font-size: 0.87em;
+}
+@media (hover: hover) {
+  #nursery button:enabled:hover:not(#base-pot, #donor-pot),
+  #pot-targets button:enabled:hover .pot-tag,
+  #glasshouse:hover {
+    filter: brightness(1.035);
+    translate: 0 -1px;
+  }
+}
+#nursery button:enabled:active {
+  scale: 0.98;
+}
+@media (max-width: 670px) {
+  #nursery-top {
+    gap: 9px;
+  }
+  #commissions {
+    padding: 0.2em 0.55em;
+    font-size: clamp(12px, 3.49vw, 15px);
+    max-width: 50vw;
+    margin-left: 7vw;
+  }
+  #wish-list {
+    flex-direction: column;
+    padding: 0.37em 0.65em;
+    gap: 0.22em;
+  }
+  .wanted-blooms {
+    gap: 0.21em;
+  }
+  .wish-chip {
+    flex-direction: column;
+    text-align: center;
+    padding: 0.32em;
+    gap: 0;
+    font-size: clamp(11px, 3vw, 14px);
+  }
+  .wish-chip:only-child {
+    flex-direction: row;
+    gap: 0.38em;
+  }
+  .wanted-blooms:has(.wish-chip:nth-child(2):last-child) .wish-chip {
+    flex-direction: row;
+    gap: 0.32em;
+  }
+  .wish-chip small {
+    font-size: 0.8em;
+  }
+  .pot-tag {
+    padding: 0.52em 0.29em;
+    min-width: 90%;
+  }
+  #pot-zone {
+    --label: 45px;
+  }
+  .shortcuts {
+    gap: 4px;
+  }
+  #nursery .shortcuts button {
+    font-size: clamp(10px, 2.91vw, 13px);
+    min-height: 44px;
+    padding: 0.2em;
+  }
+  #lab-help {
+    flex: 0 0 36px;
+  }
+  #lab-status {
+    min-height: 2.33em;
+    display: grid;
+    place-content: center;
+  }
+  .lab-paper {
+    padding: 0.48em;
+    gap: 0.49em;
+  }
+  .forecast {
+    font-size: clamp(12px, 3.55vw, 15px);
+  }
+  #pollinate,
+  #use-hybrid {
+    padding: 0.4em 0.53em;
+  }
+}
+@media (max-width: 370px) {
+  #nursery #commissions svg {
+    display: none;
+  }
+  .journal-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .wanted-blooms:has(.wish-chip:nth-child(4)) small {
+    white-space: normal;
+  }
+  .story-grid {
+    gap: 6px;
+  }
+  .story-grid button {
+    padding: 0.25em;
+  }
+}
+@media (max-height: 540px) and (min-aspect-ratio: 4/3) {
+  #glasshouse {
+    top: calc(var(--flight-top) + var(--fh) + 151px);
+    width: var(--rail);
+    font-size: 12px;
+    padding: 0.25em;
+  }
+  #nursery {
+    grid-template-columns: calc(var(--rail) + 8px) 1fr clamp(177px, 29vw, 280px);
+    grid-template-rows: 100%;
+    font-size: clamp(12px, 1.68vw, 15px);
+  }
+  #nursery-top {
+    padding-top: 52px;
+    gap: 8px;
+  }
+  #nursery #commissions {
+    padding: 0.2em;
+    font-size: 1em;
+    margin: 0;
+    width: var(--rail);
+    min-height: 42px;
+  }
+  #nursery #commissions svg {
+    display: none;
+  }
+  #wish-list {
+    flex-direction: column;
+    width: var(--rail);
+    padding: 0.51em 0.35em;
+    gap: 0.3em;
+  }
+  .wanted-blooms {
+    flex-direction: column;
+    gap: 0.2em;
+    width: 100%;
+  }
+  #nursery .wish-chip {
+    flex-direction: row;
+    gap: 0.35em;
+    width: 100%;
+    padding: 0.21em;
+    text-align: left;
+    font-size: clamp(10px, 1.5vw, 14px);
+  }
+  #pot-zone {
+    --label: 43px;
+  }
+  #pot-targets {
+    font-size: clamp(10px, 1.46vw, 14px);
+  }
+  .pot-tag {
+    padding: 0.4em 0.21em;
+    min-width: 94%;
+  }
+  #nursery-tools {
+    align-self: center;
+    gap: 8px;
+  }
+  #gene-row {
+    gap: 4px;
+  }
+  #gene-row button {
+    padding: 0.2em 0.05em;
+    font-size: 0.9em;
+  }
+  .forecast {
+    flex-direction: column;
+    gap: 0.45em;
+    font-size: 0.94em;
+  }
+  #pollinate,
+  #use-hybrid {
+    width: 100%;
+    min-height: 40px;
+    padding: 0.42em;
+  }
+  .lab-paper {
+    padding: 0.46em;
+    gap: 0.6em;
+  }
+  .shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  #to-stream {
+    grid-column: span 2;
+    grid-row: 2;
+  }
+  #nursery .shortcuts button {
+    font-size: 0.87em;
+    padding: 0.15em;
+    min-height: 40px;
+  }
+  #lab-status {
+    font-size: 0.94em;
+    min-height: 2.42em;
+  }
+  .victory .lab-line {
+    flex-wrap: wrap;
+  }
+}
+@media (max-height: 355px) and (min-aspect-ratio: 4/3) {
+  #nursery {
+    font-size: 11px;
+  }
+  #nursery-tools,
+  #nursery .lab-paper {
+    gap: 6px;
+  }
+  #lab-status {
+    min-height: 2.4em;
+  }
+  #nursery .wish-chip {
+    font-size: 10px;
+  }
+  #wish-list {
+    padding: 0.32em;
+  }
+}

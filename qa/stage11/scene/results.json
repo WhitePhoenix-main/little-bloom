@@ -1,0 +1,213 @@
+{
+  "report": [
+    {
+      "id": 0,
+      "title": "parade",
+      "empty": {
+        "mode": "auto",
+        "mobile": true,
+        "width": 1064,
+        "height": 846,
+        "pixels": 900144,
+        "shadowSize": 1024,
+        "samples": 4,
+        "aoPairs": 8,
+        "calls": 81,
+        "triangles": 167756,
+        "adaptiveScale": 1
+      },
+      "plan": {
+        "mode": "auto",
+        "mobile": true,
+        "width": 1064,
+        "height": 846,
+        "pixels": 900144,
+        "shadowSize": 1024,
+        "samples": 4,
+        "aoPairs": 8,
+        "calls": 103,
+        "triangles": 246514,
+        "adaptiveScale": 1
+      },
+      "showtime": {
+        "mode": "auto",
+        "mobile": true,
+        "width": 1064,
+        "height": 846,
+        "pixels": 900144,
+        "shadowSize": 1024,
+        "samples": 4,
+        "aoPairs": 8,
+        "calls": 135,
+        "triangles": 362942,
+        "adaptiveScale": 1
+      }
+    },
+    {
+      "id": 1,
+      "title": "regatta",
+      "empty": {
+        "mode": "auto",
+        "mobile": true,
+        "width": 1064,
+        "height": 846,
+        "pixels": 900144,
+        "shadowSize": 1024,
+        "samples": 4,
+        "aoPairs": 8,
+        "calls": 71,
+        "triangles": 160706,
+        "adaptiveScale": 1
+      },
+      "plan": {
+        "mode": "auto",
+        "mobile": true,
+        "width": 1064,
+        "height": 846,
+        "pixels": 900144,
+        "shadowSize": 1024,
+        "samples": 4,
+        "aoPairs": 8,
+        "calls": 95,
+        "triangles": 239332,
+        "adaptiveScale": 1
+      },
+      "showtime": {
+        "mode": "auto",
+        "mobile": true,
+        "width": 1064,
+        "height": 846,
+        "pixels": 900144,
+        "shadowSize": 1024,
+        "samples": 4,
+        "aoPairs": 8,
+        "calls": 133,
+        "triangles": 316472,
+        "adaptiveScale": 1
+      }
+    },
+    {
+      "id": 2,
+      "title": "ball",
+      "empty": {
+        "mode": "auto",
+        "mobile": true,
+        "width": 1064,
+        "height": 846,
+        "pixels": 900144,
+        "shadowSize": 1024,
+        "samples": 4,
+        "aoPairs": 8,
+        "calls": 79,
+        "triangles": 121634,
+        "adaptiveScale": 1
+      },
+      "plan": {
+        "mode": "auto",
+        "mobile": true,
+        "width": 1064,
+        "height": 846,
+        "pixels": 900144,
+        "shadowSize": 1024,
+        "samples": 4,
+        "aoPairs": 8,
+        "calls": 103,
+        "triangles": 201512,
+        "adaptiveScale": 1
+      },
+      "showtime": {
+        "mode": "auto",
+        "mobile": true,
+        "width": 1064,
+        "height": 846,
+        "pixels": 900144,
+        "shadowSize": 1024,
+        "samples": 4,
+        "aoPairs": 8,
+        "calls": 135,
+        "triangles": 332928,
+        "adaptiveScale": 1
+      }
+    }
+  ],
+  "rounds": [
+    {
+      "geometries": 59,
+      "textures": 8,
+      "programs": 20
+    },
+    {
+      "geometries": 59,
+      "textures": 8,
+      "programs": 20
+    },
+    {
+      "geometries": 59,
+      "textures": 8,
+      "programs": 20
+    }
+  ],
+  "stress": {
+    "max": 381084,
+    "draws": 130
+  },
+  "quietVariants": 8,
+  "cpuThrottle": 4,
+  "timings": [
+    {
+      "program": 0,
+      "median": 16.7,
+      "p95": 17,
+      "stats": {
+        "mode": "auto",
+        "mobile": true,
+        "width": 523,
+        "height": 1131,
+        "pixels": 591513,
+        "shadowSize": 1024,
+        "samples": 4,
+        "aoPairs": 8,
+        "calls": 133,
+        "triangles": 361004,
+        "adaptiveScale": 1
+      }
+    },
+    {
+      "program": 1,
+      "median": 16.7,
+      "p95": 33,
+      "stats": {
+        "mode": "auto",
+        "mobile": true,
+        "width": 523,
+        "height": 1131,
+        "pixels": 591513,
+        "shadowSize": 1024,
+        "samples": 4,
+        "aoPairs": 8,
+        "calls": 135,
+        "triangles": 315542,
+        "adaptiveScale": 1
+      }
+    },
+    {
+      "program": 2,
+      "median": 16.7,
+      "p95": 17,
+      "stats": {
+        "mode": "auto",
+        "mobile": true,
+        "width": 523,
+        "height": 1131,
+        "pixels": 591513,
+        "shadowSize": 1024,
+        "samples": 4,
+        "aoPairs": 8,
+        "calls": 135,
+        "triangles": 330286,
+        "adaptiveScale": 1
+      }
+    }
+  ],
+  "errors": []
+}

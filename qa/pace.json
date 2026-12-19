@@ -1,0 +1,2798 @@
+{
+  "settings": {
+    "deadlineSec": 3600,
+    "sampleSec": 0.5,
+    "styles": {
+      "active": {
+        "checkSec": 0.5,
+        "bonusesSec": 0.5
+      },
+      "casual": {
+        "checkSec": 3,
+        "bonusesSec": 30
+      },
+      "passive": {
+        "checkSec": 8,
+        "bonusesSec": null
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "orientation": "landscape",
+      "route": "daisies-first",
+      "style": "active",
+      "completed": true,
+      "timeSec": 897,
+      "firstSaleSec": 7,
+      "firstPurchaseSec": 18.5,
+      "tulipsSec": 35,
+      "lavenderSec": 155.5,
+      "hireSec": 113,
+      "autoSec": 243.5,
+      "maxPurchaseGapSec": 95,
+      "maxSaleGapSec": 7,
+      "maxActionGapSec": 16.5,
+      "sales": 263,
+      "helperSales": 120,
+      "salesByBed": [
+        98,
+        90,
+        75
+      ],
+      "salesPerMinute": 17.6,
+      "beforeHirePerMinute": 12.2,
+      "afterHirePerMinute": 18.4,
+      "orders": 15,
+      "lastOrderSec": 834.9,
+      "fulfilled": [
+        {
+          "order": 0,
+          "at": 59.7
+        },
+        {
+          "order": 1,
+          "at": 84
+        },
+        {
+          "order": 2,
+          "at": 112.7
+        },
+        {
+          "order": 3,
+          "at": 142.3
+        },
+        {
+          "order": 4,
+          "at": 191.1
+        },
+        {
+          "order": 5,
+          "at": 227.3
+        },
+        {
+          "order": 6,
+          "at": 273
+        },
+        {
+          "order": 7,
+          "at": 328.3
+        },
+        {
+          "order": 8,
+          "at": 384.1
+        },
+        {
+          "order": 9,
+          "at": 439.4
+        },
+        {
+          "order": 10,
+          "at": 498.2
+        },
+        {
+          "order": 11,
+          "at": 570
+        },
+        {
+          "order": 12,
+          "at": 651.9
+        },
+        {
+          "order": 13,
+          "at": 743.4
+        },
+        {
+          "order": 14,
+          "at": 834.9
+        }
+      ],
+      "accepted": 15,
+      "waterings": 52,
+      "plantings": 65,
+      "spent": 10675,
+      "earned": 10713,
+      "coins": 38,
+      "ranks": [
+        {
+          "rank": 1,
+          "at": 0
+        },
+        {
+          "rank": 2,
+          "at": 35
+        },
+        {
+          "rank": 3,
+          "at": 155.5
+        },
+        {
+          "rank": 4,
+          "at": 384.5
+        },
+        {
+          "rank": 5,
+          "at": 897
+        }
+      ],
+      "purchases": [
+        {
+          "at": 18.5,
+          "gapSec": 18.5,
+          "item": 0,
+          "level": 2,
+          "cost": 15,
+          "rank": 1
+        },
+        {
+          "at": 35,
+          "gapSec": 16.5,
+          "item": 1,
+          "level": 1,
+          "cost": 30,
+          "rank": 2
+        },
+        {
+          "at": 60,
+          "gapSec": 25,
+          "item": 1,
+          "level": 2,
+          "cost": 65,
+          "rank": 2
+        },
+        {
+          "at": 84.5,
+          "gapSec": 24.5,
+          "item": "speed",
+          "cost": 80,
+          "rank": 2
+        },
+        {
+          "at": 113,
+          "gapSec": 28.5,
+          "item": "hire",
+          "cost": 145,
+          "rank": 2
+        },
+        {
+          "at": 155.5,
+          "gapSec": 42.5,
+          "item": 2,
+          "level": 1,
+          "cost": 225,
+          "rank": 3
+        },
+        {
+          "at": 188.5,
+          "gapSec": 33,
+          "item": 2,
+          "level": 2,
+          "cost": 160,
+          "rank": 3
+        },
+        {
+          "at": 243.5,
+          "gapSec": 55,
+          "item": "auto",
+          "cost": 525,
+          "rank": 3
+        },
+        {
+          "at": 273,
+          "gapSec": 29.5,
+          "item": 0,
+          "level": 3,
+          "cost": 240,
+          "rank": 3
+        },
+        {
+          "at": 328.5,
+          "gapSec": 55.5,
+          "item": 1,
+          "level": 3,
+          "cost": 450,
+          "rank": 3
+        },
+        {
+          "at": 384.5,
+          "gapSec": 56,
+          "item": 2,
+          "level": 3,
+          "cost": 640,
+          "rank": 4
+        },
+        {
+          "at": 456,
+          "gapSec": 71.5,
+          "item": 0,
+          "level": 4,
+          "cost": 800,
+          "rank": 4
+        },
+        {
+          "at": 537.5,
+          "gapSec": 81.5,
+          "item": 1,
+          "level": 4,
+          "cost": 1050,
+          "rank": 4
+        },
+        {
+          "at": 632.5,
+          "gapSec": 95,
+          "item": 2,
+          "level": 4,
+          "cost": 1300,
+          "rank": 4
+        },
+        {
+          "at": 714,
+          "gapSec": 81.5,
+          "item": 0,
+          "level": 5,
+          "cost": 1375,
+          "rank": 4
+        },
+        {
+          "at": 802.5,
+          "gapSec": 88.5,
+          "item": 1,
+          "level": 5,
+          "cost": 1625,
+          "rank": 4
+        },
+        {
+          "at": 897,
+          "gapSec": 94.5,
+          "item": 2,
+          "level": 5,
+          "cost": 1950,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "orientation": "landscape",
+      "route": "daisies-first",
+      "style": "casual",
+      "completed": true,
+      "timeSec": 1032,
+      "firstSaleSec": 7,
+      "firstPurchaseSec": 21,
+      "tulipsSec": 45,
+      "lavenderSec": 183,
+      "hireSec": 141,
+      "autoSec": 303,
+      "maxPurchaseGapSec": 102,
+      "maxSaleGapSec": 7,
+      "maxActionGapSec": 30,
+      "sales": 298,
+      "helperSales": 135,
+      "salesByBed": [
+        113,
+        101,
+        84
+      ],
+      "salesPerMinute": 17.3,
+      "beforeHirePerMinute": 11.5,
+      "afterHirePerMinute": 18.2,
+      "orders": 14,
+      "lastOrderSec": 1003.1,
+      "fulfilled": [
+        {
+          "order": 0,
+          "at": 79.3
+        },
+        {
+          "order": 1,
+          "at": 111
+        },
+        {
+          "order": 2,
+          "at": 149
+        },
+        {
+          "order": 3,
+          "at": 178.2
+        },
+        {
+          "order": 4,
+          "at": 248.7
+        },
+        {
+          "order": 5,
+          "at": 307.5
+        },
+        {
+          "order": 6,
+          "at": 375.9
+        },
+        {
+          "order": 7,
+          "at": 441.2
+        },
+        {
+          "order": 8,
+          "at": 516.6
+        },
+        {
+          "order": 9,
+          "at": 601.5
+        },
+        {
+          "order": 10,
+          "at": 693
+        },
+        {
+          "order": 11,
+          "at": 797.5
+        },
+        {
+          "order": 12,
+          "at": 898.6
+        },
+        {
+          "order": 13,
+          "at": 1003.1
+        }
+      ],
+      "accepted": 15,
+      "waterings": 33,
+      "plantings": 77,
+      "spent": 10675,
+      "earned": 10675,
+      "coins": 0,
+      "ranks": [
+        {
+          "rank": 1,
+          "at": 0
+        },
+        {
+          "rank": 2,
+          "at": 45
+        },
+        {
+          "rank": 3,
+          "at": 183
+        },
+        {
+          "rank": 4,
+          "at": 459
+        },
+        {
+          "rank": 5,
+          "at": 1032
+        }
+      ],
+      "purchases": [
+        {
+          "at": 21,
+          "gapSec": 21,
+          "item": 0,
+          "level": 2,
+          "cost": 15,
+          "rank": 1
+        },
+        {
+          "at": 45,
+          "gapSec": 24,
+          "item": 1,
+          "level": 1,
+          "cost": 30,
+          "rank": 2
+        },
+        {
+          "at": 81,
+          "gapSec": 36,
+          "item": 1,
+          "level": 2,
+          "cost": 65,
+          "rank": 2
+        },
+        {
+          "at": 99,
+          "gapSec": 18,
+          "item": "speed",
+          "cost": 80,
+          "rank": 2
+        },
+        {
+          "at": 141,
+          "gapSec": 42,
+          "item": "hire",
+          "cost": 145,
+          "rank": 2
+        },
+        {
+          "at": 183,
+          "gapSec": 42,
+          "item": 2,
+          "level": 1,
+          "cost": 225,
+          "rank": 3
+        },
+        {
+          "at": 222,
+          "gapSec": 39,
+          "item": 2,
+          "level": 2,
+          "cost": 160,
+          "rank": 3
+        },
+        {
+          "at": 303,
+          "gapSec": 81,
+          "item": "auto",
+          "cost": 525,
+          "rank": 3
+        },
+        {
+          "at": 336,
+          "gapSec": 33,
+          "item": 0,
+          "level": 3,
+          "cost": 240,
+          "rank": 3
+        },
+        {
+          "at": 390,
+          "gapSec": 54,
+          "item": 1,
+          "level": 3,
+          "cost": 450,
+          "rank": 3
+        },
+        {
+          "at": 459,
+          "gapSec": 69,
+          "item": 2,
+          "level": 3,
+          "cost": 640,
+          "rank": 4
+        },
+        {
+          "at": 543,
+          "gapSec": 84,
+          "item": 0,
+          "level": 4,
+          "cost": 800,
+          "rank": 4
+        },
+        {
+          "at": 639,
+          "gapSec": 96,
+          "item": 1,
+          "level": 4,
+          "cost": 1050,
+          "rank": 4
+        },
+        {
+          "at": 741,
+          "gapSec": 102,
+          "item": 2,
+          "level": 4,
+          "cost": 1300,
+          "rank": 4
+        },
+        {
+          "at": 834,
+          "gapSec": 93,
+          "item": 0,
+          "level": 5,
+          "cost": 1375,
+          "rank": 4
+        },
+        {
+          "at": 933,
+          "gapSec": 99,
+          "item": 1,
+          "level": 5,
+          "cost": 1625,
+          "rank": 4
+        },
+        {
+          "at": 1032,
+          "gapSec": 99,
+          "item": 2,
+          "level": 5,
+          "cost": 1950,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "orientation": "landscape",
+      "route": "daisies-first",
+      "style": "passive",
+      "completed": true,
+      "timeSec": 1456,
+      "firstSaleSec": 7,
+      "firstPurchaseSec": 24,
+      "tulipsSec": 56,
+      "lavenderSec": 304,
+      "hireSec": 216,
+      "autoSec": 464,
+      "maxPurchaseGapSec": 136,
+      "maxSaleGapSec": 8,
+      "maxActionGapSec": 136,
+      "sales": 410,
+      "helperSales": 186,
+      "salesByBed": [
+        159,
+        141,
+        110
+      ],
+      "salesPerMinute": 16.9,
+      "beforeHirePerMinute": 10.3,
+      "afterHirePerMinute": 18,
+      "orders": 0,
+      "lastOrderSec": null,
+      "fulfilled": [],
+      "accepted": 0,
+      "waterings": 0,
+      "plantings": 106,
+      "spent": 10675,
+      "earned": 10711,
+      "coins": 36,
+      "ranks": [
+        {
+          "rank": 1,
+          "at": 0
+        },
+        {
+          "rank": 2,
+          "at": 56
+        },
+        {
+          "rank": 3,
+          "at": 304
+        },
+        {
+          "rank": 4,
+          "at": 696
+        },
+        {
+          "rank": 5,
+          "at": 1456
+        }
+      ],
+      "purchases": [
+        {
+          "at": 24,
+          "gapSec": 24,
+          "item": 0,
+          "level": 2,
+          "cost": 15,
+          "rank": 1
+        },
+        {
+          "at": 56,
+          "gapSec": 32,
+          "item": 1,
+          "level": 1,
+          "cost": 30,
+          "rank": 2
+        },
+        {
+          "at": 104,
+          "gapSec": 48,
+          "item": 1,
+          "level": 2,
+          "cost": 65,
+          "rank": 2
+        },
+        {
+          "at": 144,
+          "gapSec": 40,
+          "item": "speed",
+          "cost": 80,
+          "rank": 2
+        },
+        {
+          "at": 216,
+          "gapSec": 72,
+          "item": "hire",
+          "cost": 145,
+          "rank": 2
+        },
+        {
+          "at": 304,
+          "gapSec": 88,
+          "item": 2,
+          "level": 1,
+          "cost": 225,
+          "rank": 3
+        },
+        {
+          "at": 344,
+          "gapSec": 40,
+          "item": 2,
+          "level": 2,
+          "cost": 160,
+          "rank": 3
+        },
+        {
+          "at": 464,
+          "gapSec": 120,
+          "item": "auto",
+          "cost": 525,
+          "rank": 3
+        },
+        {
+          "at": 512,
+          "gapSec": 48,
+          "item": 0,
+          "level": 3,
+          "cost": 240,
+          "rank": 3
+        },
+        {
+          "at": 600,
+          "gapSec": 88,
+          "item": 1,
+          "level": 3,
+          "cost": 450,
+          "rank": 3
+        },
+        {
+          "at": 696,
+          "gapSec": 96,
+          "item": 2,
+          "level": 3,
+          "cost": 640,
+          "rank": 4
+        },
+        {
+          "at": 800,
+          "gapSec": 104,
+          "item": 0,
+          "level": 4,
+          "cost": 800,
+          "rank": 4
+        },
+        {
+          "at": 928,
+          "gapSec": 128,
+          "item": 1,
+          "level": 4,
+          "cost": 1050,
+          "rank": 4
+        },
+        {
+          "at": 1064,
+          "gapSec": 136,
+          "item": 2,
+          "level": 4,
+          "cost": 1300,
+          "rank": 4
+        },
+        {
+          "at": 1192,
+          "gapSec": 128,
+          "item": 0,
+          "level": 5,
+          "cost": 1375,
+          "rank": 4
+        },
+        {
+          "at": 1320,
+          "gapSec": 128,
+          "item": 1,
+          "level": 5,
+          "cost": 1625,
+          "rank": 4
+        },
+        {
+          "at": 1456,
+          "gapSec": 136,
+          "item": 2,
+          "level": 5,
+          "cost": 1950,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "orientation": "landscape",
+      "route": "tulips-first",
+      "style": "active",
+      "completed": true,
+      "timeSec": 898.5,
+      "firstSaleSec": 7,
+      "firstPurchaseSec": 35,
+      "tulipsSec": 35,
+      "lavenderSec": 160.5,
+      "hireSec": 117,
+      "autoSec": 255,
+      "maxPurchaseGapSec": 95,
+      "maxSaleGapSec": 7,
+      "maxActionGapSec": 16.5,
+      "sales": 263,
+      "helperSales": 120,
+      "salesByBed": [
+        98,
+        91,
+        74
+      ],
+      "salesPerMinute": 17.6,
+      "beforeHirePerMinute": 12.3,
+      "afterHirePerMinute": 18.3,
+      "orders": 15,
+      "lastOrderSec": 836.1,
+      "fulfilled": [
+        {
+          "order": 0,
+          "at": 59.7
+        },
+        {
+          "order": 1,
+          "at": 84
+        },
+        {
+          "order": 2,
+          "at": 112.7
+        },
+        {
+          "order": 3,
+          "at": 143.6
+        },
+        {
+          "order": 4,
+          "at": 199.3
+        },
+        {
+          "order": 5,
+          "at": 235
+        },
+        {
+          "order": 6,
+          "at": 280.8
+        },
+        {
+          "order": 7,
+          "at": 326.5
+        },
+        {
+          "order": 8,
+          "at": 382.2
+        },
+        {
+          "order": 9,
+          "at": 437.6
+        },
+        {
+          "order": 10,
+          "at": 496.4
+        },
+        {
+          "order": 11,
+          "at": 568.2
+        },
+        {
+          "order": 12,
+          "at": 656.6
+        },
+        {
+          "order": 13,
+          "at": 741.6
+        },
+        {
+          "order": 14,
+          "at": 836.1
+        }
+      ],
+      "accepted": 15,
+      "waterings": 52,
+      "plantings": 68,
+      "spent": 10675,
+      "earned": 10771,
+      "coins": 96,
+      "ranks": [
+        {
+          "rank": 1,
+          "at": 0
+        },
+        {
+          "rank": 2,
+          "at": 45
+        },
+        {
+          "rank": 3,
+          "at": 160.5
+        },
+        {
+          "rank": 4,
+          "at": 389
+        },
+        {
+          "rank": 5,
+          "at": 898.5
+        }
+      ],
+      "purchases": [
+        {
+          "at": 35,
+          "gapSec": 35,
+          "item": 1,
+          "level": 1,
+          "cost": 30,
+          "rank": 1
+        },
+        {
+          "at": 45,
+          "gapSec": 10,
+          "item": 0,
+          "level": 2,
+          "cost": 15,
+          "rank": 2
+        },
+        {
+          "at": 64.5,
+          "gapSec": 19.5,
+          "item": 1,
+          "level": 2,
+          "cost": 65,
+          "rank": 2
+        },
+        {
+          "at": 84.5,
+          "gapSec": 20,
+          "item": "speed",
+          "cost": 80,
+          "rank": 2
+        },
+        {
+          "at": 117,
+          "gapSec": 32.5,
+          "item": "hire",
+          "cost": 145,
+          "rank": 2
+        },
+        {
+          "at": 160.5,
+          "gapSec": 43.5,
+          "item": 2,
+          "level": 1,
+          "cost": 225,
+          "rank": 3
+        },
+        {
+          "at": 193,
+          "gapSec": 32.5,
+          "item": 2,
+          "level": 2,
+          "cost": 160,
+          "rank": 3
+        },
+        {
+          "at": 255,
+          "gapSec": 62,
+          "item": "auto",
+          "cost": 525,
+          "rank": 3
+        },
+        {
+          "at": 281,
+          "gapSec": 26,
+          "item": 0,
+          "level": 3,
+          "cost": 240,
+          "rank": 3
+        },
+        {
+          "at": 326.5,
+          "gapSec": 45.5,
+          "item": 1,
+          "level": 3,
+          "cost": 450,
+          "rank": 3
+        },
+        {
+          "at": 389,
+          "gapSec": 62.5,
+          "item": 2,
+          "level": 3,
+          "cost": 640,
+          "rank": 4
+        },
+        {
+          "at": 457.5,
+          "gapSec": 68.5,
+          "item": 0,
+          "level": 4,
+          "cost": 800,
+          "rank": 4
+        },
+        {
+          "at": 542.5,
+          "gapSec": 85,
+          "item": 1,
+          "level": 4,
+          "cost": 1050,
+          "rank": 4
+        },
+        {
+          "at": 634,
+          "gapSec": 91.5,
+          "item": 2,
+          "level": 4,
+          "cost": 1300,
+          "rank": 4
+        },
+        {
+          "at": 718.5,
+          "gapSec": 84.5,
+          "item": 0,
+          "level": 5,
+          "cost": 1375,
+          "rank": 4
+        },
+        {
+          "at": 803.5,
+          "gapSec": 85,
+          "item": 1,
+          "level": 5,
+          "cost": 1625,
+          "rank": 4
+        },
+        {
+          "at": 898.5,
+          "gapSec": 95,
+          "item": 2,
+          "level": 5,
+          "cost": 1950,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "orientation": "landscape",
+      "route": "tulips-first",
+      "style": "casual",
+      "completed": true,
+      "timeSec": 1035,
+      "firstSaleSec": 7,
+      "firstPurchaseSec": 39,
+      "tulipsSec": 39,
+      "lavenderSec": 198,
+      "hireSec": 144,
+      "autoSec": 306,
+      "maxPurchaseGapSec": 102,
+      "maxSaleGapSec": 7,
+      "maxActionGapSec": 30,
+      "sales": 299,
+      "helperSales": 135,
+      "salesByBed": [
+        113,
+        102,
+        84
+      ],
+      "salesPerMinute": 17.3,
+      "beforeHirePerMinute": 11.7,
+      "afterHirePerMinute": 18.2,
+      "orders": 14,
+      "lastOrderSec": 1026.7,
+      "fulfilled": [
+        {
+          "order": 0,
+          "at": 73.3
+        },
+        {
+          "order": 1,
+          "at": 115.2
+        },
+        {
+          "order": 2,
+          "at": 152.1
+        },
+        {
+          "order": 3,
+          "at": 207
+        },
+        {
+          "order": 4,
+          "at": 242.7
+        },
+        {
+          "order": 5,
+          "at": 308
+        },
+        {
+          "order": 6,
+          "at": 370.3
+        },
+        {
+          "order": 7,
+          "at": 445.2
+        },
+        {
+          "order": 8,
+          "at": 510.6
+        },
+        {
+          "order": 9,
+          "at": 605.5
+        },
+        {
+          "order": 10,
+          "at": 697
+        },
+        {
+          "order": 11,
+          "at": 795
+        },
+        {
+          "order": 12,
+          "at": 902.6
+        },
+        {
+          "order": 13,
+          "at": 1026.7
+        }
+      ],
+      "accepted": 14,
+      "waterings": 33,
+      "plantings": 77,
+      "spent": 10675,
+      "earned": 10686,
+      "coins": 11,
+      "ranks": [
+        {
+          "rank": 1,
+          "at": 0
+        },
+        {
+          "rank": 2,
+          "at": 51
+        },
+        {
+          "rank": 3,
+          "at": 198
+        },
+        {
+          "rank": 4,
+          "at": 462
+        },
+        {
+          "rank": 5,
+          "at": 1035
+        }
+      ],
+      "purchases": [
+        {
+          "at": 39,
+          "gapSec": 39,
+          "item": 1,
+          "level": 1,
+          "cost": 30,
+          "rank": 1
+        },
+        {
+          "at": 51,
+          "gapSec": 12,
+          "item": 0,
+          "level": 2,
+          "cost": 15,
+          "rank": 2
+        },
+        {
+          "at": 75,
+          "gapSec": 24,
+          "item": 1,
+          "level": 2,
+          "cost": 65,
+          "rank": 2
+        },
+        {
+          "at": 105,
+          "gapSec": 30,
+          "item": "speed",
+          "cost": 80,
+          "rank": 2
+        },
+        {
+          "at": 144,
+          "gapSec": 39,
+          "item": "hire",
+          "cost": 145,
+          "rank": 2
+        },
+        {
+          "at": 198,
+          "gapSec": 54,
+          "item": 2,
+          "level": 1,
+          "cost": 225,
+          "rank": 3
+        },
+        {
+          "at": 225,
+          "gapSec": 27,
+          "item": 2,
+          "level": 2,
+          "cost": 160,
+          "rank": 3
+        },
+        {
+          "at": 306,
+          "gapSec": 81,
+          "item": "auto",
+          "cost": 525,
+          "rank": 3
+        },
+        {
+          "at": 339,
+          "gapSec": 33,
+          "item": 0,
+          "level": 3,
+          "cost": 240,
+          "rank": 3
+        },
+        {
+          "at": 393,
+          "gapSec": 54,
+          "item": 1,
+          "level": 3,
+          "cost": 450,
+          "rank": 3
+        },
+        {
+          "at": 462,
+          "gapSec": 69,
+          "item": 2,
+          "level": 3,
+          "cost": 640,
+          "rank": 4
+        },
+        {
+          "at": 549,
+          "gapSec": 87,
+          "item": 0,
+          "level": 4,
+          "cost": 800,
+          "rank": 4
+        },
+        {
+          "at": 642,
+          "gapSec": 93,
+          "item": 1,
+          "level": 4,
+          "cost": 1050,
+          "rank": 4
+        },
+        {
+          "at": 744,
+          "gapSec": 102,
+          "item": 2,
+          "level": 4,
+          "cost": 1300,
+          "rank": 4
+        },
+        {
+          "at": 840,
+          "gapSec": 96,
+          "item": 0,
+          "level": 5,
+          "cost": 1375,
+          "rank": 4
+        },
+        {
+          "at": 936,
+          "gapSec": 96,
+          "item": 1,
+          "level": 5,
+          "cost": 1625,
+          "rank": 4
+        },
+        {
+          "at": 1035,
+          "gapSec": 99,
+          "item": 2,
+          "level": 5,
+          "cost": 1950,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "orientation": "landscape",
+      "route": "tulips-first",
+      "style": "passive",
+      "completed": true,
+      "timeSec": 1464,
+      "firstSaleSec": 7,
+      "firstPurchaseSec": 48,
+      "tulipsSec": 48,
+      "lavenderSec": 304,
+      "hireSec": 224,
+      "autoSec": 464,
+      "maxPurchaseGapSec": 136,
+      "maxSaleGapSec": 8,
+      "maxActionGapSec": 136,
+      "sales": 412,
+      "helperSales": 186,
+      "salesByBed": [
+        160,
+        141,
+        111
+      ],
+      "salesPerMinute": 16.9,
+      "beforeHirePerMinute": 10.4,
+      "afterHirePerMinute": 18,
+      "orders": 0,
+      "lastOrderSec": null,
+      "fulfilled": [],
+      "accepted": 0,
+      "waterings": 0,
+      "plantings": 106,
+      "spent": 10675,
+      "earned": 10748,
+      "coins": 73,
+      "ranks": [
+        {
+          "rank": 1,
+          "at": 0
+        },
+        {
+          "rank": 2,
+          "at": 64
+        },
+        {
+          "rank": 3,
+          "at": 304
+        },
+        {
+          "rank": 4,
+          "at": 704
+        },
+        {
+          "rank": 5,
+          "at": 1464
+        }
+      ],
+      "purchases": [
+        {
+          "at": 48,
+          "gapSec": 48,
+          "item": 1,
+          "level": 1,
+          "cost": 30,
+          "rank": 1
+        },
+        {
+          "at": 64,
+          "gapSec": 16,
+          "item": 0,
+          "level": 2,
+          "cost": 15,
+          "rank": 2
+        },
+        {
+          "at": 104,
+          "gapSec": 40,
+          "item": 1,
+          "level": 2,
+          "cost": 65,
+          "rank": 2
+        },
+        {
+          "at": 144,
+          "gapSec": 40,
+          "item": "speed",
+          "cost": 80,
+          "rank": 2
+        },
+        {
+          "at": 224,
+          "gapSec": 80,
+          "item": "hire",
+          "cost": 145,
+          "rank": 2
+        },
+        {
+          "at": 304,
+          "gapSec": 80,
+          "item": 2,
+          "level": 1,
+          "cost": 225,
+          "rank": 3
+        },
+        {
+          "at": 344,
+          "gapSec": 40,
+          "item": 2,
+          "level": 2,
+          "cost": 160,
+          "rank": 3
+        },
+        {
+          "at": 464,
+          "gapSec": 120,
+          "item": "auto",
+          "cost": 525,
+          "rank": 3
+        },
+        {
+          "at": 520,
+          "gapSec": 56,
+          "item": 0,
+          "level": 3,
+          "cost": 240,
+          "rank": 3
+        },
+        {
+          "at": 600,
+          "gapSec": 80,
+          "item": 1,
+          "level": 3,
+          "cost": 450,
+          "rank": 3
+        },
+        {
+          "at": 704,
+          "gapSec": 104,
+          "item": 2,
+          "level": 3,
+          "cost": 640,
+          "rank": 4
+        },
+        {
+          "at": 808,
+          "gapSec": 104,
+          "item": 0,
+          "level": 4,
+          "cost": 800,
+          "rank": 4
+        },
+        {
+          "at": 936,
+          "gapSec": 128,
+          "item": 1,
+          "level": 4,
+          "cost": 1050,
+          "rank": 4
+        },
+        {
+          "at": 1072,
+          "gapSec": 136,
+          "item": 2,
+          "level": 4,
+          "cost": 1300,
+          "rank": 4
+        },
+        {
+          "at": 1192,
+          "gapSec": 120,
+          "item": 0,
+          "level": 5,
+          "cost": 1375,
+          "rank": 4
+        },
+        {
+          "at": 1328,
+          "gapSec": 136,
+          "item": 1,
+          "level": 5,
+          "cost": 1625,
+          "rank": 4
+        },
+        {
+          "at": 1464,
+          "gapSec": 136,
+          "item": 2,
+          "level": 5,
+          "cost": 1950,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "orientation": "portrait",
+      "route": "daisies-first",
+      "style": "active",
+      "completed": true,
+      "timeSec": 927.5,
+      "firstSaleSec": 8.8,
+      "firstPurchaseSec": 24.5,
+      "tulipsSec": 48.5,
+      "lavenderSec": 201.5,
+      "hireSec": 157,
+      "autoSec": 288,
+      "maxPurchaseGapSec": 93,
+      "maxSaleGapSec": 8.8,
+      "maxActionGapSec": 16.5,
+      "sales": 263,
+      "helperSales": 120,
+      "salesByBed": [
+        98,
+        90,
+        75
+      ],
+      "salesPerMinute": 17,
+      "beforeHirePerMinute": 8.8,
+      "afterHirePerMinute": 18.7,
+      "orders": 15,
+      "lastOrderSec": 866.4,
+      "fulfilled": [
+        {
+          "order": 0,
+          "at": 83.9
+        },
+        {
+          "order": 1,
+          "at": 118.1
+        },
+        {
+          "order": 2,
+          "at": 156.8
+        },
+        {
+          "order": 3,
+          "at": 188.3
+        },
+        {
+          "order": 4,
+          "at": 237
+        },
+        {
+          "order": 5,
+          "at": 272
+        },
+        {
+          "order": 6,
+          "at": 316.6
+        },
+        {
+          "order": 7,
+          "at": 371.2
+        },
+        {
+          "order": 8,
+          "at": 425.4
+        },
+        {
+          "order": 9,
+          "at": 479.7
+        },
+        {
+          "order": 10,
+          "at": 537.3
+        },
+        {
+          "order": 11,
+          "at": 607.6
+        },
+        {
+          "order": 12,
+          "at": 687.3
+        },
+        {
+          "order": 13,
+          "at": 776.8
+        },
+        {
+          "order": 14,
+          "at": 866.4
+        }
+      ],
+      "accepted": 15,
+      "waterings": 52,
+      "plantings": 65,
+      "spent": 10675,
+      "earned": 10713,
+      "coins": 38,
+      "ranks": [
+        {
+          "rank": 1,
+          "at": 0
+        },
+        {
+          "rank": 2,
+          "at": 48.5
+        },
+        {
+          "rank": 3,
+          "at": 201.5
+        },
+        {
+          "rank": 4,
+          "at": 425.5
+        },
+        {
+          "rank": 5,
+          "at": 927.5
+        }
+      ],
+      "purchases": [
+        {
+          "at": 24.5,
+          "gapSec": 24.5,
+          "item": 0,
+          "level": 2,
+          "cost": 15,
+          "rank": 1
+        },
+        {
+          "at": 48.5,
+          "gapSec": 24,
+          "item": 1,
+          "level": 1,
+          "cost": 30,
+          "rank": 2
+        },
+        {
+          "at": 84,
+          "gapSec": 35.5,
+          "item": 1,
+          "level": 2,
+          "cost": 65,
+          "rank": 2
+        },
+        {
+          "at": 118.5,
+          "gapSec": 34.5,
+          "item": "speed",
+          "cost": 80,
+          "rank": 2
+        },
+        {
+          "at": 157,
+          "gapSec": 38.5,
+          "item": "hire",
+          "cost": 145,
+          "rank": 2
+        },
+        {
+          "at": 201.5,
+          "gapSec": 44.5,
+          "item": 2,
+          "level": 1,
+          "cost": 225,
+          "rank": 3
+        },
+        {
+          "at": 234,
+          "gapSec": 32.5,
+          "item": 2,
+          "level": 2,
+          "cost": 160,
+          "rank": 3
+        },
+        {
+          "at": 288,
+          "gapSec": 54,
+          "item": "auto",
+          "cost": 525,
+          "rank": 3
+        },
+        {
+          "at": 317,
+          "gapSec": 29,
+          "item": 0,
+          "level": 3,
+          "cost": 240,
+          "rank": 3
+        },
+        {
+          "at": 371.5,
+          "gapSec": 54.5,
+          "item": 1,
+          "level": 3,
+          "cost": 450,
+          "rank": 3
+        },
+        {
+          "at": 425.5,
+          "gapSec": 54,
+          "item": 2,
+          "level": 3,
+          "cost": 640,
+          "rank": 4
+        },
+        {
+          "at": 496,
+          "gapSec": 70.5,
+          "item": 0,
+          "level": 4,
+          "cost": 800,
+          "rank": 4
+        },
+        {
+          "at": 576,
+          "gapSec": 80,
+          "item": 1,
+          "level": 4,
+          "cost": 1050,
+          "rank": 4
+        },
+        {
+          "at": 668.5,
+          "gapSec": 92.5,
+          "item": 2,
+          "level": 4,
+          "cost": 1300,
+          "rank": 4
+        },
+        {
+          "at": 748.5,
+          "gapSec": 80,
+          "item": 0,
+          "level": 5,
+          "cost": 1375,
+          "rank": 4
+        },
+        {
+          "at": 834.5,
+          "gapSec": 86,
+          "item": 1,
+          "level": 5,
+          "cost": 1625,
+          "rank": 4
+        },
+        {
+          "at": 927.5,
+          "gapSec": 93,
+          "item": 2,
+          "level": 5,
+          "cost": 1950,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "orientation": "portrait",
+      "route": "daisies-first",
+      "style": "casual",
+      "completed": true,
+      "timeSec": 1059,
+      "firstSaleSec": 8.8,
+      "firstPurchaseSec": 27,
+      "tulipsSec": 57,
+      "lavenderSec": 231,
+      "hireSec": 174,
+      "autoSec": 342,
+      "maxPurchaseGapSec": 99,
+      "maxSaleGapSec": 8.8,
+      "maxActionGapSec": 30,
+      "sales": 298,
+      "helperSales": 135,
+      "salesByBed": [
+        112,
+        102,
+        84
+      ],
+      "salesPerMinute": 16.9,
+      "beforeHirePerMinute": 8.6,
+      "afterHirePerMinute": 18.5,
+      "orders": 14,
+      "lastOrderSec": 1056.2,
+      "fulfilled": [
+        {
+          "order": 0,
+          "at": 78.7
+        },
+        {
+          "order": 1,
+          "at": 126.9
+        },
+        {
+          "order": 2,
+          "at": 183.6
+        },
+        {
+          "order": 3,
+          "at": 244
+        },
+        {
+          "order": 4,
+          "at": 304.9
+        },
+        {
+          "order": 5,
+          "at": 362.9
+        },
+        {
+          "order": 6,
+          "at": 433.1
+        },
+        {
+          "order": 7,
+          "at": 506.4
+        },
+        {
+          "order": 8,
+          "at": 570.5
+        },
+        {
+          "order": 9,
+          "at": 663.2
+        },
+        {
+          "order": 10,
+          "at": 752.7
+        },
+        {
+          "order": 11,
+          "at": 854.9
+        },
+        {
+          "order": 12,
+          "at": 957.3
+        },
+        {
+          "order": 13,
+          "at": 1056.2
+        }
+      ],
+      "accepted": 14,
+      "waterings": 34,
+      "plantings": 75,
+      "spent": 10675,
+      "earned": 10760,
+      "coins": 85,
+      "ranks": [
+        {
+          "rank": 1,
+          "at": 0
+        },
+        {
+          "rank": 2,
+          "at": 57
+        },
+        {
+          "rank": 3,
+          "at": 231
+        },
+        {
+          "rank": 4,
+          "at": 507
+        },
+        {
+          "rank": 5,
+          "at": 1059
+        }
+      ],
+      "purchases": [
+        {
+          "at": 27,
+          "gapSec": 27,
+          "item": 0,
+          "level": 2,
+          "cost": 15,
+          "rank": 1
+        },
+        {
+          "at": 57,
+          "gapSec": 30,
+          "item": 1,
+          "level": 1,
+          "cost": 30,
+          "rank": 2
+        },
+        {
+          "at": 93,
+          "gapSec": 36,
+          "item": 1,
+          "level": 2,
+          "cost": 65,
+          "rank": 2
+        },
+        {
+          "at": 129,
+          "gapSec": 36,
+          "item": "speed",
+          "cost": 80,
+          "rank": 2
+        },
+        {
+          "at": 174,
+          "gapSec": 45,
+          "item": "hire",
+          "cost": 145,
+          "rank": 2
+        },
+        {
+          "at": 231,
+          "gapSec": 57,
+          "item": 2,
+          "level": 1,
+          "cost": 225,
+          "rank": 3
+        },
+        {
+          "at": 258,
+          "gapSec": 27,
+          "item": 2,
+          "level": 2,
+          "cost": 160,
+          "rank": 3
+        },
+        {
+          "at": 342,
+          "gapSec": 84,
+          "item": "auto",
+          "cost": 525,
+          "rank": 3
+        },
+        {
+          "at": 366,
+          "gapSec": 24,
+          "item": 0,
+          "level": 3,
+          "cost": 240,
+          "rank": 3
+        },
+        {
+          "at": 435,
+          "gapSec": 69,
+          "item": 1,
+          "level": 3,
+          "cost": 450,
+          "rank": 3
+        },
+        {
+          "at": 507,
+          "gapSec": 72,
+          "item": 2,
+          "level": 3,
+          "cost": 640,
+          "rank": 4
+        },
+        {
+          "at": 576,
+          "gapSec": 69,
+          "item": 0,
+          "level": 4,
+          "cost": 800,
+          "rank": 4
+        },
+        {
+          "at": 672,
+          "gapSec": 96,
+          "item": 1,
+          "level": 4,
+          "cost": 1050,
+          "rank": 4
+        },
+        {
+          "at": 771,
+          "gapSec": 99,
+          "item": 2,
+          "level": 4,
+          "cost": 1300,
+          "rank": 4
+        },
+        {
+          "at": 861,
+          "gapSec": 90,
+          "item": 0,
+          "level": 5,
+          "cost": 1375,
+          "rank": 4
+        },
+        {
+          "at": 960,
+          "gapSec": 99,
+          "item": 1,
+          "level": 5,
+          "cost": 1625,
+          "rank": 4
+        },
+        {
+          "at": 1059,
+          "gapSec": 99,
+          "item": 2,
+          "level": 5,
+          "cost": 1950,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "orientation": "portrait",
+      "route": "daisies-first",
+      "style": "passive",
+      "completed": true,
+      "timeSec": 1480,
+      "firstSaleSec": 8.8,
+      "firstPurchaseSec": 32,
+      "tulipsSec": 64,
+      "lavenderSec": 328,
+      "hireSec": 248,
+      "autoSec": 504,
+      "maxPurchaseGapSec": 128,
+      "maxSaleGapSec": 8.8,
+      "maxActionGapSec": 128,
+      "sales": 410,
+      "helperSales": 184,
+      "salesByBed": [
+        158,
+        140,
+        112
+      ],
+      "salesPerMinute": 16.6,
+      "beforeHirePerMinute": 8.7,
+      "afterHirePerMinute": 18.2,
+      "orders": 0,
+      "lastOrderSec": null,
+      "fulfilled": [],
+      "accepted": 0,
+      "waterings": 0,
+      "plantings": 104,
+      "spent": 10675,
+      "earned": 10707,
+      "coins": 32,
+      "ranks": [
+        {
+          "rank": 1,
+          "at": 0
+        },
+        {
+          "rank": 2,
+          "at": 64
+        },
+        {
+          "rank": 3,
+          "at": 328
+        },
+        {
+          "rank": 4,
+          "at": 736
+        },
+        {
+          "rank": 5,
+          "at": 1480
+        }
+      ],
+      "purchases": [
+        {
+          "at": 32,
+          "gapSec": 32,
+          "item": 0,
+          "level": 2,
+          "cost": 15,
+          "rank": 1
+        },
+        {
+          "at": 64,
+          "gapSec": 32,
+          "item": 1,
+          "level": 1,
+          "cost": 30,
+          "rank": 2
+        },
+        {
+          "at": 120,
+          "gapSec": 56,
+          "item": 1,
+          "level": 2,
+          "cost": 65,
+          "rank": 2
+        },
+        {
+          "at": 168,
+          "gapSec": 48,
+          "item": "speed",
+          "cost": 80,
+          "rank": 2
+        },
+        {
+          "at": 248,
+          "gapSec": 80,
+          "item": "hire",
+          "cost": 145,
+          "rank": 2
+        },
+        {
+          "at": 328,
+          "gapSec": 80,
+          "item": 2,
+          "level": 1,
+          "cost": 225,
+          "rank": 3
+        },
+        {
+          "at": 376,
+          "gapSec": 48,
+          "item": 2,
+          "level": 2,
+          "cost": 160,
+          "rank": 3
+        },
+        {
+          "at": 504,
+          "gapSec": 128,
+          "item": "auto",
+          "cost": 525,
+          "rank": 3
+        },
+        {
+          "at": 560,
+          "gapSec": 56,
+          "item": 0,
+          "level": 3,
+          "cost": 240,
+          "rank": 3
+        },
+        {
+          "at": 640,
+          "gapSec": 80,
+          "item": 1,
+          "level": 3,
+          "cost": 450,
+          "rank": 3
+        },
+        {
+          "at": 736,
+          "gapSec": 96,
+          "item": 2,
+          "level": 3,
+          "cost": 640,
+          "rank": 4
+        },
+        {
+          "at": 840,
+          "gapSec": 104,
+          "item": 0,
+          "level": 4,
+          "cost": 800,
+          "rank": 4
+        },
+        {
+          "at": 968,
+          "gapSec": 128,
+          "item": 1,
+          "level": 4,
+          "cost": 1050,
+          "rank": 4
+        },
+        {
+          "at": 1096,
+          "gapSec": 128,
+          "item": 2,
+          "level": 4,
+          "cost": 1300,
+          "rank": 4
+        },
+        {
+          "at": 1224,
+          "gapSec": 128,
+          "item": 0,
+          "level": 5,
+          "cost": 1375,
+          "rank": 4
+        },
+        {
+          "at": 1352,
+          "gapSec": 128,
+          "item": 1,
+          "level": 5,
+          "cost": 1625,
+          "rank": 4
+        },
+        {
+          "at": 1480,
+          "gapSec": 128,
+          "item": 2,
+          "level": 5,
+          "cost": 1950,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "orientation": "portrait",
+      "route": "tulips-first",
+      "style": "active",
+      "completed": true,
+      "timeSec": 927,
+      "firstSaleSec": 8.8,
+      "firstPurchaseSec": 48.5,
+      "tulipsSec": 48.5,
+      "lavenderSec": 208,
+      "hireSec": 162,
+      "autoSec": 297,
+      "maxPurchaseGapSec": 93,
+      "maxSaleGapSec": 8.8,
+      "maxActionGapSec": 16.5,
+      "sales": 263,
+      "helperSales": 120,
+      "salesByBed": [
+        98,
+        91,
+        74
+      ],
+      "salesPerMinute": 17,
+      "beforeHirePerMinute": 8.9,
+      "afterHirePerMinute": 18.7,
+      "orders": 15,
+      "lastOrderSec": 862.9,
+      "fulfilled": [
+        {
+          "order": 0,
+          "at": 83.9
+        },
+        {
+          "order": 1,
+          "at": 118.1
+        },
+        {
+          "order": 2,
+          "at": 156.8
+        },
+        {
+          "order": 3,
+          "at": 192
+        },
+        {
+          "order": 4,
+          "at": 239.4
+        },
+        {
+          "order": 5,
+          "at": 274.8
+        },
+        {
+          "order": 6,
+          "at": 319.5
+        },
+        {
+          "order": 7,
+          "at": 364.3
+        },
+        {
+          "order": 8,
+          "at": 418.5
+        },
+        {
+          "order": 9,
+          "at": 472.9
+        },
+        {
+          "order": 10,
+          "at": 530.4
+        },
+        {
+          "order": 11,
+          "at": 600.8
+        },
+        {
+          "order": 12,
+          "at": 680.4
+        },
+        {
+          "order": 13,
+          "at": 770
+        },
+        {
+          "order": 14,
+          "at": 862.9
+        }
+      ],
+      "accepted": 15,
+      "waterings": 52,
+      "plantings": 68,
+      "spent": 10675,
+      "earned": 10712,
+      "coins": 37,
+      "ranks": [
+        {
+          "rank": 1,
+          "at": 0
+        },
+        {
+          "rank": 2,
+          "at": 62.5
+        },
+        {
+          "rank": 3,
+          "at": 208
+        },
+        {
+          "rank": 4,
+          "at": 431.5
+        },
+        {
+          "rank": 5,
+          "at": 927
+        }
+      ],
+      "purchases": [
+        {
+          "at": 48.5,
+          "gapSec": 48.5,
+          "item": 1,
+          "level": 1,
+          "cost": 30,
+          "rank": 1
+        },
+        {
+          "at": 62.5,
+          "gapSec": 14,
+          "item": 0,
+          "level": 2,
+          "cost": 15,
+          "rank": 2
+        },
+        {
+          "at": 90.5,
+          "gapSec": 28,
+          "item": 1,
+          "level": 2,
+          "cost": 65,
+          "rank": 2
+        },
+        {
+          "at": 118.5,
+          "gapSec": 28,
+          "item": "speed",
+          "cost": 80,
+          "rank": 2
+        },
+        {
+          "at": 162,
+          "gapSec": 43.5,
+          "item": "hire",
+          "cost": 145,
+          "rank": 2
+        },
+        {
+          "at": 208,
+          "gapSec": 46,
+          "item": 2,
+          "level": 1,
+          "cost": 225,
+          "rank": 3
+        },
+        {
+          "at": 236.5,
+          "gapSec": 28.5,
+          "item": 2,
+          "level": 2,
+          "cost": 160,
+          "rank": 3
+        },
+        {
+          "at": 297,
+          "gapSec": 60.5,
+          "item": "auto",
+          "cost": 525,
+          "rank": 3
+        },
+        {
+          "at": 319.5,
+          "gapSec": 22.5,
+          "item": 0,
+          "level": 3,
+          "cost": 240,
+          "rank": 3
+        },
+        {
+          "at": 364.5,
+          "gapSec": 45,
+          "item": 1,
+          "level": 3,
+          "cost": 450,
+          "rank": 3
+        },
+        {
+          "at": 431.5,
+          "gapSec": 67,
+          "item": 2,
+          "level": 3,
+          "cost": 640,
+          "rank": 4
+        },
+        {
+          "at": 499,
+          "gapSec": 67.5,
+          "item": 0,
+          "level": 4,
+          "cost": 800,
+          "rank": 4
+        },
+        {
+          "at": 578.5,
+          "gapSec": 79.5,
+          "item": 1,
+          "level": 4,
+          "cost": 1050,
+          "rank": 4
+        },
+        {
+          "at": 671.5,
+          "gapSec": 93,
+          "item": 2,
+          "level": 4,
+          "cost": 1300,
+          "rank": 4
+        },
+        {
+          "at": 751,
+          "gapSec": 79.5,
+          "item": 0,
+          "level": 5,
+          "cost": 1375,
+          "rank": 4
+        },
+        {
+          "at": 837.5,
+          "gapSec": 86.5,
+          "item": 1,
+          "level": 5,
+          "cost": 1625,
+          "rank": 4
+        },
+        {
+          "at": 927,
+          "gapSec": 89.5,
+          "item": 2,
+          "level": 5,
+          "cost": 1950,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "orientation": "portrait",
+      "route": "tulips-first",
+      "style": "casual",
+      "completed": true,
+      "timeSec": 1059,
+      "firstSaleSec": 8.8,
+      "firstPurchaseSec": 51,
+      "tulipsSec": 51,
+      "lavenderSec": 222,
+      "hireSec": 165,
+      "autoSec": 333,
+      "maxPurchaseGapSec": 111,
+      "maxSaleGapSec": 8.8,
+      "maxActionGapSec": 30,
+      "sales": 300,
+      "helperSales": 137,
+      "salesByBed": [
+        111,
+        103,
+        86
+      ],
+      "salesPerMinute": 17,
+      "beforeHirePerMinute": 8.7,
+      "afterHirePerMinute": 18.5,
+      "orders": 14,
+      "lastOrderSec": 1057,
+      "fulfilled": [
+        {
+          "order": 0,
+          "at": 84.6
+        },
+        {
+          "order": 1,
+          "at": 118.8
+        },
+        {
+          "order": 2,
+          "at": 157.7
+        },
+        {
+          "order": 3,
+          "at": 209.8
+        },
+        {
+          "order": 4,
+          "at": 270.8
+        },
+        {
+          "order": 5,
+          "at": 334.7
+        },
+        {
+          "order": 6,
+          "at": 405.1
+        },
+        {
+          "order": 7,
+          "at": 469.1
+        },
+        {
+          "order": 8,
+          "at": 542.5
+        },
+        {
+          "order": 9,
+          "at": 635.2
+        },
+        {
+          "order": 10,
+          "at": 724.7
+        },
+        {
+          "order": 11,
+          "at": 823.5
+        },
+        {
+          "order": 12,
+          "at": 935.7
+        },
+        {
+          "order": 13,
+          "at": 1057
+        }
+      ],
+      "accepted": 14,
+      "waterings": 34,
+      "plantings": 74,
+      "spent": 10675,
+      "earned": 10908,
+      "coins": 233,
+      "ranks": [
+        {
+          "rank": 1,
+          "at": 0
+        },
+        {
+          "rank": 2,
+          "at": 63
+        },
+        {
+          "rank": 3,
+          "at": 222
+        },
+        {
+          "rank": 4,
+          "at": 483
+        },
+        {
+          "rank": 5,
+          "at": 1059
+        }
+      ],
+      "purchases": [
+        {
+          "at": 51,
+          "gapSec": 51,
+          "item": 1,
+          "level": 1,
+          "cost": 30,
+          "rank": 1
+        },
+        {
+          "at": 63,
+          "gapSec": 12,
+          "item": 0,
+          "level": 2,
+          "cost": 15,
+          "rank": 2
+        },
+        {
+          "at": 99,
+          "gapSec": 36,
+          "item": 1,
+          "level": 2,
+          "cost": 65,
+          "rank": 2
+        },
+        {
+          "at": 120,
+          "gapSec": 21,
+          "item": "speed",
+          "cost": 80,
+          "rank": 2
+        },
+        {
+          "at": 165,
+          "gapSec": 45,
+          "item": "hire",
+          "cost": 145,
+          "rank": 2
+        },
+        {
+          "at": 222,
+          "gapSec": 57,
+          "item": 2,
+          "level": 1,
+          "cost": 225,
+          "rank": 3
+        },
+        {
+          "at": 252,
+          "gapSec": 30,
+          "item": 2,
+          "level": 2,
+          "cost": 160,
+          "rank": 3
+        },
+        {
+          "at": 333,
+          "gapSec": 81,
+          "item": "auto",
+          "cost": 525,
+          "rank": 3
+        },
+        {
+          "at": 360,
+          "gapSec": 27,
+          "item": 0,
+          "level": 3,
+          "cost": 240,
+          "rank": 3
+        },
+        {
+          "at": 414,
+          "gapSec": 54,
+          "item": 1,
+          "level": 3,
+          "cost": 450,
+          "rank": 3
+        },
+        {
+          "at": 483,
+          "gapSec": 69,
+          "item": 2,
+          "level": 3,
+          "cost": 640,
+          "rank": 4
+        },
+        {
+          "at": 567,
+          "gapSec": 84,
+          "item": 0,
+          "level": 4,
+          "cost": 800,
+          "rank": 4
+        },
+        {
+          "at": 660,
+          "gapSec": 93,
+          "item": 1,
+          "level": 4,
+          "cost": 1050,
+          "rank": 4
+        },
+        {
+          "at": 759,
+          "gapSec": 99,
+          "item": 2,
+          "level": 4,
+          "cost": 1300,
+          "rank": 4
+        },
+        {
+          "at": 852,
+          "gapSec": 93,
+          "item": 0,
+          "level": 5,
+          "cost": 1375,
+          "rank": 4
+        },
+        {
+          "at": 948,
+          "gapSec": 96,
+          "item": 1,
+          "level": 5,
+          "cost": 1625,
+          "rank": 4
+        },
+        {
+          "at": 1059,
+          "gapSec": 111,
+          "item": 2,
+          "level": 5,
+          "cost": 1950,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "orientation": "portrait",
+      "route": "tulips-first",
+      "style": "passive",
+      "completed": true,
+      "timeSec": 1488,
+      "firstSaleSec": 8.8,
+      "firstPurchaseSec": 56,
+      "tulipsSec": 56,
+      "lavenderSec": 336,
+      "hireSec": 256,
+      "autoSec": 512,
+      "maxPurchaseGapSec": 136,
+      "maxSaleGapSec": 8.8,
+      "maxActionGapSec": 136,
+      "sales": 412,
+      "helperSales": 184,
+      "salesByBed": [
+        159,
+        141,
+        112
+      ],
+      "salesPerMinute": 16.6,
+      "beforeHirePerMinute": 8.7,
+      "afterHirePerMinute": 18.3,
+      "orders": 0,
+      "lastOrderSec": null,
+      "fulfilled": [],
+      "accepted": 0,
+      "waterings": 0,
+      "plantings": 106,
+      "spent": 10675,
+      "earned": 10756,
+      "coins": 81,
+      "ranks": [
+        {
+          "rank": 1,
+          "at": 0
+        },
+        {
+          "rank": 2,
+          "at": 72
+        },
+        {
+          "rank": 3,
+          "at": 336
+        },
+        {
+          "rank": 4,
+          "at": 744
+        },
+        {
+          "rank": 5,
+          "at": 1488
+        }
+      ],
+      "purchases": [
+        {
+          "at": 56,
+          "gapSec": 56,
+          "item": 1,
+          "level": 1,
+          "cost": 30,
+          "rank": 1
+        },
+        {
+          "at": 72,
+          "gapSec": 16,
+          "item": 0,
+          "level": 2,
+          "cost": 15,
+          "rank": 2
+        },
+        {
+          "at": 128,
+          "gapSec": 56,
+          "item": 1,
+          "level": 2,
+          "cost": 65,
+          "rank": 2
+        },
+        {
+          "at": 184,
+          "gapSec": 56,
+          "item": "speed",
+          "cost": 80,
+          "rank": 2
+        },
+        {
+          "at": 256,
+          "gapSec": 72,
+          "item": "hire",
+          "cost": 145,
+          "rank": 2
+        },
+        {
+          "at": 336,
+          "gapSec": 80,
+          "item": 2,
+          "level": 1,
+          "cost": 225,
+          "rank": 3
+        },
+        {
+          "at": 384,
+          "gapSec": 48,
+          "item": 2,
+          "level": 2,
+          "cost": 160,
+          "rank": 3
+        },
+        {
+          "at": 512,
+          "gapSec": 128,
+          "item": "auto",
+          "cost": 525,
+          "rank": 3
+        },
+        {
+          "at": 568,
+          "gapSec": 56,
+          "item": 0,
+          "level": 3,
+          "cost": 240,
+          "rank": 3
+        },
+        {
+          "at": 648,
+          "gapSec": 80,
+          "item": 1,
+          "level": 3,
+          "cost": 450,
+          "rank": 3
+        },
+        {
+          "at": 744,
+          "gapSec": 96,
+          "item": 2,
+          "level": 3,
+          "cost": 640,
+          "rank": 4
+        },
+        {
+          "at": 848,
+          "gapSec": 104,
+          "item": 0,
+          "level": 4,
+          "cost": 800,
+          "rank": 4
+        },
+        {
+          "at": 968,
+          "gapSec": 120,
+          "item": 1,
+          "level": 4,
+          "cost": 1050,
+          "rank": 4
+        },
+        {
+          "at": 1104,
+          "gapSec": 136,
+          "item": 2,
+          "level": 4,
+          "cost": 1300,
+          "rank": 4
+        },
+        {
+          "at": 1224,
+          "gapSec": 120,
+          "item": 0,
+          "level": 5,
+          "cost": 1375,
+          "rank": 4
+        },
+        {
+          "at": 1352,
+          "gapSec": 128,
+          "item": 1,
+          "level": 5,
+          "cost": 1625,
+          "rank": 4
+        },
+        {
+          "at": 1488,
+          "gapSec": 136,
+          "item": 2,
+          "level": 5,
+          "cost": 1950,
+          "rank": 5
+        }
+      ]
+    }
+  ]
+}

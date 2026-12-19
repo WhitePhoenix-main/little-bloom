@@ -1,0 +1,340 @@
+.fv-shell {
+  --fv-gap: clamp(5px, 1.3vmin, 11px);
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
+  gap: var(--fv-gap);
+  align-items: start;
+  font-size: clamp(13px, min(2.6vh, 2.5vw), 18px);
+  line-height: 1.16;
+  color: var(--text);
+  text-align: left;
+}
+.fv-shell .fv-map {
+  width: 100%;
+  aspect-ratio: 360/322;
+  align-self: start;
+  position: relative;
+  container-type: inline-size;
+  max-width: 540px;
+  justify-self: center;
+}
+.fv-shell .fv-map .fv-chart {
+  border-radius: 5.5cqw;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 3px 0 #69925040);
+}
+#fest-dialog .fv-shell button {
+  display: flex;
+  font: inherit;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  margin: 0;
+  padding: 0.35em 0.62em;
+  gap: 0;
+  font-size: 1em;
+  background: linear-gradient(#fffef8, #ffe4a6);
+  color: inherit;
+  border: 2px solid #fffef2;
+  border-radius: 0.9em;
+  box-shadow:
+    0 2px #d59853,
+    0 3px 5px #77360930;
+  white-space: nowrap;
+}
+#fest-dialog .fv-shell .fv-pin {
+  position: absolute;
+  width: 22cqw;
+  height: 15cqw;
+  padding: 0;
+  translate: -50% -50%;
+  flex-direction: column;
+  gap: 0;
+  border-width: 0.48cqw;
+  border-radius: 4cqw;
+  font-size: 3.74cqw;
+  line-height: 1;
+  opacity: 1;
+  color: #5f361e;
+  background: linear-gradient(#eeffd7, #b1e698);
+  box-shadow:
+    0 0.87cqw #4c8368,
+    0 1.5cqw 1cqw #2b697736;
+}
+#fest-dialog .fv-shell .fv-pin.fv-shop {
+  background: linear-gradient(#ffffef, #ffdda3);
+  box-shadow:
+    0 0.87cqw #bc7939,
+    0 1.5cqw 1cqw #79502838;
+}
+#fest-dialog .fv-shell .fv-pin.fv-gate {
+  background: linear-gradient(#f7fffe, #98e4ec);
+  box-shadow:
+    0 0.87cqw #447396,
+    0 1.5cqw 1cqw #26467430;
+}
+#fest-dialog .fv-shell .fv-pin.fv-lock {
+  filter: saturate(0.6);
+}
+#fest-dialog .fv-shell .fv-pin:disabled {
+  cursor: default;
+}
+#fest-dialog .fv-shell .fv-pin.fv-open {
+  outline: 0.83cqw solid #ffab20;
+  border-color: #fffde3;
+  box-shadow:
+    0 0.98cqw #b86226,
+    0 1.9cqw 1.5cqw #8c4c3440;
+}
+#fest-dialog .fv-shell .fv-pin.fv-open:is(:hover, :focus-visible) {
+  outline-color: #ec6240;
+  filter: brightness(1.05);
+}
+#fest-dialog .fv-shell .fv-pin.fv-here {
+  z-index: 2;
+  background: linear-gradient(#8cf7dc, #31c8b7);
+  border-color: #fffbd5;
+  color: #164e4c;
+  box-shadow:
+    0 0 0 1cqw #18817f,
+    0 1.65cqw 1.43cqw #19595d4a;
+}
+#fest-dialog .fv-pin > svg {
+  pointer-events: none;
+  height: 9.6cqw;
+  width: 11cqw;
+  filter: drop-shadow(0 1px 0 #73342640);
+}
+#fest-dialog .fv-pin .fv-badge {
+  position: absolute;
+  top: -2.2cqw;
+  right: -2cqw;
+  width: 8cqw;
+  height: 8cqw;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  font-size: 4.7cqw;
+  border-radius: 50%;
+  border: 0.45cqw solid #fff9cc;
+  background: #fff1b1;
+  box-shadow: 0 0.65cqw #db962e;
+  z-index: 1;
+  color: #642b2e;
+}
+#fest-dialog .fv-pin .fv-badge svg {
+  width: 6.7cqw;
+  height: 6.7cqw;
+  position: absolute;
+  inset: 0.2cqw;
+  z-index: -1;
+}
+#fest-dialog .fv-pin .fv-badge.fv-pass {
+  background: #149663;
+  color: white;
+  box-shadow: 0 0.6cqw #176643;
+}
+#fest-dialog .fv-pin:is([data-fv-to='6'], [data-fv-to='4']) .fv-badge {
+  left: -2cqw;
+  right: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fv-courier {
+    animation: fv-hop 0.26s cubic-bezier(0.16, 0.76, 0.32, 1);
+  }
+}
+@keyframes fv-hop {
+  from {
+    transform: translate(var(--fv-dx), var(--fv-dy));
+  }
+  50% {
+    transform: translate(calc(0.5 * var(--fv-dx)), calc(0.5 * var(--fv-dy) - 3.2cqw)) scale(1.17);
+  }
+  85% {
+    transform: translateY(0.4cqw) scale(1.1, 0.9);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.fv-side {
+  display: grid;
+  gap: var(--fv-gap);
+  align-content: start;
+  min-width: 0;
+}
+.fv-tray,
+.fv-goals,
+.fv-weather,
+.fv-help {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--fv-gap);
+}
+.fv-side .fv-tray span,
+.fv-side .fv-tray b {
+  display: flex;
+  gap: 0.25em;
+  align-items: center;
+}
+#fest-dialog .fv-side .bloom-icon {
+  width: 2.1em;
+  height: 2.1em;
+  flex: none;
+}
+.fv-side .fv-tray b {
+  white-space: nowrap;
+  padding: 0.4em 0.5em;
+  background: #ffdf91;
+  border-radius: 1em;
+}
+.fv-side .fv-tray .fv-over {
+  background: #ffbc96;
+}
+.fv-side .fv-goals span {
+  flex: 1;
+  text-align: center;
+  border-radius: 0.8em;
+  background: #ffdfa9;
+  padding: 0.45em 0.2em;
+}
+.fv-side .fv-goals .fv-pass {
+  background: #caf0b0;
+  color: #355228;
+}
+.fv-side .fv-ask {
+  color: #7e4624;
+  min-height: 2.32em;
+}
+.fv-side .fv-weather {
+  flex-wrap: wrap;
+  justify-content: center;
+  border-radius: 1em;
+  padding: 0.55em;
+  background: #b9ebe5;
+  color: #25555f;
+  font-size: 0.94em;
+}
+.fv-weather strong {
+  color: #154459;
+}
+#fest-dialog .fv-side button {
+  min-height: 2.8em;
+  color: var(--text);
+}
+#fest-dialog .fv-side .fv-weather button {
+  flex: auto;
+}
+.fv-side .fv-help {
+  flex-wrap: wrap;
+  gap: 0.3em;
+  align-items: start;
+}
+.fv-help details {
+  flex: auto;
+}
+.fv-help details[open] {
+  flex-basis: 100%;
+}
+.fv-help summary {
+  cursor: pointer;
+  padding: 0.6em;
+  color: #925222;
+  border-radius: 0.9em;
+  background: #ffecbe;
+  text-align: center;
+}
+.fv-help details > div,
+.fv-end {
+  margin-top: 0.4em;
+  font-size: 0.91em;
+  line-height: 1.24;
+  padding: 0.6em;
+  background: #ffedc5;
+  border-radius: 0.9em;
+}
+.fv-help details p {
+  margin: 0;
+}
+.fv-help details p + p {
+  margin-top: 0.5em;
+}
+@media (max-width: 559px), (max-aspect-ratio: 1/1) {
+  .fv-shell {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55em;
+    font-size: clamp(13px, 3.8vw, 18px);
+  }
+  .fv-shell .fv-map {
+    width: min(100%, 55dvh);
+  }
+  .fv-side {
+    gap: 0.45em;
+  }
+  .fv-side .fv-ask {
+    text-align: center;
+  }
+  .fv-side .fv-weather {
+    padding: 0.38em;
+    font-size: 0.89em;
+  }
+}
+@media (max-height: 680px) and (max-width: 559px) {
+  .fv-shell {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .fv-shell .fv-side {
+    gap: 4px;
+  }
+  .fv-side .fv-weather {
+    padding: 0.1em;
+  }
+  #fest-dialog .fv-side button {
+    min-height: 2.5em;
+  }
+}
+@media (min-width: 560px) and (max-height: 465px) {
+  #fest-dialog:has(.fv-shell) :is(.fest-head, .fest-foot) {
+    padding-block: 3px 6px;
+  }
+  #fest-dialog:has(.fv-shell) .fs-btn {
+    min-height: 36px;
+  }
+  #fest-dialog:has(.fv-shell) .fest-content {
+    padding-block: 4px;
+  }
+  .fv-shell {
+    font-size: clamp(12px, 3.4vh, 14px);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+  .fv-shell .fv-map {
+    width: min(100%, max(262px, calc(107dvh - 120px)));
+    max-height: max(200px, calc(96dvh - 105px));
+  }
+  .fv-shell .fv-side {
+    gap: 5px;
+  }
+  .fv-side .fv-weather {
+    padding: 0.35em;
+  }
+  #fest-dialog .fv-side button {
+    min-height: 2.4em;
+  }
+  .fv-help summary {
+    padding: 0.45em;
+  }
+}
+@media (min-width: 560px) and (max-height: 350px) {
+  #fest-dialog .fv-shell .fv-pin {
+    height: 13.6cqw;
+  }
+  #fest-dialog .fv-pin > svg {
+    height: 8.5cqw;
+  }
+}

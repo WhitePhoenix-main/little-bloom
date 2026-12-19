@@ -1,0 +1,749 @@
+.at-park canvas {
+  cursor: default;
+}
+#park {
+  --gap: clamp(5px, 1.3vmin, 11px);
+  --mint: linear-gradient(#ddfff4, #89e9cd);
+  --gold: linear-gradient(#fff4c4, #ffce72);
+  --leaf: linear-gradient(#e7ffc1, #acf28c);
+  font-size: clamp(13px, 3.55vmin, 19px);
+  text-align: center;
+  position: absolute;
+  inset: var(--flight-top) max(8px, env(safe-area-inset-right)) var(--floor)
+    max(8px, env(safe-area-inset-left));
+  display: grid;
+  pointer-events: none;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-areas: 'book book' 'client client' 'goals goals' 'nav palette' 'field field' 'tray tray' 'tweak actions';
+  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto auto;
+}
+#park :is(button, dialog) {
+  pointer-events: auto;
+}
+#park button {
+  display: flex;
+  align-items: center;
+  background: var(--paper);
+  border: 2px solid #fffdf2;
+  border-radius: 1em;
+  padding: 0.35em 0.4em;
+  box-shadow: var(--shadow);
+  line-height: 1.1;
+  min-width: 0;
+  justify-content: center;
+  gap: 0.24em;
+}
+#park button:disabled {
+  opacity: 0.68;
+  cursor: default;
+}
+#park button:is([aria-pressed='true'], .park-primary) {
+  background: var(--mint);
+  border-color: #ffffea;
+  color: #155a53;
+}
+#park button.park-primary {
+  background: var(--leaf);
+  color: #365823;
+}
+#park svg {
+  display: block;
+  width: 2em;
+  height: 2em;
+  flex: none;
+}
+#park small {
+  display: block;
+  color: #895636;
+  font-size: 0.81em;
+  margin-top: 0.18em;
+}
+#park-brief,
+#park-tools,
+#park-controls,
+#park-edits {
+  display: contents;
+}
+#park #park-book {
+  grid-area: book;
+  justify-self: center;
+  min-height: var(--fh);
+  width: min(52vw, 22em);
+}
+#park #park-client {
+  grid-area: client;
+  text-align: left;
+  gap: 0.65em;
+  font-size: 0.97em;
+  padding-inline: 0.7em;
+}
+#park-client span:first-child {
+  color: #a34728;
+  text-align: center;
+  flex: none;
+  font-size: 0.9em;
+}
+#park-client svg {
+  margin: auto;
+  width: 2.5em;
+  height: 2.5em;
+}
+#park-goals {
+  grid-area: goals;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+#park-goals:has(:nth-child(4):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#park-goals .park-goal:nth-child(5):last-child {
+  grid-column: span 2;
+}
+#park #park-inspect {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#park button.park-goal {
+  flex: 1 0 auto;
+  font-size: 0.86em;
+  gap: 0.4em;
+  min-height: 2.5em;
+  padding: 0.35em;
+}
+#park .park-goal b {
+  white-space: nowrap;
+  color: #a6442e;
+}
+#park button.extra,
+#park #park-budget {
+  background: var(--gold);
+}
+#park .park-goal.met {
+  background: var(--leaf);
+}
+#park .park-goal.met b {
+  color: #31672d;
+}
+#park .park-goal[aria-pressed='true'] {
+  border-color: #0bbfaa;
+}
+#park-nav,
+#park-palette,
+#park-actions,
+#park-tweak,
+#park-paints,
+.park-line,
+.park-seasons {
+  display: flex;
+  gap: var(--gap);
+}
+#park-nav {
+  grid-area: nav;
+}
+#park-palette {
+  grid-area: palette;
+}
+#park-palette,
+#park-nav {
+  font-size: 0.84em;
+  min-height: 2.95em;
+  gap: 4px;
+}
+#park-palette button,
+#park-nav button,
+#park-open {
+  flex: auto;
+}
+#park #park-help {
+  flex: none;
+  width: 2.7em;
+}
+#park #park-budget {
+  white-space: nowrap;
+}
+#park #park-budget.over {
+  background: #ffbc9b;
+}
+#park-tray {
+  grid-area: tray;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--gap);
+}
+#park-tray button {
+  position: relative;
+  font-size: 0.82em;
+  flex-direction: column;
+  gap: 0.06em;
+  padding: 0.22em 0;
+  min-height: 4.3em;
+}
+#park-tray svg {
+  width: 3.1em;
+  height: 2.85em;
+}
+#park-tray b {
+  position: absolute;
+  right: 0.12em;
+  top: 0.12em;
+  border-radius: 1em;
+  min-width: 1.4em;
+  background: #924f31;
+  color: white;
+  font-size: 0.94em;
+  padding: 0.12em;
+}
+#park-tweak {
+  grid-area: tweak;
+}
+#park-actions {
+  grid-area: actions;
+}
+#park-tweak,
+#park-actions,
+#park-paints {
+  gap: 3px;
+  min-height: 3em;
+}
+#park-paints {
+  display: contents;
+}
+#park-tweak button,
+#park-actions button:not(#park-open) {
+  flex: 1;
+  padding: 0;
+  border-radius: 12px;
+}
+#park-tweak svg {
+  width: 1.6em;
+  height: 1.6em;
+}
+#park #park-turn,
+#park-actions button:not(#park-open) {
+  font-size: 1.55em;
+}
+#park #park-open {
+  min-width: 6.25em;
+  font-size: 0.91em;
+}
+#park-tweak [data-style] {
+  background: var(--dye);
+  box-shadow:
+    inset 0 3px #ffffff42,
+    var(--shadow);
+}
+#park #park-tweak [data-style][aria-pressed='true'] {
+  background: var(--dye);
+}
+#park [data-style][aria-pressed='true']::after {
+  content: '✓';
+  color: white;
+  text-shadow: 0 1px 3px #6b3336;
+}
+#park-field {
+  position: relative;
+  grid-area: field;
+  min-width: 0;
+  min-height: 0;
+}
+#park-grid {
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  grid-template-columns: repeat(var(--extent), minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  pointer-events: auto;
+  touch-action: none;
+}
+#park #park-grid button {
+  font-size: clamp(12px, calc(var(--pitch) * 0.24), 22px);
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  border: 0;
+  position: relative;
+  align-items: end;
+  justify-content: end;
+  transition: none;
+  scale: 1;
+  cursor: crosshair;
+  outline-offset: -3px;
+  border-radius: 18%;
+  color: white;
+  text-shadow: 0 1px 3px #763330;
+  min-height: 0;
+}
+#park-grid button[data-marker]::after {
+  content: attr(data-marker);
+  position: absolute;
+  bottom: -0.1em;
+  right: -0.15em;
+  width: 1.32em;
+  height: 1.32em;
+  display: grid;
+  place-items: center;
+  border: 1px solid white;
+  border-radius: 100%;
+  background: #198f89;
+  z-index: 1;
+  pointer-events: none;
+}
+#park #park-grid .warning {
+  box-shadow: inset 0 0 0 2px #fb634b;
+}
+#park-grid button.warning::after {
+  background: #d94930;
+}
+#park #park-grid :is(.joined, .contributes) {
+  box-shadow: inset 0 0 0 3px #3dc278;
+}
+#park #park-grid .missing {
+  box-shadow: inset 0 0 0 3px #ff8a52;
+}
+#park #park-grid :is(.selected, .carry, .preview) {
+  box-shadow:
+    inset 0 0 0 2px #fffceb,
+    inset 0 0 0 4px #25c6b0;
+}
+#park #park-grid .preview {
+  background: #fffadc69;
+}
+#park #park-grid .void {
+  pointer-events: none;
+}
+@media (hover: hover) {
+  #park #park-grid button:enabled:hover {
+    background: #fff8ce52;
+  }
+}
+#park-message {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50%;
+  width: max-content;
+  max-width: 95%;
+  background: #694227ef;
+  color: white;
+  border: 2px solid #fff8e4;
+  padding: 0.6em 1em;
+  border-radius: 1.1em;
+  z-index: 2;
+  pointer-events: none;
+}
+#park-dialog {
+  width: min(95vw, 30em);
+  max-height: 92dvh;
+  background: var(--paper);
+  border: 3px solid white;
+  border-radius: 1.65em;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: inherit;
+  font-size: clamp(15px, 2.4vmin, 21px);
+  text-align: left;
+  touch-action: pan-y;
+}
+#park-dialog .heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4em;
+  background: #fff2cf;
+  position: sticky;
+  top: 0;
+  padding: 0.6em 1em;
+  z-index: 1;
+}
+#park-title {
+  font-size: 1.22em;
+  margin: 0;
+}
+#park #park-close {
+  min-height: 2em;
+  width: 2em;
+  height: 2em;
+  font-size: 1.45em;
+  background: #ffc698;
+  flex: none;
+}
+.park-body {
+  display: grid;
+  gap: 0.72em;
+  padding: 0.75em 1em 1.1em;
+}
+.park-body p {
+  margin: 0;
+  line-height: 1.28;
+}
+#park-dialog button {
+  min-height: 2.9em;
+}
+#park .park-idea {
+  justify-content: start;
+  padding: 0.55em;
+  text-align: left;
+  gap: 0.7em;
+}
+.park-idea svg {
+  width: 2.8em;
+  height: 2.8em;
+}
+.park-symbols {
+  display: flex;
+  justify-content: center;
+}
+.park-symbols svg {
+  width: 3.8em;
+  height: 3.8em;
+}
+.park-line {
+  flex-wrap: wrap;
+}
+.park-line button,
+.park-seasons button {
+  flex: auto;
+}
+.park-seasons button {
+  flex-direction: column;
+  font-size: 0.84em;
+}
+.park-plot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24% 24%;
+  align-items: center;
+  gap: 0.4em;
+}
+.park-plot button {
+  flex-direction: column;
+  font-size: 0.83em;
+}
+.park-plot strong,
+.park-round,
+#park-win strong {
+  color: #bf6514;
+  font-size: 1.3em;
+}
+.park-result {
+  color: #af492e;
+}
+.park-result.met {
+  color: #387732;
+}
+.park-bill {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+.park-bill span {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+@media (max-height: 670px), (max-width: 360px) {
+  #park {
+    --gap: 4px;
+    font-size: 12px;
+  }
+  #park-tray button {
+    min-height: 3.6em;
+  }
+  #park-tray svg {
+    height: 2.3em;
+  }
+  #park button.park-goal {
+    min-height: 2.3em;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (min-width: 540px) {
+  main.at-park {
+    --park-rail: clamp(137px, 22vw, 320px);
+  }
+  main.at-park #settings {
+    left: calc(var(--side) + var(--park-rail) - var(--fh));
+    right: auto;
+  }
+  #park {
+    grid-template-columns: var(--park-rail) minmax(0, 1fr) var(--park-rail);
+    grid-template-areas: 'left field right';
+    grid-template-rows: 100%;
+    inset-inline: var(--side) max(var(--edge), env(safe-area-inset-right));
+    font-size: clamp(12px, min(1.55vw, 2.4vh), 20px);
+  }
+  #park-brief,
+  #park-tools {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--gap);
+    min-height: 0;
+  }
+  #park-brief {
+    grid-area: left;
+    padding-top: calc(var(--fh) + var(--gap));
+  }
+  #park-tools {
+    grid-area: right;
+  }
+  #park #park-book {
+    width: 100%;
+    margin-bottom: auto;
+    min-height: 3.6em;
+  }
+  #park #park-client {
+    padding: 0.75em;
+    min-height: 5.7em;
+  }
+  #park-goals {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    gap: var(--gap);
+  }
+  #park button.park-goal {
+    font-size: 0.94em;
+    justify-content: space-between;
+    padding-inline: 0.75em;
+    min-height: 2.65em;
+  }
+  #park-nav {
+    margin-top: auto;
+  }
+  #park-nav,
+  #park-palette {
+    font-size: 0.95em;
+    gap: var(--gap);
+  }
+  #park-tray {
+    grid-template-columns: 1fr 1fr;
+    min-height: 0;
+    grid-auto-rows: minmax(0, 1fr);
+  }
+  #park-tray button {
+    font-size: 0.96em;
+    min-height: 0;
+    height: 5.2em;
+    max-height: 100%;
+  }
+  #park-tray svg {
+    height: 3.2em;
+    flex: 0 1 auto;
+    min-height: 0;
+    width: 3.5em;
+  }
+  #park-tweak,
+  #park-actions {
+    gap: 5px;
+  }
+  #park #park-open {
+    font-size: 1em;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (min-width: 540px) and (max-height: 505px) {
+  #park {
+    --gap: 4px;
+    font-size: clamp(11px, 1.58vw, 13px);
+  }
+  #park #park-book,
+  #park #park-client {
+    min-height: 0;
+    padding: 0.26em 0.32em;
+  }
+  #park #park-client {
+    font-size: 0.9em;
+    gap: 0.2em;
+  }
+  #park-client svg {
+    width: 2em;
+    height: 2em;
+  }
+  #park button.park-goal {
+    min-height: 2.14em;
+    padding: 0.25em 0.42em;
+    font-size: 0.86em;
+  }
+  #park-nav,
+  #park-palette {
+    font-size: 0.81em;
+    gap: 3px;
+  }
+  #park-tweak,
+  #park-actions {
+    min-height: 2.6em;
+    gap: 2px;
+  }
+  #park-tray button {
+    height: 3.8em;
+    font-size: 0.84em;
+  }
+  #park-tray svg {
+    height: 2.55em;
+  }
+  #park-tweak svg {
+    width: 1.42em;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (min-width: 540px) and (max-height: 359px) {
+  #park-tray button span,
+  #park-client svg {
+    display: none;
+  }
+  #park-tray button {
+    height: 3.1em;
+  }
+  #park #park-client {
+    flex: none;
+    padding: 0.25em 0.32em;
+  }
+  #park button.park-goal {
+    min-height: 2em;
+    padding-inline: 0.18em;
+    gap: 0.12em;
+  }
+  #park-brief {
+    gap: 3px;
+  }
+  #park-goals {
+    gap: 3px;
+  }
+  #park-nav button {
+    padding-inline: 1px;
+  }
+  main.at-park {
+    --edge: 6px;
+    --fh: 38px;
+    --park-rail: max(147px, 23vw);
+  }
+  main.at-park #wallet {
+    font-size: 14px;
+  }
+  main.at-park #settings {
+    height: var(--fh);
+  }
+}
+@media (max-aspect-ratio: 1/1) and (max-width: 539px) {
+  #park #park-book {
+    font-size: 0.92em;
+  }
+  #park button.park-goal {
+    justify-content: space-around;
+    font-size: 0.81em;
+    padding-inline: 0.18em;
+    gap: 0.12em;
+  }
+  #park-tweak button,
+  #park-actions button:not(#park-open) {
+    flex: 1 1 0;
+  }
+}
+@media (max-height: 680px) and (max-width: 539px) {
+  #park #park-client {
+    font-size: 0.91em;
+    padding: 0.22em 0.55em;
+  }
+  #park-client svg {
+    width: 1.75em;
+    height: 1.75em;
+  }
+  #park-tray button span {
+    display: none;
+  }
+  #park-tray button {
+    min-height: 3.3em;
+  }
+  #park-tray svg {
+    height: 2.6em;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (min-width: 540px) and (min-height: 506px) and (max-width: 780px) {
+  main.at-park {
+    --park-rail: clamp(142px, 24vw, 180px);
+  }
+  #park button.park-goal {
+    padding-inline: 0.38em;
+  }
+  #park #park-client {
+    flex-direction: column;
+    gap: 0.35em;
+    padding: 0.5em;
+  }
+  #park-client span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 0.55em;
+  }
+  #park #park-book {
+    font-size: 0.94em;
+  }
+  #park-nav {
+    font-size: 0.86em;
+    gap: 3px;
+  }
+}
+main.park-tour #park {
+  display: block;
+}
+.park-tour #park-brief,
+.park-tour #park-tools {
+  display: contents;
+}
+.park-tour #park-field {
+  position: absolute;
+  inset: 0;
+}
+.park-tour #park:has(#park-win) #park-field {
+  bottom: 3.85em;
+}
+.park-tour #park-grid {
+  display: none;
+}
+.park-tour #park-exit-walk {
+  position: absolute;
+  right: 0;
+  top: 0;
+  min-height: var(--fh);
+  padding-inline: 0.85em;
+}
+.park-tour #park-win {
+  pointer-events: auto;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50%;
+  background: var(--paper);
+  border-radius: 1.45em;
+  border: 2px solid white;
+  box-shadow: var(--shadow);
+  width: max-content;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.45em 0.75em;
+  line-height: 1.12;
+}
+#park-win button {
+  min-height: 2.8em;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 539px) {
+  .park-tour #park:has(#park-win) #park-field {
+    top: var(--fh);
+    bottom: 6.7em;
+  }
+  .park-tour #park-exit-walk {
+    left: 50%;
+    right: auto;
+    translate: -50%;
+  }
+  .park-tour #park-win {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(100%, 26em);
+  }
+}
