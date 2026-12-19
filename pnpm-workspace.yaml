@@ -1,2 +1,4 @@
 allowBuilds:
   esbuild: true
+  # The pinned Linux binary used by the video tools runs chmod u+x ffmpeg.
+  '@ffmpeg-installer/linux-x64@4.1.0': true
