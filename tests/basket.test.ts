@@ -80,7 +80,7 @@ test('every shop can pay for a full shift before opening, even with no tips or m
       p = reopen(p)
     }
     assert.ok(p.game.capacity > initial)
-    assert.equal(JSON.parse(encode(p.snapshot())).version, 12)
+    assert.equal(JSON.parse(encode(p.snapshot())).version, 14)
   }
   assert.ok(p.go(0, layout, true))
   assert.equal(p.forest.capacity, balance.shifts.basketUpgrades.at(-1)!.capacity)

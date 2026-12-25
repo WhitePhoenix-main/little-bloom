@@ -211,7 +211,7 @@ test('invalid active shops, skipped levels, contradictory menus and unpaid equip
   invalid((s) => (s.campaign!.outlets[0]!.shift.tickets[0].recipe = null))
   invalid((s) => s.campaign!.outlets[0]!.shift.day++)
   const file = JSON.parse(encode(saved))
-  assert.equal(file.version, 10)
+  assert.equal(file.version, 14)
   assert.throws(() => decode(JSON.stringify({ ...file, version: 8 }), () => null), /Invalid header/)
   assert.throws(() => decode(JSON.stringify({ ...file, snapshot: {} }), () => null), /Invalid header/)
 })
@@ -250,7 +250,7 @@ test('a legacy garden save resumes at its stall and retains its earned benefit',
   assert.equal(p.forest.earned, old.forest.earned)
   assert.equal(p.lake!.earned, lake.earned)
   assert.equal(p.lake!.sent, lake.sent)
-  assert.equal(JSON.parse(encode(p.snapshot())).version, 10)
+  assert.equal(JSON.parse(encode(p.snapshot())).version, 14)
   reload(p)
 })
 

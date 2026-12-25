@@ -6,7 +6,7 @@ import { trays } from './trays'
 import { bouquetArt, bowName, paperName } from './bouquet-art'
 import { dayText, levelCount, localName, shopCount, shopName } from './campaign'
 import { tr, bouquetName, language } from './i18n'
-import { charmValue, packed, type Ticket, type Delivery } from './shifts'
+import { charmValue, type Ticket, type Delivery } from './shifts'
 import { charms } from './florist-tools'
 import { toolArt } from './tool-art'
 import { balance } from './shop'
@@ -14,22 +14,19 @@ import { album, cup, star, sun } from './home-icons'
 import type { Profile } from './profile'
 import { Lake } from './lake'
 import './shift.css'
-import { guestKind, type CounterQueue } from './counter'
+import { guestKind, isRightLane, type CounterFrame, type CounterQueue } from './counter'
 
 const rules = balance.shifts
 const grade = (earned: boolean[]) =>
   `<span class="medals">${earned.map((lit) => `<i class="${lit ? 'lit' : ''}">${icons.star}</i>`).join('')}</span>`
 
-function titleFor(p: Profile, t: Ticket) {
+function titleFor(p: Profile, t: Ticket, kind: number) {
   if (t.recipe === null)
-    return [tr('Зайка', 'Bunny'), tr('Енот', 'Raccoon'), tr('Мишка', 'Bear'), tr('Лея', 'Lea')][
-      portraitFor(p, t)
-    ]
+    return [tr('Зайка', 'Bunny'), tr('Енот', 'Raccoon'), tr('Мишка', 'Bear'), tr('Лея', 'Lea')][kind]
   const { outlet } = p.shift
   return outlet ? localName(outlet.spec.recipes[t.recipe].name) : bouquetName(t.recipe)
 }
 
-const portraitFor = (p: Profile, t: Ticket) => guestKind(p.shift.state.day, t)
 const caption = (task: Task) =>
   ({
     cut: tr('Срезать', 'Cut'),
@@ -73,10 +70,27 @@ function fly(from: HTMLElement, to: HTMLElement, art: string) {
 }
 
 function tipGauge(b: HTMLElement, t: Ticket, p: Profile) {
-  const { game, shift } = p
+  const { shift } = p
   const fraction = (t.patience ?? shift.patience) / shift.patience
   b.style.setProperty('--tip-left', String(fraction))
-  if (t.wrapping) b.style.setProperty('--wrap', (1 - t.wrapping / shift.wrapTime(game)) * 100 + '%')
+}
+
+function placeOrder(element: HTMLElement) {
+  let previous: CounterFrame['seats'][number][number] | undefined
+  return (frame: CounterFrame, lane: number, kind: number) => {
+    const seat = frame.seats[lane][kind]
+    if (previous === seat) return
+    previous = seat
+    element.dataset.kind = String(kind)
+    element.dataset.lane = String(lane)
+    element.classList.toggle('right-seat', isRightLane(lane))
+    const unit = innerHeight / frame.h
+    element.style.setProperty('--seat-x', seat.x * unit + 'px')
+    element.style.setProperty('--order-offset', seat.orderOffset * unit + 'px')
+    element.style.setProperty('--card-tip', seat.tip * unit + 'px')
+    if (frame.sideOrders) element.style.setProperty('--card-width', seat.orderWidth * unit + 'px')
+    else element.style.removeProperty('--card-width')
+  }
 }
 
 const timer = '<span class="tip-track"><i></i></span>'
@@ -86,28 +100,36 @@ const check = '<span class="order-check"></span>'
 // Keep the confirmation on the departing guest's side and off the hit targets.
 function confirmation(lane: number, queue: CounterQueue) {
   const receipt = document.createElement('span')
-  receipt.className = 'order-bubble receipt' + (lane ? ' right-seat' : '')
+  receipt.className = 'order-bubble receipt'
+  const place = placeOrder(receipt)
   receipt.setAttribute('aria-hidden', 'true')
   receipt.hidden = true
   receipt.innerHTML = `<span class="slip"><span class="sample">${check}</span>${timer}</span>`
   get('tickets').append(receipt)
-  return (p: Profile) => {
+  return (p: Profile, frame: CounterFrame) => {
     const departure = queue.leaving.find((v) => v.lane === lane)
     const left = departure ? 1 - (p.game.time - departure.paid) / balance.counter.handoff : 0
     if (!departure || left <= 0) {
       if (!receipt.hidden) receipt.hidden = true
       return
     }
+    place(frame, lane, departure.kind)
     receipt.hidden = false
     receipt.style.opacity = String(Math.min(1, left * 5))
     tipGauge(receipt, departure.ticket, p)
   }
 }
 
-function customer(slot: number, run: (task: Task) => void, taskFor: (t: Ticket) => Task) {
+function customer(
+  slot: number,
+  run: (task: Task) => void,
+  bench: ReturnType<typeof trays>,
+  queue: CounterQueue,
+) {
   const b = document.createElement('button')
   b.className = 'ticket order-bubble'
   b.id = 'ticket-' + slot
+  const place = placeOrder(b)
   let ticket: Ticket | undefined
   let last = ''
   const slip = document.createElement('span')
@@ -120,16 +142,20 @@ function customer(slot: number, run: (task: Task) => void, taskFor: (t: Ticket) 
 
   // Keep the tick in the fulfilled item's place for one handoff. Use game
   // time so a pause freezes it, and don't replay old ticks on resume or reindex.
-  const marks = new Map<number | 'charm' | 'paper', number>()
-  return (p: Profile, t?: Ticket) => {
+  const marks = new Map<'charm' | 'paper', number>()
+  return (p: Profile, frame: CounterFrame, t?: Ticket) => {
     const { game, shift } = p
     b.hidden = !t
     if (!t) {
       ticket = undefined
       return
     }
+    const visit = queue.visits.find((v) => v.ticket === t)
+    const kind = visit?.kind ?? guestKind(shift.state.day, t)
+    place(frame, visit?.lane ?? slot, kind)
+    b.classList.toggle('approaching', !shift.arrived(game, t))
     if (t !== ticket) marks.clear()
-    const flashing = (part: number | 'charm' | 'paper', done: boolean) => {
+    const flashing = (part: 'charm' | 'paper', done: boolean) => {
       if (!done) {
         marks.delete(part)
         return false
@@ -137,11 +163,11 @@ function customer(slot: number, run: (task: Task) => void, taskFor: (t: Ticket) 
       if (!marks.has(part)) marks.set(part, t === ticket ? game.time + balance.counter.handoff : 0)
       return game.time < marks.get(part)!
     }
-    const task = taskFor(t)
+    const { task, tray } = bench.request(t)
+    const preview = tray && bench.previewFor(tray) === t
     const { paper, ribbon, charm } = t.design
-    const decorated = !!charm && t.arrangement?.charm === charm
-    const flowerTicks = t.need.map((n, i) => flashing(i, n > 0 && t.packed[i] === n))
-    const paperTick = flashing('paper', task.kind === 'wrap')
+    const decorated = !!preview && !!charm && tray?.arrangement?.charm === charm
+    const paperTick = flashing('paper', !!preview && task.kind === 'wrap')
     const charmTick = flashing('charm', decorated)
     const tip = task.kind === 'give' && t.patience ? shift.tip(p.tipBoost) : 0
     const price = shift.price(game, t) + tip + charmValue(t)
@@ -149,14 +175,13 @@ function customer(slot: number, run: (task: Task) => void, taskFor: (t: Ticket) 
       language(),
       task.kind,
       'bed' in task && task.bed,
-      ...t.packed,
+      preview,
+      visit?.kind,
       paper,
       ribbon,
       charm,
-      t.arrangement?.charm,
-      t.arrangement?.sprigs,
+      tray?.arrangement?.charm,
       price,
-      ...flowerTicks,
       paperTick,
       charmTick,
     ].join()
@@ -165,25 +190,22 @@ function customer(slot: number, run: (task: Task) => void, taskFor: (t: Ticket) 
       ticket = t
       hint.textContent = ''
       const items = t.need.flatMap((n, i) => (n ? [i] : []))
-      const description = items.map((i) => flowerFor(i, shift.outlet) + ' ' + t.packed[i] + '/' + t.need[i])
+      const description = items.map((i) => flowerFor(i, shift.outlet) + ' × ' + t.need[i])
       const colors = [paperName(paper), bowName(ribbon)]
       let parts = ''
-      if (!packed(t) && (items.length > 1 || t.need[items[0]] > 1)) {
+      if (task.kind === 'give') {
+        parts = `<span class="serve-action">${caption(task)}</span>`
+      } else if (items.length > 1 || t.need[items[0]] > 1) {
+        // A free tray can change recipe or be sold to someone else. Keep
+        // the complete quantities visible until this guest can take it.
         const blooms = orderArt(shift.outlet)
-        const remaining = items.filter((i) => t.need[i] > t.packed[i] || flowerTicks[i])
-        const recipe = remaining
-          .map((i) =>
-            flowerTicks[i] ? `<i>${check}</i>` : `<i>${blooms[i]}<em>${t.need[i] - t.packed[i]}</em></i>`,
-          )
-          .join('')
-        parts = `<span class="ingredients" data-size="${remaining.length}">${recipe}</span>`
-      } else if (task.kind === 'fold' || task.kind === 'tie') {
+        const recipe = items.map((i) => `<i>${blooms[i]}<em>${t.need[i]}</em></i>`).join('')
+        parts = `<span class="ingredients" data-size="${items.length}">${recipe}</span>`
+      } else if (preview && (task.kind === 'fold' || task.kind === 'tie')) {
         const fold = task.kind === 'fold'
         parts = `<span class="serve-action" data-supply="${fold ? paper : ribbon}" title="${fold ? paperName(paper) : bowName(ribbon)}"></span>`
       } else if (paperTick) {
         parts = check
-      } else if (task.kind === 'give') {
-        parts = `<span class="serve-action">${caption(task)}</span>`
       }
       if (charm) {
         const name = localName(charms[charm])
@@ -195,18 +217,16 @@ function customer(slot: number, run: (task: Task) => void, taskFor: (t: Ticket) 
           parts += `<span class="charm-request${charmTick ? ' added' : ''}" title="${name}">${charmTick ? check : toolArt(charm)}</span>`
       } else {
         delete b.dataset.charm
-        if (t.arrangement?.charm) colors.push(localName(charms[t.arrangement.charm]))
       }
-      b.title = [titleFor(p, t), ...description, ...colors, caption(task), '+' + price].join(' · ')
+      b.title = [titleFor(p, t, kind), ...description, ...colors, caption(task), '+' + price].join(' · ')
       b.setAttribute('aria-label', b.title)
       b.dataset.paper = paper
       b.dataset.ribbon = ribbon
       b.dataset.action = task.kind
-      b.disabled = task.kind === 'wait' || task.kind === 'wrap'
       slip.innerHTML = `<span class="sample">${bouquetArt(t, bouquetFlowers(shift.outlet))}</span>
         <span class="order-parts">${parts}</span>${timer}`
       b.onclick = () => {
-        if (t === p.shift.state.tickets[slot]) run(taskFor(t))
+        if (t === p.shift.state.tickets[slot] && shift.arrived(game, t)) run(bench.request(t).task)
       }
     }
     tipGauge(b, t, p)
@@ -267,8 +287,9 @@ export function shiftUI(
   go: (index: number) => void,
   openMap: () => void,
   openBook: (section: 'tasks' | 'album' | 'sun') => void,
-  queue: CounterQueue,
+  counter: { queue: CounterQueue; readonly view: CounterFrame },
 ) {
+  const { queue } = counter
   const close = () => controls().close()
   const status = get('shift')
   const info = get('shift-info') as HTMLDialogElement
@@ -299,7 +320,8 @@ export function shiftUI(
         sound()
         break
       case 'give': {
-        const payout = shift.serve(game, task.ticket, p.tipBoost)
+        if (!task.tray) return
+        const payout = shift.give(game, task.tray, task.ticket, p.tipBoost)
         if (!payout) return
         delivered(payout)
         break
@@ -317,7 +339,7 @@ export function shiftUI(
   const cash = get('register')
   const pots = current().game.beds.map((_, i) => pot(i, current, () => controls().watering(), run))
   const bench = trays(current, queue, run, change, update, sound, (text) => controls().notify(text), fly)
-  const cards = Array.from({ length: rules.tickets }, (_, i) => customer(i, run, bench.taskFor))
+  const cards = Array.from({ length: rules.tickets }, (_, i) => customer(i, run, bench, queue))
   const receipts = cards.map((_, lane) => confirmation(lane, queue))
   let previous = ''
   let owner: Profile | undefined
@@ -329,8 +351,8 @@ export function shiftUI(
     const { game, shift } = p
     const s = shift.state
     const selected = bench.prepare(p, controls().watering())
-    cards.forEach((card, i) => card(p, s.tickets[i]))
-    receipts.forEach((render) => render(p))
+    cards.forEach((card, i) => card(p, counter.view, s.tickets[i]))
+    receipts.forEach((render) => render(p, counter.view))
     pots.forEach((render) => render(p, selected))
     bench.position()
     const cut = game.beds.findIndex((_, i) => shift.canCut(game, i))
@@ -348,8 +370,7 @@ export function shiftUI(
       !controls().watering() &&
       s.tickets.length
     ) {
-      const t = s.tickets[0]
-      hint = bench.hint(t, bench.taskFor(t))
+      hint = bench.hint()
     }
     if (!hint && guide.parentElement) guide.remove()
     else if (hint && hint !== guide.parentElement) hint.append(guide)
@@ -525,11 +546,13 @@ export function shiftUI(
       <button id="shift-sun">${sun}${tr('Солнце', 'Sunshine')}</button>
     </div>
     <details><summary>${tr('Как собрать букет', 'How to make a bouquet')}</summary>
-    <p>${tr('Нажмите на ящик с плюсом, чтобы посадить цветы. Когда они вырастут, срежьте их ножницами. Цифра в заказе показывает, сколько стеблей нужно перенести из ящика на поднос. Удержание добавляет несколько стеблей, стрелка возвращает последний.', 'Tap a box marked with a plus to plant flowers. Use scissors to cut them when ready. Each number on the order shows how many stems to move from the box to the tray. Hold to add several stems. The arrow returns the last one.')}</p>
-    <p>${tr('Добавьте бумагу и ленту со стойки. Можно нажать на предмет и на букет. Отдайте букет гостю или перетащите на кассу. Зелёная полоска показывает, сколько времени осталось для чаевых.', 'Add paper, then ribbon from the rack. You can tap the item and then the bouquet. Serve the guest or drag the bouquet to the register. The green bar shows how much time is left to earn a tip.')}</p></details>
+    <p>${tr('На любом подносе можно собрать букет для любого гостя. В начале у вас один поднос. Нажмите на замок, чтобы купить второй в улучшениях.', 'Use any tray for any guest. You start with one tray. Tap the lock to buy a second one in Upgrades.')}</p>
+    <p>${tr('Нажмите на ящик с плюсом, чтобы посадить цветы. Срежьте их ножницами. Сверьтесь с количеством в заказе и перенесите цветы на поднос. Удерживайте, чтобы добавить несколько стеблей. До упаковки стрелка возвращает последний стебель.', 'Tap a box marked with a plus to plant flowers. Cut them with the scissors. Check the quantities on the order and move the flowers to a tray. Hold to add several stems. Before wrapping, tap the arrow to return the last stem.')}</p>
+    <p>${tr('Подберите бумагу и бант по образцу. Нажмите на предмет, затем на поднос. Чтобы отдать готовый букет, нажмите на нужного гостя или перетащите букет к нему либо на кассу. Зелёная полоска показывает, сколько времени осталось для чаевых.', 'Match the paper and bow to the sample. Tap an item, then the tray. Tap the guest or drag the finished bouquet to the guest or the register. The green bar shows how much time is left to earn a tip.')}</p>
+    <p>${tr('Если букет никому не подходит, оставьте его на подносе до подходящего заказа или нажмите на мусорную корзину. Выброшенные цветы не вернутся в запас.', 'If nobody wants this bouquet, keep it on the tray for a later order or tap the trash can. Discarded flowers do not return to your stock.')}</p></details>
     <details><summary>${tr('Инструменты и украшения', 'Tools and charms')}</summary>
     <p>${tr('Нажмите на кассу, чтобы открыть улучшения. Купленные инструменты находятся под ящиками с цветами. Зелёная подпись означает, что инструмент уже можно перетащить на подходящий поднос. Коснитесь инструмента для подсказки.', 'Tap the register for upgrades. Purchased tools sit below the flower boxes. Green labels mark tools you can drag onto a tray now. Tap a tool for a hint.')}</p>
-    <p>${tr('Сравните украшения в лотке с образцом в облачке. Перетащите подходящее на обёртку до или после банта. Галочка подтвердит выбор. Если ошиблись, попробуйте ещё раз.', 'Match a decoration in the case to the sample in the bubble. Drag it onto the wrapper before or after tying the bow. A check mark confirms the match. You can try again for free.')}</p>
+    <p>${tr('Сверьте украшение с образцом в облачке. Перетащите его на обёртку до или после банта. Снять или заменить украшение уже не получится.', 'Match the decoration to the sample in the bubble. Drag it onto the wrapper before or after tying the bow. Once attached, it cannot be removed or replaced.')}</p>
     </details><details><summary>${tr('Сад и премии лавки', 'Garden and rewards')}</summary>
     <p>${tr(
       `В саду мишка сеет и собирает цветы. Он приносит до ${rules.stemsAtHarvest + game.harvestExtra} стеблей за сбор, ножницами можно срезать до ${rules.stemsAtHarvest + rules.handCutExtra + game.harvestExtra}. В запасе помещается по ${game.capacity} каждого сорта. Заходите в сад, чтобы посадить цветы раньше и купить улучшения. Пока вы там, чаевые и серия сохраняются.`,

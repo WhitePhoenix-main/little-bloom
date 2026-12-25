@@ -1,5 +1,6 @@
 import { arrangeOrder, tieOrder } from './assemble.mjs'
 import { finishLocation } from './finish-location.mjs'
+import { pressHud } from './hud.mjs'
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
@@ -25,7 +26,7 @@ try {
     console.error(e.message)
   })
   const step = (t) => page.evaluate((t) => window.qa.advance(t), t)
-  const tap = (selector) => page.locator(selector).tap()
+  const tap = (selector) => pressHud(page, selector, 'tap')
   const ready = async () => {
     await page.waitForFunction(() => window.qa?.game && !window.qa.game.paused)
     await page.evaluate(() => document.fonts.ready)
@@ -47,13 +48,21 @@ try {
       ]
         .filter((el) => {
           const b = el.getBoundingClientRect()
+          // The tilted wooden frame is a pseudo-element. Check the actual
+          // coin and digits against the button, including text overflow.
+          const overflow = el.matches('main.counter #wallet')
+            ? [...el.querySelectorAll('.coin, #money')].some((item) => {
+                const child = item.getBoundingClientRect()
+                return child.left < b.left || child.right > b.right || item.scrollWidth > item.clientWidth + 2
+              })
+            : !el.matches('.plan-board') && el.scrollWidth > el.clientWidth + 2
           return (
             b.width &&
             (b.left < 0 ||
               b.right > innerWidth + 1 ||
               b.top < 0 ||
               b.bottom > innerHeight + 1 ||
-              (!el.matches('.plan-board') && el.scrollWidth > el.clientWidth + 2) ||
+              overflow ||
               (el.tagName === 'BUTTON' &&
                 !el.disabled &&
                 !el.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2))))
@@ -78,7 +87,7 @@ try {
       )
   }
   await open()
-  assert.deepEqual(await read(), [[3, 0, 3]])
+  assert.deepEqual(await read(), [[5, 0, 5]])
   await shot('first')
   await shot('first-phone', 390, 844)
   await tap('#prepare-garden')
@@ -88,16 +97,16 @@ try {
   await shot('growing')
   await step(4)
   await tap('#garden-note')
-  assert.deepEqual(await read(), [[3, 3, 0]])
+  assert.deepEqual(await read(), [[5, 3, 2]])
   await shot('ready')
   await step(40)
-  assert.deepEqual(await read(), [[3, 6, 0]])
+  assert.deepEqual(await read(), [[5, 6, 0]])
   await page.reload()
   await ready()
-  assert.deepEqual(await read(), [[3, 6, 0]])
+  assert.deepEqual(await read(), [[5, 6, 0]])
   await tap('#start-shift')
-  assert.equal(await page.evaluate(() => window.qa.profile.shift.state.tickets.length), 2)
-  await step(balance.counter.walkIn + balance.counter.stagger + 0.1)
+  assert.equal(await page.evaluate(() => window.qa.profile.shift.state.tickets.length), 4)
+  await step(balance.counter.walkIn + 3 * balance.counter.stagger + 0.1)
   await shot('guests')
   await arrangeOrder(page, tap, 0)
   await step(balance.shifts.wrapSeconds + 0.1)
@@ -182,7 +191,7 @@ try {
   await tap('#close')
   assert.deepEqual(
     (await read()).map((row) => row[0]),
-    [5, 5, 1],
+    [6, 6, 4],
   )
   await tap('#start-shift')
   await step(1.7)

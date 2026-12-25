@@ -1,8 +1,10 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { counterFrame, type Visit } from '../src/counter'
+import { counterFrame, CounterQueue, type Visit } from '../src/counter'
 import { balance } from '../src/shop'
-import { armPose, bouquetLift, guestMotion, guestPosition, guestReaction } from '../src/scene/guest-motion'
+import { armPose, bouquetLift, guestMotion, guestPosition, guestReaction, shoulderX } from '../src/scene/guest-motion'
+import { footfall, gaits } from '../src/scene/guest-walk'
+import layout from '../art/forest-study/customers/turns.json'
 
 const { walkIn, handoff, walkOut, guests } = balance.counter
 const idleCues = { flowerAge: Infinity, readyAge: Infinity }
@@ -24,6 +26,25 @@ function guest(kind: number): Visit {
   }
 }
 
+test('a late browser frame cannot skip the turn of an arriving or departing customer', () => {
+  const queue = new CounterQueue()
+  const first = guest(0)
+  const next = guest(1)
+  next.start += balance.counter.stagger
+  next.stop += balance.counter.stagger
+  queue.visits = [first, next]
+  const step = 1 / guests.walk.minMotionFps
+  assert.equal(queue.frameStep(first.stop, 1 / 60), 1 / 60)
+  assert.equal(queue.frameStep(first.stop, 0.16), step)
+  assert.equal(queue.frameStep(next.stop, 0.16), 0.16)
+  queue.visits = [next]
+  queue.leaving = [{ ...first, paid: 2 }]
+  assert.equal(queue.frameStep(2 + handoff + guests.thanks, 0.16), step)
+  assert.equal(queue.frameStep(2 + handoff + guests.thanks, 0), 0)
+  queue.leaving = []
+  assert.equal(queue.frameStep(3.5, 0.16), 0.16)
+})
+
 test('guests enter from opposite sides, greet in place and keep the lane when the order list changes', () => {
   for (const [w, h] of [
     [320, 568],
@@ -33,9 +54,11 @@ test('guests enter from opposite sides, greet in place and keep the lane when th
     const scene = counterFrame(w, h)
     for (const kind of [0, 1, 2, 3]) {
       const v = guest(kind)
+      v.lane = kind
       const position = (t: number) => guestPosition(scene, v, guestMotion(v, t, -1, idleCues, false))
-      const place = scene.x(v.lane)
+      const place = scene.seats[v.lane][kind].x
       assert.ok(Math.abs(position(0).x) > scene.w / 2)
+      assert.equal(position(0).facing, kind % 2 === 0 ? 1 : -1)
       assert.ok(position(walkIn / 2).size < position(walkIn).size)
       assert.equal(position(walkIn).x, place)
       assert.equal(position(walkIn + 3).x, place)
@@ -43,6 +66,225 @@ test('guests enter from opposite sides, greet in place and keep the lane when th
       assert.equal(greeting.gesture, 1)
       assert.equal(greeting.wink, kind === 3 ? 1 : 0)
       assert.equal(greeting.eye, 0)
+    }
+  }
+})
+
+test('shoulders compensate for a tilt only beside an order after the arrival turn and before pickup', () => {
+  for (const kind of [0, 1, 2, 3]) {
+    for (const lane of [0, 1]) {
+      const v = { ...guest(kind), lane }
+      const pose = (t: number, age = -1) => guestMotion(v, t, age, idleCues, false)
+      const waiting = pose(walkIn + 3)
+      for (const p of [pose(walkIn / 2), pose(walkIn - guests.leadIn), pose(walkIn + 5, handoff)]) {
+        assert.equal(shoulderX(p, v, 10, true), p.lean + p.waiting.lean)
+      }
+      const rest = waiting.lean + waiting.waiting.lean
+      assert.equal(shoulderX(waiting, v, 10, false), rest)
+      assert.ok(shoulderX(waiting, v, 10, true) < rest)
+      assert.ok(shoulderX(waiting, v, -10, true) > rest)
+    }
+  }
+})
+
+test('each step covers its own distance, shifts weight and joins the next without a speed jump', () => {
+  for (const [kind, gait] of gaits.entries()) {
+    for (const leaving of [false, true]) {
+      const sample = (t: number) => footfall(kind, t, leaving)
+      const steps = leaving ? gait.leave : gait.approach
+      let previous = 0
+      let weight = 0
+      const dt = 0.00001
+      for (const [end, distance] of steps) {
+        const mid = sample((previous + end) / 2)
+        const landing = sample(end)
+        assert.ok(mid.rise > 0.5 && Math.abs(mid.sway) > 0.5)
+        if (weight) assert.ok(weight * mid.sway < 0)
+        assert.equal(landing.distance, distance)
+        assert.equal(landing.rise, 0)
+        if (end < 1) {
+          const before = (distance - sample(end - dt).distance) / dt
+          const after = (sample(end + dt).distance - distance) / dt
+          const speed = (sample((previous + end) / 2 + dt).distance - mid.distance) / dt
+          assert.ok(Math.abs(before - after) < 0.001 && before > 0 && before < speed)
+        }
+        previous = end
+        weight = mid.sway
+      }
+      assert.equal(previous, 1)
+      const atDesk = leaving ? sample(dt).distance : 1 - sample(1 - dt).distance
+      assert.ok(atDesk < dt * 0.001)
+      for (let frame = 1; frame <= 120; frame++) {
+        assert.ok(sample(frame / 120).distance > sample((frame - 1) / 120).distance)
+      }
+    }
+  }
+})
+
+test('guests walk inward in profile, finish their turn at the tray and greet without sliding', () => {
+  const views = guests.walk.arrival.views
+  assert.equal(layout.frames, 36)
+  assert.equal(views[0], guests.leadIn)
+  const travel = walkIn - views[views.length - 1]
+  const f = counterFrame(390, 844)
+  for (const kind of [0, 1, 2, 3]) {
+    for (const lane of [0, 1]) {
+      const start = lane ? balance.counter.stagger : balance.counter.turnaround
+      const v = { ...guest(kind), lane, start, stop: start + walkIn }
+      const pose = (t: number) => guestMotion(v, start + t, -1, idleCues, false)
+      const side = pose(travel / 2)
+      const position = guestPosition(f, v, side)
+      assert.equal(side.pivot.view, -layout.frames)
+      assert.ok(position.facing * (f.seats[lane][kind].x - position.x) > 0)
+      for (const hz of [120, 60, 30]) {
+        for (let offset = 0; offset < 32; offset++) {
+          let previous: number = -layout.frames
+          for (let i = 0; i <= Math.ceil(walkIn * hz); i++) {
+            const t = (i + offset / 32) / hz
+            const p = pose(t)
+            const change = p.pivot.view - previous
+            assert.ok(
+              change >= 0 && change <= 120 / hz,
+              `${hz} Hz, offset ${offset}/32, frame ${i}: ${previous} → ${p.pivot.view}`,
+            )
+            previous = p.pivot.view
+            if (t < travel) assert.equal(p.pivot.view, -layout.frames)
+            else {
+              assert.equal(guestPosition(f, v, p).x, f.seats[lane][kind].x)
+              assert.equal(p.stride, 0)
+            }
+            if (p.pivot.view) assert.equal(p.gesture, 0)
+          }
+          assert.equal(previous, 0)
+        }
+      }
+      assert.equal(pose(walkIn).pivot.reach, 0)
+      assert.equal(pose(walkIn + 0.35).pivot.view, 0)
+      assert.equal(guestMotion({ ...v, stop: start }, start, -1, idleCues, false).pivot.view, 0)
+      assert.equal(guestMotion(v, start + travel / 2, -1, idleCues, true).pivot.view, 0)
+    }
+  }
+})
+
+test('paws swing below their resting position, then lift over the edge one at a time', () => {
+  const travel = walkIn - guests.walk.arrival.views.at(-1)!
+  for (const [kind, gait] of gaits.entries()) {
+    const visit = guest(kind)
+    const paws = (t: number) => {
+      const p = guestMotion(visit, t, -1, idleCues, false)
+      return [-1, 1].map((side) => guests.paws.restY[kind] - armPose(p, kind, side).wrist.y)
+    }
+    const first = paws((travel * gait.approach[0][0]) / 2)
+    const second = paws((travel * (gait.approach[0][0] + gait.approach[1][0])) / 2)
+    assert.ok(Math.max(...first, ...second) < 0)
+    assert.ok(first[0] > first[1] && second[0] < second[1])
+    const [near, far] = paws(travel)
+    assert.ok(near > 2 && far < -3)
+    assert.ok(paws(walkIn - guests.leadIn).every((height) => Math.abs(height) < 0.2))
+  }
+})
+
+test('guests look towards the exit before moving and do not replay steps when restored', () => {
+  for (const kind of [0, 1, 2, 3]) {
+    const v = guest(kind)
+    const age = handoff + guests.thanks
+    const turn = guestMotion(v, 5, age, idleCues, false)
+    assert.ok(turn.glance < 0 && turn.headLead < 0 && turn.exit === 0)
+    const moving = guestMotion(v, 5.1, age + 0.1, idleCues, false)
+    assert.ok(moving.exit > 0 && moving.grip.knotY < turn.grip.knotY)
+    const still = guestMotion(v, walkIn / 2, -1, idleCues, true)
+    const restored = guestMotion({ ...v, stop: v.start }, 0.1, -1, idleCues, false)
+    for (const p of [still, restored]) {
+      assert.equal(p.approach, 1)
+      assert.equal(p.stride, 0)
+      assert.equal(p.pawSwing, 0)
+      assert.equal(p.turn, 0)
+    }
+  }
+})
+
+test('the waist supports the turn and each part follows its depth without a sudden change of pose', () => {
+  for (const kind of [0, 1, 2, 3]) {
+    const start = receiving(kind, 0.5).pivot
+    assert.deepEqual(start, receiving(kind, 1.5, true).pivot)
+    const loading = receiving(kind, 1).pivot
+    const walking = receiving(kind, guests.walk.turn.flowers[1]).pivot
+    assert.ok(loading.shift > 0 && loading.dip > walking.dip)
+    assert.ok(loading.width < start.width && loading.width > walking.width)
+    assert.ok(start.side === 0 && loading.side > 0 && walking.side > loading.side)
+    assert.ok(walking.width > 0.7 && walking.width < 0.88)
+    assert.ok(walking.grip < walking.collar)
+    assert.ok(walking.collar < 0 && walking.lean > 0)
+    assert.deepEqual(walking, receiving(kind, walkOut / guests.thanks).pivot)
+    let previous = start
+    for (let frame = 31; frame <= 96; frame++) {
+      const current = receiving(kind, frame / 60).pivot
+      assert.ok(Math.abs(current.collar - previous.collar) < 1.5)
+      previous = current
+    }
+  }
+})
+
+test('outgoing views advance at most one position per simulation tick, with no blink during the turn', () => {
+  const { views } = guests.walk.turn
+  assert.ok(views[1] > views[0])
+  for (const kind of [0, 1, 2, 3]) {
+    // Sample sub-frame offsets, including a tick right on the first change.
+    for (const hz of [120, 60, 30]) {
+      for (let offset = 0; offset < 32; offset++) {
+        let last = 0
+        for (let i = 0; i < Math.floor(walkOut * hz); i++) {
+          const phase = views[0] + (i - 2 + offset / 32) / (hz * guests.thanks)
+          const p = receiving(kind, phase)
+          const delta = p.pivot.view - last
+          assert.ok(delta >= 0 && delta <= 120 / hz)
+          if (p.pivot.view) assert.ok(p.eye === 0 && p.wink === 0)
+          last = p.pivot.view
+        }
+        assert.equal(last, layout.frames)
+      }
+    }
+    for (const phase of views) assert.equal(receiving(kind, phase, true).pivot.view, 0)
+  }
+})
+
+test('the gaze leads the turn and the chin stays at the collar through every view in either lane', () => {
+  const scene = counterFrame(1280, 1066)
+  for (const kind of [0, 1, 2, 3]) {
+    for (const lane of [0, 1]) {
+      const v = { ...guest(kind), lane }
+      v.ticket.packed[0] = 1
+      const pose = (t: number, instant = false) => {
+        const age = handoff + t * guests.thanks
+        return guestMotion(v, 5 + age, age, idleCues, instant)
+      }
+      assert.equal(pose(0.5).pivot.view, 0)
+      assert.equal(pose(0.6).pivot.shoulders, 0)
+      assert.ok(pose(0.6).pivot.gaze > 0)
+      assert.equal(pose(1, true).pivot.view, 0)
+      assert.equal(pose(1, true).pivot.shoulders, 0)
+      const step = pose(1)
+      assert.ok(step.pivot.view > 0 && step.pivot.view < layout.frames / 8)
+      assert.ok(step.pivot.shoulders > 0)
+      assert.equal(guestPosition(scene, v, step).x, scene.seats[lane][kind].x)
+      let previous = pose(0)
+      for (let frame = 1; frame <= 60; frame++) {
+        const p = pose(frame / 30)
+        const change = p.pivot.view - previous.pivot.view
+        assert.ok(change >= 0 && change <= 2)
+        assert.equal(p.headLead, p.pivot.collar)
+        assert.ok(p.pivot.shoulders >= previous.pivot.shoulders && p.pivot.shoulders <= 1)
+        if (p.exit > 0.15) assert.ok(p.pivot.view >= layout.frames / 2)
+        if (p.exit > 0.36) assert.ok(p.pivot.view >= layout.frames * 0.85)
+        if (p.exit > 0.5) assert.equal(p.pivot.view, layout.frames)
+        previous = p
+      }
+      const { facing, x } = guestPosition(scene, v, previous)
+      const travel = x - scene.seats[lane][kind].x
+      assert.equal(previous.pivot.shoulders, 1)
+      assert.equal(previous.pivot.view, layout.frames)
+      assert.ok(previous.headLead * facing * travel > 0)
+      assert.ok((previous.grip.knotX - previous.lean - previous.pivot.collar) * facing * travel > 0)
     }
   }
 })
@@ -130,11 +372,14 @@ test('all four greetings keep the paws close to the desk, with no jumps or repea
         const now = frame / 60
         const pose = guestMotion(visit, now, -1, idleCues, false)
         const hand = armPose(pose, kind, side)
-        assert.ok(hand.wrist.distanceTo(previous.wrist) < 2)
-        assert.ok(Math.abs(hand.angle - previous.angle) < 2)
+        // While seen from the side the near palm rests below the chest.
+        // It travels out to its own edge before the greeting can begin.
+        const entering = pose.pivot.view < 0
+        assert.ok(hand.wrist.distanceTo(previous.wrist) < (entering ? 6 : 2))
+        assert.ok(Math.abs(hand.angle - previous.angle) < (entering ? 4 : 2))
         assert.ok(Math.abs(hand.angle) <= 25)
-        assert.ok(side * (hand.wrist.x - pose.lean) >= 40)
-        assert.ok(hand.wrist.y > 287 && hand.wrist.y < 309)
+        assert.ok(side * (hand.wrist.x - pose.lean) >= (entering ? 0 : 40))
+        assert.ok(hand.wrist.y > 287 && hand.wrist.y < (entering ? 326 : 309))
         if (now >= visit.stop + guests.settle[kind] && (side === 1 || !pose.waiting.left.lift)) {
           assert.ok(Math.abs(hand.wrist.y - guests.paws.restY[kind]) < 0.2)
           assert.ok(Math.abs(hand.angle) < 0.01)

@@ -1,6 +1,7 @@
 import { Group } from 'three'
 import { CounterQueue, counterFrame, type CounterFrame } from '../counter'
 import { shelfSize } from '../florist-tools'
+import { balance } from '../shop'
 import type { Profile } from '../profile'
 import { group } from './primitives'
 import { shopfront } from './shopfront'
@@ -12,6 +13,44 @@ export function shopCounter(parent: Group) {
   const front = shopfront()
   const desk = worktop(root)
   let view = counterFrame(innerWidth, innerHeight)
+  const main = document.querySelector('main')!
+  const tickets = document.getElementById('tickets')!
+  const frames = balance.counter.guests.walk.warmupFramesPerPose
+  let painted = 0
+  let cold = true
+  // The GPU needs a real paint of the SVG masks and order cards, then
+  // of the profile sheets. The opaque room hides these first draws.
+  function warmup(p: Profile, walking: boolean) {
+    if (!cold) return false
+    const time = p.game.time
+    if (
+      walking &&
+      queue.visits.length &&
+      !queue.leaving.length &&
+      queue.visits.every((v) => time <= v.start && v.start < v.stop) &&
+      painted < frames * 2
+    ) {
+      if (!painted) {
+        main.classList.add('warming-guests')
+        tickets.inert = true
+      }
+      front.pose(p, view, queue, false, painted < frames ? 'face' : 'profile')
+      painted++
+      return true
+    }
+    if (painted) {
+      main.classList.remove('warming-guests')
+      tickets.inert = false
+      cold = false
+      // Commit the starting positions before measuring the first step.
+      // Restoring normal stacking can itself take a compositor frame.
+      if (walking) {
+        front.pose(p, view, queue, false)
+        return true
+      }
+    }
+    return false
+  }
   function arrange(p: Profile) {
     const slots = shelfSize(p.game)
     view = counterFrame(innerWidth, innerHeight, slots > 0, slots)
@@ -19,8 +58,8 @@ export function shopCounter(parent: Group) {
     const accent = p.shift.outlet?.spec.color ?? (p.location === 1 ? '#23b8b0' : '#ff7450')
     front.arrange(f, p.location, accent)
     desk.arrange(f)
-    const main = document.querySelector('main')!
     const style = main.style
+    main.classList.toggle('side-orders', f.sideOrders)
     const unit = innerHeight / f.h
     for (const [name, value] of Object.entries({
       seat: f.lane,
@@ -62,6 +101,7 @@ export function shopCounter(parent: Group) {
   return {
     root,
     queue,
+    warmup,
     arrange,
     pose,
     get view() {

@@ -1,11 +1,13 @@
 import type { Profile } from './profile'
 import { Lake } from './lake'
 import { bowTied, packed, readyToGive, type Ticket } from './shifts'
+import { canPlace, type Tray } from './free-trays'
 
 type Shop = Pick<Profile, 'game' | 'shift'>
 export type Task =
   | { kind: 'plant' | 'cut' | 'unlock' | 'water' | 'select'; bed: number }
-  | { kind: 'choose' | 'fold' | 'wrap' | 'tie' | 'charm' | 'give' | 'wrong'; ticket: Ticket }
+  | { kind: 'choose' | 'fold' | 'wrap' | 'tie' | 'charm' | 'wrong'; ticket: Ticket }
+  | { kind: 'give'; ticket: Ticket; tray?: Tray }
   | { kind: 'place'; ticket: Ticket; bed: number }
   | { kind: 'wait' | 'stock' }
 
@@ -31,12 +33,13 @@ export function orderTask({ game, shift }: Shop, ticket: Ticket, selected = -1):
   return { kind: 'wait' }
 }
 
-export function stationTask({ game, shift }: Shop, bed: number, watering = false): Task {
+export function stationTask(p: Profile, bed: number, watering = false): Task {
+  const { game, shift } = p
   const plot = game.beds[bed]
   if (!plot.level) return { kind: 'unlock', bed }
   if (watering) return { kind: 'water', bed }
   const stock = shift.available(game, bed)
-  if (stock && shift.state.tickets.some((t) => shift.canPlace(game, t, bed))) return { kind: 'select', bed }
+  if (stock && shift.state.trays.some((tray) => canPlace(p, tray, bed))) return { kind: 'select', bed }
   if (shift.canCut(game, bed)) return { kind: 'cut', bed }
   if (plot.phase === 'empty' && shift.hasRoom(game, bed)) return { kind: 'plant', bed }
   return { kind: stock ? 'stock' : 'wait' }

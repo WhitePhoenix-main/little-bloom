@@ -77,6 +77,7 @@ try {
     assert.equal(await current(), i)
     const shop = shops[i - 2]
     if (shop) {
+      // Plant while the last two guests are still approaching, before automatic sowing.
       await advance(balance.counter.walkIn + balance.counter.stagger + 0.1)
       assert.equal(await page.locator('#rank strong').textContent(), shop.name[0])
       assert.equal(
@@ -110,6 +111,7 @@ try {
         await shot('flowers-' + (i + 1))
       }
       if (i === 2) {
+        if (await page.isVisible('#pot-0[data-action="cut"]')) await act('#pot-0')
         await act('#ticket-0')
         await arrangeOrder(page, act, 0)
         assert.equal(await page.getAttribute('#ticket-0', 'data-action'), 'wrap')
@@ -124,7 +126,16 @@ try {
         await page.reload()
         await ready()
         const after = await page.evaluate(() => window.qa.profile.shift.state)
-        assert.deepEqual(after.tickets, before.tickets)
+        // A newly stocked variety can start another guest's tip window on return.
+        // The shop that was left behind must never consume any of that time.
+        const patience = await page.evaluate(() => window.qa.profile.shift.patience)
+        assert.deepEqual(
+          after.tickets,
+          before.tickets.map((t) =>
+            t.patience === null && t.need.every((n, k) => n <= after.stock[k]) ? { ...t, patience } : t,
+          ),
+        )
+        assert.deepEqual(after.trays, before.trays)
         assert.ok(after.stock.every((count, i) => count >= before.stock[i]))
         assert.ok(after.stock.some((count, i) => count > before.stock[i]))
         assert.equal(after.revenue, before.revenue)

@@ -75,7 +75,7 @@ export class Outlet extends Game {
     }
     return true
   }
-  load(game: GameState, gear: boolean[]) {
+  load(game: GameState, gear: boolean[], trayCost = 0) {
     if (
       !Array.isArray(gear) ||
       gear.length !== this.installed.length ||
@@ -86,7 +86,7 @@ export class Outlet extends Game {
     this.restore(game)
     const spent = this.spec.equipment.reduce((sum, item, i) => sum + (gear[i] ? item.cost : 0), 0)
     if (
-      this.coins + spent + this.basketSpent !== this.earned ||
+      this.coins + spent + this.basketSpent + trayCost !== this.earned ||
       this.speed ||
       this.hired !== !!this.effect('auto') ||
       this.auto !== this.hired ||

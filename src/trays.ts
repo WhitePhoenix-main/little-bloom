@@ -1,21 +1,41 @@
 import type { Profile } from './profile'
 import type { CounterQueue } from './counter'
-import { type Ticket, readyToGive } from './shifts'
+import type { Ticket } from './shifts'
+import {
+  canPlace,
+  canUseTool,
+  compatible,
+  discard,
+  matches,
+  place,
+  previewTicket,
+  tie,
+  undo,
+  useTool,
+  wrap,
+  type Tray,
+} from './free-trays'
 import { balance } from './shop'
-import type { Supply } from './packaging'
+import { isRibbon, type Supply } from './packaging'
 import { rack, sampleArt, supplyButton, toolButton } from './rack'
 import { bouquetArt, bowName, paperName } from './bouquet-art'
-import { orderTask, stationTask, type Task } from './service'
+import { stationTask, type Task } from './service'
 import { bouquetFlowers, orderArt } from './counter-flowers'
 import { flowerFor, get } from './ui'
 import { tr } from './i18n'
 import { selectedTool, toolHint, toolLabels, isCharm, type ToolPick } from './florist-tools'
 import { localName } from './campaign'
 import { toolArt } from './tool-art'
+import { lock } from './service-art'
 import { draggable, holdToPlace } from './drag'
 import './trays.css'
 
-const reverse = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M16 5 3 17l13 11v-7c11-1 16 5 14 14 11-11 5-23-14-23Z" fill="#91431f"/></svg>`
+const reverse =
+  '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M16 5 3 17l13 11v-7c11-1 16 5 14 14 11-11 5-23-14-23Z" fill="#91431f"/></svg>'
+const bin =
+  '<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#d64c32" stroke="#923825" stroke-width="2" d="M8 13h24l-2 19q0 4-4 4H14q-4 0-4-4Z"/><path stroke="#ffdab3" stroke-width="3" stroke-linecap="round" d="m16 18 1 12m7-12-1 12"/><path fill="#ff8457" stroke="#923825" stroke-width="2" stroke-linejoin="round" d="M5 13V9h9l2-4h8l2 4h9v4Z"/></svg>'
+
+const tied = (tray: Tray) => !!tray.arrangement && isRibbon(tray.arrangement.finish)
 
 export function trays(
   current: () => Profile,
@@ -28,13 +48,16 @@ export function trays(
   fly: (from: HTMLElement, to: HTMLElement, art: string) => void,
 ) {
   let selected = -1
+  let active = 0
   let owner: Profile['shift'] | undefined
   let day = -1
   const worktop = get('worktop')
-  const ticketAt = (lane: number) => queue.visits.find((v) => v.lane === lane)?.ticket
+  const trayAt = (index: number): Tray | undefined => current().shift.state.trays[index]
+  const indexOf = (tray: Tray) => current().shift.state.trays.indexOf(tray)
   const card = (t: Ticket) => get('ticket-' + current().shift.state.tickets.indexOf(t))
   const pot = (i: number) => get('pot-' + i)
-  const taskFor = (t: Ticket) => orderTask(current(), t, selected)
+  const arrived = (t: Ticket) => current().shift.arrived(current().game, t)
+  const previewFor = (tray: Tray) => previewTicket(tray, current().shift.state.tickets.filter(arrived))
   const equipment = rack(
     current,
     queue,
@@ -45,91 +68,115 @@ export function trays(
     notify,
   )
   const cancelDrag: Array<() => void> = []
-  const tools = [0, 1].map((lane) => {
-    const pad = get('pad-' + lane) as HTMLButtonElement
+  const tools = [0, 1].map((index) => {
+    const pad = get('pad-' + index) as HTMLButtonElement
     const label = document.createElement('span')
     label.className = 'tray-label'
     const count = document.createElement('span')
     count.className = 'tray-count'
-    pad.append(label, count)
+    const padlock = document.createElement('span')
+    padlock.className = 'tray-lock'
+    padlock.innerHTML = lock
+    pad.append(label, count, padlock)
     const buttons = document.createElement('div')
     buttons.className = 'tray-tools'
-    buttons.dataset.lane = String(lane)
+    buttons.dataset.lane = String(index)
     worktop.append(buttons)
-    const undo = document.createElement('button')
-    undo.id = 'undo-' + lane
-    undo.className = 'undo'
-    undo.innerHTML = reverse
-    buttons.append(undo)
-    undo.onclick = () => {
-      const t = ticketAt(lane),
-        { game, shift } = current()
-      const i = t?.arrangement?.order.at(-1)
-      if (!t || i === undefined || !shift.undo(game, t)) return
-      fly(pad, pot(i), orderArt(shift.outlet)[i])
-      selected = -1
-      queue.held = undefined
-      queue.tool = undefined
-      sound()
-      change()
+    const button = (name: string, icon: string) => {
+      const b = document.createElement('button')
+      b.id = name + '-' + index
+      b.className = name
+      b.innerHTML = icon
+      b.hidden = true
+      buttons.append(b)
+      return b
+    }
+    const back = button('undo', reverse)
+    const trash = button('discard', bin)
+    back.onclick = () => {
+      const tray = trayAt(index)
+      const i = tray?.arrangement?.order.at(-1)
+      if (!tray || i === undefined || !undo(current(), tray)) return
+      fly(pad, pot(i), orderArt(current().shift.outlet)[i])
+      changed(index)
+    }
+    trash.onclick = () => {
+      const tray = trayAt(index)
+      if (!tray || !discard(current(), tray)) return
+      changed(index)
+      notify(tr('Букет выброшен', 'Bouquet discarded'))
     }
     pad.onclick = () => {
-      const t = ticketAt(lane)
-      if (!t || !current().shift.arrived(current().game, t)) return
+      if (current().game.paused || worktop.hidden) return
+      const tray = trayAt(index)
+      if (!tray) {
+        get('improve').click()
+        get('upgrade-tray')?.scrollIntoView({ block: 'nearest' })
+        return
+      }
+      active = index
       if (queue.tool !== undefined) {
-        const slot = queue.tool
+        const pick = queue.tool
         selectSupply()
-        return applyTool(t, slot)
+        return applyTool(tray, pick)
       }
       const item = queue.held
       if (item && item !== 'scissors') {
-        queue.held = undefined
-        applySupply(t, item, true)
-        updateSelection()
-      } else run(taskFor(t))
+        selectSupply()
+        return applySupply(tray, item, true)
+      }
+      if (selected >= 0) return add(tray, selected)
+      updateSelection()
+      const request = previewFor(tray)
+      if (request && matches(tray, request))
+        notify(tr('Нажмите на покупателя, чтобы отдать букет', 'Tap a guest to serve the bouquet'))
+      else if (tray.arrangement && !request) mismatch()
+      else if (tied(tray)) notify(tr('Добавьте украшение по образцу', 'Add the requested decoration'))
+      else if (tray.arrangement?.paper) notify(tr('Выберите бант', 'Pick a bow'))
+      else
+        notify(
+          tr('Выберите цветы или бумагу и нажмите на поднос', 'Pick flowers or paper, then tap the tray'),
+        )
     }
     holdToPlace(pad, () => {
-      const t = ticketAt(lane),
-        i = selected
-      if (!t || i < 0 || t.need[i] - t.packed[i] < 2 || !current().shift.canPlace(current().game, t, i))
-        return
+      const tray = trayAt(index)
+      const i = selected
+      if (!tray || i < 0 || !canPlace(current(), tray, i)) return
       return () => {
-        const { game, shift } = current()
-        if (
-          game.paused ||
-          worktop.hidden ||
-          selected !== i ||
-          t !== ticketAt(lane) ||
-          !shift.canPlace(game, t, i)
-        )
+        if (worktop.hidden || selected !== i || tray !== trayAt(index) || !canPlace(current(), tray, i))
           return false
-        place(t, i)
+        add(tray, i)
         return selected === i
       }
     })
     cancelDrag.push(
       draggable(pad, () => {
-        const t = ticketAt(lane)
-        if (!t || !readyToGive(t)) return
+        const tray = trayAt(index)
+        if (!tray || !tied(tray)) return
         return {
-          icon: bouquetArt(t, bouquetFlowers(current().shift.outlet)),
+          icon: bouquetArt(tray, bouquetFlowers(current().shift.outlet), 'tray'),
           target: '.ticket, #register',
           pickup: () => {
+            active = index
             selectSupply()
-            worktop.dataset.carry = String(lane)
+            worktop.dataset.carry = String(index)
           },
           release: () => {
             delete worktop.dataset.carry
           },
           drop: (el) => {
-            if (!el || worktop.hidden || current().game.paused || ticketAt(lane) !== t) return
-            if (el === card(t) || el.id === 'register') run({ kind: 'give', ticket: t })
-            else notify(tr('Этот букет для другого гостя', 'This bouquet belongs to the other guest'))
+            if (!el || worktop.hidden || current().game.paused || trayAt(index) !== tray) return
+            const t =
+              el.id === 'register'
+                ? previewFor(tray)
+                : current().shift.state.tickets.find((t) => card(t) === el)
+            if (t && arrived(t) && matches(tray, t)) run({ kind: 'give', ticket: t, tray })
+            else mismatch(t)
           },
         }
       }),
     )
-    return { pad, undo, label, count }
+    return { pad, back, trash, label, count, padlock }
   })
 
   function selectSupply(item?: Supply | 'scissors' | ToolPick) {
@@ -139,76 +186,109 @@ export function trays(
     queue.held = tool ? undefined : item
     updateSelection()
   }
-  function applyTool(t: Ticket, pick: ToolPick) {
-    const { game, shift } = current()
-    const action = selectedTool(game, pick)
-    const lane = queue.visits.find((v) => v.ticket === t)?.lane
-    if (!action || lane === undefined || game.paused || worktop.hidden) return
-    const before = t.packed.slice()
-    if (!shift.useTool(game, t, pick)) {
-      if (!isCharm(action)) return notify(toolHint(action))
-      if (t.arrangement?.charm) return notify(tr('Украшение уже на букете', 'Already decorated'))
-      if (!t.arrangement?.paper) return notify(tr('Сначала заверните букет', 'Wrap the bouquet first'))
-      return showCharm(t, true)
+
+  function changed(index: number, keep = -1) {
+    active = index
+    selected = keep
+    queue.tool = undefined
+    queue.held = undefined
+    sound()
+    change()
+  }
+
+  function mismatch(t?: Ticket) {
+    if (!t)
+      return notify(
+        tr(
+          'Такого заказа пока нет. Оставьте букет или выбросьте его',
+          'No matching order yet. Keep or discard this bouquet',
+        ),
+      )
+    const tray = trayAt(active)
+    const charm = tray?.arrangement?.charm
+    if (t.design.charm && tray && tied(tray) && charm !== t.design.charm) {
+      notify(
+        charm
+          ? tr('Не то украшение. Снять его уже нельзя', 'Wrong decoration. It cannot be removed')
+          : tr('Добавьте украшение', 'Add a decoration') + ' · ' + localName(toolLabels[t.design.charm]),
+      )
+    } else {
+      notify(
+        tr('Заказ не совпадает. Сверьте цветы и упаковку', 'Wrong bouquet. Check the flowers and wrapping'),
+      )
     }
-    const pad = tools[lane].pad
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      card(t)
+        .querySelector('.slip')
+        ?.animate(
+          [
+            { transform: 'none' },
+            { transform: 'translateX(-7%)' },
+            { transform: 'translateX(7%)' },
+            { transform: 'none' },
+          ],
+          { duration: balance.shifts.flightMs },
+        )
+  }
+
+  function applyTool(tray: Tray, pick: ToolPick) {
+    const p = current()
+    const action = selectedTool(p.game, pick)
+    const index = indexOf(tray)
+    if (!action || index < 0 || p.game.paused || worktop.hidden) return
+    const before = tray.packed.slice()
+    if (!useTool(p, tray, pick)) {
+      if (!isCharm(action)) return notify(toolHint(action))
+      return notify(
+        tray.arrangement?.charm
+          ? tr('Украшение уже на букете', 'Already decorated')
+          : tr('Сначала заверните букет', 'Wrap the bouquet first'),
+      )
+    }
+    const pad = tools[index].pad
     const source = toolButton(pick)
-    if (t.packed.some((n, i) => n !== before[i])) {
-      t.packed.forEach((n, i) => {
-        if (n > before[i]) fly(pot(i), pad, orderArt(shift.outlet)[i])
+    if (tray.packed.some((n, i) => n !== before[i])) {
+      tray.packed.forEach((n, i) => {
+        if (n > before[i]) fly(pot(i), pad, orderArt(p.shift.outlet)[i])
       })
     } else fly(source, pad, toolArt(action))
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
       pad.animate([{ backgroundColor: '#fff9ad99' }, { backgroundColor: 'transparent' }], {
         duration: balance.counter.toolSeconds * 1000,
       })
-    if (isCharm(action)) notify(localName(toolLabels[action]) + tr(' · На букете', ' · Attached'))
-    selected = -1
-    sound()
-    change()
-  }
-  function applySupply(t: Ticket, item: Supply, tapped = false) {
-    const { game, shift } = current()
-    if (game.paused || !shift.state.tickets.includes(t) || !shift.arrived(game, t)) return
-    const { kind } = taskFor(t)
-    if (kind === 'charm') return showCharm(t)
-    if (kind !== 'fold' && kind !== 'tie') {
-      notify(
-        kind === 'wrap'
-          ? tr('Подождите, бумага складывается', 'Wait for the paper to fold')
-          : kind === 'give'
-            ? tr('Букет уже готов', 'The bouquet is ready')
-            : tr('Сначала соберите цветы на подносе', 'Arrange the flowers first'),
-      )
-      return
-    }
-    const ok = item.phase === 'fold' ? shift.wrap(game, t, item.color) : shift.tie(game, t, item.color)
-    if (!ok) {
-      showColor(t, kind)
-      return
-    }
-    const lane = queue.visits.find((v) => v.ticket === t)?.lane
-    if (tapped && lane !== undefined) fly(supplyButton(item), tools[lane].pad, sampleArt(item))
-    selected = -1
-    queue.held = undefined
-    sound()
-    change()
+    changed(index)
   }
 
-  function place(t: Ticket, i: number) {
-    const { game, shift } = current()
-    const lane = queue.visits.find((v) => v.ticket === t)?.lane
-    if (lane === undefined || !shift.place(game, t, i)) {
-      notify(tr('Этот цветок здесь не нужен', 'This tray needs another flower'))
+  function applySupply(tray: Tray, item: Supply, tapped = false) {
+    const p = current()
+    const index = indexOf(tray)
+    if (index < 0 || p.game.paused || worktop.hidden) return
+    const ok = item.phase === 'fold' ? wrap(p, tray, item.color) : tie(p, tray, item.color)
+    if (!ok) {
+      if (tray.wrapping) return notify(tr('Дождитесь упаковки', 'Wait for the paper to fold'))
+      if (tied(tray)) return notify(tr('Букет уже готов', 'The bouquet is ready'))
+      if (tray.arrangement?.paper) return notify(tr('Выберите бант', 'Pick a bow'))
+      if (item.phase === 'tie') return notify(tr('Сначала заверните букет', 'Wrap the bouquet first'))
+      return notify(tr('Сначала положите цветы на поднос', 'Place flowers on the tray first'))
+    }
+    if (tapped) fly(supplyButton(item), tools[index].pad, sampleArt(item))
+    changed(index)
+  }
+
+  function add(tray: Tray, i: number) {
+    const p = current()
+    const index = indexOf(tray)
+    if (index < 0 || !place(p, tray, i)) {
+      notify(tr('На этот поднос больше нельзя добавить цветы', 'No more flowers can be added to this tray'))
       return
     }
-    queue.held = undefined
-    queue.tool = undefined
-    fly(pot(i), worktop.hidden ? card(t) : tools[lane].pad, orderArt(shift.outlet)[i])
-    selected = shift.canPlace(game, t, i) ? i : -1
-    sound()
-    change()
+    fly(pot(i), tools[index].pad, orderArt(p.shift.outlet)[i])
+    const repeat = p.shift.state.tickets.some(
+      (t) => arrived(t) && compatible(tray, t) && t.need[i] > tray.packed[i],
+    )
+    changed(index, repeat && canPlace(p, tray, i) ? i : -1)
   }
+
   current().game.beds.forEach((_, i) =>
     cancelDrag.push(
       draggable(pot(i), () => {
@@ -217,79 +297,77 @@ export function trays(
         const shift = p.shift
         return {
           icon: orderArt(shift.outlet)[i],
-          pickup: () => {
-            if (queue.held || queue.tool !== undefined) selectSupply()
-          },
-          target: '.pad, .tray-tools, .ticket',
+          pickup: () => selectSupply(),
+          target: '.pad, .tray-tools',
           drop: (el) => {
-            if (!el || shift !== current().shift || p.game.paused) return
-            const t = el.matches('.ticket')
-              ? shift.state.tickets.find((t) => card(t) === el)
-              : ticketAt(Number(el.dataset.lane ?? el.id.slice(-1)))
-            if (t) place(t, i)
+            if (!el || worktop.hidden || shift !== current().shift || p.game.paused) return
+            const tray = trayAt(Number(el.dataset.lane))
+            if (tray) add(tray, i)
           },
         }
       }),
     ),
   )
 
-  function showColor(t: Ticket, phase: 'fold' | 'tie') {
-    if (worktop.hidden) get('camera').click()
-    const item: Supply =
-      phase === 'fold' ? { phase, color: t.design.paper } : { phase, color: t.design.ribbon }
-    const target = supplyButton(item)
-    const name = phase === 'fold' ? paperName(t.design.paper) : bowName(t.design.ribbon)
-    card(t).querySelector<HTMLElement>('.order-hint')!.textContent = name
-    equipment.highlight(t, item)
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-      target.animate([{ scale: 1 }, { scale: 1.22 }, { scale: 1 }], { duration: balance.shifts.flightMs })
+  // Several orders can have a common first stem. A hint on a card is
+  // a preview, never a reservation. Only a complete match enables service.
+  function request(ticket: Ticket): { task: Task; tray?: Tray } {
+    const { trays } = current().shift.state
+    const chosen = trays[active]
+    const ready = chosen && matches(chosen, ticket) ? chosen : trays.find((tray) => matches(tray, ticket))
+    if (ready) return { task: { kind: 'give', ticket, tray: ready }, tray: ready }
+    const partial = (tray: Tray) => tray.arrangement && compatible(tray, ticket)
+    const tray = chosen && partial(chosen) ? chosen : trays.find(partial)
+    const kind =
+      !tray || !ticket.need.every((n, i) => tray.packed[i] === n)
+        ? 'choose'
+        : !tray.arrangement?.paper
+          ? 'fold'
+          : tray.wrapping
+            ? 'wrap'
+            : tied(tray)
+              ? 'charm'
+              : 'tie'
+    return { task: { kind, ticket }, tray }
   }
-  function showCharm(t: Ticket, wrong = false) {
-    if (worktop.hidden) get('camera').click()
-    const sample = card(t).querySelector<HTMLElement>('.charm-request')
-    if (!sample || !t.design.charm) return
-    notify(
-      wrong
-        ? tr('Нужно другое украшение. Сверьтесь с образцом', 'Try again. Match the decoration in the bubble')
-        : tr(
-            'Выберите украшение по образцу и перенесите на букет',
-            'Match the sample and drag the decoration onto the bouquet',
-          ),
-    )
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-      sample
-        .querySelector('svg')
-        ?.animate(
-          [{ transform: 'none' }, { transform: 'translateY(-18%) rotate(-12deg)' }, { transform: 'none' }],
-          { duration: balance.shifts.flightMs },
-        )
-  }
+
   function action(task: Task) {
-    switch (task.kind) {
-      case 'select':
-        queue.held = undefined
-        queue.tool = undefined
-        selected = selected === task.bed ? -1 : task.bed
-        updateSelection()
-        return
-      case 'place':
-        return place(task.ticket, task.bed)
-      case 'wrong':
-        notify(tr('Этот цветок здесь не нужен', 'This tray needs another flower'))
-        return
-      case 'choose':
-        notify(tr('Выберите цветок внизу и нажмите на поднос', 'Pick a flower below, then tap the tray'))
-        return
-      case 'charm':
-        return showCharm(task.ticket)
-      case 'fold':
-      case 'tie':
-        showColor(task.ticket, task.kind)
+    if (task.kind === 'select') {
+      queue.held = undefined
+      queue.tool = undefined
+      selected = selected === task.bed ? -1 : task.bed
+      updateSelection()
+      return
     }
+    if (!('ticket' in task) || !arrived(task.ticket)) return
+    const t = task.ticket
+    const { tray } = request(t)
+    if (!tray && current().shift.state.trays.some(tied)) return mismatch(t)
+    if (task.kind === 'tie' || task.kind === 'fold') {
+      const item: Supply =
+        task.kind === 'fold'
+          ? { phase: 'fold', color: t.design.paper }
+          : { phase: 'tie', color: t.design.ribbon }
+      equipment.highlight(t, item)
+      notify(task.kind === 'fold' ? paperName(t.design.paper) : bowName(t.design.ribbon))
+      return
+    }
+    if (task.kind === 'charm' && t.design.charm)
+      return notify(
+        tr('Добавьте украшение', 'Add a decoration') + ' · ' + localName(toolLabels[t.design.charm]),
+      )
+    if (task.kind === 'wrap') return notify(tr('Дождитесь упаковки', 'Wait for the paper to fold'))
+    if (trayAt(active)?.arrangement && !tray) return mismatch(t)
+    const needed = t.need.map((n, i) => n - (tray?.packed[i] ?? 0))
+    notify(
+      needed.flatMap((n, i) => (n ? [flowerFor(i, current().shift.outlet) + ' × ' + n] : [])).join(' · '),
+    )
   }
 
   function prepare(p: Profile, watering: boolean) {
-    const reset = owner !== p.shift || day !== p.shift.state.day || watering || p.game.paused
+    const changed = owner !== p.shift || day !== p.shift.state.day
+    if (changed || !trayAt(active)) active = 0
+    const reset = changed || watering || p.game.paused
     if (reset || (selected >= 0 && stationTask(p, selected).kind !== 'select')) selected = -1
     if (reset || worktop.hidden) equipment.reset()
     if (reset) cancelDrag.forEach((cancel) => cancel())
@@ -297,78 +375,106 @@ export function trays(
     day = p.shift.state.day
     return selected
   }
+
+  function trayAction(tray?: Tray, request?: Ticket) {
+    if (!tray) return 'unlock'
+    if (selected >= 0 && canPlace(current(), tray, selected)) return 'place'
+    if (!tray.arrangement) return 'choose'
+    if (!tray.arrangement.paper) return 'fold'
+    if (tray.wrapping) return 'wrap'
+    if (!tied(tray)) return 'tie'
+    return request?.design.charm && !tray.arrangement.charm ? 'charm' : 'give'
+  }
+
   function position() {
-    const { shift, game } = current()
+    const p = current()
+    const { shift, game } = p
     equipment.update()
-    for (const [lane, { pad, undo, label, count }] of tools.entries()) {
-      const t = ticketAt(lane)
-      pad.hidden = !t || !shift.arrived(game, t)
-      if (t) {
-        card(t).classList.toggle('approaching', pad.hidden)
-        card(t).classList.toggle('right-seat', lane === 1)
-      }
-      if (!t || pad.hidden) {
-        undo.hidden = true
-        continue
-      }
-      const ticket = card(t) as HTMLButtonElement
-      const action = ticket.dataset.action!
-      const tool = queue.tool === undefined ? undefined : selectedTool(game, queue.tool)
-      const target =
-        tool && isCharm(tool)
-          ? !!t.arrangement?.paper && !t.arrangement.charm
-          : queue.tool !== undefined && shift.canUseTool(game, t, queue.tool)
+    const tool = queue.tool === undefined ? undefined : selectedTool(game, queue.tool)
+    for (const [index, { pad, back, trash, label, count, padlock }] of tools.entries()) {
+      const tray = trayAt(index)
+      const arrangement = tray?.arrangement
+      const amount = arrangement?.order.length ?? 0
+      const onDuty = !shift.done && !shift.preparing
+      const target = !!tray && queue.tool !== undefined && canUseTool(p, tray, queue.tool)
+      const request = tray && amount ? previewFor(tray) : undefined
+      const unmatched = !!amount && !request
+      const action = trayAction(tray, request)
+      pad.hidden = !onDuty
+      pad.disabled = action === 'wrap' && !target
+      padlock.hidden = !!tray
+      pad.classList.toggle('locked', !tray)
       pad.classList.toggle('tool-target', target)
-      pad.disabled = ticket.disabled && !tool
-      const name = ticket.getAttribute('aria-label')!
-      if (pad.getAttribute('aria-label') !== name) pad.setAttribute('aria-label', name)
+      pad.classList.toggle('unmatched', unmatched)
+      const pressed = String(shift.state.trays.length > 1 && active === index)
+      if (pad.getAttribute('aria-pressed') !== pressed) pad.setAttribute('aria-pressed', pressed)
       if (pad.dataset.action !== action) pad.dataset.action = action
-      if (action === 'wrap') pad.style.setProperty('--wrap', ticket.style.getPropertyValue('--wrap'))
-      const amount = t.arrangement?.order.length ?? 0
-      const total = t.need.reduce((a, b) => a + b, 0)
-      const progress = amount && amount < total ? amount + '/' + total : ''
-      if (count.textContent !== progress) count.textContent = progress
-      const last = t.arrangement?.order.at(-1)
-      undo.hidden = t.arrangement?.finish !== 'loose' || last === undefined
-      if (!undo.hidden) {
+      if (action === 'wrap' && tray)
+        pad.style.setProperty('--wrap', (1 - tray.wrapping / shift.wrapTime(game)) * 100 + '%')
+      const last = arrangement?.order.at(-1)
+      back.hidden = !onDuty || arrangement?.finish !== 'loose' || last === undefined
+      trash.hidden = !onDuty || !amount
+      if (!back.hidden) {
         const hint = tr('Вернуть', 'Return') + ' · ' + flowerFor(last!, shift.outlet)
-        if (undo.title !== hint) {
-          undo.title = hint
-          undo.setAttribute('aria-label', hint)
+        if (back.title !== hint) {
+          back.title = hint
+          back.setAttribute('aria-label', hint)
         }
       }
-      // A chosen tool or missing pin can be named on the tray. Material
-      // instructions stay on the order card.
+      const discardTitle = tr('Выбросить букет', 'Discard bouquet') + ' · ' + (index + 1)
+      if (trash.title !== discardTitle) {
+        trash.title = discardTitle
+        trash.setAttribute('aria-label', discardTitle)
+      }
+      const progress = amount ? String(amount) : ''
+      if (count.textContent !== progress) count.textContent = progress
       const text =
         tool && target
           ? localName(toolLabels[tool])
-          : action === 'charm' && t.design.charm
-            ? localName(toolLabels[t.design.charm])
-            : ''
+          : unmatched
+            ? tr('Нет заказа', 'No order')
+            : action === 'charm' && request?.design.charm
+              ? localName(toolLabels[request.design.charm])
+              : ''
       if (label.textContent !== text) label.textContent = text
+      const name = tray
+        ? [
+            tr('Поднос ', 'Tray ') + (index + 1),
+            ...tray.packed.flatMap((n, i) => (n ? [flowerFor(i, shift.outlet) + ' × ' + n] : [])),
+            arrangement?.paper && paperName(arrangement.paper),
+            arrangement && isRibbon(arrangement.finish) && bowName(arrangement.finish),
+            arrangement?.charm && localName(toolLabels[arrangement.charm]),
+            text,
+          ]
+            .filter(Boolean)
+            .join(' · ')
+        : tr('Открыть второй поднос в улучшениях', 'Unlock the second tray in upgrades')
+      if (pad.getAttribute('aria-label') !== name) pad.setAttribute('aria-label', name)
     }
   }
-  function hint(t: Ticket, task: Task) {
-    const lane = queue.visits.find((v) => v.ticket === t)?.lane
-    if (lane === undefined) return null
+
+  function hint() {
+    const p = current()
+    const tray = trayAt(active)
+    if (!tray) return null
+    const { pad, back, trash } = tools[active]
+    const t = previewFor(tray)
+    if (!t) return p.shift.state.tickets.some(arrived) ? (back.hidden ? trash : back) : null
+    const task = request(t).task
     if (task.kind === 'give') return card(t)
-    if (task.kind === 'charm') {
-      if (worktop.hidden) return get('camera')
-      return typeof queue.tool === 'string' ? tools[lane].pad : get('charms')
-    }
-    if (task.kind === 'cut' && !worktop.hidden) return get('scissors')
-    if (task.kind === 'choose' || task.kind === 'wrong') {
-      const i = t.need.findIndex((_, i) => current().shift.canPlace(current().game, t, i))
-      return i < 0 ? null : pot(i)
-    }
+    if (task.kind === 'charm') return typeof queue.tool === 'string' ? pad : get('charms')
     if (task.kind === 'tie' || task.kind === 'fold') {
-      if (worktop.hidden) return get('camera')
       const color = task.kind === 'tie' ? t.design.ribbon : t.design.paper
       const held = queue.held
-      return held && held !== 'scissors' && held.color === color ? tools[lane].pad : get('rack-' + color)
+      return held && held !== 'scissors' && held.color === color ? pad : get('rack-' + color)
     }
-    if (task.kind === 'place') return worktop.hidden ? card(t) : tools[lane].pad
-    return 'bed' in task ? pot(task.bed) : null
+    if (task.kind !== 'choose') return null
+    const i = t.need.findIndex((n, i) => n > tray.packed[i])
+    if (i < 0) return null
+    if (selected === i) return pad
+    const station = stationTask(p, i)
+    if (station.kind === 'cut') return get('scissors')
+    return station.kind === 'wait' ? null : pot(i)
   }
-  return { prepare, position, action, hint, taskFor }
+  return { prepare, position, action, hint, request, previewFor }
 }

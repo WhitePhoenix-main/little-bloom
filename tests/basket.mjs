@@ -125,8 +125,8 @@ try {
   await tap('#garden-note')
   await shot('festival-ready', 390, 844)
   await tap('#start-shift')
-  const arrival = balance.counter.walkIn + Math.max(balance.counter.turnaround, balance.counter.stagger) + 0.1
-  await step(arrival)
+  const arrival = balance.counter.walkIn + balance.counter.turnaround + 0.1
+  await step(balance.counter.walkIn + (balance.shifts.tickets - 1) * balance.counter.stagger + 0.1)
   await shot('festival-counter')
   for (let guest = 0; guest < festival.levels[0].orders.length; guest++) {
     assert.ok(await page.isVisible('#ticket-0'), 'guest ' + guest)

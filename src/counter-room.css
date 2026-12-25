@@ -31,9 +31,23 @@ main.counter .shop-front {
 .counter-guests {
   isolation: isolate;
 }
+/* Paint the first visitors and their cards underneath the opaque wall
+   and desk. Hidden SVGs would defer rasterisation until the first turn. */
+main.counter.warming-guests {
+  isolation: isolate;
+}
+main.counter.warming-guests :is(.counter-guests, #tickets) {
+  z-index: -1;
+}
+main.counter.warming-guests .ticket.approaching {
+  visibility: visible;
+}
 .counter-guests,
 .guest-hold {
   overflow: visible;
+}
+.counter-guest.arriving {
+  z-index: -1;
 }
 .counter-guest.departing {
   z-index: 1;

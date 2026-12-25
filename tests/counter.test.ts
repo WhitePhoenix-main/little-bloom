@@ -9,9 +9,10 @@ import { CounterQueue, counterFrame } from '../src/counter'
 import { stationTask } from '../src/service'
 
 const { walkIn, stagger, turnaround, handoff, walkOut } = balance.counter
-function start() {
+function start(day = 0) {
   const p = new Profile(arrange(false))
   const { shift, game } = p
+  shift.state.day = day
   shift.refill(game)
   const q = new CounterQueue()
   q.sync(p, false)
@@ -37,15 +38,34 @@ test('arrival protects a tip and blocks invisible orders including pot shortcuts
   assert.ok(shift.canPack(game, a))
   assert.equal(shift.canPack(game, b), false)
   assert.equal(b.patience, shift.patience)
-  assert.ok(Math.abs(a.patience! - (shift.patience - stagger / 2)) < 0.001)
+  assert.ok(Math.abs(a.patience! - (shift.patience - (game.time - q.visits[0].stop))) < 0.001)
   p.tick(stagger)
   assert.ok(shift.canPack(game, b))
 })
 
-test('the free place gets the next guest and the last guest keeps their bouquet on the right', () => {
+test('all four guests enter individually and wait at different seats in the first shift', () => {
   const { p, q, shift, game } = start()
-  const [a, b] = shift.state.tickets
-  p.tick(walkIn + stagger + 0.1)
+  assert.equal(q.visits.length, 4)
+  assert.equal(new Set(q.visits.map((v) => v.kind)).size, 4)
+  assert.deepEqual(
+    q.visits.map((v) => v.lane),
+    [0, 1, 2, 3],
+  )
+  for (const [i, v] of q.visits.entries()) {
+    if (i) assert.ok(v.start >= q.visits[i - 1].stop)
+    p.tick(v.start + walkIn / 2 - game.time)
+    assert.equal(q.visits.filter((g) => g.start <= game.time && game.time < g.stop).length, 1)
+    assert.equal(shift.state.tickets.filter((t) => shift.arrived(game, t)).length, i)
+    q.sync(p, false)
+  }
+  p.tick(walkIn)
+  assert.equal(shift.state.tickets.filter((t) => shift.arrived(game, t)).length, 4)
+})
+
+test('the free place gets the next guest and the last guest keeps their bouquet on the right', () => {
+  const { p, q, shift, game } = start(2)
+  const [a, b, c, d] = shift.state.tickets
+  p.tick(walkIn + 3 * stagger + 0.1)
   assert.ok(shift.pack(game, b))
   assert.ok(shift.pack(game, a))
   p.tick(shift.wrapTime(game) + 0.1)
@@ -56,6 +76,7 @@ test('the free place gets the next guest and the last guest keeps their bouquet 
   assert.equal(q.visits[0].ticket, next)
   assert.equal(q.visits[0].start, game.time + turnaround)
   assert.equal(q.visits[1].ticket, b)
+  assert.equal(new Set(q.visits.map((v) => v.kind)).size, 4)
   assert.equal(shift.pack(game, next), false)
   p.tick(Math.max(walkIn + turnaround, handoff + walkOut) + 0.1)
   q.sync(p, false)
@@ -64,6 +85,13 @@ test('the free place gets the next guest and the last guest keeps their bouquet 
   p.tick(shift.wrapTime(game) + 0.1)
   assert.ok(shift.serve(game, next, 0))
   q.sync(p, false)
+  for (const t of [c, d]) {
+    shift.state.stock[0] = game.capacity
+    assert.ok(shift.pack(game, t))
+    p.tick(shift.wrapTime(game) + 0.1)
+    assert.ok(shift.serve(game, t, 0))
+    q.sync(p, false)
+  }
   assert.equal(q.visits.length, 1)
   assert.equal(q.visits[0].lane, 1)
   assert.equal(q.visits[0].ticket, b)
@@ -74,6 +102,27 @@ test('the free place gets the next guest and the last guest keeps their bouquet 
   q.sync(p, false)
   assert.equal(q.leaving.length, 0)
   assert.equal(shift.arrived(game, shift.state.tickets[0]), false)
+})
+
+test('two quick sales leave two independent empty seats and the replacements arrive one by one', () => {
+  const { p, shift, game, q } = start(3)
+  p.tick(walkIn + 3 * stagger + 0.1)
+  const [a, b, c, d] = shift.state.tickets
+  for (const t of [c, b]) assert.ok(shift.pack(game, t))
+  p.tick(shift.wrapTime(game) + 0.1)
+  for (const t of [c, b]) {
+    assert.ok(shift.serve(game, t, 0))
+    q.sync(p, false)
+  }
+  assert.equal(q.leaving.length, 2)
+  assert.equal(q.visits.find((v) => v.ticket === a)?.lane, 0)
+  assert.equal(q.visits.find((v) => v.ticket === d)?.lane, 3)
+  const queue = q.visits.filter((v) => v.start >= game.time).sort((a, b) => a.start - b.start)
+  assert.equal(queue.length, 2)
+  assert.ok(queue[0].start >= game.time + handoff + walkOut)
+  assert.ok(queue[1].start >= queue[0].stop)
+  assert.equal(new Set(q.visits.map((v) => v.kind)).size, 4)
+  assert.equal(new Set(q.visits.map((v) => v.lane)).size, 4)
 })
 
 test('switching views or enabling reduced motion completes the current walk without reset', () => {
@@ -131,7 +180,7 @@ test('painted compartments, scissors, till and both trays have separate touch ta
       const f = counterFrame(width, height, equipped)
       const unit = height / f.h
       const plates = [0, 1].map((i) => ({
-        x: f.w / 2 + f.x(i),
+        x: f.w / 2 + f.padX(i),
         y: f.trayY * f.h,
         width: f.plateW,
         height: f.plateH,
@@ -157,6 +206,45 @@ test('painted compartments, scissors, till and both trays have separate touch ta
   }
 })
 
+test('side cards stay closer to their owner than to the next guest without crowding the outer ears', () => {
+  for (const [w, h] of [
+    [880, 800],
+    [1280, 1066],
+    [1024, 768],
+    [1280, 820],
+    [1920, 1080],
+    [2560, 1080],
+  ]) {
+    for (const equipped of [true, false]) {
+      const f = counterFrame(w, h, equipped)
+      assert.equal(f.sideOrders, true)
+      const seats = [2, 0, 1, 3].map((i) => f.seats[i])
+      assert.ok(seats[0].every(({ x }) => x + f.w / 2 > f.customer * 0.8))
+      if (w === 1280 && h === 1066) {
+        assert.ok(Math.abs((f.customer * w) / f.w - 145.92) < 0.01)
+        assert.ok(Math.abs((seats[1][0].orderWidth * w) / f.w - 107) < 1)
+      }
+      for (const [i, variants] of seats.entries()) {
+        for (const [kind, { x, orderOffset, orderWidth, tip }] of variants.entries()) {
+          const own = orderOffset - orderWidth / 2
+          const right = x + orderOffset + orderWidth / 2
+          assert.ok(own > (kind === 0 ? 0.61 : 0.65) * f.customer)
+          assert.ok(tip > 0 && tip < orderWidth * 0.16)
+          assert.ok(orderWidth > 0.59 * f.customer && right < f.w / 2)
+          for (const next of seats[i + 1] ?? []) {
+            assert.ok(next.x - right > 0.72 * f.customer)
+          }
+        }
+      }
+    }
+  }
+  const phone = counterFrame(390, 844)
+  assert.equal(phone.sideOrders, false)
+  for (const variants of phone.seats) {
+    assert.ok(variants.every((seat) => seat.orderOffset === 0 && seat.x === variants[0].x))
+  }
+})
+
 test('trays, pots and scissors stay on the projected worktop on phones and wide displays', () => {
   for (const [w, h] of [
     [320, 568],
@@ -168,7 +256,12 @@ test('trays, pots and scissors stay on the projected worktop on phones and wide 
     [2560, 1080],
   ]) {
     const f = counterFrame(w, h)
-    assert.ok(f.x(0) + f.plateW / 2 < 0 && f.x(1) - f.plateW / 2 > 0)
+    assert.ok(f.padX(0) + f.plateW / 2 < 0 && f.padX(1) - f.plateW / 2 > 0)
+    const seats = [2, 0, 1, 3].map((i) => f.seats[i][i].x)
+    for (const [i, x] of seats.entries()) {
+      assert.ok(Math.abs(x) < f.w / 2)
+      if (i) assert.ok(x - seats[i - 1] > f.customer)
+    }
     assert.ok(f.spacing + f.boxW / 2 < f.w / 2)
     assert.ok(f.edge < f.trayY && f.trayY < f.base)
     assert.ok(f.edge * f.h < f.scissors.y && f.scissors.y < f.base * f.h)

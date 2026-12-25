@@ -17,13 +17,15 @@ function nextDecoration() {
     if (shift.done) shift.next(game)
     game.beds.forEach((_, j) => game.plant(j))
     profile.tick(0.5)
-    const t = shift.state.tickets[0]
+    // Selling out of order can reorder slots, so follow the guests in sequence.
+    const t = shift.state.tickets.toSorted((a, b) => a.guest - b.guest)[0]
     if (!t) continue
     shift.pack(game, t)
     if (t.design.charm) {
       if (!shift.tie(game, t, t.design.ribbon)) continue
+      shift.migrateTrays(game)
       advance(0)
-      return t.design.charm
+      return { next: t.design.charm, slot: shift.state.tickets.indexOf(t) }
     }
     shift.serve(game, t, profile.tipBoost)
   }
@@ -53,7 +55,7 @@ try {
     await page.waitForFunction(() => window.qa?.game && !window.qa.game.paused)
     await page.evaluate(() => document.fonts.ready)
     if (await page.isVisible('#start-shift')) await tap('#start-shift')
-    await step(1.4)
+    await step(balance.counter.walkIn + (balance.shifts.tickets - 1) * balance.counter.stagger + 0.1)
   }
   const tap = (id) => page.locator(id).tap()
   const drag = async (from, to) => page.locator(from).dragTo(page.locator(to))
@@ -118,17 +120,17 @@ try {
     const pad = '#pad-' + slot
     const trayPin = (target) =>
       page.locator('.tray-bouquet[data-lane="' + target.at(-1) + '"]:not(.leaving) .bouquet-charm')
-    const checkPin = async (target) => {
-      const sample = page.locator('#ticket-0 .sample .bouquet-charm')
+    const checkPin = async (target, id = '#ticket-0') => {
+      const sample = page.locator(id + ' .sample .bouquet-charm')
       assert.equal(
         await trayPin(target).innerHTML(),
         await sample.innerHTML(),
         'matching decoration in ' + name,
       )
     }
-    const ticket = async () => (await state()).tickets[slot]
-    const tip = await ticket()
+    const tray = async () => (await state()).trays[0]
     const before = await state()
+    const tip = before.tickets[slot]
     const charm = tip.design.charm
     assert.deepEqual(choices, balance.counter.charmSets[charm], name)
     assert.equal(before.tickets[1].design.charm, undefined)
@@ -174,7 +176,7 @@ try {
       const after = await state()
       assert.ok(after.cut.some(Boolean))
       assert.equal(
-        after.tickets.flatMap((t) => t.packed).reduce((a, b) => a + b),
+        after.trays.flatMap((t) => t.packed).reduce((a, b) => a + b),
         1,
       )
       await tap('#undo-' + lane.at(-1))
@@ -186,38 +188,31 @@ try {
       assert.equal(await page.getAttribute(first, 'aria-pressed'), 'true')
       assert.equal(await page.locator(pad + '.tool-target').count(), 1)
       await tap(pad)
-      assert.ok((await ticket()).packed.some(Boolean))
-      assert.deepEqual((await state()).tickets[1 - slot].packed, before.tickets[1 - slot].packed)
+      assert.ok((await tray()).packed.some(Boolean))
+      assert.ok((await state()).tickets.every((t) => !t.packed.some(Boolean)))
       await tap('#undo-' + slot)
       await drag(first, pad)
     }
     for (const [i, n] of tip.need.entries()) {
-      for (let j = (await ticket()).packed[i]; j < n; j++) await drag('#pot-' + i, pad)
+      for (let j = (await tray()).packed[i]; j < n; j++) await drag('#pot-' + i, pad)
     }
-    assert.deepEqual((await ticket()).packed, tip.need)
+    assert.deepEqual((await tray()).packed, tip.need)
     if (actions.includes('sprigs') && !actions.includes('knot')) {
       await drag(tool('sprigs'), pad)
-      assert.ok((await ticket()).arrangement.sprigs)
+      assert.ok((await tray()).arrangement.sprigs)
     }
     if (actions.includes('press')) await drag(tool('press'), pad)
     else await drag('#rack-' + tip.design.paper, pad)
-    assert.equal((await ticket()).arrangement.paper, tip.design.paper)
+    assert.equal((await tray()).arrangement.paper, tip.design.paper)
     if (actions.includes('knot')) {
-      assert.ok((await ticket()).wrapping > 0)
+      assert.ok((await tray()).wrapping > 0)
       await drag(tool('knot'), pad)
     }
     if (name === 'mail') await drag('#rack-' + tip.design.ribbon, pad)
     if (name === 'mail') await step(balance.counter.tieSeconds + 0.1)
     assert.ok(await page.isVisible('#charms.requested'))
     assert.equal(await page.locator('#charms .requested, #charms .usable').count(), 0)
-    const undecorated = await state()
     assert.equal(await trayPin(pad).count(), 0, 'requested decoration has not been attached yet')
-    for (const wrong of choices.filter((key) => key !== charm)) {
-      await drag(tool(wrong), pad)
-      assert.deepEqual(await state(), undecorated)
-      assert.ok((await page.innerText('#toast')).includes('образцом'))
-    }
-    if (name === 'mail') await shot('wrong')
     if (actions.includes('knot') || name === 'mail') {
       assert.equal(await page.getAttribute('#ticket-0', 'data-action'), 'charm')
       assert.equal(await page.innerText(pad + ' .tray-label'), label)
@@ -263,7 +258,7 @@ try {
       await tap(tool(charm))
       await tap(pad)
     }
-    assert.equal((await ticket()).arrangement.charm, charm, name)
+    assert.equal((await tray()).arrangement.charm, charm, name)
     await checkPin(pad)
     assert.ok(await badge.locator('.order-check').isVisible())
     assert.equal(await page.locator('#charms.requested').count(), 0)
@@ -278,13 +273,13 @@ try {
     assert.equal(await badge.count(), 0)
     assert.ok(await page.isVisible('#ticket-0 .sample .bouquet-charm'))
     assert.equal(await page.getAttribute('#ticket-0', 'data-action'), 'give')
-    assert.equal((await ticket()).arrangement.finish, tip.design.ribbon)
+    assert.equal((await tray()).arrangement.finish, tip.design.ribbon)
     await shot(name)
     if (name === 'mail' || name === 'lake' || name === 'festival') {
-      const arranged = (await ticket()).arrangement
+      const arranged = (await tray()).arrangement
       await page.reload()
       await ready()
-      assert.deepEqual((await ticket()).arrangement, arranged)
+      assert.deepEqual((await tray()).arrangement, arranged)
     }
     if (name === 'mail') {
       await size(390, 844)
@@ -302,45 +297,42 @@ try {
     }
     const seen = new Set([charm])
     for (let i = 1; i < choices.length; i++) {
-      const next = await page.evaluate(nextDecoration)
+      const { next, slot } = await page.evaluate(nextDecoration)
+      const id = '#ticket-' + slot
+      const pin = page.locator(id + ' .charm-request')
       assert.ok(choices.includes(next) && !seen.has(next), name + ' ' + next)
       seen.add(next)
-      await step(1.7)
-      const target = await page
-        .locator('#ticket-0')
-        .evaluate((el) => (el.classList.contains('right-seat') ? '#pad-1' : '#pad-0'))
-      assert.equal(await page.getAttribute('#ticket-0', 'data-action'), 'charm')
-      assert.equal(await page.getAttribute('#ticket-0', 'data-charm'), next)
-      assert.equal(await badge.getAttribute('title'), await page.textContent(tool(next) + ' span'))
+      await step(balance.counter.walkIn + (balance.shifts.tickets - 1) * balance.counter.stagger + 0.1)
+      const target = pad
+      assert.equal(await page.getAttribute(id, 'data-action'), 'charm')
+      assert.equal(await page.getAttribute(id, 'data-charm'), next)
+      assert.equal(await pin.getAttribute('title'), await page.textContent(tool(next) + ' span'))
       const beforePin = await state()
       assert.equal(await trayPin(target).count(), 0)
-      await tap(tool(charm))
-      await tap(target)
-      assert.deepEqual(await state(), beforePin)
       if (name === 'mail' && i === 1) {
         await touchDrag('charm-' + next, target.slice(1), true)
         assert.deepEqual(await state(), beforePin)
         assert.equal(await page.locator('.held-bloom').count(), 0)
         await touchDrag('charm-' + next, target.slice(1))
       } else await drag(tool(next), target)
-      assert.equal((await ticket()).arrangement.charm, next)
-      await checkPin(target)
-      assert.ok(await badge.locator('.order-check').isVisible())
+      assert.equal((await tray()).arrangement.charm, next)
+      await checkPin(target, id)
+      assert.ok(await pin.locator('.order-check').isVisible())
       await step(4)
       if (name === 'mail' && i === 2) await size(1280, 720)
       await shot('pin-' + next)
       if (name === 'mail' && i === 1) {
         await page.reload()
         await ready()
-        assert.equal((await ticket()).arrangement.charm, next)
+        assert.equal((await tray()).arrangement.charm, next)
       }
       const served = (await state()).served
-      await tap('#ticket-0[data-action=give]')
+      await tap(id + '[data-action=give]')
       assert.equal((await state()).served, served + 1)
     }
     console.log(name, [...seen].join(' '), 'OK')
   }
-  // Buy just the postcard stand while two ordinary customers are waiting.
+  // Buy just the postcard stand while ordinary customers are waiting.
   // The next guest is the first who can ask for a card.
   await page.goto(url.replace('&tools', '') + 'mail')
   await ready()
@@ -362,7 +354,7 @@ try {
   assert.equal(await page.locator('#charms button:visible').count(), 3)
   await step(balance.shifts.wrapSeconds)
   await tieOrder(page, tap, 0)
-  assert.equal((await state()).tickets[0].arrangement.charm, undefined)
+  assert.equal((await state()).trays[0].arrangement.charm, undefined)
   await tap('#ticket-0[data-action=give]')
   await step(balance.counter.turnaround + balance.counter.walkIn + 0.2)
   assert.equal(await page.getAttribute('#ticket-0', 'data-charm'), 'letter')
@@ -376,6 +368,23 @@ try {
   assert.equal(await page.getAttribute('#ticket-0 .charm-request', 'title'), 'Card')
   assert.ok((await page.getAttribute('#ticket-0', 'aria-label')).includes('required'))
   await shot('request-en')
+  // Wrong decorations stay on the physical tray. A guest can't take the
+  // wrong bouquet and discarding it never changes the customer's recipe.
+  await arrangeOrder(page, tap, 0)
+  await step(balance.shifts.wrapSeconds + 0.05)
+  const ribbon = await page.getAttribute('#ticket-0', 'data-ribbon')
+  await drag('#rack-' + ribbon, '#pad-0')
+  await drag('#charm-feather', '#pad-0')
+  assert.equal((await state()).trays[0].arrangement.charm, 'feather')
+  assert.ok(await page.isVisible('#pad-0.unmatched'))
+  await drag('#pad-0', '#ticket-0')
+  assert.ok((await page.innerText('#toast')).includes('Wrong decoration'))
+  assert.equal((await state()).served, 1)
+  assert.equal(await page.getAttribute('#ticket-0', 'data-charm'), 'letter')
+  await shot('wrong')
+  await tap('#discard-0')
+  assert.ok(!(await state()).trays[0].packed.some(Boolean))
+  assert.equal((await state()).served, 1)
   assert.deepEqual(errors, [])
   console.log(
     browser.version(),

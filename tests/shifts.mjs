@@ -53,34 +53,53 @@ try {
     await page.goto(url)
     await ready()
     await click('#start-shift')
-    await advance(balance.counter.walkIn + balance.counter.stagger + 0.1)
+    await advance(balance.counter.walkIn + 0.1)
+    assert.equal(await page.locator('.ticket:visible').count(), 1)
+    assert.ok(await page.isVisible('#pad-1.locked'))
     assert.equal(await page.locator('.charm-request').count(), 0)
     await capture('start')
-    await ticket(0, 'plant')
+    await click('#pot-0[data-action=plant]')
     await advance(3.1)
     await capture('harvest')
     if (touch) {
-      await ticket(1, 'cut')
-      await advance(2.4)
-    } else await advance(2.4)
+      await click('#pot-0[data-action=cut]')
+    }
+    await advance(2.4)
+    assert.equal(await page.locator('.ticket:visible').count(), balance.shifts.tickets)
+    await click('#pot-0[data-action=select]')
+    await click('#pad-0[data-action=place]')
+    assert.equal(await page.locator('.ticket .serve-action[data-supply]:visible').count(), 1)
+    assert.equal(await page.textContent('#ticket-3 .ingredients em'), '2')
+    assert.equal(await page.locator('.ticket .order-check:visible').count(), 0)
     await arrangeOrder(page, click, 0)
-    await arrangeOrder(page, click, 1)
+    assert.equal(await page.locator('.ticket .order-check:visible').count(), 1)
+    assert.equal(await page.textContent('#ticket-3 .ingredients em'), '2')
     await advance(0.7)
     await page.reload()
     await ready()
     assert.equal(await page.locator('#ticket-0').getAttribute('data-action'), 'wrap')
+    assert.equal(await page.locator('.ticket .order-check:visible').count(), 0)
     await advance(1)
     await tieOrder(page, click, 0)
     await ticket(0, 'give')
     await advance(0.55)
     await capture('delivery')
-    await tieOrder(page, click, 1)
-    await ticket(1, 'give')
-    await advance(balance.counter.turnaround + balance.counter.walkIn)
-    await arrangeOrder(page, click, 0)
-    await advance(2)
-    await tieOrder(page, click, 0)
-    await ticket(0, 'give')
+    // Keep serving from the first tray, even when the remaining guests are
+    // at the far ends of the counter. Let the gardener restock the daisies.
+    for (const slot of [1, 1, 0]) {
+      for (let i = 0; i < 80; i++) {
+        const stocked = await page.evaluate((slot) => {
+          const { stock, tickets } = window.qa.profile.shift.state
+          return tickets[slot].need[0] <= stock[0]
+        }, slot)
+        if (stocked) break
+        await advance(0.25)
+      }
+      await arrangeOrder(page, click, slot)
+      await advance(balance.shifts.wrapSeconds + 0.1)
+      await tieOrder(page, click, slot)
+      await ticket(slot, 'give')
+    }
     await capture('result')
     const box = await page.locator('.shift-result').boundingBox()
     assert.ok(box.x >= 0 && box.x + box.width <= width, 'shift result cropped')

@@ -7,6 +7,8 @@ import { flowerName, giftName, orderName, orderNote, tr } from './i18n'
 import './ui.css'
 import { basketOffer, expandBasket, quote, purchaseLevels } from './purchases'
 import { basketButton } from './basket-ui'
+import type { Shift } from './shifts'
+import { trayButton, trayPrice } from './tray-upgrade'
 import { coin, plan, line, target, pickTarget } from './buy-ui'
 import { forestKeys, toolOffer } from './florist-tools'
 import goldenDew from './art/golden-dew.svg?inline'
@@ -206,7 +208,7 @@ function orders(game: Game) {
 function overview(game: Game, visited: boolean, opened: boolean) {
   const next = balance.rankSteps[game.rank]
   const progress = game.complete
-    ? tr('У вас все улучшения первой лавки.', 'You have every Forest Shop upgrade.')
+    ? tr('Лесная лавка достигла высшего уровня.', 'The Forest Shop is at its highest level.')
     : tr(
         `Следом — ${rankName(game.rank).toLowerCase()}. Куплено улучшений ${game.upgrades} из ${next}.`,
         `${rankName(game.rank)} next. Upgrades bought · ${game.upgrades} of ${next}.`,
@@ -238,6 +240,7 @@ function overview(game: Game, visited: boolean, opened: boolean) {
 
 export function controls(
   game: Game,
+  shift: Shift,
   refresh: () => void,
   celebrate: (i: number, bought?: boolean) => void,
   visited: boolean,
@@ -307,6 +310,7 @@ export function controls(
       game.dewMode,
       game.upgrades,
       game.capacity,
+      shift.state.trays.length,
       page,
       watering,
     ].join()
@@ -363,9 +367,11 @@ export function controls(
     const costs = [...game.beds.map((_, i) => game.cost(i)), ...perks.map((p) => game.cost(p))]
     const basket = basketOffer(game)
     if (basket) costs.push(basket.cost)
+    const tray = trayPrice(shift)
+    if (isFinite(tray)) costs.push(tray)
     const count = costs.filter((c) => c <= game.coins).length
     get('improve').innerHTML =
-      `<i class="icon">${icons.improve}</i><span>${titles.improve()}<small>${target(game) || (game.complete && !basket ? tr('Все куплены', 'All bought') : isFinite(game.cost('hire')) ? `${tr('Буся', 'Busya')} · ${coin} ${balance.hireCost}` : `${tr('от', 'from')} ${coin} ${Math.min(...costs)}`)}</small></span>${count ? `<b class="badge">${count}</b>` : ''}`
+      `<i class="icon">${icons.improve}</i><span>${titles.improve()}<small>${target(game) || (game.complete && !basket && !isFinite(tray) ? tr('Все куплены', 'All bought') : isFinite(game.cost('hire')) ? `${tr('Буся', 'Busya')} · ${coin} ${balance.hireCost}` : `${tr('от', 'from')} ${coin} ${Math.min(...costs)}`)}</small></span>${count ? `<b class="badge">${count}</b>` : ''}`
     get('improve').classList.toggle('ready', game.goal === null ? !!count : canBuyGoal)
     for (const id of Object.keys(titles)) get(id).setAttribute('aria-expanded', String(page === id))
     if (page) {
@@ -381,6 +387,7 @@ export function controls(
           : page === 'rank'
             ? overview(game, visited, opened())
             : `<p>${game.complete ? tr('Лавка достигла высшего уровня', 'Shop at maximum level') : tr(`Уровень лавки ${game.rank} · до нового уровня ещё ${next - game.upgrades}`, `Shop level ${game.rank} · ${next - game.upgrades} more to level up`)}</p>` +
+              trayButton(game, shift) +
               basketButton(game) +
               plan(game, items, bulk) +
               items.map((k) => purchase(game, k, selected, bulk)).join('')
@@ -417,6 +424,13 @@ export function controls(
     if (!button || button.disabled) return
     const id = button.id
     signature = ''
+    if (id === 'upgrade-tray') {
+      if (shift.buyTray(game)) {
+        show(null)
+        refresh()
+      }
+      return
+    }
     if (id === 'upgrade-basket') {
       if (expandBasket(game, Number(button.dataset.price))) refresh()
       return

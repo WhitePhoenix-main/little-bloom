@@ -229,13 +229,36 @@
     ]
   },
   "counter": {
+    "framing": {
+      "sideOrdersRatio": 1.1,
+      "counterLine": 0.424,
+      "deskDepth": 0.415,
+      "equippedDepth": 0.327,
+      "customerWidth": 0.114,
+      "customerHeight": 0.155,
+      "rowWidth": 0.982,
+      "rowLimit": 1.68,
+      "orderWidth": 0.0925,
+      "orderHeightRatio": 0.153,
+      "guestSpace": 1.42,
+      "extraClearance": 0.03,
+      "orderFit": [
+        { "guest": "bunny",   "before": [0.718, 0.718], "own": [0.618, 0.634], "tip": [0.06, 0.075], "balanceHeight": [68, 160], "balanceRange": 4 },
+        { "guest": "raccoon", "before": [0.804, 0.772], "own": [0.719, 0.75],  "tip": [0.045, 0.108], "balanceHeight": [88, 88], "balanceRange": 3.5 },
+        { "guest": "bear",    "before": [0.845, 0.722], "own": [0.655, 0.826], "tip": [0.078, 0.15], "balanceHeight": [85, 85], "balanceRange": 3.5 },
+        { "guest": "leya",    "before": [0.757, 0.823], "own": [0.749, 0.676], "tip": [0.10, 0.075], "balanceHeight": [90, 90], "balanceRange": 4 }
+      ]
+    },
     "walkIn": 0.94,
-    "stagger": 0.17,
+    "stagger": 1.1,
+    "packagingDayStep": 2,
+    "secondTrayPrice": 25,
     "handoff": 0.36,
     "walkOut": 0.94,
-    "turnaround": 0.48,
+    "turnaround": 1.34,
     "guests": {
       "artScale": 0.475,
+      "restTilt": [2.4, -2.5, 1.3, -3],
       "bouquetHeight": 85,
       "gripHeight": 319,
       "gripOffset": [1, -2, 1, -2],
@@ -250,7 +273,7 @@
           "second": [0.5, 0.69, 0.72, 1.04],
           "lift": [6, 14, 9],
           "inward": 9,
-          "turn": 22,
+          "turn": 20,
           "tilt": 5,
           "bounce": 3.5
         },
@@ -292,8 +315,8 @@
         "flightTilt": 6,
         "curl": [15, 19, 19, 20]
       },
-      "greeting": 1.12,
-      "leadIn": 0.18,
+      "greeting": 1.0,
+      "leadIn": 0.036,
       "followThrough": 0.085,
       "breathSeconds": [2.67, 3.03, 3.53, 2.92],
       "settle": [1.32, 1.8, 2.1, 1.57],
@@ -418,7 +441,7 @@
       "thanks": 0.32,
       "joy": {
         "bunny": {
-          "squint": [-0.28, 0.16, 0.67, 1.03],
+          "squint": [-0.28, 0.16, 0.63, 0.91],
           "hop": [-0.05, 0.42, 0.46, 1.0],
           "landing": [0.8, 1.07, 1.09, 1.42],
           "height": 14,
@@ -428,7 +451,7 @@
           "smile": 3
         },
         "raccoon": {
-          "wink": [0.04, 0.39, 0.67, 1.02],
+          "wink": [0.04, 0.39, 0.66, 0.93],
           "show": [-0.24, 0.4, 0.6, 1.27],
           "lean": 11,
           "tilt": 7,
@@ -450,7 +473,7 @@
           "pause": 7
         },
         "leya": {
-          "squint": [-0.01, 0.4, 1.05, 1.46],
+          "squint": [-0.01, 0.4, 0.8, 0.94],
           "hug": [-0.18, 0.54, 0.89, 1.45],
           "tilt": -9,
           "lean": -4,
@@ -462,8 +485,8 @@
       "ears": {
         "lag": [0.063, 0.038, 0.058, 0.043],
         "stagger": [0.031, 0.048, 0.019, 0.034],
-        "swing": [6.8, 6, 4.7, 7.4],
-        "bounce": [3.8, 4.5, 3.9, 5.2],
+        "swing": [6.8, 5.7, 4.7, 7.4],
+        "bounce": [3.8, 4.2, 3.9, 5.2],
         "breath": [0.85, 0.65, 0.9, 0.75],
         "listen": [[5, 2], [6, -2], [3, 3], [2, 7]],
         "flower": [[10, 8], [8, 11], [7, 6], [8, 12]],
@@ -483,7 +506,80 @@
           "wink": [12, -6], "rest": [-8, -4], "up": [5, 13], "hug": [-9, -13]
         }
       },
-      "stride": 0.32
+      "walk": {
+        "minMotionFps": 30,
+        "warmupFramesPerPose": 3,
+        "backScale": 0.91,
+        "plantPaws": [0.73, 0.93],
+        "arrival": {
+          "views": [0.036, 0.3277],
+          "level": [0.036, 0.32],
+          "reach": [0.06, 0.36],
+          "nearPaw": [16, 16, 18, 15],
+          "farPaw": [16, 16, 19, 16],
+          "pawSwing": [12, 11, 14, 11],
+          "swingAngle": [10.5, 10, 12, 10],
+          "follow": [0.036, 0.026, 0.05, 0.042],
+          "bob": 0.48,
+          "drop": [12, 14, 15, 13],
+          "hang": [13, 14, 11, 13],
+          "liftToDesk": [0.26, 0.48],
+          "farDelay": [0.09, 0.08, 0.096, 0.085],
+          "openPalm": [0.10, 0.31],
+          "dip": [2.4, 2, 3.5, 1.8]
+        },
+        "turnHead": 5,
+        "turnBody": 3.5,
+        "headFollow": 0.45,
+        "carryLift": [7, 9, 10, 8],
+        "turn": {
+          "gaze": [0.52, 0.94],
+          "lookAhead": [0.18, 0.19, 0.18, 0.16],
+          "views": [0.94, 1.8516],
+          "level": [0.94, 1.79],
+          "chinRelease": 0.55,
+          "smileSettle": [0.68, 0.72, 0.70, 0.66],
+          "shoulders": [0.64, 1.71],
+          "flowers": [0.63, 2.08],
+          "fold": [1.12, 1.64],
+          "earFollow": [0.82, 0.6, 0.65, 0.55],
+          "yaw": [41, 40, 40, 39],
+          "lean": [9, 9.5, 9.5, 7.5],
+          "profileTilt": [0.54, 0.58, 0.55, 0.5],
+          "shift": [3, 2.7, 5, 3],
+          "dip": [2, 2.4, 2, 1.6],
+          "chestDepth": 17,
+          "coatSeam": [42, 48, 57, 48],
+          "sideDepth": [37, 39, 43, 38],
+          "gripDepth": 86,
+          "carryAngle": -10,
+          "wristDrop": 4
+        },
+        "bunny": {
+          "approach": [[0.26, 0.35, 0.95], [0.58, 0.8, 1], [1, 1, 0.64]],
+          "leave": [[0.49, 0.45, 1], [1, 1, 0.9]],
+          "carry": 0.36, "rise": 14, "sink": 3.5, "sway": 3.6,
+          "shoulders": 2.4, "tilt": 2.8, "lag": 0.046, "pawLift": 10, "pawSwing": 3.5
+        },
+        "raccoon": {
+          "approach": [[0.21, 0.27, 0.84], [0.46, 0.57, 1], [0.69, 0.86, 0.93], [1, 1, 0.62]],
+          "leave": [[0.37, 0.29, 0.94], [0.66, 0.61, 0.83], [1, 1, 1]],
+          "carry": 0.54, "rise": 9.5, "sink": 3, "sway": 4,
+          "shoulders": 3.8, "tilt": 3.4, "lag": 0.032, "pawLift": 10, "pawSwing": 3.2
+        },
+        "bear": {
+          "approach": [[0.34, 0.44, 1], [0.7, 0.85, 0.92], [1, 1, 0.72]],
+          "leave": [[0.56, 0.43, 1], [1, 1, 0.94]],
+          "carry": 0.62, "rise": 10, "sink": 5.5, "sway": 7.5,
+          "shoulders": 4.2, "tilt": 3.9, "lag": 0.055, "pawLift": 8, "pawSwing": 3
+        },
+        "leya": {
+          "approach": [[0.3, 0.37, 0.86], [0.61, 0.72, 1], [1, 1, 0.58]],
+          "leave": [[0.45, 0.36, 0.8], [1, 1, 1]],
+          "carry": 0.81, "rise": 8.5, "sink": 2.5, "sway": 4.5,
+          "shoulders": 2.1, "tilt": 2.5, "lag": 0.05, "pawLift": 9, "pawSwing": 2.5
+        }
+      }
     },
     "cutSeconds": 0.42,
     "tieSeconds": 0.36,
@@ -519,8 +615,8 @@
     ]
   },
   "shifts": {
-    "sizes": [3, 4, 5, 6, 6, 7, 8],
-    "tickets": 2,
+    "sizes": [4, 4, 5, 6, 6, 7, 8],
+    "tickets": 4,
     "stemsAtHarvest": 3,
     "handCutExtra": 1,
     "starsPerSunshine": 3,

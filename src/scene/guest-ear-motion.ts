@@ -1,12 +1,14 @@
 import { MathUtils } from 'three'
 import { balance } from '../shop'
 import { flowerPulse, pulse } from './guest-expression'
+import type { footfall } from './guest-walk'
 import { waitingPhase } from './guest-waiting'
 
-const { handoff, walkOut, guests } = balance.counter
+const { handoff, guests } = balance.counter
 const { ears, greetings, waiting, joy } = guests
 
 type Cues = {
+  stepAt: (lag: number) => ReturnType<typeof footfall>
   walkIn: number
   elapsed: number
   age: number
@@ -26,19 +28,12 @@ const beat = (t: number, [start, peak, hold, end]: number[]) =>
 // the long tips. No integration state to reset after a pause or resize.
 export function earMotion(kind: number, c: Cues) {
   const release = 1 - Math.max(c.ready, c.receive)
-  const leaving = c.age >= 0
-  const travel = leaving ? c.age - handoff : c.elapsed + c.walkIn
-  const duration = leaving ? walkOut : c.walkIn
-  const start = leaving ? guests.thanks : 0
-  const direction = kind % 2 ? -1 : 1
   const ear = (i: number, lag: number) => {
     // The pair trails the sideways swing together. The vertical impact
     // spreads the ears in opposite directions on each footfall.
-    const t = travel - lag
-    const stride = t > start && t < duration ? Math.sin((Math.PI * (t - start)) / (duration - start)) ** 2 : 0
-    const phase = (t * Math.PI) / guests.stride
-    const sway = -direction * ears.swing[kind] * stride * Math.sin(phase)
-    const step = ears.bounce[kind] * stride * Math.cos(2 * phase)
+    const foot = c.stepAt(lag)
+    const sway = -ears.swing[kind] * foot.sway
+    const step = ears.bounce[kind] * (foot.support - 2 * foot.rise)
     const hi = c.walkIn > 0 ? (c.elapsed + guests.leadIn - lag) / guests.greeting : -1
     const wait = waitingPhase(kind, Math.max(0, c.atRest - lag))
     const gift = (c.age - handoff - lag) / guests.thanks

@@ -262,7 +262,7 @@ main.planning:has(#panel:not([hidden])) #preparation :is(.home-shortcuts, .bloom
     margin: 0;
   }
   main.planning #panel[data-page='improve'] #contents > :not(.deal, .row),
-  main.planning #panel[data-page='improve'] #contents > .basket-row {
+  main.planning.harbor #panel[data-page='improve'] #contents > #upgrade-tray {
     grid-column: 1/-1;
   }
 }

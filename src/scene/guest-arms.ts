@@ -1,4 +1,47 @@
-import { portraits, sides, texture, zoom } from './guest-paint'
+import { elbowPoint } from './guest-profile'
+import { move, n, sides, texture, zoom } from './guest-paint'
+
+// The near elbow follows the sleeve in the turning artwork while the heel
+// of the paw stays on the bouquet. Only the exposed stretch of fur changes.
+const fur = [
+  ['ffe0c5', 'edb896', 'c47f5b'],
+  ['aa8e8d', '836463', '553b3a'],
+  ['f59a4e', 'd36527', 'aa4219'],
+  ['ffe4d5', 'e9b9a3', 'bf7e70'],
+]
+
+export function carryArm(kind: number) {
+  const [light, mid, shadow] = fur[kind]
+  return `<defs><radialGradient id="fur" cx=".35" cy=".18" r=".85">
+    <stop stop-color="#${light}"/><stop offset=".68" stop-color="#${mid}"/>
+    <stop offset="1" stop-color="#${shadow}"/>
+  </radialGradient></defs>
+  <path data-carry display="none" fill="url(#fur)" filter="url(#feather)"/>`
+}
+
+export function holdSleeve(
+  arm: SVGElement,
+  kind: number,
+  view: number,
+  x: number,
+  y: number,
+  tilt: number,
+  wrist: { x: number; y: number },
+) {
+  const [cx, cy] = elbowPoint(kind, view)
+  const a = (tilt * Math.PI) / 180
+  const dx = x + cx * Math.cos(a) - cy * Math.sin(a) - wrist.x
+  const dy = y + cy * Math.cos(a) + cx * Math.sin(a) - wrist.y
+  const length = n(Math.hypot(dx, dy))
+  const r = [17, 17, 19, 16][kind]
+  arm.setAttribute('transform', move(wrist.x, wrist.y, (Math.atan2(dy, dx) * 180) / Math.PI))
+  arm.setAttribute(
+    'd',
+    `M0 ${3 - r} Q${length / 2} ${-r - 1} ${length} ${-r}
+    c${r * 1.35} 0 ${r * 1.15} ${r * 2} 0 ${r * 2}
+    Q${length / 2} ${r + 4} 0 ${r - 2}Z`,
+  )
+}
 
 // Pivots and silhouettes in the untrimmed customer sheet, left to right.
 // Two overlapping windows into ONE drawing allow the clothing (and later
@@ -71,26 +114,33 @@ const paws = [
 ]
 
 export function arms(kind: number) {
-  const { direction } = portraits[kind]
   // Soften the transition into the short shirt sleeves only. The fingers
   // and the outside edge of each folded paw retain their painted detail.
   let defs = kind === 2 ? '<filter id="cuff"><feGaussianBlur stdDeviation=".72"/></filter>' : ''
   const cuff = kind === 2 ? ' filter="url(#cuff)"' : ''
   let rear = ''
   const front = sides((side) => {
-    const { x, y, back, front } = paws[kind][side * direction > 0 ? 1 : 0]
+    const { x, y, back, front } = paws[kind][side > 0 ? 1 : 0]
     const paint = texture('pawFur' + side, x - 96, y - 120, 192, 180)
-    const align = `scale(${direction * zoom} ${zoom}) translate(${-x} ${-y})`
+    const align = `scale(${zoom}) translate(${-x} ${-y})`
     defs += `${paint.pattern}
       <clipPath id="upper${side}"><path d="${back}"/></clipPath>
       <clipPath id="lower${side}"><path d="${front}"/></clipPath>`
     const layer = (cut: string) =>
       `<g data-skin transform="${align}" clip-path="url(#${cut}${side})">${paint.rect}</g>`
-    rear += `<g data-upper-paw${cuff}>${layer('upper')}</g>`
-    return `<g data-paw>${layer('lower')}</g>`
+    // Let the entire far arm pass behind the chest. The front layer
+    // takes over from the sleeve side, at the same wrist coordinates.
+    const far = side > 0 ? '<use data-far-paw href="#farPalm" display="none"/>' : ''
+    rear += `<g data-upper-paw${cuff}>${layer('upper')}${far}</g>`
+    const fingers = side > 0 ? `<g id="farPalm">${layer('lower')}</g>` : layer('lower')
+    return `<g data-paw clip-path="url(#${side < 0 ? 'fold' : 'approachPalm'})">${fingers}</g>`
   })
   return {
     rear: `<defs>${defs}</defs>${rear}`,
-    front: `<g data-forearms><g data-paws>${front}</g></g>`,
+    front: `<g data-forearms>
+      <clipPath id="fold"><ellipse data-fold rx="65" ry="38"/></clipPath>
+      <clipPath id="approachPalm"><ellipse data-reveal rx="65" ry="38"/></clipPath>
+      <clipPath id="deskEdge"><rect data-rim x="-210" y="-50" width="420" height="420"/></clipPath>
+      <g data-paws clip-path="url(#deskEdge)">${front}</g></g>`,
   }
 }

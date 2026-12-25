@@ -1,10 +1,10 @@
 /* One target per order, extending from the speech bubble over its guest. */
 main.counter #tickets {
-  --type: min(2.34dvh, 2.12vw, 36px);
-  --card-top: max(10.65dvh, calc(var(--board-top) + var(--board-h) + 0.75dvh));
-  --card-height: calc(var(--desk-line) - var(--card-top));
-  --card-width: min(6.6em, 0.49 * var(--card-height));
-  --reach: calc(var(--guest-width) * 0.386 + var(--card-width) / 2);
+  --type: min(1.95dvh, 2.1vw, 30px);
+  --card-top: calc(var(--board-top) + var(--board-h) + 1dvh);
+  --space: calc(var(--desk-line) - var(--card-top) - var(--guest-width) * 1.03);
+  --card-height: min(16dvh, var(--space) * 0.9);
+  --card-width: min(22.8vw, var(--card-height) * 2.45);
   position: absolute;
   inset: var(--card-top) 0 auto;
   width: 100%;
@@ -13,32 +13,22 @@ main.counter #tickets {
   font-size: var(--type);
 }
 .order-bubble {
-  --hand: 1;
   position: absolute;
-  left: calc(50% - var(--seat) - var(--reach));
+  left: calc(50% + var(--seat-x) + var(--order-offset));
   translate: -50% 0;
   top: 0;
   width: var(--card-width);
   height: var(--card-height);
   text-align: center;
 }
-.order-bubble.right-seat {
-  --hand: -1;
-  left: calc(50% + var(--seat) + var(--reach));
-}
 .order-bubble::before {
   content: '';
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 112%;
-  background: url('./art/order-bubble.svg?inline') center / 100% 100% no-repeat;
-  transform: scaleX(-1);
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 114%;
+  background: url('./art/order-bubble-portrait.svg?inline') center / 100% 100% no-repeat;
   filter: drop-shadow(0 0.17em 0.19em #70351e77);
-}
-.order-bubble.right-seat::before {
-  left: auto;
-  right: 0;
-  transform: none;
 }
 .ticket {
   pointer-events: auto;
@@ -54,11 +44,11 @@ main.counter #tickets {
 .ticket::after {
   content: '';
   position: absolute;
-  left: calc(50% + var(--hand) * var(--reach));
-  top: 0;
+  left: 50%;
+  top: 100%;
   translate: -50% 0;
-  width: calc(var(--guest-width) * 0.83);
-  height: 100%;
+  width: min(24vw, var(--guest-width));
+  height: calc(var(--desk-line) - var(--card-top) - 100%);
   border-radius: 36%;
 }
 .slip {
@@ -204,6 +194,13 @@ main.counter #tickets {
   z-index: 2;
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Rasterise the first card at its entrance scale under the shop wall.
+     Its visible animation still begins only once the guest stops. */
+  .warming-guests .ticket.approaching::before,
+  .warming-guests .ticket.approaching .slip {
+    animation: order-arrive 0.19s paused;
+    will-change: scale, opacity;
+  }
   .ticket:not(.approaching)::before,
   .ticket:not(.approaching) .slip {
     animation: order-arrive 0.19s cubic-bezier(0.25, 0.5, 0.4, 1.65);
@@ -233,54 +230,94 @@ main.counter #tickets {
     scale: 1.08;
   }
 }
-@media (aspect-ratio < 89/100) {
+@media (aspect-ratio < 67/100) {
   main.counter #tickets {
-    --type: min(3.43vw, 1.93dvh, 24px);
-    --card-top: calc(var(--board-top) + var(--board-h) + 1.28dvh);
-    --card-height: min(26vw, var(--desk-line) - var(--card-top) - var(--guest-width) * 1.13, 14dvh);
-    --card-width: min(41vw, var(--card-height) * 1.72);
-    --reach: 0px;
+    --type: min(3.2vw, 1.8dvh, 24px);
+    --card-height: min(39vw, var(--space) * 0.9);
+    --card-width: 22.8vw;
   }
-  .order-bubble::before {
-    background-image: url('./art/order-bubble-portrait.svg?inline');
-    width: 100%;
-    height: 114%;
-    transform: none;
+}
+@media (aspect-ratio >= 67/100) {
+  main.counter:not(.side-orders) #tickets {
+    .ticket:has(.order-parts:empty) {
+      width: min(var(--card-width), var(--card-height) * 1.55);
+    }
+    .slip {
+      padding: 0.61em 0.54em 0.65em 1.42em;
+      grid-template-columns: minmax(0, 1fr) minmax(0, var(--aside, 0fr));
+      grid-template-rows: minmax(0, 1fr);
+      border-radius: 15% / 23%;
+    }
+    .slip:has(.order-parts:not(:empty)) {
+      --aside: 0.88fr;
+    }
+    .ingredients[data-size='3']:only-child {
+      flex-wrap: wrap;
+      max-height: 100%;
+      gap: 0.08em;
+    }
+    .ingredients[data-size='3']:only-child i {
+      width: 48%;
+      height: 47%;
+    }
+    .ingredients[data-size='3']:only-child em {
+      font-size: 0.95em;
+    }
+    .tip-track {
+      top: 17%;
+      bottom: 17%;
+      left: 5.3%;
+      width: 5%;
+    }
+    .ticket .order-hint {
+      top: 115%;
+    }
   }
-  .ticket::after {
-    height: calc(var(--desk-line) - var(--card-top) - 100%);
-    top: 100%;
-  }
-  .slip {
-    padding: 0.61em 0.54em 0.65em 1.42em;
-    grid-template-columns: minmax(0, 1fr) minmax(0, var(--aside, 0fr));
-    grid-template-rows: minmax(0, 1fr);
-    border-radius: 15% / 23%;
-  }
-  .slip:has(.order-parts:not(:empty)) {
-    --aside: 0.88fr;
-  }
-  .ingredients[data-size='3']:only-child {
-    flex-wrap: wrap;
-    max-height: 100%;
-    gap: 0.08em;
-  }
-  .ingredients[data-size='3']:only-child i {
-    width: 48%;
-    height: 47%;
-  }
-  .ingredients[data-size='3']:only-child em {
-    font-size: 0.95em;
-  }
-  .tip-track {
-    top: 17%;
-    bottom: 17%;
-    left: 5.3%;
-    width: 5%;
-  }
-  .ticket .order-hint {
-    top: 115%;
-  }
+}
+/* A side card spans the space from the HUD to the worktop. Its short
+   pointer sits below the widest part of the guest's face. */
+main.counter.side-orders #tickets {
+  --type: min(2.42dvh, 1.65vw, 33px);
+  --card-top: max(10.4dvh, calc(var(--board-top) + var(--board-h) + 0.4dvh));
+  --card-height: calc(var(--desk-line) - var(--card-top) + 0.25dvh);
+}
+/* Only stretch the first 21 of the 184 SVG units to fit each pointer. */
+.side-orders .order-bubble::before {
+  left: calc(-1 * var(--card-tip));
+  width: calc(101.5% + var(--card-tip));
+  height: 100%;
+  background: none;
+  border-image: url('./art/order-bubble.svg?inline') 0 0 0 11.41% fill / 0 0 0 var(--card-tip);
+}
+.side-orders .ticket::after {
+  left: calc(50% - var(--order-offset));
+  top: 8%;
+  height: 92%;
+  width: min(calc(2 * var(--order-offset) - var(--card-width)), var(--guest-width) * 0.79);
+}
+.side-orders .slip {
+  padding: 0.65em 3% 0.65em 16%;
+}
+.side-orders .ticket[data-action='give'] .serve-action {
+  font-size: min(0.9em, var(--card-width) * 0.17);
+}
+.side-orders .slip:has(.ingredients[data-size='3']:only-child) {
+  --parts: 0.91fr;
+}
+.side-orders .ingredients[data-size='3']:only-child {
+  flex-wrap: wrap;
+  max-height: 5.2em;
+}
+.side-orders .ingredients[data-size='3']:only-child i {
+  width: 48%;
+  height: 48%;
+}
+.side-orders .ingredients[data-size='3']:only-child em {
+  font-size: 0.98em;
+}
+.side-orders .ticket .tap-guide {
+  bottom: 0.4em;
+  right: 0.3em;
 }
 .quantity,
 .tool {

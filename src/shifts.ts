@@ -12,8 +12,11 @@ import {
   type ToolAction,
 } from './florist-tools'
 import { isDesign, isRibbon, orderDesign, type Design, type Paper, type Ribbon } from './packaging'
+import { compatible, emptyTray, fromTicket, matches, validTray, type Tray } from './free-trays'
 
 const rules = balance.shifts
+// The first forest and pier shifts in saves through v13 had three guests.
+const legacyIntro = 3
 const zeros = () => balance.beds.map(() => 0)
 const total = (a: number[]) => a.reduce((sum, n) => sum + n, 0)
 const at = (table: number[], day: number) => table[Math.min(day, table.length - 1)]
@@ -59,13 +62,29 @@ const fresh = () => ({
   stock: zeros(),
   cut: balance.beds.map(() => false),
   tickets: [] as Ticket[],
+  trays: [emptyTray()],
 })
 type State = ReturnType<typeof fresh> & {
+  shortIntro?: true
+  // Only for saves with two unfinished orders from the former per-guest trays.
+  pendingTray?: Tray
   untilCharm?: number
   nextCharm?: number
   preparing?: true
   forestTier?: number
   forestStars?: (number | null)[]
+}
+
+export function trayCost(s?: State) {
+  return s?.trays?.length === 2 ? balance.counter.secondTrayPrice : 0
+}
+
+export function trayStems(s?: State) {
+  const trays = s?.trays ?? []
+  return (
+    trays.reduce((stems, tray) => stems + total(tray.packed), 0) +
+    (s?.pendingTray ? total(s.pendingTray.packed) : 0)
+  )
 }
 
 function forestRecipe(day: number, tier: number, guest: number) {
@@ -103,10 +122,14 @@ export class Shift {
 
   // Travel is a presentation delay. A restored order is already at the counter.
   private arrivals = new WeakMap<Ticket, number>()
-  // A new voyage can replace both tickets after just one payment.
+  // A new voyage can replace all tickets after just one payment.
   private receipts = new WeakSet<Ticket>()
+  private origins = new WeakMap<Ticket, number>()
   wasServed(ticket: Ticket) {
     return this.receipts.has(ticket)
+  }
+  soldFrom(ticket: Ticket) {
+    return this.origins.get(ticket)
   }
   approach(ticket: Ticket, until: number) {
     this.arrivals.set(ticket, until)
@@ -115,6 +138,44 @@ export class Shift {
     return (this.arrivals.get(ticket) ?? 0) <= game.time
   }
   state: State = fresh()
+  buyTray(game: Game) {
+    const price = balance.counter.secondTrayPrice
+    if (
+      game.paused ||
+      (this.outlet && this.outlet !== game) ||
+      this.state.trays.length !== 1 ||
+      game.coins < price
+    )
+      return false
+    game.coins -= price
+    this.state.trays.push(emptyTray())
+    this.migrateTrays(game)
+    return true
+  }
+
+  // Move earlier per-ticket work exactly once on entering the playable counter.
+  // If both old trays were occupied, keep the second bouquet until a tray is free.
+  migrateTrays(game: Game) {
+    const s = this.state
+    const free = () => s.trays.findIndex((tray) => !tray.packed.some(Boolean))
+    if (s.pendingTray && free() >= 0) {
+      s.trays[free()] = s.pendingTray
+      delete s.pendingTray
+    }
+    for (const ticket of s.tickets) {
+      if (!ticket.packed.some(Boolean)) continue
+      const slot = free()
+      if (slot < 0 && s.pendingTray) break
+      const tray = fromTicket(ticket)
+      if (slot < 0) s.pendingTray = tray
+      else s.trays[slot] = tray
+      // Old pier orders reserved stems in stock instead of removing them.
+      if (game instanceof Lake) ticket.packed.forEach((n, i) => (game.stock[i] -= n))
+      ticket.packed = zeros()
+      delete ticket.arrangement
+      ticket.wrapping = 0
+    }
+  }
   level(day = this.state.day) {
     const levels = this.outlet?.spec.levels
     // Additional shifts cycle through the local menu after the route is clear.
@@ -136,14 +197,17 @@ export class Shift {
   get goal() {
     return this.goalFor(this.state.day)
   }
-  goalFor(day: number) {
+  goalFor(day: number, shortIntro = !!this.state.shortIntro) {
+    if (day === 0 && shortIntro) return legacyIntro
     return this.level(day)?.orders.length ?? at(rules.sizes, day)
   }
-  private priorGuests(day: number) {
+  private priorGuests(day: number, shortIntro = !!this.state.shortIntro) {
     const lengths = this.outlet?.spec.levels.map((l) => l.orders.length)
     return lengths
       ? Math.floor(day / lengths.length) * total(lengths) + total(lengths.slice(0, day % lengths.length))
-      : total(rules.sizes.slice(0, day)) + Math.max(0, day - rules.sizes.length) * rules.sizes.at(-1)!
+      : total(rules.sizes.slice(0, day)) +
+          Math.max(0, day - rules.sizes.length) * rules.sizes.at(-1)! -
+          (day && shortIntro ? rules.sizes[0] - legacyIntro : 0)
   }
   get servedTotal() {
     return this.priorGuests(this.state.day) + this.state.served
@@ -223,7 +287,10 @@ export class Shift {
   // Keep the space needed for undo until the player folds the paper.
   private basketLimit(game: Game, i: number) {
     let limit = game.capacity
-    for (const t of this.state.tickets) {
+    const { tickets, trays, pendingTray } = this.state
+    const loose = game instanceof Lake ? [...trays] : [...tickets, ...trays]
+    if (pendingTray) loose.push(pendingTray)
+    for (const t of loose) {
       const a = t.arrangement
       if (a?.finish !== 'loose') continue
       limit -= t.packed[i]
@@ -234,9 +301,7 @@ export class Shift {
   }
   hasRoom(game: Game, i: number) {
     if (!game.beds[i]?.level) return false
-    return game instanceof Lake
-      ? game.stock[i] < game.capacity
-      : this.state.stock[i] < this.basketLimit(game, i)
+    return (game instanceof Lake ? game.stock[i] : this.state.stock[i]) < this.basketLimit(game, i)
   }
   canEnrich(game: Game, i: number) {
     return (
@@ -261,15 +326,14 @@ export class Shift {
     const units = rules.stemsAtHarvest + (hand ? rules.handCutExtra : 0) + game.harvestExtra
     const stems = game.beds[i].dew ? units * balance.dew.multiplier : units
     const before = this.available(game, i)
-    if (game instanceof Lake) game.gather(i, stems)
+    if (game instanceof Lake) game.gather(i, Math.min(stems, this.basketLimit(game, i) - game.stock[i]))
     else this.state.stock[i] = Math.min(this.basketLimit(game, i), before + stems)
     if (hand) this.state.cut[i] = true
     return this.available(game, i) - before
   }
   canPack(game: Game, ticket: Ticket) {
     if (ticket.arrangement || !this.arrived(game, ticket) || packed(ticket)) return false
-    // At the pier both reservations share a hard capacity. Two half-filled
-    // bouquets must never lock the last space needed to finish either one.
+    // At the pier all reservations share a hard capacity.
     if (game instanceof Lake) return ticket.need.every((n, i) => n <= this.available(game, i))
     return ticket.need.some((n, i) => n > ticket.packed[i] && this.available(game, i) > 0)
   }
@@ -313,21 +377,25 @@ export class Shift {
       let recipe: number | null = null
       let need: number[]
       if (game instanceof Lake) {
-        const choices = offers.filter((o) => !s.tickets.some((t) => t.recipe === o.id))
-        if (!choices.length) break
+        if (!offers.length) break
+        const unseen = (id: number) => !s.tickets.some((t) => t.recipe === id)
         const manifest = game.manifest
         let order
         if (manifest) {
-          // Either tray can be served first. Move a different remaining recipe
-          // forward so the workshop can still identify a tray by its recipe.
-          const pending = manifest.slice(guest).filter((id) => choices.some((o) => o.id === id))
-          if (!pending.length) break
-          const id = pending.find((id) => id === game.reserve) ?? pending[0]
+          // Prefer variety, but a full counter can have more guests than recipes.
+          const pending = manifest.slice(guest)
+          const different = pending.filter(unseen)
+          const choices = different.length ? different : pending
+          const id = choices.find((id) => id === game.reserve) ?? choices[0]
           const index = manifest.indexOf(id, guest)
           manifest[index] = manifest[guest]
           manifest[guest] = id
-          order = choices.find((o) => o.id === id)!
-        } else order = choices.find((o) => o.id === game.reserve) ?? choices[s.served % choices.length]
+          order = offers.find((o) => o.id === id)!
+        } else {
+          const different = offers.filter((o) => unseen(o.id))
+          const choices = different.length ? different : offers
+          order = choices.find((o) => o.id === game.reserve) ?? choices[s.served % choices.length]
+        }
         recipe = order.id
         need = order.need
       } else {
@@ -359,7 +427,13 @@ export class Shift {
       })
     }
     for (const t of s.tickets) {
-      if (t.patience === null && t.need.every((n, i) => n <= t.packed[i] + this.available(game, i)))
+      if (t.patience !== null) continue
+      // Stems committed to a compatible bouquet can satisfy this guest's order.
+      const enough = (packed: number[]) => t.need.every((n, i) => n <= packed[i] + this.available(game, i))
+      if (
+        enough(t.packed) ||
+        s.trays.some((tray) => tray.arrangement && compatible(tray, t) && enough(tray.packed))
+      )
         t.patience = this.patience
     }
   }
@@ -367,6 +441,8 @@ export class Shift {
   advance(game: Game, seconds: number, events: GameEvent[], serving = true) {
     const s = this.state
     if (serving) s.comboLeft = Math.max(0, s.comboLeft - seconds)
+    for (const tray of s.trays) tray.wrapping = Math.max(0, tray.wrapping - seconds)
+    if (s.pendingTray) s.pendingTray.wrapping = Math.max(0, s.pendingTray.wrapping - seconds)
     for (const t of s.tickets) {
       if (serving && t.patience !== null) {
         const arrival = this.arrivals.get(t)
@@ -405,14 +481,22 @@ export class Shift {
   }
 
   private spaceFor(game: Game, t: Ticket, i: number) {
-    const other = this.state.tickets.find((o) => o !== t)
-    if (!other || packed(other) || !other.packed.some(Boolean)) return true
-    // Do not divide the last free basket spaces so that neither order can finish.
-    const cap = game.capacity
-    return (
-      t.need.every((n, j) => n + other.packed[j] <= cap) ||
-      other.need.every((n, j) => n + t.packed[j] + Number(i === j) <= cap)
-    )
+    // Legacy per-order reservations must still have a safe completion order.
+    // Finishing a bouquet only frees space, so any finishable order can go first.
+    const pending = this.state.tickets.filter((o) => o === t || (!packed(o) && o.packed.some(Boolean)))
+    while (pending.length > 1) {
+      const next = pending.findIndex((order) =>
+        order.need.every((n, j) => {
+          let required = n
+          for (const other of pending)
+            if (other !== order) required += other.packed[j] + Number(other === t && i === j)
+          return required <= game.capacity
+        }),
+      )
+      if (next < 0) return false
+      pending.splice(next, 1)
+    }
+    return true
   }
 
   place(game: Game, t: Ticket, i: number) {
@@ -577,15 +661,49 @@ export class Shift {
     return this.finish(game, ticket, sale, support)
   }
 
+  give(game: Game, tray: Tray, ticket: Ticket, support: number): Delivery | null {
+    const slot = this.state.trays.indexOf(tray)
+    if (slot < 0 || !this.atTray(game, ticket) || !matches(tray, ticket)) return null
+    const sale = game instanceof Lake ? game.sendBouquet(ticket.recipe!) : game.sellBouquet(ticket.need)
+    if (!sale) return null
+    ticket.packed = tray.packed
+    ticket.arrangement = tray.arrangement
+    ticket.wrapping = tray.wrapping
+    this.origins.set(ticket, slot)
+    this.state.trays[slot] = emptyTray()
+    const delivery = this.finish(game, ticket, sale, support)
+    if (this.state.pendingTray) this.migrateTrays(game)
+    return delivery
+  }
+
+  dispatchTicket(game: Lake, recipe: number) {
+    const tickets = this.state.tickets.filter((t) => t.recipe === recipe)
+    return (
+      tickets.find(
+        (t) => this.arrived(game, t) && (readyToGive(t) || this.state.trays.some((tray) => matches(tray, t))),
+      ) ?? tickets[0]
+    )
+  }
+
   // A workshop shipment may only use unreserved stock. Matching orders
   // have to be ready for handoff, just like at the counter.
   canDispatch(game: Lake, offer: Lake['offers'][number]) {
-    const t = this.state.tickets.find((t) => t.recipe === offer.id)
-    return offer.ready && (t ? readyToGive(t) : offer.need.every((n, i) => this.available(game, i) >= n))
+    const t = this.dispatchTicket(game, offer.id)
+    if (!t) return offer.ready && offer.need.every((n, i) => this.available(game, i) >= n)
+    return (
+      this.atTray(game, t) &&
+      ((offer.ready && readyToGive(t)) || this.state.trays.some((tray) => matches(tray, t)))
+    )
+  }
+  dispatch(game: Lake, recipe: number, support: number) {
+    const ticket = this.dispatchTicket(game, recipe)
+    if (!ticket || !this.atTray(game, ticket)) return null
+    const tray = this.state.trays.find((tray) => matches(tray, ticket))
+    return tray ? this.give(game, tray, ticket, support) : this.serve(game, ticket, support)
   }
   shipped(game: Lake, recipe: number, sale: number, support: number) {
     if (!sale || game.paused) return null
-    const ticket = this.state.tickets.find((t) => t.recipe === recipe)
+    const ticket = this.dispatchTicket(game, recipe)
     if (ticket && readyToGive(ticket)) return this.finish(game, ticket, sale, support)
     this.refill(game)
     return null
@@ -620,8 +738,8 @@ export class Shift {
     s.tickets.splice(slot, 1)
     if (this.done && game instanceof Lake) game.finishOrders()
     this.refill(game)
-    // Keep the other customer's hit target still when a new one arrives.
-    if (slot === 0 && s.tickets.length > 1) s.tickets.unshift(s.tickets.pop()!)
+    // Put the replacement in the vacated slot, leaving the other guests in place.
+    if (slot < s.tickets.length - 1) s.tickets.splice(slot, 0, s.tickets.pop()!)
     const design: Design & BouquetTrim = { ...ticket.design }
     if (ticket.arrangement?.charm) design.charm = ticket.arrangement.charm
     if (ticket.arrangement?.sprigs) design.sprigs = true
@@ -630,8 +748,10 @@ export class Shift {
 
   next(game: Game, prepare = false) {
     if (!this.done || game.paused) return false
-    const { day, stars, stock, cut, nextCharm, forestStars } = this.state
-    this.state = { ...fresh(), day: day + 1, stars, stock, cut }
+    const { day, stars, stock, cut, nextCharm, forestStars, trays, pendingTray, shortIntro } = this.state
+    this.state = { ...fresh(), day: day + 1, stars, stock, cut, trays }
+    if (shortIntro) this.state.shortIntro = true
+    if (pendingTray) this.state.pendingTray = pendingTray
     if (nextCharm !== undefined) this.state.nextCharm = nextCharm
     if (forestStars) this.state.forestStars = forestStars
     if (prepare) this.prepare()
@@ -641,13 +761,20 @@ export class Shift {
 
   restore(game: Game, s: State) {
     valid(!!s && count(s.day))
+    valid(s.shortIntro === undefined || (s.shortIntro === true && !this.outlet))
+    const legacy = s.trays === undefined
+    const shortIntro =
+      !!s.shortIntro || (legacy && !this.outlet && !!(s.day || s.served || s.tickets?.length))
     const tool = charmStation(game)
     if (s.untilCharm !== undefined) valid(!!tool && count(s.untilCharm, balance.counter.charmEvery - 1))
     if (s.nextCharm !== undefined) valid(!!tool && count(s.nextCharm, tool.choices.length - 1))
     const level = this.level(s.day)
-    const goal = level?.orders.length ?? at(rules.sizes, s.day)
+    const goal = this.goalFor(s.day, shortIntro)
     const completed = s.day + Number(s.served === goal)
-    valid(this.priorGuests(s.day) + s.served <= (game instanceof Lake ? game.sent : game.bouquetStems))
+    valid(
+      this.priorGuests(s.day, shortIntro) + s.served <=
+        (game instanceof Lake ? game.sent : game.bouquetStems),
+    )
     valid(
       count(s.served, goal) && count(s.fast, s.served) && count(s.best, s.fast) && count(s.streak, s.best),
     )
@@ -663,7 +790,13 @@ export class Shift {
       row(s.stock) &&
         s.stock.every((n, i) => count(n, game instanceof Lake || !game.beds[i].level ? 0 : game.capacity)),
     )
-    valid(Array.isArray(s.tickets) && s.tickets.length <= Math.min(rules.tickets, goal - s.served))
+    const expected = Math.min(rules.tickets, goal - s.served)
+    valid(Array.isArray(s.tickets) && s.tickets.length <= expected)
+    // Earlier saves issued at most two orders at a time.
+    const expand =
+      legacy &&
+      expected > s.tickets.length &&
+      (s.tickets.length === 2 || (game instanceof Lake && s.tickets.length === 1))
     if (s.preparing !== undefined)
       valid(
         s.preparing === true &&
@@ -685,20 +818,29 @@ export class Shift {
         !s.preparing &&
           s.served < goal &&
           game.manifest.length === goal &&
-          !!s.tickets.length &&
+          (s.tickets.length === expected || expand) &&
           s.tickets.every(
             (t) => t.guest < s.served + s.tickets.length && game.manifest![t.guest] === t.recipe,
           ),
       )
-    if ((this.outlet || s.forestTier !== undefined) && !s.preparing)
+    if ((this.outlet || s.forestTier !== undefined || expand) && !s.preparing)
       valid(
-        s.tickets.length === Math.min(rules.tickets, goal - s.served) &&
+        (s.tickets.length === expected || expand) &&
           s.tickets.every((t) => t.guest < s.served + s.tickets.length),
       )
     valid(new Set(s.tickets.map((t) => t.guest)).size === s.tickets.length)
-    const seen = new Set<number>()
     // Upgrade old tickets on a copy, keeping already tied bows and elapsed time.
     s = structuredClone(s)
+    if (shortIntro) s.shortIntro = true
+    if (s.trays === undefined) s.trays = [emptyTray()]
+    valid(Array.isArray(s.trays) && (s.trays.length === 1 || s.trays.length === 2))
+    for (const tray of s.trays) valid(validTray(tray, game, rules.wrapSeconds))
+    if (s.pendingTray !== undefined)
+      valid(
+        s.trays.length === 1 &&
+          validTray(s.pendingTray, game, rules.wrapSeconds) &&
+          s.pendingTray.packed.some(Boolean),
+      )
     // Older counters already issued the original design. Start the new rotation after it.
     if (tool && s.untilCharm !== undefined && s.nextCharm === undefined)
       s.nextCharm = (tool.first + 1) % tool.choices.length
@@ -716,10 +858,7 @@ export class Shift {
             : s.forestTier === undefined
               ? rules.recipes.flat()
               : [forestRecipe(s.day, s.forestTier, t.guest)]
-      if (game instanceof Lake) {
-        valid(t.recipe !== null && !seen.has(t.recipe!))
-        seen.add(t.recipe!)
-      } else if (!this.outlet) valid(t.recipe === null)
+      if (!(game instanceof Lake) && !this.outlet) valid(t.recipe === null)
       valid(candidates.some((need) => need.every((n, i) => n === t.need[i] && (!n || !!game.beds[i].level))))
       valid(t.packed.every((n, i) => count(n, t.need[i])))
       if (t.design === undefined) {
@@ -763,8 +902,10 @@ export class Shift {
     }
     this.state = s
     this.restoreForestStars(game)
-    if (game instanceof Lake) valid(game.stock.every((_, i) => this.available(game, i) >= 0))
+    if (game instanceof Lake)
+      valid(game.stock.every((n, i) => n <= this.basketLimit(game, i) && this.available(game, i) >= 0))
     else valid(s.stock.every((n, i) => n <= this.basketLimit(game, i)))
+    if (expand) this.refill(game)
   }
 
   private restoreForestStars(game: Game) {

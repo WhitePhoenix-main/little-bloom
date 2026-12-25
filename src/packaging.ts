@@ -31,7 +31,7 @@ const pairs = balance.counter.packaging.map(([paper, ribbon]) => {
   return design
 })
 export function orderDesign(shop: number, day: number, guest: number): Design {
-  return { ...pairs[(shop + day * balance.shifts.tickets + guest) % pairs.length] }
+  return { ...pairs[(shop + day * balance.counter.packagingDayStep + guest) % pairs.length] }
 }
 
 // At thumbnail size keep at least one flower of every requested kind.

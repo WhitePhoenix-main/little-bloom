@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { decode, encode } from '../src/journal'
 import { arrange } from '../src/layout'
 import { Profile } from '../src/profile'
+import { basketOffer, expandBasket } from '../src/purchases'
 import { packed, type Ticket } from '../src/shifts'
 import { balance } from '../src/sim'
 import { orderTask, stationTask } from '../src/service'
@@ -68,7 +69,7 @@ test('pot and guest shortcuts agree, pot taps never hand out or duplicate a bouq
     assert.ok(shift.wrap(game, t, t.design.paper))
     assert.equal(orderTask(p, t).kind, 'wrap')
   }
-  assert.equal(stationTask(p, 0).kind, 'stock')
+  assert.equal(stationTask(p, 0).kind, 'select')
   until(p, () => orderTask(p, first).kind === 'tie')
   assert.equal(shift.serve(game, first, 0), null)
   assert.ok(shift.tie(game, first, 'mint') && shift.tie(game, second, 'berry'))
@@ -109,8 +110,19 @@ function deliver(p: Profile, ticket: Ticket) {
   return result
 }
 
+function legacyStart() {
+  const saved = firstPick().snapshot()
+  Reflect.deleteProperty(saved.shifts.forest, 'trays')
+  Reflect.deleteProperty(saved.shifts.lake, 'trays')
+  saved.shifts.forest.tickets.splice(2)
+  const p = Profile.restore(saved, layout)
+  assert.equal(p.shift.goal, 3)
+  assert.equal(p.shift.state.tickets.length, 3)
+  return p
+}
+
 function openingDay() {
-  const p = firstPick()
+  const p = legacyStart()
   const { shift, game } = p
   const [first, second] = shift.state.tickets
   assert.ok(shift.pack(game, first) && shift.pack(game, second))
@@ -136,7 +148,7 @@ function openingDay() {
   return p
 }
 
-test('one harvest supplies the first three bouquets, one combo premium and one shift reward', () => {
+test('a legacy three-guest shift still pays one combo premium and one shift reward', () => {
   const p = reload(openingDay())
   const { game, shift } = p
   const coins = game.coins
@@ -152,6 +164,29 @@ test('one harvest supplies the first three bouquets, one combo premium and one s
   reload(p)
 })
 
+test('completed legacy journals keep the shorter first shift, purchases and collected awards', () => {
+  const p = openingDay()
+  const legacy = () => {
+    const data = p.snapshot()
+    Reflect.deleteProperty(data.shifts.forest, 'trays')
+    Reflect.deleteProperty(data.shifts.lake, 'trays')
+    delete data.shifts.forest.shortIntro
+    return encode(data)
+  }
+  assert.equal(JSON.parse(legacy()).version, 10)
+  assert.ok(expandBasket(p.game, basketOffer(p.game)!.cost))
+  assert.equal(JSON.parse(legacy()).version, 12)
+  assert.ok(p.collectAward('bouquets'))
+  const saved = legacy()
+  assert.equal(JSON.parse(saved).version, 13)
+  const loaded = decode(saved, (s) => Profile.restore(s, layout)).value
+  assert.deepEqual(loaded.snapshot(), p.snapshot())
+  assert.ok(loaded.shift.done && loaded.shift.next(loaded.game))
+  assert.equal(loaded.shift.servedTotal, 3)
+  assert.equal(loaded.shift.state.tickets.length, 4)
+  assert.equal(JSON.parse(encode(loaded.snapshot())).version, 14)
+})
+
 function completeForestShift(p: Profile, quick: number) {
   const { shift, game } = p
   for (let i = 0; i < shift.goal; i++) {
@@ -164,8 +199,8 @@ function completeForestShift(p: Profile, quick: number) {
   assert.ok(shift.done)
 }
 
-test('forest level ratings survive a reload, a free shift and a trip to the pier', () => {
-  let p = firstPick()
+test('legacy forest level ratings survive a reload, a free shift and a trip to the pier', () => {
+  let p = legacyStart()
   assert.equal(p.shift.levelStars(0), undefined)
   const ratings = () => [0, 1, 2, 3].map((i) => p.shift.levelStars(i))
   completeForestShift(p, 2)
@@ -208,7 +243,10 @@ test('old totals preserve definite scores and leave ambiguous forest levels unkn
   assert.equal(copy.shift.state.stars, 4)
   completeForestShift(copy, copy.shift.goal)
   const saved = reload(copy)
-  assert.deepEqual([0, 1, 2].map((i) => saved.shift.levelStars(i)), [undefined, undefined, 3])
+  assert.deepEqual(
+    [0, 1, 2].map((i) => saved.shift.levelStars(i)),
+    [undefined, undefined, 3],
+  )
   assert.equal(saved.shift.state.stars, 7)
 })
 
@@ -265,7 +303,7 @@ test('pausing or reloading keeps both timers, late bouquets still pay and finish
     copy.tick(day.patience)
     const sale = deliver(copy, ticket)
     assert.equal(sale.tip, 0)
-    assert.equal(sale.amount, copy.game.price(0) + (day.done ? rules.bonus[0] : 0))
+    assert.equal(sale.amount, ticket.need[0] * copy.game.price(0) + (day.done ? rules.bonus[0] : 0))
   }
   assert.equal(day.state.stars, 1)
   assert.equal(day.state.best, 0)
@@ -504,7 +542,7 @@ test('the pier menu advances open tickets and a garden regular permanently impro
   const waiting = copy.shift.state.tickets[0]
   copy.tick(rules.fastWrapSeconds)
   assert.equal(deliver(copy, waiting).tip, rules.tip + rules.chapterTip + balance.counter.charmCoins)
-  const ticket = copy.shift.state.tickets[0]
+  const ticket = copy.shift.state.tickets.find((t) => t.design.charm)!
   assert.ok(copy.shift.pack(copy.game, ticket))
   copy.tick(rules.fastWrapSeconds)
   assert.equal(deliver(copy, ticket).tip, 2 * rules.tip + rules.chapterTip + balance.counter.charmCoins)
@@ -554,7 +592,7 @@ test('a pre-shift profile migrates without bonus, stock or loss of the existing 
   restored.shift.refill(restored.game)
   assert.deepEqual(restored.game.snapshot(), p.game.snapshot())
   assert.equal(restored.shifts.completed, 0)
-  assert.equal(restored.shift.state.tickets.length, rules.tickets)
+  assert.equal(restored.shift.state.tickets.length, Math.min(restored.shift.goal, rules.tickets))
   assert.deepEqual(restored.shift.state.stock, [0, 0, 0])
   reload(restored)
 })

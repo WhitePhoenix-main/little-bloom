@@ -1,5 +1,6 @@
 import type { Outlet } from './campaign'
 import { basketButton } from './basket-ui'
+import { trayButton, trayPrice } from './tray-upgrade'
 import { basketOffer, expandBasket } from './purchases'
 import { localName } from './campaign'
 import { tr } from './i18n'
@@ -58,6 +59,7 @@ export function outletControls(game: Outlet, shift: Shift, refresh: () => void) 
   function gear() {
     return (
       `<p>${localName(name)} · ${tr('Перенесите инструмент с нижней полки на поднос. Покупки остаются в этой лавке.', 'Drag a tool from the lower shelf to a tray. Purchases stay at this shop.')}</p>` +
+      trayButton(game, shift) +
       basketButton(game) +
       equipment
         .map(({ name, cost, kind, value, action }, i) => {
@@ -92,12 +94,22 @@ export function outletControls(game: Outlet, shift: Shift, refresh: () => void) 
   }
   function update() {
     if (game.time > until) toast.hidden = true
-    const key = [page, game.coins, game.capacity, game.upgrades, shift.state.day, shift.state.served].join()
+    const key = [
+      page,
+      game.coins,
+      game.capacity,
+      game.upgrades,
+      shift.state.day,
+      shift.state.served,
+      shift.state.trays.length,
+    ].join()
     if (key === signature || (signature && page && panel.matches(':active'))) return
     signature = key
     const costs = equipment.filter((_, i) => !game.installed[i]).map((item) => item.cost)
     const basket = basketOffer(game)
     if (basket) costs.push(basket.cost)
+    const tray = trayPrice(shift)
+    if (isFinite(tray)) costs.push(tray)
     const affordable = costs.filter((c) => c <= game.coins).length
     get('rank').innerHTML =
       `<strong>${localName(name)}</strong><small>${tr('Уровни', 'Levels')} · ${Math.min(shift.completed, game.spec.levels.length)}/${game.spec.levels.length} · ★ ${shift.state.stars}</small>`
@@ -121,8 +133,17 @@ export function outletControls(game: Outlet, shift: Shift, refresh: () => void) 
   get('improve').onclick = () => show(page === 'improve' ? null : 'improve')
   get('close').onclick = () => show(null)
   contents.onclick = (event) => {
-    const button = (event.target as Element).closest<HTMLButtonElement>('[data-gear], #upgrade-basket')
+    const button = (event.target as Element).closest<HTMLButtonElement>(
+      '[data-gear], #upgrade-basket, #upgrade-tray',
+    )
     if (!button || button.disabled || page !== 'improve') return
+    if (button.id === 'upgrade-tray') {
+      if (shift.buyTray(game)) {
+        show(null)
+        refresh()
+      }
+      return
+    }
     if (button.id === 'upgrade-basket') {
       if (expandBasket(game, Number(button.dataset.price))) refresh()
       return

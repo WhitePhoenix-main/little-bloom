@@ -1,4 +1,4 @@
-import type { CounterFrame } from '../counter'
+import { isRightLane, type CounterFrame } from '../counter'
 import { bouquetArt } from '../bouquet-art'
 import { bouquetFlowers } from '../counter-flowers'
 import { papers, stemOrigins } from '../packaging'
@@ -130,9 +130,9 @@ function drawing(host: HTMLElement, ticket: Ticket, p: Profile) {
   return { fold, tie }
 }
 
-// One instance per ticket, including the walk out. Never attach it to the
-// clickable tray: that button can already belong to the next customer.
-export function trayBouquet(parent: HTMLElement, ticket: Ticket, lane: number) {
+// A sold bouquet leaves its physical tray and follows the selected customer.
+// The same tray can hold the next arrangement while this one is in flight.
+export function trayBouquet(parent: HTMLElement, ticket: Ticket, pad: number, lane = pad) {
   const host = document.createElement('div')
   host.className = 'tray-bouquet'
   host.dataset.lane = String(lane)
@@ -158,7 +158,7 @@ export function trayBouquet(parent: HTMLElement, ticket: Ticket, lane: number) {
       return
     }
     const a = ticket.arrangement
-    const next = [ticket.packed, a?.sprigs, a?.charm].join('|')
+    const next = [ticket.packed, ticket.design.paper, ticket.design.ribbon, a?.sprigs, a?.charm].join('|')
     if (!art || key !== next) {
       if (!host.parentNode) parent.append(host)
       art = drawing(host, ticket, p)
@@ -181,11 +181,12 @@ export function trayBouquet(parent: HTMLElement, ticket: Ticket, lane: number) {
     const unit = innerHeight / f.h
     const bottom = f.trayY * f.h + f.plateH * 0.41
     const height = Math.min(f.tray, bottom - (f.edge + 0.007) * f.h)
-    const x = mix(f.x(lane), grip.x, lift)
+    const x = mix(f.padX(pad), grip.x, lift)
     const y = mix(bottom, grip.y, lift) - f.customer * 0.24 * arc
     const scale = mix(1, (guestUnit(f) * timing.guests.bouquetHeight) / height, lift) + 0.065 * arc
-    const sway = instant ? 0 : Math.sin((game.time + lane) * 3) * 2.1
-    const angle = mix(sway, grip.angle, lift) + (lane ? 1 : -1) * arc * timing.guests.catch.flightTilt
+    const sway = instant ? 0 : Math.sin((game.time + pad) * 3) * 2.1
+    const angle =
+      mix(sway, grip.angle, lift) + (isRightLane(lane) ? 1 : -1) * arc * timing.guests.catch.flightTilt
     host.classList.toggle('leaving', departing)
     host.style.height = height * unit + 'px'
     host.style.transform = `translate3d(calc(-50% + ${x * unit}px),calc(-100% + ${y * unit}px),0) rotate(${angle}deg) scale(${scale})`

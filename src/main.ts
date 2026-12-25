@@ -17,6 +17,7 @@ import { openProfile, saveMenu } from './save-ui'
 import { lakeScene } from './scene/lake'
 import { shiftUI } from './shift-ui'
 import { shopCounter } from './scene/counter'
+import type { Visit } from './counter'
 import './counter.css'
 import './counter-room.css'
 import './counter-hud.css'
@@ -102,7 +103,8 @@ let previousPurchases = 0,
   previousStars = 0,
   previousDew = 0
 function countPurchases() {
-  return game instanceof Lake ? game.improvements : game.upgrades + game.basketLevel
+  const upgrades = game instanceof Lake ? game.improvements : game.upgrades + game.basketLevel
+  return upgrades + profile.shift.state.trays.length - 1
 }
 function stars() {
   return game instanceof Lake ? game.stars : game.rank
@@ -167,6 +169,7 @@ function enter() {
   main.classList.toggle('outlet', game instanceof Outlet)
   get('wallet').setAttribute('aria-label', tr('Монеты и сохранение', 'Coins and saved game'))
   profile.shift.refill(game)
+  profile.shift.migrateTrays(game)
   ui =
     game instanceof Outlet
       ? outletControls(game, profile.shift, change)
@@ -176,16 +179,18 @@ function enter() {
             profile.shift,
             change,
             () => go(0),
-            (need, amount, recipe) => {
-              if (game instanceof Lake) {
-                const result = profile.shift.shipped(game, recipe, amount, profile.tipBoost)
-                deliver(result ?? { need, amount, tip: 0, bonus: 0 })
-              }
+            (recipe) => {
+              if (!(game instanceof Lake)) return false
+              const result = profile.shift.dispatch(game, recipe, profile.tipBoost)
+              if (!result) return false
+              deliver(result)
+              return true
             },
             openMap,
           )
         : controls(
             game,
+            profile.shift,
             change,
             (i, bought) => {
               const at = i < 0 ? layout.stall : layout.beds[i].at
@@ -390,7 +395,7 @@ function deliver({ amount, bonus }: Delivery) {
   audio.play(bonus ? 'star' : 'ship')
   delightedAt = game.time
   const guest = counter.queue.visits.find((v) => profile.shift.wasServed(v.ticket))
-  burst(layout.counter, amount, undefined, guest?.lane)
+  burst(layout.counter, amount, undefined, guest)
 }
 canvas.addEventListener('pointerup', (e) => {
   if (e.isPrimary && e.button === 0) plant(hit(e.clientX, e.clientY))
@@ -446,31 +451,32 @@ function counterPoint(i: number, edge = false) {
     y: innerHeight * f.base - f.pot * unit * 0.86,
   }
 }
-function counterEffect(at: Vec, lane?: number) {
+function counterEffect(at: Vec, guest?: Visit) {
   const i = layout.beds.findIndex((b) => b.at === at)
   if (i >= 0) return counterPoint(i)
-  if (lane !== undefined) {
-    // Keep the payout beside the bouquet while the customer takes it.
+  if (guest) {
+    // In landscape the receipt and payment share the departing guest's card.
     const f = counter.view
-    const offset =
-      (lane ? 1 : -1) * (f.portrait ? -f.lane * 0.61 : Math.min(f.lane * 0.68, f.customer * 1.21))
+    const { lane, kind } = guest
+    const { x, orderOffset } = f.seats[lane][kind]
+    const offset = f.sideOrders ? orderOffset : -Math.sign(x) * Math.min(f.lane * 0.78, f.customer * 1.1)
     return {
-      x: innerWidth * (0.5 + (f.x(lane) + offset) / f.w),
+      x: innerWidth * (0.5 + (x + offset) / f.w),
       y: innerHeight * f.edge,
     }
   }
   return { x: innerWidth * 0.874, y: innerHeight * 0.58 }
 }
-function burst(at: Vec, amount: number, stored?: number, lane?: number, stems = 1) {
+function burst(at: Vec, amount: number, stored?: number, guest?: Visit, stems = 1) {
   const t0 = game.time
   const layer = document.querySelector('#effects')!
   const origin = atCounter
-    ? counterEffect(at, lane)
+    ? counterEffect(at, guest)
     : project(at, amount || stored !== undefined ? 2.54 : 0.62)
   const dest = moneyPoint()
   // The customer is still smiling when the payout starts. Rise beside
   // the guest first, then cross the top of the shop to the wallet.
-  const besideGuest = atCounter && lane !== undefined
+  const besideGuest = atCounter && guest !== undefined
   for (let i = 0; i < (reduced.matches ? 1 : 8); i++) {
     const digit = (amount || stored !== undefined) && i === 0
     const coin = amount && i > 4
@@ -668,8 +674,16 @@ function advance(dt: number) {
 let last = 0,
   id = 0
 function animate(now: number) {
+  if (!game.paused && counter.warmup(profile, atCounter && !reduced.matches)) {
+    stage.draw(atCounter)
+    // Discard the cold paint time instead of consuming it on the first step.
+    last = 0
+    id = requestAnimationFrame(animate)
+    return
+  }
   if (!game.paused) {
-    advance(last ? Math.min(0.25, (now - last) / 1000) : 0)
+    const dt = last ? Math.min(0.25, (now - last) / 1000) : 0
+    advance(atCounter && !reduced.matches ? counter.queue.frameStep(game.time, dt) : dt)
     settings.frame(now)
   }
   last = now
@@ -711,7 +725,7 @@ const florist = shiftUI(
   go,
   openMap,
   book.open,
-  counter.queue,
+  counter,
 )
 const settings = options(
   prefs,

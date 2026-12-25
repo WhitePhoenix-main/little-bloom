@@ -6,24 +6,35 @@ import balance from '../../BALANCE.json' with { type: 'json' }
 
 const { walkIn, stagger, turnaround, handoff, walkOut, guests } = balance.counter
 const arrival = (kind, start) => [
-  [kind, 'walk in', start, start + walkIn - guests.leadIn],
+  [kind, 'walk in', start, start + walkIn - guests.walk.arrival.views[0]],
   [kind, 'greeting', start + walkIn, start + walkIn + guests.greeting],
 ]
 
 // Walk-ins overlap departures. Sample both on the same game clock.
 function sample(windows) {
-  const traces = windows.map(() => [new Set(), new Set()])
+  // The two visible tips share a single attachment in a side view.
+  const traces = windows.map(([, phase]) =>
+    phase === 'walk in' || phase === 'walk out' ? [new Set()] : [new Set(), new Set()],
+  )
   const duration = Math.max(...windows.map((w) => w[3]))
   const frames = Math.ceil(duration * 30)
+  const started = window.qa.game.time
   for (let frame = 1; frame <= frames; frame++) {
     window.qa.advance(duration / frames)
-    const time = (frame * duration) / frames
+    const time = window.qa.game.time - started
     windows.forEach(([kind, phase, start, end], index) => {
       if (time <= start || time >= end) return
       const label = 'Guest ' + kind + ' ' + phase + ' frame ' + frame
-      const head = document.querySelector('.counter-guest[data-kind="' + kind + '"] [data-head]')
-      const ears = head?.querySelectorAll('g[data-ear]')
-      if (ears?.length !== 2) throw new Error(label + ' missing ear pair')
+      const guest = document.querySelector('.counter-guest[data-kind="' + kind + '"]')
+      const profile = guest.querySelector('[data-angle][display="inline"]')
+      if (phase === 'walk in' && !(Number(profile?.dataset.angle) < 0))
+        throw new Error(label + ' missing inward profile')
+      if (phase === 'walk out' && !(Number(profile?.dataset.angle) > 0))
+        throw new Error(label + ' missing outward profile')
+      const ears = profile
+        ? profile.querySelectorAll('[data-ear-profile]')
+        : guest.querySelectorAll('g[data-ear]')
+      if (ears.length !== (profile ? 1 : 2)) throw new Error(label + ' missing ear')
       // Measure along the ear rather than across its fixed attachment line.
       ears.forEach((ear, side) => {
         const local = ear.parentElement.getScreenCTM().inverse()
@@ -41,7 +52,7 @@ function sample(windows) {
           }
         }
         check(m, 0)
-        if (kind === 0) {
+        if (kind === 0 && !profile) {
           const tip = ear.parentElement.querySelector('[data-tip]')
           const cut = document.getElementById(ear.getAttribute('clip-path').slice(5, -1))
           check(local.multiply(tip.getScreenCTM()), cut.querySelector('rect').y.baseVal.value)

@@ -130,11 +130,13 @@ test('identical flowers can need different paper and bows, retries never consume
 
 test('old hand-wrapped orders keep their progress and chosen ribbon, even after another reload', () => {
   const p = daisies()
+  p.shift.state.tickets.splice(2)
   for (const t of p.shift.state.tickets) {
     assert.ok(p.shift.place(p.game, t, 0))
     assert.ok(p.shift.wrap(p.game, t, t.design.paper))
   }
   const old = p.snapshot()
+  Reflect.deleteProperty(old.shifts.forest, 'trays')
   const [folding, tied] = old.shifts.forest.tickets
   tied.wrapping = 0
   tied.arrangement!.finish = 'mint'
@@ -276,6 +278,19 @@ test('a shared basket always has a path to at least one finished recipe', () => 
   assert.ok(shift.undo(game, a))
   for (let n = 0; n < game.capacity; n++) assert.ok(shift.place(game, b, 0))
   assert.ok(shift.wrap(game, b, b.design.paper))
+})
+
+test('reservations in later slots cannot lock every customer out of a shared pier basket', () => {
+  const game = new Lake(arrange(false))
+  const shift = new Shift()
+  shift.refill(game)
+  game.stock.fill(game.capacity)
+  const [, a, b, c] = shift.state.tickets
+  a.need = b.need = c.need = [game.capacity - 1, 0, 0]
+  assert.ok(shift.place(game, a, 0))
+  assert.ok(shift.place(game, b, 0))
+  assert.ok(!shift.place(game, c, 0))
+  assert.ok(shift.place(game, a, 0))
 })
 
 test('continuing an old half-filled tray with a full basket keeps the prior stems on reload', () => {

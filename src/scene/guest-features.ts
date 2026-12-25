@@ -4,7 +4,7 @@ import { eyes } from './guest-face'
 import { mouthShape } from './guest-mouth'
 import { animateBrow } from './guest-brows'
 import { animateEars } from './guest-ears'
-import { move, n, portraits } from './guest-paint'
+import { move, n } from './guest-paint'
 
 export type Nodes = (name: string) => SVGElement[]
 const opacity = (node: SVGElement, value: number) => node.setAttribute('opacity', String(n(value)))
@@ -16,18 +16,21 @@ function eye(kind: number, i: number, nodes: Nodes) {
     lash = nodes('lash')[i]
   const fringe = lid.querySelector('[data-fringe]')
   const [x, y, rx, ry, cx, cy] = eyes[kind][i]
-  const direction = portraits[kind].direction
   const offsetX = kind === 1 || i ? 4 : -4
   const offsetY = [0, -10, 1, -7][kind]
   return (p: GuestPose) => {
     // Both eyes track the same point. Account for the convergence and
     // downward gaze already painted into the three-quarter portraits.
-    const gaze = (p.glance - 1.1) * direction * 2 + offsetX
+    const gaze = (p.glance - 1.1) * 2 + offsetX
     const down = p.gazeY * 2.7 + offsetY
-    const px = x + MathUtils.clamp(cx - x + gaze, -rx * 0.46, rx * 0.46)
-    const py = y + MathUtils.clamp(cy - y + down, -ry * 0.45, ry * 0.46)
+    // Let both pupils settle on the same distant exit. The convergence
+    // painted for the bouquet would leave one eye looking at the florist.
+    const dx = MathUtils.clamp(cx - x + gaze, -rx * 0.46, rx * 0.46)
+    const dy = MathUtils.clamp(cy - y + down, -ry * 0.45, ry * 0.46)
+    const px = x + MathUtils.lerp(dx, -rx * p.pivot.focus, p.pivot.gaze)
+    const py = y + MathUtils.lerp(dy, 0, p.pivot.gaze)
     pupil.setAttribute('transform', move(px, py) + ` scale(${n(p.iris)})`)
-    const wink = i === (direction === 1 ? 1 : 0) ? p.wink : 0
+    const wink = i === 1 ? p.wink : 0
     const shut = Math.max(p.eye, wink)
     lid.dataset.shut = String(n(shut))
     const joy = Math.max(p.thank, wink, p.cheek * 0.56)

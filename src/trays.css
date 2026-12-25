@@ -12,8 +12,8 @@
   position: absolute;
   translate: 0 -50%;
   top: 2%;
-  width: clamp(29px, calc(var(--pad-size) * 0.38), 46px);
-  left: -2%;
+  width: clamp(32px, calc(var(--pad-size) * 0.34), 46px);
+  left: -4%;
   aspect-ratio: 1;
   background: linear-gradient(#fffef2, #ffdc9e);
   border-radius: 50%;
@@ -25,15 +25,52 @@
     0 5px 8px #8e3f2970;
   pointer-events: auto;
 }
-.tray-tools[data-lane='1'] .undo {
+.tray-tools[data-lane='1'] button {
   left: auto;
-  right: -2%;
+  right: -4%;
+}
+.tray-tools .discard {
+  top: 81%;
+  background: linear-gradient(#fff8ef, #ffd1b6);
+  box-shadow:
+    inset 0 -3px #f39874,
+    0 3px #a1442e,
+    0 5px 8px #8e3f2970;
 }
 .tray-tools svg {
   display: block;
   width: 100%;
   height: auto;
   pointer-events: none;
+}
+.tray-lock {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: clamp(35px, calc(var(--pad-size) * 0.56), 98px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(#f4c98f, #fff5d8);
+  border: 2px solid #fff9db;
+  box-shadow:
+    inset 0 2px 3px #a95c2778,
+    0 2px #c47438,
+    0 4px 7px #9045186b;
+  pointer-events: none;
+}
+.tray-lock svg {
+  width: 76%;
+  filter: drop-shadow(0 2px #b15a24) drop-shadow(0 0 2px #fffce9) drop-shadow(0 4px 3px #95420b80);
+}
+.pad[aria-pressed='true'] {
+  box-shadow:
+    inset 0 0 0 0.16em #fffbe6,
+    inset 0 0 0.8em #ffcf39,
+    0 0 0 0.16em #e19728,
+    0 0 0.52em 0.17em #ffe964;
 }
 .order-hint:empty,
 main:not(.counter) .order-hint {
@@ -88,6 +125,20 @@ main:not(.counter) .order-hint {
   text-shadow: 0 1px 3px #68250780;
   pointer-events: none;
 }
+.pad.unmatched .tray-label {
+  left: 64%;
+  font-size: clamp(10px, min(calc(var(--plate-w) * 0.082), 2dvh), 20px);
+  white-space: nowrap;
+  color: #fffce7;
+  background: #ad4533;
+  box-shadow: 0 0.15em #78301e;
+  border-radius: 1em;
+  padding: 0.24em 0.54em;
+  -webkit-text-stroke: 0;
+}
+#pad-1.unmatched .tray-label {
+  left: 36%;
+}
 .pot[data-action='select'],
 .pad {
   touch-action: none;
@@ -126,8 +177,13 @@ main:not(.counter) .order-hint {
   left: 67%;
   top: 62%;
 }
-@media (max-height: 450px) {
+@media (aspect-ratio < 89/100) {
   .tray-tools .undo {
-    width: clamp(20px, 7dvh, 30px);
+    top: 10%;
+  }
+}
+@media (max-height: 450px) {
+  .tray-tools button {
+    width: clamp(24px, 7dvh, 30px);
   }
 }

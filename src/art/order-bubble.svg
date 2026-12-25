@@ -10,7 +10,7 @@
       <stop offset=".58" stop-color="#b97851"/>
       <stop offset="1" stop-color="#9f5532"/>
     </linearGradient>
-    <path id="body" d="M101 3C158 3 174 5 179 36Q182 61 182 166Q182 279 179 306C174 333 157 336 102 336C46 336 28 334 24 307Q22 295 22 275C21 261 17 251 3 245Q1 244 4 242C19 234 21 222 21 207Q20 76 24 38C27 7 42 3 101 3Z"/>
+    <path id="body" d="M101 3C158 3 174 5 179 36Q182 61 182 166Q182 279 179 306C174 333 157 336 102 336C46 336 28 334 24 307C22 293 18 287 6 281Q2 279 6 277C19 270 21 258 21 242Q20 76 24 38C27 7 42 3 101 3Z"/>
   </defs>
   <use href="#body" fill="#ab6340" transform="translate(0 2)"/>
   <use href="#body" fill="url(#cream)" stroke="url(#edge)" stroke-width="2.5"/>

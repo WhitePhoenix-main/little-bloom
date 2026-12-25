@@ -12,7 +12,7 @@ import { SeasonPark } from './park'
 import { parkRules } from './park-levels'
 import { Festival } from './festival'
 import { festivalRules } from './festival-acts'
-import { Shift, Shifts } from './shifts'
+import { Shift, Shifts, trayCost, trayStems } from './shifts'
 import { Outlet, levelCount, shopCount } from './campaign'
 import { shops } from './catalogue'
 import { legacyRate } from './idle'
@@ -177,7 +177,8 @@ export class Profile {
     for (const { game, shift } of this.gardens()) {
       const source = gardens.next().value!
       game.restore(source.game.snapshot())
-      if (game instanceof Lake && source.game instanceof Lake) game.restoreExtra(source.game.extra())
+      if (game instanceof Lake && source.game instanceof Lake)
+        game.restoreExtra(source.game.extra(), trayCost(source.shift.state), trayStems(source.shift.state))
       shift.state.stock = source.shift.state.stock
       shift.state.cut = source.shift.state.cut
     }
@@ -431,13 +432,14 @@ export class Profile {
       (forest.speed ? balance.speedCost : 0) +
       (forest.hired ? balance.hireCost : 0) +
       (forest.auto ? balance.autoCost : 0)
-    if (forest.coins + spent + forest.basketSpent !== forest.earned) throw Error('Forest ledger mismatch')
+    if (forest.coins + spent + forest.basketSpent + trayCost(data.shifts?.forest) !== forest.earned)
+      throw Error('Forest ledger mismatch')
     if (data.shifts !== undefined) profile.shifts.forest.restore(forest, data.shifts.forest)
     if (data.lake !== null) {
       if ((!forest.auto && !profile.unlocked(1)) || !data.lake) throw Error('Workshop locked')
       const lake = new Lake(layout)
       lake.restore(data.lake.game)
-      lake.restoreExtra(data.lake.extra)
+      lake.restoreExtra(data.lake.extra, trayCost(data.shifts?.lake), trayStems(data.shifts?.lake))
       profile.lake = lake
     }
     if (data.active === 'lake' && !profile.lake) throw Error('Missing workshop')
@@ -506,8 +508,13 @@ export class Profile {
     }
     if (data.shifts !== undefined) {
       if (profile.lake) profile.shifts.lake.restore(profile.lake, data.shifts.lake)
-      else if (JSON.stringify(data.shifts.lake) !== JSON.stringify(profile.shifts.lake.state))
-        throw Error('Pier shifts locked')
+      else {
+        // A locked pier in older profiles had no tray field.
+        const locked = data.shifts.lake
+        const fresh = profile.shifts.lake.state
+        const normalized = locked?.trays === undefined ? { ...locked, trays: fresh.trays } : locked
+        if (JSON.stringify(normalized) !== JSON.stringify(fresh)) throw Error('Pier shifts locked')
+      }
     }
     if (data.campaign != null) {
       if (!profile.lake || !data.campaign || profile.trail?.active) throw Error('Missing campaign base')
@@ -517,7 +524,7 @@ export class Profile {
         if (entry === null) continue
         if (!profile.unlocked(j + 2)) throw Error('Shop locked')
         const game = new Outlet(layout, shops[j])
-        game.load(entry.game, entry.gear)
+        game.load(entry.game, entry.gear, trayCost(entry.shift))
         const shift = new Shift(game)
         shift.restore(game, entry.shift)
         profile.outlets[j] = shift

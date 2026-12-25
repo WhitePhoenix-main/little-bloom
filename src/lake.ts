@@ -36,6 +36,11 @@ export class Lake extends Game {
   delivered = 0
   private tips = 0
   private handPicked = 0
+  private discarded = 0
+
+  discard(stems: number) {
+    this.discarded += stems
+  }
 
   override get harvestExtra() {
     return this.levels.retail
@@ -216,8 +221,19 @@ export class Lake extends Game {
     if (this.paused) return 0
     const offer = this.offers.find((o) => o.id === id && o.ready)
     if (!offer) return 0
-    const before = this.stars
     offer.need.forEach((n, i) => (this.stock[i] -= n))
+    return this.receipt(offer)
+  }
+
+  // Free trays already removed their stems at assembly time.
+  sendBouquet(id: number) {
+    const offer = this.offers.find((o) => o.id === id)
+    if (this.paused || !offer) return 0
+    return this.receipt(offer)
+  }
+  private receipt(offer: Lake['offers'][number]) {
+    const before = this.stars
+    const id = offer.id
     this.bouquets[id][this.levels.wrap]++
     this.sent++
     this.delivered += sum(offer.need)
@@ -237,12 +253,13 @@ export class Lake extends Game {
       specials: this.specials.map((row) => [...row]),
       tips: this.tips,
       handPicked: this.handPicked,
+      ...(this.discarded && { discarded: this.discarded }),
     }
   }
 
   // Called after Game.restore. All counters and rewards are reconstructed from
   // the receipts so restoring a voyage never grants its reward a second time.
-  restoreExtra(raw: unknown) {
+  restoreExtra(raw: unknown, trayCost = 0, trayStems = 0) {
     const { bear, helper } = this.snapshot()
     valid(
       this.auto &&
@@ -333,13 +350,15 @@ export class Lake extends Game {
         ? count(raw.tips, sent * (maxTip + Math.max(...shifts.bonus) + 2 * shifts.extraStarCoins))
         : 0
     earned += tips
-    const spent = sum(branches.map((k) => sum(costs[k].slice(0, next[k]))))
+    const spent = trayCost + sum(branches.map((k) => sum(costs[k].slice(0, next[k]))))
+    const discarded = 'discarded' in raw ? count(raw.discarded, this.sales + handPicked) : 0
     valid(
-      flowers + delivered === this.sales + handPicked &&
+      flowers + delivered + trayStems + discarded === this.sales + handPicked &&
         earned === this.earned &&
         this.coins === lakeBalance.bonus + earned - spent,
     )
     this.handPicked = handPicked
+    this.discarded = discarded
     this.tips = tips
     this.levels = next
     this.stock = stock

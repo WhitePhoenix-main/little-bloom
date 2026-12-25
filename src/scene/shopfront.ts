@@ -1,10 +1,12 @@
 import type { CounterFrame, CounterQueue, Visit } from '../counter'
 import type { Profile } from '../profile'
+import { previewTicket, type Tray } from '../free-trays'
 import daisies from '../art/stock-daisy.webp?inline'
 import tulips from '../art/stock-tulip.webp?inline'
 import lavender from '../art/stock-lavender.webp?inline'
 import { customer } from './guest'
 import { guestHeight, guestUnit } from './guest-motion'
+import { arrivalTurn } from './guest-turn'
 import { trayBouquet } from './tray-bouquet'
 
 // A labelled bin always identifies the variety. The flowers rise as it fills.
@@ -39,42 +41,81 @@ export function shopfront() {
   document.querySelector('main')!.prepend(scene)
   const guests = scene.querySelector<HTMLElement>('.counter-guests')!
   const trays = scene.querySelectorAll('.display-tray')
-  const cast = new Map<
-    Visit['ticket'],
-    ReturnType<typeof customer> & { bouquet: ReturnType<typeof trayBouquet> }
-  >()
+  const cast = new Map<Visit['ticket'], ReturnType<typeof customer>>()
+  const bouquets = new Map<Visit['ticket'], ReturnType<typeof trayBouquet>>()
+  function bouquet(ticket: Visit['ticket'], pad: number, lane = pad) {
+    let art = bouquets.get(ticket)
+    if (!art) {
+      art = trayBouquet(scene, ticket, pad, lane)
+      bouquets.set(ticket, art)
+    }
+    return art
+  }
   const pots = [daisies, tulips, lavender].map((src, i) => planter(scene, src, i))
   function arrange(f: CounterFrame, location: number, accent: string) {
     scene.style.setProperty('--shop-tint', accent)
     scene.classList.toggle('tinted', location !== 0)
     scene.style.setProperty('--guest-size', (innerHeight / f.h) * guestUnit(f) * guestHeight + 'px')
   }
-  function pose(p: Profile, f: CounterFrame, queue: CounterQueue, instant: boolean) {
+  function pose(
+    p: Profile,
+    f: CounterFrame,
+    queue: CounterQueue,
+    instant: boolean,
+    preview?: 'face' | 'profile',
+  ) {
     const time = p.game.time
     for (const [ticket, actor] of cast) {
       if (!queue.visits.some((v) => v.ticket === ticket) && !queue.leaving.some((v) => v.ticket === ticket)) {
         actor.remove()
-        actor.bouquet.remove()
         cast.delete(ticket)
       }
     }
+    const pads = p.shift.state.trays
+    for (const [ticket, art] of bouquets) {
+      if (!pads.includes(ticket) && !queue.leaving.some((v) => v.ticket === ticket)) {
+        art.remove()
+        bouquets.delete(ticket)
+      }
+    }
+    // Let one guest follow each bouquet with their eyes. A common first
+    // stem should not make all four guests nod in unison.
+    const watching = new Map<Visit['ticket'], Tray>()
+    for (const tray of pads) {
+      if (!tray.arrangement) continue
+      const candidates = queue.visits
+        .filter((v) => time >= v.stop && !watching.has(v.ticket))
+        .map((v) => v.ticket)
+      const watcher = previewTicket(tray, candidates)
+      if (watcher) watching.set(watcher, tray)
+    }
     for (const visit of [...queue.leaving, ...queue.visits]) {
       const { ticket, lane, start, stop } = visit
-      if (time < start) continue
       let actor = cast.get(ticket)
+      if (!actor && !preview && time < start) continue
       if (!actor) {
-        actor = { ...customer(guests, visit), bouquet: trayBouquet(scene, ticket, lane) }
+        actor = customer(guests, visit)
         cast.set(ticket, actor)
       }
+      // Sample only the artwork. Never move a ticket's arrival deadline
+      // or trigger an order, greeting sound or bouquet during warmup.
+      if (preview) {
+        actor.pose(f, preview === 'face' ? stop : (start + stop - arrivalTurn) / 2, -1, false)
+        continue
+      }
       const age = 'paid' in visit ? time - Number(visit.paid) : -1
-      const grip = actor.pose(f, time, age, instant)
-      if (time >= stop) actor.bouquet.pose(p, f, grip, age, instant)
+      // Prepainted guests wait just outside the viewport until their turn.
+      const grip = actor.pose(f, Math.max(time, start), age, instant, watching.get(ticket))
+      if (age >= 0) {
+        const pad = p.shift.soldFrom(ticket) ?? lane % 2
+        bouquet(ticket, pad, lane).pose(p, f, grip, age, instant)
+      }
     }
-    trays.forEach((tray, lane) => {
-      const occupied = queue.visits.some(
-        (v) => v.lane === lane && time >= v.stop && v.ticket.packed.some(Boolean),
-      )
-      tray.classList.toggle('busy', occupied)
+    trays.forEach((tray, pad) => {
+      const current = pads[pad]
+      tray.classList.toggle('busy', !!current?.packed.some(Boolean))
+      if (current && !preview)
+        bouquet(current, pad).pose(p, f, { x: f.padX(pad), y: 0, angle: 0 }, -1, instant)
     })
     pots.forEach((update) => update(p))
   }

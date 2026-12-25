@@ -54,7 +54,7 @@ test('the task book derives progress from receipts, carries over old saves and a
     charges = p.sunshine
   assert.ok(p.collectAward('bouquets'))
   assert.equal(p.sunshine, charges + balance.milestones.bouquets.sun)
-  assert.equal(JSON.parse(encode(p.snapshot())).version, 13)
+  assert.equal(JSON.parse(encode(p.snapshot())).version, 14)
   assert.equal(p.game.coins, coins)
   p = reload(p)
   assert.ok(!p.collectAward('bouquets'))

@@ -47,13 +47,15 @@ export function readPose(host, { dt, scale }) {
     const cut = [back.shape, tip.shape, tip.paint, tip.align].join('|')
     return { x: wrist.e, y: wrist.f, angle: angle(wrist), cut }
   })
-  const coat = matrix(host.querySelector('[data-coat]'))
-  const collar = new DOMPoint(0, -57).matrixTransform(coat)
+  const profile = host.querySelector('[data-angle][display="inline"]')
+  const outfit = host.querySelector('[data-outfit]')
+  const coat = matrix(profile ? outfit : host.querySelector('[data-coat]'))
+  const collar = new DOMPoint(0, profile ? 0 : -57).matrixTransform(coat)
   const pose = {
     paws,
     x: collar.x,
     y: collar.y,
-    tilt: angle(matrix(host.querySelector('[data-neck]'))),
+    tilt: angle(profile ? coat : matrix(host.querySelector('[data-neck]'))),
     lids: Array.from(host.querySelectorAll('[data-lid]'), (lid) => Number(lid.dataset.shut)),
   }
   if (!departing) return pose

@@ -61,23 +61,31 @@ function inspect() {
 function play() {
   const { profile, advance } = window.qa
   for (let n = 0; n < 500 && !profile.shift.done; n++) {
-    const button = (selector) => document.querySelector(selector + ':not([hidden]):enabled')
-    button('.ticket[data-action="give"]')?.click()
-    const request = button('.ticket[data-action="charm"]')
-    if (request) {
-      button('#fittings button[data-tool="' + request.dataset.charm + '"]').click()
-      button('#pad-' + Number(request.classList.contains('right-seat'))).click()
+    const button = (selector) => document.querySelector(selector + ':not([hidden],.approaching):enabled')
+    const order = button('#ticket-0')
+    if (order) {
+      const { tickets, trays } = profile.shift.state
+      const { action, charm, paper, ribbon } = order.dataset
+      if (action === 'give') order.click()
+      if (action === 'charm') {
+        button('#fittings button[data-tool="' + charm + '"]').click()
+        button('#pad-0').click()
+      }
+      if (action === 'fold' || action === 'tie') {
+        button('#rack-' + (action === 'fold' ? paper : ribbon)).click()
+        button('#pad-0').click()
+      }
+      if (action === 'choose') {
+        const i = tickets[0].need.findIndex(
+          (n, i) => n > trays[0].packed[i] && button('#pot-' + i + '[data-action=select]'),
+        )
+        if (i >= 0) {
+          const pot = button('#pot-' + i)
+          if (pot.getAttribute('aria-pressed') !== 'true') pot.click()
+          button('#pad-0[data-action=place]').click()
+        }
+      }
     }
-    for (const phase of ['tie', 'fold']) {
-      const order = button('.ticket[data-action="' + phase + '"]')
-      if (!order) continue
-      const color = phase === 'tie' ? order.dataset.ribbon : order.dataset.paper
-      const lane = Number(order.classList.contains('right-seat'))
-      button('#rack-' + color).click()
-      button('#pad-' + lane).click()
-    }
-    if (!button('.pad[data-action="place"]')) button('.pot[data-action="select"]')?.click()
-    button('.pad[data-action="place"]')?.click()
     for (const action of ['cut', 'keep', 'plant']) button('.pot[data-action="' + action + '"]')?.click()
     advance(0.35)
   }
@@ -108,7 +116,10 @@ try {
   await page.goto('http://127.0.0.1:' + server.httpServer.address().port + '/?qa')
   await ready()
   await tap('#start-shift')
-  await step(balance.counter.walkIn + balance.counter.stagger + 0.1)
+  await step(balance.counter.walkIn + 0.1)
+  assert.equal(await page.locator('.ticket:visible').count(), 1)
+  assert.equal(await page.locator('.pad:visible:not(.locked)').count(), 1)
+  assert.ok(await page.isVisible('#pad-1.locked .tray-lock'))
   await check('start')
   await tap('#pot-1')
   assert.ok(await page.isVisible('#upgrade-1'))
@@ -118,19 +129,35 @@ try {
   assert.ok(await page.isDisabled('#pot-0'))
   await step(balance.beds[0].seconds + 0.05)
   await tap('#pot-0[data-action=cut]')
+  await step(balance.counter.stagger)
+  assert.equal(await page.locator('.ticket:visible').count(), balance.shifts.tickets)
+  await check('full-counter')
   await arrangeOrder(page, tap, 0)
-  await arrangeOrder(page, tap, 1)
   await step(balance.shifts.wrapSeconds + 0.05)
   await tieOrder(page, tap, 0)
-  await tieOrder(page, tap, 1)
   assert.ok(await page.isVisible('#ticket-0 .tap-guide'))
-  await tap('#ticket-1[data-action=give]')
+  await tap('#ticket-1')
+  assert.equal(await page.evaluate(() => window.qa.profile.shift.state.served), 0)
+  assert.equal(await page.getAttribute('#ticket-0', 'data-action'), 'give')
+  await tap('#ticket-0[data-action=give]')
   assert.ok(await page.isHidden('.tap-guide'))
+  await arrangeOrder(page, tap, 1)
+  await step(balance.shifts.wrapSeconds + 0.05)
+  await tieOrder(page, tap, 1)
+  await tap('#ticket-1[data-action=give]')
   await step(0.65)
   await check('combo')
-  await step(balance.counter.turnaround + balance.counter.walkIn)
   await arrangeOrder(page, tap, 1)
-  await tap('#ticket-0[data-action=give]')
+  await step(balance.shifts.wrapSeconds + 0.05)
+  await tieOrder(page, tap, 1)
+  await tap('#ticket-1[data-action=give]')
+  await tap('#pot-0[data-action=select]')
+  await tap('#pad-0[data-action=place]')
+  for (let n = 0; n < 60 && (await page.getAttribute('#pot-0', 'data-action')) !== 'select'; n++) {
+    if (await page.isVisible('#pot-0[data-action=cut]')) await tap('#pot-0')
+    else await step(0.25)
+  }
+  await arrangeOrder(page, tap, 0)
   await step(balance.shifts.wrapSeconds + 0.1)
   await tieOrder(page, tap, 0)
   await tap('#ticket-0[data-action=give]')
@@ -175,11 +202,13 @@ try {
       await page.setViewportSize({ width: 1366, height: 768 })
       await step(0)
       await check('garden')
-      await arrangeOrder(page, tap, 1, [2, 1])
       await step(balance.shifts.wrapSeconds + 0.05)
       await tieOrder(page, tap, 0)
-      await tieOrder(page, tap, 1)
       await tap('#ticket-0[data-action=give]')
+      await arrangeOrder(page, tap, 1, [2, 1])
+      await step(balance.shifts.wrapSeconds + 0.05)
+      await tieOrder(page, tap, 1)
+      await tap('#ticket-1[data-action=give]')
       await step(0.65)
       await check('garden-service')
       await page.setViewportSize(phone)

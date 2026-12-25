@@ -53,7 +53,7 @@ try {
     })
     assert.equal(missing, null)
   }
-  assert.equal(await page.innerText('.plan-need'), '3')
+  assert.equal(await page.innerText('.plan-need'), '5')
   await page.locator('.bloom-step.today').click()
   const icons = await page.locator('#florist-book img').evaluateAll(async (images) => {
     await Promise.all(images.map((image) => image.decode()))
@@ -136,10 +136,20 @@ try {
   assert.equal(await page.locator('#money').textContent(), '0')
   const first = page.locator('#ticket-0')
   await first.locator('.sample .bouquet-art').waitFor({ state: 'visible' })
+  await page.waitForFunction(
+    () => document.querySelectorAll('.ticket:not(.approaching):not([hidden])').length === 4,
+  )
+  assert.ok(await page.isVisible('#pad-1.locked'))
   await page.locator('#pot-0[data-action=select]').click()
   await page.locator('#pad-0[data-action=place]').click()
   await page.locator('#rack-sky').dragTo(page.locator('#pad-0'))
-  assert.equal(await first.getAttribute('data-action'), 'fold')
+  await page.locator('#rack-gold').dragTo(page.locator('#pad-0[data-action=tie]'))
+  assert.ok(await page.isVisible('#pad-0.unmatched'))
+  await first.click()
+  assert.equal(await page.locator('#money').textContent(), '0')
+  await page.locator('#discard-0').click()
+  await page.locator('#pot-0[data-action=select]').click()
+  await page.locator('#pad-0[data-action=place]').click()
   await page.locator('#rack-peach').dragTo(page.locator('#pad-0'))
   await page.locator('#rack-mint').dragTo(page.locator('#pad-0[data-action=tie]'))
   await page.waitForSelector('.tray-bouquet[data-lane="0"] .bouquet-bow:not([transform])')
@@ -170,7 +180,7 @@ try {
   )
   assert.deepEqual(errors, [])
   console.log(
-    'Offline HTML kept the harvest and the manual sale after a change of paper, rotation and two reloads.',
+    'Offline HTML kept the harvest and the manual sale after a discard, rotation and two reloads.',
     paid,
     'coins',
   )

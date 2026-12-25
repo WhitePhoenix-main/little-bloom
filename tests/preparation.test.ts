@@ -50,7 +50,7 @@ test('planning is read-only and waits for an explicit start after an idle harves
   const { shift, game } = p
   const before = p.snapshot()
   assert.equal(JSON.parse(encode(before)).version, 11)
-  assert.deepEqual(shift.preparation(game), [{ i: 0, need: 3, have: 0, target: 3, missing: 3, later: 0 }])
+  assert.deepEqual(shift.preparation(game), [{ i: 0, need: 5, have: 0, target: 5, missing: 5, later: 0 }])
   shift.refill(game)
   assert.deepEqual(p.snapshot(), before)
   assert.ok(game.plant(0))
@@ -75,7 +75,7 @@ test('planning is read-only and waits for an explicit start after an idle harves
   assert.ok(copy.shift.start(copy.game))
   assert.ok(!copy.shift.start(copy.game) && !copy.shift.prepare())
   assert.equal(copy.shift.state.tickets[0].patience, copy.shift.patience)
-  assert.deepEqual(finish(copy), [3, 0, 0])
+  assert.deepEqual(finish(copy), [5, 0, 0])
 })
 
 test('opening a bed during planning updates demand, opening one after start keeps the promised totals', () => {
@@ -141,7 +141,7 @@ test('a pinned pier bouquet, changing priority and unlocking another voyage neve
   let p = pier()
   assert.ok(p.lake!.improve('retail'))
   assert.ok(p.lake!.selectRecipe(0))
-  assert.deepEqual(totals(p), [4, 4, 2])
+  assert.deepEqual(totals(p), [5, 5, 5])
   for (let day = 0; day < 4; day++) {
     if (day) p.shift.next(p.game, true)
     const expected = totals(p)

@@ -1,8 +1,8 @@
 // Both records hold a complete profile. A failed write cannot orphan the other shop.
 export const slots = ['little-bloom:save:a', 'little-bloom:save:b'] as const
 export const fileLimit = 256 * 1024
-// Upgrade only after the player first visits a location.
-const latestVersion = 13
+// Upgrade only when the profile uses features an older game cannot read.
+const latestVersion = 14
 type Store = Pick<Storage, 'getItem' | 'setItem'>
 type RecordPair = [string | null, string | null]
 type Status = 'ok' | 'recovered' | 'corrupt' | 'newer' | 'unavailable' | 'conflict' | 'temporary'
@@ -14,13 +14,24 @@ function checksum(text: string) {
   return (hash >>> 0).toString(16)
 }
 export function encode(snapshot: unknown, revision = 1, savedAt = Date.now()) {
-  type ShiftFields = { preparing?: true; forestTier?: number }
+  type ShiftFields = {
+    preparing?: true
+    forestTier?: number
+    trays?: { packed: number[] }[]
+    pendingTray?: unknown
+    tickets?: unknown[]
+    day?: number
+    served?: number
+  }
   type GardenFields = { harvests?: number; basketLevel?: number }
   const data = snapshot as {
     awards?: string[]
     forest?: GardenFields
     shifts?: { forest?: ShiftFields; lake?: ShiftFields }
-    lake?: { game?: GardenFields; extra?: { manifest?: number[]; levels?: { basket?: number } } }
+    lake?: {
+      game?: GardenFields
+      extra?: { manifest?: number[]; levels?: { basket?: number }; discarded?: number }
+    }
     campaign?: { outlets?: ({ game?: GardenFields; shift?: ShiftFields } | null)[] }
     festival?: unknown
     park?: unknown
@@ -43,8 +54,22 @@ export function encode(snapshot: unknown, revision = 1, savedAt = Date.now()) {
     data?.forest?.basketLevel ||
     (data?.lake?.extra?.levels?.basket ?? 0) > 1 ||
     data?.campaign?.outlets?.some((o) => o?.game?.basketLevel)
-  const version = data?.awards?.length
-    ? latestVersion
+  // Four live orders, the new first-day total and independent trays all need v14.
+  const usesTrays = (s?: ShiftFields) =>
+    s?.trays &&
+    (s.day ||
+      s.served ||
+      s.tickets?.length ||
+      s.pendingTray ||
+      s.trays.length === 2 ||
+      s.trays.some((t) => t.packed.some(Boolean)))
+  const independent =
+    data?.lake?.extra?.discarded ||
+    usesTrays(data?.shifts?.forest) ||
+    usesTrays(data?.shifts?.lake) ||
+    data?.campaign?.outlets?.some((o) => usesTrays(o?.shift))
+  const previous = data?.awards?.length
+    ? 13
     : expanded
       ? 12
       : planned
@@ -66,7 +91,7 @@ export function encode(snapshot: unknown, revision = 1, savedAt = Date.now()) {
                       : data?.nursery
                         ? 3
                         : 2
-  const body = { version, revision, savedAt, snapshot }
+  const body = { version: independent ? latestVersion : previous, revision, savedAt, snapshot }
   return JSON.stringify({ ...body, checksum: checksum(JSON.stringify(body)) })
 }
 class FutureVersion extends Error {}

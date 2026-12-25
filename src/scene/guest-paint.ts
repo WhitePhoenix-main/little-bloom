@@ -18,7 +18,6 @@ export const portraits = (['bunny', 'raccoon', 'bear', 'leya'] as const).map((na
     src: [bunny, raccoon, bear, leya][kind],
     cx: x + w * anchor.x,
     cy: y + h * anchor.y,
-    direction: kind % 2 ? -1 : 1,
     eyeAngle: [-12, -15, -17, 10][kind],
   }
 })

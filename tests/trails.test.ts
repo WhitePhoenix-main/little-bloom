@@ -276,7 +276,8 @@ test('a v4 journal unlocks island post and migrates through the park to all thre
   const checkpoint = () => {
     const state = guest.snapshot()
     const save = encode(state)
-    assert.equal(JSON.parse(save).version, state.forest.harvests || state.lake?.game.harvests ? 10 : 8)
+    const active = state.shifts.forest.tickets.length || state.shifts.lake.tickets.length
+    assert.equal(JSON.parse(save).version, active ? 14 : 8)
     assert.ok(Buffer.byteLength(save) < fileLimit)
     guest = read(save)
     assert.deepEqual(guest.snapshot(), state)
@@ -521,7 +522,7 @@ test('v1 journals upgrade without losing pier inventory, reward or the two shop 
   copy.tick(3600)
   assert.deepEqual({ ...copy.snapshot(), trail: null }, before)
   const saved = encode(copy.snapshot())
-  assert.equal(JSON.parse(saved).version, 10)
+  assert.equal(JSON.parse(saved).version, 14)
   const restored = decode(saved, (s) => Profile.restore(s, arrange(true))).value
   assert.ok(restored.trail!.active)
   restored.trail!.restart()

@@ -26,6 +26,7 @@ type Cues = {
   turn: number
   receive: number
   exit: number
+  smileSettle: number
   joy: JoyPose
   ready: number
   reactionAge: number
@@ -76,9 +77,10 @@ export function expression(kind: number, cues: Cues) {
   blend(poses.flower, bloom)
   blend(poses.ready, ready)
   blend(poses.thanks, receive)
-  blend(poses.rest, cues.exit)
+  // Match the resting smile before the first painted angle.
+  blend(poses.rest, cues.smileSettle)
   const [width, opening, curl, skew] = mouth
-  const open = opening + joy.open
+  const open = opening + joy.open * (1 - cues.smileSettle)
   const softSmile = listen * (1 - Math.max(gesture, focus, waiting))
   const shy = kind === 3 ? Math.max(bloom, listen * 0.65, thank) : 0
   const cheek = Math.max(hello * 0.82, ready * 0.55, receive, shy * 0.72, softSmile * 0.36)

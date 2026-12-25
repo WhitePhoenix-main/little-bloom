@@ -1,4 +1,5 @@
 import { touchPointer } from './touch-drag.mjs'
+import { arrangeOrder, tieOrder } from './assemble.mjs'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 import { mkdir } from 'node:fs/promises'
@@ -69,7 +70,7 @@ try {
   await page.goto('http://127.0.0.1:' + server.httpServer.address().port + '/?qa&preview=garden')
   await ready()
   await page.locator('#start-shift').tap()
-  await step(1.3)
+  await step(balance.counter.walkIn + 3 * balance.counter.stagger + 0.1)
   const checkChoices = async (phase, width) => {
     const choices = page.locator('#supply .supply-item[data-phase=' + phase + ']:visible')
     assert.equal(await choices.count(), 3)
@@ -148,7 +149,7 @@ try {
   }
   const first = (await state()).tickets
   assert.deepEqual(
-    first.map((t) => t.design),
+    first.slice(0, 2).map((t) => t.design),
     [
       { paper: 'lilac', ribbon: 'gold' },
       { paper: 'peach', ribbon: 'berry' },
@@ -169,8 +170,13 @@ try {
   const amounts = (slot) => page.locator('#ticket-' + slot + ' .ingredients em').allTextContents()
   assert.deepEqual(await amounts(0), ['2'])
   assert.deepEqual(await amounts(1), ['1', '1'])
-  for (const i of [2, 1, 0]) await tap('pot-' + i)
-  await step(8)
+  assert.equal(first.length, 4)
+  assert.ok(await page.isVisible('#pad-1.locked .tray-lock'))
+  await tap('pad-1')
+  assert.ok(await page.isDisabled('#upgrade-tray'))
+  await tap('close')
+  const untilReady = await page.evaluate(() => Math.max(...window.qa.game.beds.map((bed) => bed.remaining)))
+  await step(untilReady + 0.1)
   const beforeCut = await state()
   const possible = await page.evaluate(() => {
     const { game, shift } = window.qa.profile
@@ -189,18 +195,65 @@ try {
   await drag('rack-lilac', 'pad-0')
   assert.deepEqual(await state(), full, 'premature paper')
   await drag('pot-0', 'pad-1')
-  assert.deepEqual(await state(), full, 'wrong flower was spent')
-  await step(4)
+  assert.deepEqual(await state(), full, 'locked tray must not take flowers')
+  // Serve the two outer guests from the single starting tray. The receipts
+  // pay for the second tray, leaving a valid save for the reload checks.
+  const press = (selector) => page.locator(selector).tap()
+  for (const slot of [3, 2]) {
+    await arrangeOrder(page, press, slot)
+    await step(balance.shifts.wrapSeconds + 0.05)
+    await tieOrder(page, press, slot)
+    await tap('ticket-' + slot)
+    await step(balance.counter.handoff + balance.counter.walkOut)
+  }
+  const wallet = () => page.evaluate(() => window.qa.game.coins)
+  const earned = await wallet()
+  await tap('pad-1')
+  await tap('upgrade-tray')
+  assert.equal(await wallet(), earned - balance.counter.secondTrayPrice)
+  assert.equal((await state()).trays.length, 2)
+  assert.ok(await page.isHidden('#pad-1 .tray-lock'))
+  await step(12)
+  assert.ok((await state()).stock[0] >= 4, 'enough stems for a mistake and a retry')
+  // Exercise native touch capture on the newly opened tray. Mistakes now
+  // consume the chosen material and can be kept for later or discarded.
+  await resize(390, 844)
+  const beforeTouch = await state()
+  await touchDrag('pot-0', 'pad-1', true)
+  assert.deepEqual(await state(), beforeTouch)
+  assert.equal(await page.locator('.held-bloom').count(), 0)
+  await touchDrag('pot-0', 'pad-1')
+  assert.deepEqual((await state()).trays[1].packed, [1, 0, 0])
+  assert.deepEqual((await state()).trays[0].packed, [0, 0, 0])
+  await touchDrag('pot-0', 'pad-1')
+  assert.deepEqual((await state()).trays[1].packed, first[0].need)
+  assert.ok(await page.isHidden('#pad-1 .tray-label'))
+  await touchDrag('rack-peach', 'pad-1')
+  assert.equal((await state()).trays[1].arrangement.paper, 'peach')
+  assert.ok(await page.isVisible('#pad-1.unmatched .tray-label'))
+  await show('wrong-paper')
+  await step(balance.shifts.wrapSeconds + 0.05)
+  await touchDrag('rack-mint', 'pad-1')
+  assert.equal((await state()).trays[1].arrangement.finish, 'mint')
+  await step(balance.counter.tieSeconds + 0.1)
+  await show('wrong-bow')
+  const unmatched = await state()
+  await drag('pad-1', 'ticket-0')
+  assert.deepEqual(await state(), unmatched)
+  await tap('discard-1')
+  assert.deepEqual((await state()).trays[1].packed, [0, 0, 0])
+  assert.deepEqual((await state()).stock, unmatched.stock)
+  await resize(1280, 720)
   await tap('pot-0')
   await show('selected')
   await tap('pad-0')
-  assert.deepEqual((await state()).tickets[0].packed, [1, 0, 0])
-  assert.deepEqual(await amounts(0), ['1'])
+  assert.deepEqual((await state()).trays[0].packed, [1, 0, 0])
+  assert.deepEqual(await amounts(0), ['2'], 'the sample keeps the full recipe')
   await step(0.5)
   await loose(0, [0])
   await show('first')
   await tap('undo-0')
-  assert.deepEqual((await state()).tickets[0].packed, [0, 0, 0])
+  assert.deepEqual((await state()).trays[0].packed, [0, 0, 0])
   assert.deepEqual(await amounts(0), ['2'])
   await step(0.5)
   await loose(0, [])
@@ -208,25 +261,25 @@ try {
   const { holdDelayMs, holdRepeatMs } = balance.counter
   await page.locator('#pad-0').click({ delay: holdDelayMs + holdRepeatMs * 2 })
   assert.equal(await page.getAttribute('#pad-0', 'data-action'), 'fold', 'hold must stop before wrapping')
-  assert.deepEqual((await state()).tickets[0].packed, [2, 0, 0])
+  assert.deepEqual((await state()).trays[0].packed, [2, 0, 0])
   await drag('pot-2', 'pad-1')
   const tick = page.locator('#ticket-1 .ingredients .order-check')
-  assert.ok(await tick.isVisible())
-  assert.deepEqual(await amounts(1), ['1'])
+  assert.equal(await tick.count(), 0)
+  assert.deepEqual(await amounts(1), ['1', '1'])
   await step(0.5)
   assert.equal(await tick.count(), 0)
-  assert.equal(await page.locator('#ticket-1 .ingredients i').count(), 1)
-  assert.deepEqual((await state()).tickets[1].packed, [0, 0, 1])
+  assert.equal(await page.locator('#ticket-1 .ingredients i').count(), 2)
+  assert.deepEqual((await state()).trays[1].packed, [0, 0, 1])
   await loose(0, [0, 0])
   await loose(1, [2])
   await show('loose')
   await reload()
   assert.equal(await tick.count(), 0)
-  assert.deepEqual(await amounts(1), ['1'])
+  assert.deepEqual(await amounts(1), ['1', '1'])
   await loose(1, [2])
   await drag('pot-1', 'pad-1')
   await step(0.5)
-  assert.deepEqual((await state()).tickets[1].arrangement.order, [2, 1])
+  assert.deepEqual((await state()).trays[1].arrangement.order, [2, 1])
   await loose(1, [2, 1])
   const sizes = [
     [568, 320],
@@ -247,11 +300,10 @@ try {
   assert.equal(await page.getAttribute('#rack-lilac', 'aria-pressed'), 'false')
   await drag('rack-lilac', 'scissors')
   assert.deepEqual(await state(), paper, 'missed paper')
-  await touchDrag('rack-peach', 'pad-0')
-  assert.deepEqual(await state(), paper, 'wrong paper changed the order')
-  assert.equal(await page.textContent('#ticket-0 .order-hint'), 'Сиреневая бумага')
+  await tap('ticket-0')
+  assert.deepEqual(await state(), paper, 'hint must not wrap a bouquet')
+  assert.equal(await page.textContent('#toast'), 'Сиреневая бумага')
   assert.ok(await page.isVisible('#rack-lilac.requested'))
-  await show('wrong-paper')
   await tap('camera')
   assert.ok(await page.isHidden('#rack-lilac'))
   assert.ok(await page.isHidden('#ticket-0'))
@@ -262,14 +314,14 @@ try {
   assert.deepEqual(await state(), paper, 'tapping the order skipped paper')
   await resize(1280, 720)
   await carry('rack-lilac', 'pad-0', 'paper-drag', -0.23)
-  assert.ok(await page.isHidden('#ticket-0 .order-hint'))
-  assert.equal((await state()).tickets[0].arrangement.paper, 'lilac')
-  assert.ok(await page.isVisible('#ticket-0 .order-parts .order-check'))
+  assert.equal(await page.locator('#rack-lilac.requested').count(), 0)
+  assert.equal((await state()).trays[0].arrangement.paper, 'lilac')
+  assert.deepEqual(await amounts(0), ['2'])
   const early = await state()
   await drag('rack-gold', 'pad-0')
   assert.deepEqual(await state(), early, 'ribbon before folding')
   await step(0.75)
-  assert.equal(await page.locator('#ticket-0 .order-parts:empty').count(), 1)
+  assert.deepEqual(await amounts(0), ['2'])
   const folding = await transformsFor(bouquet(0))
   assert.ok(folding.some(Boolean), 'flowers still moving while folding')
   const wings = bouquet(0).locator('g[clip-path^="url(#paper-fold-"]')
@@ -288,7 +340,7 @@ try {
   await resize(390, 844)
   await show('phone-mixed')
   await touchDrag('rack-peach', 'pad-1')
-  assert.equal((await state()).tickets[1].arrangement.paper, 'peach')
+  assert.equal((await state()).trays[1].arrangement.paper, 'peach')
   await step(1.6)
   await reload()
   await resize(1280, 720)
@@ -300,15 +352,14 @@ try {
   }
   const ribbon = await state()
   await touchDrag('rack-gold', 'pad-0', true)
-  await touchDrag('rack-mint', 'pad-0')
-  await drag('rack-gold', 'pad-1')
-  assert.deepEqual(await state(), ribbon, 'wrong ribbons changed either order')
-  assert.equal(await page.textContent('#ticket-0 .order-hint'), 'Золотой бант')
-  assert.equal(await page.textContent('#ticket-1 .order-hint'), 'Ягодный бант')
+  await tap('ticket-0')
+  assert.equal(await page.textContent('#toast'), 'Золотой бант')
+  await tap('ticket-1')
+  assert.deepEqual(await state(), ribbon, 'asking for hints must not attach ribbons')
+  assert.equal(await page.textContent('#toast'), 'Ягодный бант')
   assert.ok(await page.isVisible('#rack-gold.requested'))
   assert.ok(await page.isVisible('#rack-berry.requested'))
   for (const lane of [0, 1]) assert.ok(await bouquet(lane).locator('.bouquet-bow').isHidden())
-  await show('wrong-bow')
   await carry('rack-gold', 'pad-0', 'bow-drag')
   await step(balance.counter.tieSeconds / 2)
   assert.ok(await bouquet(0).locator('.bouquet-bow').getAttribute('transform'))
@@ -328,10 +379,10 @@ try {
   await checkArt(1)
   await show('ready')
   assert.deepEqual([await sample(0), await sample(1)], preview)
-  const finished = (await state()).tickets
-  for (const t of finished) {
-    assert.equal(t.arrangement.paper, t.design.paper)
-    assert.equal(t.arrangement.finish, t.design.ribbon)
+  const finished = await state()
+  for (const [i, tray] of finished.trays.entries()) {
+    assert.equal(tray.arrangement.paper, finished.tickets[i].design.paper)
+    assert.equal(tray.arrangement.finish, finished.tickets[i].design.ribbon)
   }
   const before = await state()
   await drag('pad-1', 'ticket-0')
@@ -341,7 +392,7 @@ try {
   const onTray = await bouquet(1).boundingBox()
   await drag('pad-1', 'ticket-1')
   await step(0.51)
-  assert.equal((await state()).served, 1)
+  assert.equal((await state()).served, 3)
   await checkArt(1, true)
   const lifted = await bouquet(1, true).boundingBox()
   assert.ok(lifted.y + lifted.height / 2 < onTray.y + onTray.height / 2, 'guest lifts the bouquet')
@@ -350,12 +401,12 @@ try {
   await carry('pad-0', 'register', 'checkout-drag')
   await step(0.35)
   assert.ok(await page.isHidden('#panel'))
-  assert.equal((await state()).served, 2)
+  assert.equal((await state()).served, 4)
   await checkArt(0, true)
   assert.equal(await page.locator('.shop-front .tray-bouquet.leaving').count(), 2)
   assert.equal(await page.locator('.guest-hold [data-paw]').count(), 4)
   await show('handoff')
-  // Exercise native touch pointer capture as well as Playwright's mouse drag.
+  // Resizing mid-handoff should keep the bouquet between the paws.
   await resize(390, 844)
   for (const lane of [0, 1]) {
     const hands = page.locator('.guest-hold[data-lane="' + lane + '"] [data-paws]')
@@ -369,18 +420,11 @@ try {
   await step(Math.max(1.7, balance.counter.handoff + balance.counter.walkOut))
   assert.equal(await page.locator('.shop-front .tray-bouquet.leaving').count(), 0)
   assert.equal(await page.locator('.guest-hold').count(), 0)
-  const beforeTouch = await state()
-  await touchDrag('pot-0', 'pad-1', true)
-  assert.deepEqual(await state(), beforeTouch)
-  assert.equal(await page.locator('.held-bloom').count(), 0)
-  await touchDrag('pot-0', 'pad-1')
-  assert.deepEqual((await state()).tickets[1].packed, [1, 0, 0])
-  assert.deepEqual((await state()).tickets[0].packed, [0, 0, 0])
   assert.deepEqual(errors, [])
   console.log(
     'Chrome',
     browser.version(),
-    'matching order and tray artwork, paused folding, paper and bow retries, rack hits, scissors, drag, hold, undo, three reloads and both handoffs passed',
+    'matching artwork, paused folding, second tray purchase, discard, hints, rack hits, scissors, drag, hold, undo, three reloads and four handoffs passed',
   )
 } finally {
   await browser?.close()

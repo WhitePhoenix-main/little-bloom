@@ -17,6 +17,7 @@ import { bowArt, bowName, paperArt, paperName } from './bouquet-art'
 import { paperColors, ribbonColors, type Supply } from './packaging'
 import type { Profile } from './profile'
 import type { Ticket } from './shifts'
+import { canUseTool, compatible, type Tray } from './free-trays'
 import { get } from './ui'
 import { shears } from './service-art'
 
@@ -29,13 +30,13 @@ function caption(item: Supply) {
 }
 
 // The rack, scissors and register share their positions with the worktop models.
-// Only the gesture lives here. The tray checks the current order on release.
+// The tray under the pointer is independent of every customer position.
 export function rack(
   current: () => Profile,
   queue: CounterQueue,
   select: (item?: Supply | 'scissors' | ToolPick) => void,
-  applyTool: (t: Ticket, pick: ToolPick) => void,
-  apply: (t: Ticket, item: Supply) => void,
+  applyTool: (tray: Tray, pick: ToolPick) => void,
+  apply: (tray: Tray, item: Supply) => void,
   cut: (bed: number) => void,
   notify: (message: string) => void,
 ) {
@@ -54,7 +55,7 @@ export function rack(
     hoverTarget: (el: HTMLElement) => (el.matches('.pad') ? el : get('pad-' + el.dataset.lane)),
   }
   function trayAt(el: HTMLElement | null) {
-    return queue.visits.find((v) => 'pad-' + v.lane === el?.id)?.ticket
+    return current().shift.state.trays[Number(el?.dataset.lane)]
   }
   const buttons = choices.map((item) => {
     const button = document.createElement('button')
@@ -77,8 +78,8 @@ export function rack(
           release: () => select(),
           drop: (el) => {
             if (!el || !active() || shift !== current().shift) return
-            const t = trayAt(el)
-            if (t && shift.arrived(current().game, t)) apply(t, item)
+            const tray = trayAt(el)
+            if (tray) apply(tray, item)
           },
         }
       }),
@@ -134,8 +135,8 @@ export function rack(
           },
           release: () => select(),
           drop: (el) => {
-            const t = trayAt(el)
-            if (t && active() && current().shift === shift) applyTool(t, choice)
+            const tray = trayAt(el)
+            if (tray && active() && current().shift === shift) applyTool(tray, choice)
           },
         }
       }),
@@ -160,7 +161,7 @@ export function rack(
       if (typeof choice === 'number')
         button.classList.toggle(
           'usable',
-          queue.visits.some(({ ticket }) => shift.canUseTool(game, ticket, choice)),
+          shift.state.trays.some((tray) => canUseTool(current(), tray, choice)),
         )
     }
   }
@@ -206,8 +207,11 @@ export function rack(
       // Mark the whole tray, leaving the choice of pin to the player.
       pins.classList.toggle(
         'requested',
-        queue.visits.some(
-          ({ ticket }) => ticket.design.charm && ticket.arrangement?.paper && !ticket.arrangement.charm,
+        shift.state.trays.some(
+          (tray) =>
+            tray.arrangement?.paper &&
+            !tray.arrangement.charm &&
+            shift.state.tickets.some((t) => t.design.charm && compatible(tray, t) && shift.arrived(game, t)),
         ),
       )
     }

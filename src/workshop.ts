@@ -3,11 +3,13 @@ import { lakeBalance as config, type Branch, type Lake } from './lake'
 import { get, svg, blooms, coin, stars, icons } from './ui'
 import './workshop.css'
 import { charmValue, readyToGive, type Shift } from './shifts'
+import { matches } from './free-trays'
 import { quote, purchaseLevels } from './purchases'
 import { plan, line, target, pickTarget } from './buy-ui'
 import { charms, toolOffer } from './florist-tools'
 import { localName } from './campaign'
 import { balance } from './shop'
+import { trayButton, trayPrice } from './tray-upgrade'
 
 const basket = svg(
   '<path d="M12 24Q17-5 24 11Q31-5 36 24" fill="none" stroke="#985531" stroke-width="4"/><path d="M5 18H43L38 39Q36 43 31 43H17Q11 43 10 39Z" fill="#db853c"/><path d="M12 27H37M14 35H35" stroke="#f8be68" stroke-width="4" stroke-linecap="round"/><rect x="2" y="16" width="44" height="8" rx="4" fill="#ffd178"/>',
@@ -55,9 +57,10 @@ function offers(game: Lake, shift: Shift) {
   const cards = game.offers
     .map((o) => {
       const limit = Math.max(...o.need)
-      const canSend = shift.state.tickets.some((t) => t.recipe === o.id) && shift.canDispatch(game, o)
-      const ticket = shift.state.tickets.find((t) => t.recipe === o.id)
-      const price = o.reward + (ticket ? charmValue(ticket) : 0)
+      const ticket = shift.dispatchTicket(game, o.id)
+      const canSend = !!ticket && shift.canDispatch(game, o)
+      const tray = ticket && shift.state.trays.find((tray) => matches(tray, ticket))
+      const price = o.reward + (tray ? charmValue(tray) : ticket ? charmValue(ticket) : 0)
       const missing = !ticket?.arrangement?.charm && ticket?.design.charm
       const hint =
         limit > game.capacity
@@ -115,10 +118,11 @@ function offers(game: Lake, shift: Shift) {
     cards
   )
 }
-function improvements(game: Lake, bulk: boolean) {
+function improvements(game: Lake, shift: Shift, bulk: boolean) {
   return (
     progress(game) +
     `<p>${tr('Каждому сорту отведено своё место в корзине. Цены действуют только на причале.', 'Each flower has its own space in the basket. These prices apply only at the pier.')}</p>` +
+    trayButton(game, shift) +
     plan(game, branches, bulk) +
     branches
       .map((branch) => {
@@ -170,7 +174,7 @@ export function workshop(
   shift: Shift,
   refresh: () => void,
   travel: () => void,
-  dispatch: (need: number[], amount: number, recipe: number) => void,
+  dispatch: (recipe: number) => boolean,
   map: () => void,
 ) {
   const panel = get('panel'),
@@ -204,7 +208,19 @@ export function workshop(
     const state = [
       game.reserve,
       ...shift.state.tickets.map((t) =>
-        [t.recipe, ...t.packed, t.design.charm, t.arrangement?.charm, readyToGive(t)].join('/'),
+        [
+          t.recipe,
+          ...t.packed,
+          t.design.charm,
+          t.arrangement?.charm,
+          readyToGive(t),
+          shift.arrived(game, t),
+        ].join('/'),
+      ),
+      ...shift.state.trays.map((t) =>
+        [...t.packed, t.arrangement?.paper, t.arrangement?.finish, t.arrangement?.charm, !!t.wrapping].join(
+          '/',
+        ),
       ),
       game.goal,
       bulk,
@@ -225,8 +241,12 @@ export function workshop(
     back.title = tr('Вернуться в лесную лавку', 'Return to the Forest Shop')
     back.setAttribute('aria-label', back.title)
     back.innerHTML = ship + `<span>${tr('В лес', 'Forest')}</span>`
-    const available = shift.state.tickets.filter(readyToGive).length
-    const capable = branches.filter((b) => game.coins >= game.upgradeCost(b)).length
+    const available = game.offers.filter(
+      (o) => shift.dispatchTicket(game, o.id) && shift.canDispatch(game, o),
+    ).length
+    const capable =
+      branches.filter((b) => game.coins >= game.upgradeCost(b)).length +
+      Number(game.coins >= trayPrice(shift))
     const canBuyGoal = game.goal !== null && game.coins >= quote(game, game.goal).cost
     if (!ready && canBuyGoal && page === null)
       notify(tr('Цель доступна · ', 'Ready to buy · ') + target(game))
@@ -243,7 +263,11 @@ export function workshop(
       const focus = document.activeElement?.id
       const scroll = contents.scrollTop
       contents.innerHTML =
-        page === 'orders' ? offers(game, shift) : page === 'rank' ? overview(game) : improvements(game, bulk)
+        page === 'orders'
+          ? offers(game, shift)
+          : page === 'rank'
+            ? overview(game)
+            : improvements(game, shift, bulk)
       contents.scrollTop = scroll
       if (focus && contents.contains(get(focus))) get(focus).focus({ preventScroll: true })
     }
@@ -256,6 +280,13 @@ export function workshop(
     if (!button || button.disabled) return
     const id = button.id
     signature = ''
+    if (id === 'upgrade-tray') {
+      if (shift.buyTray(game)) {
+        show(null)
+        refresh()
+      }
+      return
+    }
     if (id === 'max' || id === 'one') {
       bulk = id === 'max'
       update()
@@ -288,9 +319,7 @@ export function workshop(
         !shift.canDispatch(game, offer)
       )
         return
-      const amount = game.send(offer.id)
-      if (!amount) return
-      dispatch(offer.need, amount, offer.id)
+      if (!dispatch(offer.id)) return
       notify(tr(`Отправлен букет «${bouquetName(offer.id)}»`, `Sent “${bouquetName(offer.id)}”`))
     } else if (id.startsWith('upgrade-')) {
       const key = id.slice(8) as Branch

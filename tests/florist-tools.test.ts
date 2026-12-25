@@ -172,7 +172,19 @@ test('only new guests after a purchase ask for the local decoration in all nine 
     shift.advance(game, balance.shifts.wrapSeconds, [])
     assert.ok(shift.tie(game, t, t.design.ribbon))
     assert.ok(shift.serve(game, t, 0))
-    const request = shift.state.tickets.find((order) => order !== other)!
+    // On short shifts the entire line was already present when we bought the tool.
+    if (original.length === shift.goal) {
+      for (const waiting of [...shift.state.tickets]) {
+        assert.equal(waiting.design.charm, undefined)
+        fill(waiting)
+        assert.ok(shift.wrap(game, waiting, waiting.design.paper))
+        shift.advance(game, balance.shifts.wrapSeconds, [])
+        assert.ok(shift.tie(game, waiting, waiting.design.ribbon))
+        assert.ok(shift.serve(game, waiting, 0))
+      }
+      assert.ok(shift.next(game))
+    }
+    const request = shift.state.tickets[0]
     assert.equal(request.design.charm, charm, String(index))
     assert.equal(other.design.charm, undefined)
     assert.equal(charmValue(request), balance.counter.charmCoins)
@@ -228,9 +240,10 @@ test('other equipment alone never enables requests, including when a legacy orde
 test('decoration cadence survives reload and serving the second guest first', () => {
   const { game, shift, buy, fill } = fixture(5)
   buy()
-  // Two waiting orders from before the purchase remain ordinary.
+  // All waiting orders from before the purchase remain ordinary.
   shift.restore(game, shift.state)
-  for (let i = 0; i < shift.goal - 2; i++) {
+  const waiting = shift.state.tickets.length
+  for (let i = 0; i < shift.goal - 1; i++) {
     const t = shift.state.tickets[1]
     fill(t)
     assert.ok(shift.wrap(game, t, t.design.paper))
@@ -242,7 +255,8 @@ test('decoration cadence survives reload and serving the second guest first', ()
     shift.restore(game, shift.state)
     shift.refill(game)
     assert.deepEqual(shift.state, before)
-    assert.equal(shift.state.tickets[1].design.charm, ['letter', undefined, 'postage'][i])
+    for (const order of shift.state.tickets)
+      assert.equal(order.design.charm, ['letter', undefined, 'postage'][order.guest - waiting])
     assert.equal(shift.state.tickets[0].design.charm, undefined)
   }
 })
@@ -296,7 +310,9 @@ test('all 27 pins rotate across shifts and only the pictured design completes a 
     const seen: Charm[] = []
     for (let visit = 0; visit < 20 && seen.length <= choices.length; visit++) {
       if (shift.done) assert.ok(shift.next(game))
-      const t = shift.state.tickets[0]
+      // Check rotation in arrival order, independent of the vacated slot.
+      const t = shift.state.tickets.reduce((a, b) => (a.guest < b.guest ? a : b))
+      const slotIndex = shift.state.tickets.indexOf(t)
       fill(t)
       assert.ok(shift.wrap(game, t, t.design.paper))
       const wanted = t.design.charm
@@ -309,7 +325,7 @@ test('all 27 pins rotate across shifts and only the pictured design completes a 
           assert.ok(!shift.useTool(game, t, wrong))
         }
         assert.deepEqual(shift.state, before)
-        before.tickets[0].arrangement!.charm = other
+        before.tickets[slotIndex].arrangement!.charm = other
         assert.throws(() => shift.restore(game, before))
         if (seen.length % 2 === 0) assert.ok(shift.useTool(game, t, wanted))
         all.add(wanted)
@@ -322,7 +338,7 @@ test('all 27 pins rotate across shifts and only the pictured design completes a 
         assert.ok(shift.useTool(game, t, wanted))
       }
       shift.restore(game, shift.state)
-      const restored = shift.state.tickets[0]
+      const restored = shift.state.tickets[slotIndex]
       const sale = shift.serve(game, restored, 0)!
       assert.equal(sale.design?.charm, wanted)
       assert.equal(sale.tip, wanted ? balance.counter.charmCoins : 0)

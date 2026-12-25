@@ -34,6 +34,9 @@ try {
         for (let frame = 0; frame <= frames; frame++) {
           if (frame) window.qa.advance(seconds / frames)
           hosts.forEach((host, i) => {
+            // The initially staggered guests may still be turning. Their
+            // painted profiles have no animated lip contours to measure.
+            if (host.querySelector('[data-angle][display="inline"]') && !traces[i].length) return
             const gap = Number(host.querySelector('[data-smile]').dataset.gap)
             const lip = host.querySelector('[data-lip]').getAttribute('d')
             const fill = host.querySelector('[data-lips]').getAttribute('d')

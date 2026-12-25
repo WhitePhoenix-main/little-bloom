@@ -1,11 +1,13 @@
 import { MathUtils, Vector2 } from 'three'
-import type { CounterFrame, Visit } from '../counter'
+import { isRightLane, type CounterFrame, type Visit } from '../counter'
 import { balance } from '../shop'
-import { readyToGive } from '../shifts'
+import { readyToGive, type Ticket } from '../shifts'
 import { expression, pulse as beat } from './guest-expression'
 import { greetingPose } from './guest-greeting'
 import { earMotion } from './guest-ear-motion'
 import { joyPose } from './guest-joy'
+import { arrivalTurn, turnPose } from './guest-turn'
+import { footfall, gaits } from './guest-walk'
 import { waitingPose, waitingWeight } from './guest-waiting'
 
 const { smoothstep: smooth, lerp: mix } = MathUtils
@@ -28,7 +30,7 @@ export function bouquetLift(age: number) {
 // mirrored in the right lane, but the lettering and bow on the paper aren't.
 function bouquetGrip(x: number, y: number, angle: number, lane: number, roll: number) {
   const unit = beats.bouquetHeight / 132
-  const dx = lane ? 1 : -1
+  const dx = isRightLane(lane) ? 1 : -1
   const offset = (deg: number) => {
     const theta = (deg * pi) / 180
     return {
@@ -50,16 +52,15 @@ function bouquetGrip(x: number, y: number, angle: number, lane: number, roll: nu
 // reach without resetting the gaze or replaying the nod for the ribbon.
 type Reaction = { flowerAge: number; readyAge: number }
 export function guestReaction({ ticket, kind }: Visit) {
-  const stems = () => ticket.packed.reduce((total, n) => total + n, 0)
-  let previous = stems()
+  const stems = (work: Ticket) => work.packed.reduce((total, n) => total + n, 0)
+  let previous = stems(ticket)
   let ready = readyToGive(ticket)
   let flowerAt = -Infinity
   let readyAt = -Infinity
   const { reactionDelay, headDelay } = beats.expression
   const nodDuration = beats.reaction + reactionDelay[kind] + headDelay[kind] + beats.followThrough
-  return (time: number, instant: boolean): Reaction => {
-    const count = stems()
-    const wrapped = readyToGive(ticket)
+  return (time: number, instant: boolean, work = ticket, wrapped = readyToGive(ticket)): Reaction => {
+    const count = stems(work)
     if (instant) flowerAt = readyAt = -Infinity
     else {
       if (count > previous && time - flowerAt >= nodDuration) flowerAt = time
@@ -71,19 +72,46 @@ export function guestReaction({ ticket, kind }: Visit) {
   }
 }
 
-export function guestMotion(visit: Visit, time: number, age: number, cues: Reaction, instant: boolean) {
+export function guestMotion(
+  visit: Visit,
+  time: number,
+  age: number,
+  cues: Reaction,
+  instant: boolean,
+  readyForPickup = readyToGive(visit.ticket),
+) {
   const { kind, start, stop, ticket } = visit
-  const ready = readyToGive(ticket) ? (instant ? 1 : smooth(cues.readyAge, 0, timing.handoff)) : 0
+  const ready = readyForPickup ? (instant ? 1 : smooth(cues.readyAge, 0, timing.handoff)) : 0
   const elapsed = time - stop
   const walkingIn = !instant && stop > start
-  const approach = walkingIn ? smooth(time, start, stop) : 1
   const exitTime = age - timing.handoff
-  const exit = instant ? 0 : smooth(exitTime, beats.thanks, timing.walkOut)
   const receive = smooth(age, 0, timing.handoff)
-  const stride = instant ? 0 : Math.sin(pi * (approach + exit)) ** 2
-  const phase = instant ? 0 : ((age < 0 ? time - start : exitTime) * pi) / beats.stride
-  const swing = stride * Math.sin(phase)
-  const step = stride * Math.cos(phase) ** 2
+  const leaving = age >= 0
+  const gait = gaits[kind]
+  // Finish the route before turning in place. The ticket still becomes
+  // available at the same stop time, after both paws have settled.
+  const arrival = walkingIn && !leaving
+  const untilStop = arrival ? Math.max(0, stop - time) : 0
+  const duration = instant ? 0 : leaving ? timing.walkOut - beats.thanks : stop - start - arrivalTurn
+  const travel = leaving ? exitTime - beats.thanks : time - start
+  const stepAt = (lag: number) => footfall(kind, duration > 0 ? (travel - lag) / duration : 0, leaving)
+  const step = stepAt(0)
+  const follow = stepAt(gait.lag)
+  const approach = arrival ? step.distance : 1
+  const exit = leaving ? step.distance : 0
+  const swing = step.sway
+  const stride = step.support
+  const walkLift = gait.sink * stride - gait.rise * step.rise
+  const [reach, plant] = beats.walk.plantPaws
+  const free = arrival ? 1 - smooth(travel / (stop - start), reach, plant) : 0
+  const arm = beats.walk.arrival
+  // The elbow follows the active shoulder. Let the wrist finish its
+  // arc a little later, even as the last foot is coming to rest.
+  const pawStep = free ? stepAt(arm.follow[kind]) : step
+  const [raised, hanging] = arm.liftToDesk
+  const hang = smooth(untilStop, raised, hanging)
+  const farHang = smooth(untilStop + arm.farDelay[kind], raised, hanging)
+  const wristHeight = mix(-gait.pawLift, arm.drop[kind], hang)
   // Use only game time so a pause, a repeated frame or a change of screen
   // size leaves the pose intact. Breathing and shifts of weight drift apart.
   const cycle = instant ? 0 : time + kind * 0.87 + ticket.guest * 0.36
@@ -110,31 +138,42 @@ export function guestMotion(visit: Visit, time: number, age: number, cues: React
   const listen = instant ? 0 : beat(idle % 1, 0.21, 0.29, 0.56) * release * (1 - respond) * (1 - impatience)
   const hello = (elapsed + beats.leadIn) / beats.greeting
   const salute = (lag: number) =>
-    walkingIn ? beat(hello - lag / beats.greeting, 0.51, 0.73, 1.31) * release : 0
+    walkingIn ? beat(hello - lag / beats.greeting, 0.4, 0.73, 1.31) * release : 0
   const gesture = salute(0)
   const headGesture = salute(slack)
   const greeting = greetingPose(kind, hello, gesture > 0 ? release : 0)
   const delight = 1 - (1 - ready * 0.74) * (1 - 0.62 * gesture) * (1 - respond) * (1 - receive)
-  const turn = instant
-    ? 0
-    : 1 - smooth(approach, 0.42, 1) - 1.65 * smooth(exitTime, beats.thanks * 0.63, beats.thanks + 0.25)
+  const departing = instant ? 0 : smooth(exitTime, beats.thanks * 0.63, beats.thanks + slack)
+  const pivot = turnPose(kind, untilStop, exitTime, guestHeight - collarY, instant)
+  const turn = pivot.reach - 1.65 * departing
   const down = 1 - (1 - respond) * (1 - nod) * (1 - listen) * (1 - ready * 0.42)
-  const lift = -1.65 * breath - step * 4.7 + nod * 4.5 + joy.lift - 1.8 * respond
-  const lean = 1.95 * sway + 4.5 * swing + 4 * listen + joy.lean + greeting.lean
+  const restLift = -1.65 * breath + nod * 4.5 + joy.lift - 1.8 * respond
+  const lift = restLift + walkLift + pivot.dip
+  const lean = 1.95 * sway + gait.sway * swing + 4 * listen + joy.lean + greeting.lean + pivot.shift
   const tilt =
     1.1 * breath +
-    1.9 * swing +
+    gait.tilt * follow.sway +
+    turn * beats.walk.turnBody +
     [3.3, -3.2, 2.6, -3.5][kind] * listen +
     [-3, 2.5, -2.2, 3.4][kind] * respond +
-    [2.4, -2.5, 1.3, -3][kind] * (1 - headGesture) * (1 - stride) * (1 - receive)
+    beats.restTilt[kind] * (1 - headGesture) * (1 - stride) * (1 - receive)
 
   return {
     approach,
     exit,
     swing,
     lift,
+    // Let the paws swing in opposition while walking. They settle onto
+    // the rim before the greeting, even as the shoulders take the weight.
+    pawLift: restLift + free * (arm.bob * walkLift + wristHeight - gait.pawSwing * pawStep.rise),
+    pawSwing: free * gait.pawSwing * pawStep.sway,
+    pawArc: (free * (swing + pawStep.sway)) / 2,
+    pawAngle: free * arm.swingAngle[kind] * pawStep.sway - hang * arm.hang[kind],
+    farDrop: (farHang - hang) * (arm.drop[kind] + gait.pawLift),
+    farHang,
     lean,
     tilt,
+    balanceWeight: smooth(elapsed, -beats.leadIn, 0) * (1 - receive),
     breath,
     turn,
     gesture,
@@ -146,6 +185,7 @@ export function guestMotion(visit: Visit, time: number, age: number, cues: React
           { angle: 0, tip: 0 },
         ]
       : earMotion(kind, {
+          stepAt,
           walkIn: stop - start,
           elapsed,
           age,
@@ -158,7 +198,13 @@ export function guestMotion(visit: Visit, time: number, age: number, cues: React
           receive,
         }),
 
-    headLift: instant ? 0 : 0.84 * Math.sin(lungs - 0.45) + 1.6 * respond,
+    headLift: instant
+      ? 0
+      : 0.84 * Math.sin(lungs - 0.45) +
+        1.6 * respond +
+        beats.walk.headFollow * gait.rise * (step.rise - follow.rise),
+    headLead: leaving ? pivot.collar : beats.walk.turnHead * turn,
+    pivot,
     delight,
     receive,
     transfer: MathUtils.clamp(age / timing.handoff, 0, 1),
@@ -174,6 +220,7 @@ export function guestMotion(visit: Visit, time: number, age: number, cues: React
       turn,
       receive,
       exit,
+      smileSettle: pivot.smileSettle,
       joy,
       ready,
       reactionAge: cues.flowerAge,
@@ -185,36 +232,58 @@ export function guestMotion(visit: Visit, time: number, age: number, cues: React
     stride,
     ready,
     grip: bouquetGrip(
-      lean + beats.gripOffset[kind] + 2 * turn,
-      beats.gripHeight + lift - joy.bouquetLift,
+      lean + beats.gripOffset[kind] + 2 * turn + pivot.grip,
+      beats.gripHeight + lift - joy.bouquetLift - beats.walk.carryLift[kind] * departing,
       (kind % 2 ? 4 : -4) - 2 * turn + swing * 2,
       visit.lane,
-      joy.roll,
+      joy.roll + pivot.carryAngle,
     ),
   }
 }
 export type GuestPose = ReturnType<typeof guestMotion>
 
-// The clothing turns around the collar, just below the chin.
+// A head tilt around the chin carries the ears much farther than the paws.
+// On a crowded counter the shoulders lean back into balance. Keep the head
+// angle and the planted wrists, and release the correction for the handoff.
+export function shoulderX(p: GuestPose, { kind, lane }: Visit, tilt: number, sideOrders: boolean) {
+  const lean = p.lean + p.waiting.lean
+  if (!sideOrders || !p.balanceWeight) return lean
+  const angle = MathUtils.degToRad(tilt - beats.restTilt[kind] * 0.72)
+  const { balanceHeight, balanceRange: range } = timing.framing.orderFit[kind]
+  const reach = lean + Math.sin(angle) * balanceHeight[lane % 2]
+  const excess = reach - range * Math.tanh(reach / range)
+  return lean - excess * p.balanceWeight
+}
+
+// The collar follows the waist pivot. Keep step and gesture roll separate
+// from the forward lean that the whole figure shares on the way out.
 export const collarY = 263
+// The front drawing tilts around the chin. Ease out its clearance as
+// the smile settles, and carry the rest into the rotating outfit.
+export function chinOffset(p: GuestPose, tilt: number, roll: number) {
+  const clearance = Math.abs(tilt - roll) * 1.13 * (1 - p.stride) + p.headLift * 0.62 + 1.6 * p.down
+  return (clearance + p.joy.dip) * (1 - beats.walk.turn.chinRelease * p.pivot.smileSettle)
+}
+
 export function coatPose(p: GuestPose, kind: number) {
-  const width = 1 - 0.06 * Math.abs(p.turn) + 0.006 * p.breath
-  const angle =
-    -p.swing * 1.6 +
+  const width = (1 - 0.06 * Math.max(0, p.turn)) * p.pivot.width + 0.006 * p.breath
+  const roll =
+    -p.swing * gaits[kind].shoulders +
     0.52 * p.breath -
     p.listen +
     [0.75, -0.5, 0.8, -0.55][kind] * (1 - p.gesture) * (1 - p.receive) -
     (kind === 2 ? 0.85 : 1.6) * p.gesture
-  return { width, angle }
+  return { width, roll, angle: roll - p.pivot.lean, seam: beats.walk.turn.coatSeam[kind] * width }
 }
 
 export function guestPosition(f: CounterFrame, visit: Visit, pose: GuestPose) {
-  const facing = visit.lane ? -1 : 1
-  const edge = f.w / 2 - f.lane + f.customer
+  const facing = isRightLane(visit.lane) ? -1 : 1
+  const anchor = f.seats[visit.lane][visit.kind].x
+  const edge = f.w / 2 - Math.abs(anchor) + f.customer
   // The incoming guest walks in the row behind the departing one and
   // steps forward to the counter over the last part of the approach.
-  const size = 0.87 + 0.13 * smooth(pose.approach, 0.46, 1)
-  const x = f.x(visit.lane) - facing * (1 - pose.approach + pose.exit) * edge
+  const size = mix(beats.walk.backScale, 1, smooth(pose.approach, 0, 1))
+  const x = anchor - facing * (1 - pose.approach + pose.exit) * edge
   return { facing, x, size }
 }
 
@@ -230,18 +299,23 @@ export function armPose(p: GuestPose, kind: number, side: number) {
   const spread = meet.open[kind]
   const x = mix(paws.restX[kind][active ? 1 : 0], spread, prepare)
   const y = mix(paws.restY[kind], meet.readyHeight, prepare)
-  const restX = p.lean + side * (x - hello.inward - wait.inward)
-  const restY = y + p.lift + 1.55 * p.breath - hello.lift - wait.lift
+  const walk = beats.walk.arrival
+  const arm = active ? walk.farPaw[kind] : walk.nearPaw[kind]
+  const reach = arm - walk.pawSwing[kind] * p.pawArc
+  const restX = p.lean + side * mix(x - hello.inward - wait.inward, reach, p.pivot.reach)
+  const restY =
+    y + p.pawLift + (active ? p.farDrop : 0) + 1.55 * p.breath - hello.lift - wait.lift + side * p.pawSwing
 
   // Keep the paper clear until it is almost up. Let the supporting paw
   // meet it first, then carry both contact points with the same knot.
   const { knotX, knotY, angle } = p.grip
   const close = smooth(p.transfer, meet.closeStart + lag, 1 - meet.stagger + lag)
   const span = mix(spread, meet.hold[kind], close)
-  const catchY = knotY - 2 + side * (0.4 * span * Math.sin((angle * pi) / 180) - 1)
+  const catchY = knotY - 2 + side * (0.4 * span * Math.sin((angle * pi) / 180) - 1 + p.pivot.wristDrop)
   const wrist = new Vector2(
     mix(restX, knotX + side * span, smooth(p.transfer, 0, meet.closeStart + lag)),
     mix(restY, catchY, p.receive) + meet.settle * Math.sin(pi * close),
   )
-  return { wrist, angle: mix(side * (hello.turn + wait.turn), side * meet.curl[kind] + angle * 0.5, close) }
+  const restAngle = side * (hello.turn + wait.turn + p.pawAngle)
+  return { wrist, angle: mix(restAngle, side * meet.curl[kind] + angle * 0.5, close) }
 }

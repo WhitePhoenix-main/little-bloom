@@ -41,7 +41,7 @@ const seams = [
   ['M255 501 L274 507 L286 570 L246 562Z M454 499 L482 519 L488 557 L451 563Z', 'bd7752', 'e29a68'],
   ['M785 488 L810 488 L832 564 L796 550Z M1017 481 L1040 493 L1041 559 L1000 550Z', '66443c', '88655c'],
   [
-    'M210 1100 L265 1107 L278 1149 L217 1149 Q202 1129 210 1100Z M494 1108 L550 1100 Q562 1117 562 1139 L481 1144Z',
+    'M210 1100 L265 1107 L278 1149 L217 1149 Q202 1129 210 1100Z M494 1108 L550 1100 Q561 1139 542 1158 Q528 1171 488 1161Z',
     'a53912',
     'e57a3d',
   ],
@@ -57,6 +57,26 @@ export function underSleeves(kind: number) {
   return `<defs><linearGradient id="seam" x2="0" y2="1">
     <stop stop-color="#${shade}"/><stop offset="1" stop-color="#${fur}"/>
   </linearGradient></defs><path d="${cut}" fill="url(#seam)" filter="url(#feather)"/>`
+}
+
+// The front panel gets narrower as the guest turns. The fabric between
+// the near sleeve and the hem becomes visible behind the painted elbow.
+export function coatSide(kind: number) {
+  const [shadow, light, mid, hem] = cuts[kind].colors
+  return `<defs>
+    <linearGradient id="coatSide">
+      <stop stop-color="#${mid}"/><stop offset=".34" stop-color="#${light}"/>
+      <stop offset=".88" stop-color="#${hem}"/><stop offset="1" stop-color="#${shadow}"/>
+    </linearGradient>
+    <linearGradient id="sleeveShade" x2="0" y2="1">
+      <stop stop-color="#311722" stop-opacity=".5"/><stop offset=".85" stop-color="#311722" stop-opacity="0"/>
+    </linearGradient>
+    <path id="sidePanel" d="M-0.65 -7 Q0.98 -3 1 36 Q1.04 56 0.81 90 H-0.65Z"/>
+  </defs>
+  <g data-coat-side>
+    <use href="#sidePanel" fill="url(#coatSide)"/>
+    <use href="#sidePanel" fill="url(#sleeveShade)"/>
+  </g>`
 }
 
 // On the original sheet the folded arms cover both lower buckles. The
