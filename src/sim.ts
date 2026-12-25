@@ -1,4 +1,5 @@
 import { Shop, balance, empty } from './shop'
+import type { Shift } from './shifts'
 import { validateGameState, type GameState, type MotionState, type Point } from './snapshot'
 export { balance, type Bed } from './shop'
 export type { GameState } from './snapshot'
@@ -41,7 +42,8 @@ export type Customer = Actor & {
   paidAt: number | null
 }
 export type GameEvent =
-  { type: 'pick'; bed: number } | { type: 'sale'; bed: number; amount: number; customerId: number }
+  | { type: 'pick'; bed: number; stems?: number }
+  | { type: 'sale'; bed: number; amount: number; customerId: number }
 
 const actor = (): Actor => ({
   x: 0,
@@ -196,6 +198,7 @@ class Motion {
 const hz = 120
 
 export class Game extends Shop {
+  private garden?: Shift
   readonly bear: Bear = { ...actor(), phase: 'idle', progress: 0, target: null }
   readonly helper: Bee = { x: 0, y: 0, z: 0, yaw: 0, phase: 'idle', progress: 0, target: null, flower: null }
   private readonly enriched = new Set<Bear | Bee>()
@@ -233,6 +236,9 @@ export class Game extends Shop {
       coins: this.coins,
       earned: this.earned,
       sales: this.sales,
+      ...(this.harvests ? { harvests: this.harvests } : {}),
+      ...(this.basketLevel ? { basketLevel: this.basketLevel } : {}),
+      bouquetStems: this.bouquetStems,
       helperSales: this.helperSales,
       speed: this.speed,
       hired: this.hired,
@@ -257,7 +263,16 @@ export class Game extends Shop {
   // Called on a fresh game. Validate the entire save before mutating live state.
   // Rebuild object-identity maps, then project the saved routes into this layout.
   restore(raw: unknown): void {
-    validateGameState(raw, hz)
+    validateGameState(
+      raw,
+      hz,
+      this.beds.map((_, i) => this.growSeconds(i)),
+      this.harvestExtra,
+      this.basketUpgrades.length,
+    )
+    this.bouquetStems = raw.bouquetStems ?? 0
+    this.harvests = raw.harvests ?? 0
+    this.basketLevel = raw.basketLevel ?? 0
     for (const key of ['steps', 'fraction', 'coins', 'earned', 'sales', 'helperSales', 'dew'] as const)
       this[key] = raw[key]
     for (const key of ['speed', 'hired', 'auto', 'backlog'] as const) this[key] = raw[key]
@@ -294,15 +309,23 @@ export class Game extends Shop {
     for (const motion of this.queue.values()) motion.place(layout)
   }
 
-  tick(seconds: number): GameEvent[] {
+  // Campaign workers supply the player's counter. Standalone simulations of
+  // archived shops still have their original queue and retail receipts.
+  tick(seconds: number, garden?: Shift): GameEvent[] {
     const events: GameEvent[] = []
     if (this.paused || !Number.isFinite(seconds) || seconds <= 0) return events
     // Fractional frames survive, while hidden time never enters the clock.
+    this.garden = garden
+    const sow = Math.round(balance.idle.sowSeconds * hz)
     this.fraction += seconds * hz
     const count = Math.floor(this.fraction + 1e-9)
     this.fraction -= count
     for (let n = 0; n < count; ++n) {
       this.steps++
+      if (garden && !this.auto && this.steps % sow === 0)
+        this.beds.forEach((b, i) => {
+          if (b.phase === 'empty' && garden.hasRoom(this, i)) this.plant(i)
+        })
       this.grow()
       this.moveQueue()
       this.work(events)
@@ -315,6 +338,7 @@ export class Game extends Shop {
       )
         this.backlog = true
     }
+    this.garden = undefined
     return events
   }
 
@@ -326,7 +350,7 @@ export class Game extends Shop {
         bed.remaining = 0
         bed.phase = 'ready'
       }
-      bed.progress = 1 - bed.remaining / balance.beds[i].seconds
+      bed.progress = 1 - bed.remaining / this.growSeconds(i)
     }
   }
 
@@ -368,6 +392,7 @@ export class Game extends Shop {
     let target: number | null = null
     for (const [i, bed] of this.beds.entries()) {
       if (bed.phase !== 'ready' || (other.target === i && other.flower === null)) continue
+      if (this.garden && !this.garden.state.cut[i] && !this.garden.hasRoom(this, i)) continue
       if (target === null) {
         target = i
         continue
@@ -400,7 +425,13 @@ export class Game extends Shop {
     const plot = this.beds[bed]
     // At harvest the price and the active order may differ from planting time.
     // Don't spend a second drop on a flower the player already watered.
-    if (this.hired && this.dew && !plot.dew && this.dewMode !== 'manual') {
+    if (
+      this.hired &&
+      this.dew &&
+      !plot.dew &&
+      this.dewMode !== 'manual' &&
+      (!this.garden || this.garden.canEnrich(this, bed))
+    ) {
       const other = actor === this.bear ? this.helper : this.bear
       const reserved = other.flower !== bed ? 0 : this.enriched.has(other) ? balance.dew.multiplier : 1
       const eligible =
@@ -409,14 +440,27 @@ export class Game extends Shop {
           : this.beds.every((b, i) => !b.level || this.price(i) <= this.price(bed))
       if (eligible) this.water(bed)
     }
-    if (plot.dew) this.enriched.add(actor)
+    if (this.garden) {
+      const stems = this.garden.harvest(this, bed)
+      events.push({ type: 'pick', bed, stems })
+      this.harvests++
+      if (this.canWater && this.crops % balance.dew.every === 0)
+        this.dew = Math.min(balance.dew.capacity, this.dew + 1)
+    } else {
+      if (plot.dew) this.enriched.add(actor)
+      events.push({ type: 'pick', bed })
+    }
     Object.assign(plot, empty(plot.level))
     if (this.auto) this.plant(bed)
-    events.push({ type: 'pick', bed })
   }
   private sell(actor: Bear | Bee, events: GameEvent[]) {
     const buyer = this.customers[0]
     const bed = actor.flower!
+    if (this.garden) {
+      actor.flower = null
+      this.enriched.delete(actor)
+      return
+    }
     buyer.flower = bed
     buyer.paidAt = this.time
     actor.flower = null
@@ -469,7 +513,7 @@ export class Game extends Shop {
         bear.phase = 'turn'
         bear.progress = 0
       } else {
-        this.advanceQueue()
+        if (this.customers[0].paidAt !== null) this.advanceQueue()
         this.dispatch(true)
       }
     }
@@ -553,7 +597,7 @@ export class Game extends Shop {
     if (b.progress >= 1 - 1e-9) {
       b.progress = 0
       if (b.phase === 'give') {
-        this.advanceQueue()
+        if (this.customers[0].paidAt !== null) this.advanceQueue()
         b.target = null
         b.phase = 'home'
       } else {

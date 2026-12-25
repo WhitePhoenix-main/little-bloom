@@ -1,0 +1,290 @@
+/* Scene below WebGL. The counter layout uses the same anchors as the controls. */
+.shop-front {
+  display: none;
+}
+main.counter .shop-front {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.customer-room,
+.counter-guests,
+.guest-hold {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--desk-line);
+  overflow: hidden;
+}
+.customer-room {
+  background: #f6cb86 url('./art/shop-room.webp?inline') center 53% / cover no-repeat;
+  filter: saturate(0.89);
+}
+.shop-front.tinted .customer-room::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, var(--shop-tint));
+  mix-blend-mode: soft-light;
+}
+.counter-guests {
+  isolation: isolate;
+}
+.counter-guests,
+.guest-hold {
+  overflow: visible;
+}
+.counter-guest.departing {
+  z-index: 1;
+}
+.counter-guest,
+.guest-hold > svg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: var(--guest-size);
+  width: auto;
+  aspect-ratio: 3 / 4;
+  transform-origin: 50% 100%;
+}
+/* Keep the room shadow on the same layer when the paws move over a bouquet. */
+.counter-guest [data-figure] {
+  filter: drop-shadow(0 0.32dvh 0.26dvh #54301155);
+}
+.counter-guest > svg,
+.guest-hold > svg {
+  display: block;
+  overflow: visible;
+}
+.counter-guest > svg {
+  width: 100%;
+  height: 100%;
+}
+.flower-desk {
+  position: absolute;
+  inset: var(--desk-line) 0 0;
+  background:
+    linear-gradient(#52140196 60%, #8d3a1c66 93%, #481706d6),
+    url('./art/maple.webp?inline') center/100% 100%;
+}
+.flower-desk::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--desk-height);
+  background: url('./art/counter-wide.webp?inline') center / 100% 100% no-repeat;
+  box-shadow: 0 1.5dvh 1.6dvh #4d190dcc;
+}
+@media (aspect-ratio < 89/100) {
+  .flower-desk::before {
+    background-image: url('./art/counter-phone.webp?inline');
+  }
+}
+.display-tray {
+  position: absolute;
+  left: calc(50% - var(--seat));
+}
+.display-tray.right {
+  left: calc(50% + var(--seat));
+}
+#worktop .pad[data-action='place'],
+#worktop[data-held='fold'] .pad[data-action='fold'],
+#worktop[data-held='tie'] .pad[data-action='tie'] {
+  box-shadow: 0 0 0.45em 0.09em #fff489;
+  animation: glint 0.86s alternate infinite ease-in-out;
+}
+.display-tray.busy::after {
+  content: '';
+  position: absolute;
+  inset: 21% 10% -1%;
+  background: radial-gradient(ellipse, #91411f8c, #ac551535 48%, transparent 72%);
+}
+.tray-bouquet {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  aspect-ratio: 110 / 132;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0.31dvh 0.2dvh #742c115c);
+}
+.tray-bouquet > svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+}
+main.counter .payout:not(.stock-up) {
+  font-size: clamp(13px, 3.1vmin, 29px);
+}
+main:has(#worktop[data-carry='0']) .tray-bouquet[data-lane='0']:not(.leaving),
+main:has(#worktop[data-carry='1']) .tray-bouquet[data-lane='1']:not(.leaving) {
+  visibility: hidden;
+}
+.counter-pot {
+  position: absolute;
+  container-type: size;
+  top: var(--bucket-y);
+  width: var(--box-w);
+  height: var(--box-h);
+  translate: -50% -100%;
+  background: url('./art/stock-empty.webp?inline') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0.65dvh 0.28dvh #481506bd);
+}
+main:not(.outlet) .counter-pot.sealed {
+  filter: saturate(0.52) brightness(0.87) drop-shadow(0 0.65dvh 0.28dvh #481506bd);
+}
+.counter-pot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 85%;
+}
+/* On panoramic displays the rim widens, but the flower heads stay round. */
+@container (aspect-ratio > 2/1) {
+  .counter-pot img {
+    object-fit: cover;
+    object-position: center 39%;
+    clip-path: polygon(10% 18%, 90% 18%, 93% 21%, 97% 82%, 95% 86%, 5% 86%, 3% 82%, 7% 21%);
+  }
+}
+main.outlet .counter-pot img {
+  display: none;
+}
+.counter nav .pot[data-action='unlock'] .tool {
+  background: url('./art/lock.webp?inline') center / contain no-repeat;
+  width: 1.75em;
+  height: 1.75em;
+}
+.counter nav .pot[data-action='unlock'] .tool svg {
+  visibility: hidden;
+}
+.counter nav .pot .quantity {
+  border-color: #ffce6c;
+  text-shadow: 0 0.05em #8d3d13;
+  background: linear-gradient(#cf7338, #843310);
+}
+/* Sprites sit inside the actual buttons so that they follow the drag targets. */
+#rack-peach,
+.serve-action[data-supply='peach'] {
+  --item: url('./art/supply-peach.webp?inline');
+}
+#rack-sky,
+.serve-action[data-supply='sky'] {
+  --item: url('./art/supply-sky.webp?inline');
+}
+#rack-lilac,
+.serve-action[data-supply='lilac'] {
+  --item: url('./art/supply-lilac.webp?inline');
+}
+#rack-mint,
+.serve-action[data-supply='mint'] {
+  --item: url('./art/supply-mint.webp?inline');
+}
+#rack-berry,
+.serve-action[data-supply='berry'] {
+  --item: url('./art/supply-berry.webp?inline');
+}
+#rack-gold,
+.serve-action[data-supply='gold'] {
+  --item: url('./art/supply-gold.webp?inline');
+}
+#supply .supply-item::after {
+  content: '';
+  position: absolute;
+  inset: -1% -2% 2%;
+  margin: auto;
+  max-width: calc(0.55 * var(--desk-height));
+  background: var(--item) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0.35dvh 0.18dvh #52220d99);
+}
+@media (aspect-ratio < 89/100) {
+  #supply .supply-item::after {
+    max-width: calc(0.4 * var(--desk-height));
+    max-height: 12vw;
+  }
+}
+#supply .supply-item[aria-pressed='true']::after {
+  translate: 0 -10%;
+  filter: drop-shadow(0 0 0.43dvh #fcff7c);
+}
+#scissors::after,
+#register::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: center/contain no-repeat;
+  filter: drop-shadow(0 0.47dvh 0.22dvh #5b220e9c);
+}
+#scissors::after {
+  background-image: url('./art/desk-scissors.webp?inline');
+  rotate: calc(-21deg - var(--snip-lift) * 22deg);
+  translate: 0 calc(-25% * var(--snip-lift));
+}
+#scissors.picked::after {
+  visibility: hidden;
+}
+#register::before {
+  background-image: url('./art/desk-register.webp?inline');
+  rotate: calc(-4deg * var(--drawer));
+  translate: 0 calc(-6% * var(--drawer));
+}
+#register .cash-drawer {
+  position: absolute;
+  inset: 70% 22% 12%;
+  rotate: 6deg;
+  background:
+    url('./art/coin.webp?inline') center/contain space,
+    #853b19;
+  border-radius: 15%;
+  border: 0.36dvh solid #ffc765;
+  opacity: calc(4 * var(--drawer));
+  translate: 0 calc(82% * var(--drawer));
+  box-shadow: 0 0.5dvh #98441b;
+}
+/* The two shortcuts sit on the wood, clear of the customers and their trays. */
+main.counter nav {
+  --shortcut: min(8.7vw, 11.6dvh, 102px);
+  bottom: max(env(safe-area-inset-bottom), 2dvh);
+  inset-inline: max(var(--inset-left), 2vw) max(var(--inset-right), 2vw);
+}
+main.counter nav :is(#orders, #camera).tile {
+  position: relative;
+  inset: auto;
+  width: var(--shortcut);
+  height: var(--shortcut);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 22%;
+  box-shadow: none;
+  filter: drop-shadow(0 0.35dvh 0.18dvh #4b1f0ab5);
+}
+main.counter nav #orders .icon,
+main.counter nav #camera::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: url('./art/orders.webp?inline') center / contain no-repeat;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+main.counter nav #camera::before {
+  background-image: url('./art/garden.webp?inline');
+}
+main.counter nav :is(#camera, #orders) svg,
+main.counter nav :is(#camera, #orders) > span {
+  display: none;
+}
+main.counter nav #orders.ready .icon {
+  filter: drop-shadow(0 0 0.32em #ffea74);
+}
+@media (max-aspect-ratio: 89/100) {
+  main.counter nav {
+    --shortcut: min(13.5vw, 8dvh, 97px);
+    bottom: max(env(safe-area-inset-bottom), 1.5dvh);
+  }
+}

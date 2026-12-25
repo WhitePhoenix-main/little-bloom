@@ -1,0 +1,227 @@
+/* A short wooden counter with three physical flower pots. */
+main nav {
+  --pot-width: clamp(85px, 14.4vmin, 165px);
+  font-size: clamp(13px, 2.15vmin, 23px);
+  align-items: flex-end;
+  gap: 0.66em;
+}
+main nav button {
+  min-width: 0;
+  text-align: center;
+  padding: 0;
+}
+main nav .tile {
+  border-radius: 1.6em;
+  gap: 0.54em;
+  box-shadow: var(--glaze), var(--pop);
+  color: var(--cocoa);
+  padding: 0.28em 0.92em 0.28em 0.36em;
+  text-align: left;
+  justify-content: center;
+  border: 0.17em solid var(--rim);
+}
+main nav .tile.ready {
+  background: linear-gradient(#fbffe4, #c0ef71);
+}
+main nav .tile[aria-expanded='true'] {
+  border-color: #ffbf16;
+}
+main nav .icon {
+  border-radius: 1em;
+}
+main nav .badge {
+  background: linear-gradient(#ff7654, #e82c18);
+  top: -0.64em;
+  right: -0.38em;
+  font-size: 1em;
+}
+#bench {
+  display: flex;
+  align-items: flex-end;
+  position: absolute;
+  bottom: calc(-1 * var(--floor));
+  left: 50%;
+  translate: -50% 0;
+  padding: 0 0.72em max(0.7em, env(safe-area-inset-bottom));
+  gap: 0.52em;
+  isolation: isolate;
+}
+#bench::before {
+  content: '';
+  position: absolute;
+  inset: 32% -0.24em -1em;
+  border: 0.22em solid #924427;
+  background:
+    repeating-linear-gradient(90deg, var(--awning) 0 1.24em, #ffe9bd 1.24em 2.5em) top / 100% 0.44em no-repeat,
+    repeating-linear-gradient(10deg, #ffc9672b 0 2%, transparent 3% 12%),
+    linear-gradient(#ffe49b, #e6954a 42%, #c16b37 50%, #9e4f2a 52%, #de8743 58%, #994424);
+  box-shadow:
+    inset 0 0.76em #fff5b766,
+    inset 0 -0.84em #86362440,
+    0 -0.1em 0.74em #58270f33;
+  border-radius: 1.65em 1.65em 0 0;
+  transform: perspective(10em) rotateX(10deg);
+  z-index: -1;
+}
+main nav .pot {
+  width: var(--pot-width);
+  height: auto;
+  font-size: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+}
+.planter {
+  display: block;
+  position: relative;
+  width: 5.5em;
+  height: 5.4em;
+}
+.planter::before {
+  content: '';
+  position: absolute;
+  bottom: -0.11em;
+  left: 2%;
+  width: 96%;
+  height: 1.13em;
+  border-radius: 50%;
+  background: #8d3e25a3;
+  box-shadow: 0 0.15em 0.24em #7d361666;
+}
+.vase {
+  position: absolute;
+  width: 61%;
+  height: 34%;
+  bottom: 0.13em;
+  left: 19.5%;
+  border-radius: 18% 18% 38% 38%;
+  background: linear-gradient(90deg, #098981, #66e6bd 27%, #38d0ad 52%, #008583);
+  box-shadow:
+    inset 0 -0.27em #05615c40,
+    inset 0 0.54em #0e867d88,
+    0 0.12em #74361e;
+}
+.vase::before {
+  content: '';
+  position: absolute;
+  inset: -0.15em -0.18em auto;
+  height: 0.6em;
+  border-radius: 0.6em;
+  box-shadow:
+    inset 0 0.1em #fff9db77,
+    0 0.1em 0.07em #08494444;
+  background: linear-gradient(90deg, #26c1ab, #99ffcd 30%, #24c3b0 75%, #039f9b);
+}
+.vase::after {
+  content: '';
+  position: absolute;
+  inset: -0.95em -2% auto;
+  height: 1em;
+  background: linear-gradient(#ccfa78, #4e9a29);
+  clip-path: polygon(5% 0, 48% 47%, 49% 0, 56% 0, 58% 60%, 100% 0, 77% 100%, 24% 100%);
+}
+.stem {
+  position: absolute;
+  width: 3.64em;
+  left: 50%;
+  top: -0.15em;
+  translate: -50% 0;
+  z-index: 1;
+  filter: drop-shadow(0 0.09em 0.08em #753e205c);
+  transform-origin: 50% 90%;
+}
+.stem svg {
+  width: 100%;
+  display: block;
+}
+.quantity,
+.tool {
+  bottom: 0.04em;
+  right: 0.3em;
+  font-size: 1.11em;
+  border-color: #fff9de;
+  box-shadow: 0 0.13em #732c19;
+  z-index: 1;
+}
+.tool {
+  right: 0.15em;
+  bottom: 54%;
+  background: var(--grass);
+  color: white;
+  font-size: 1.2em;
+  text-shadow: 0 0.1em #48851e;
+}
+.tool svg {
+  width: 1.2em;
+}
+.pot-label {
+  margin-top: 0.26em;
+  font-size: 0.94em;
+  height: 1.92em;
+  border-color: #ffdf83;
+  color: #fff9ce;
+  background: linear-gradient(#904621, #69331d);
+  box-shadow: 0 0.15em #783119;
+}
+.pot[data-action='unlock'] .stem {
+  filter: saturate(0.38) brightness(0.83);
+}
+.pot[data-action='unlock'] .vase {
+  filter: saturate(0.34);
+}
+.pot[data-action='unlock'] .tool {
+  background: none;
+  border: none;
+  box-shadow: none;
+  bottom: 0.4em;
+  right: 50%;
+  translate: 50%;
+  font-size: 1.8em;
+  filter: drop-shadow(0 0.1em 0.06em #61241985);
+}
+.pot[data-action='plant'] .pot-label,
+.pot[data-action='keep'] .pot-label,
+.pot[data-action='select'] .pot-label {
+  color: white;
+  background: var(--jade);
+  border-color: #efffc6;
+  text-shadow: 0 0.09em #085a52;
+}
+.pot[data-action='select'] .tool {
+  background: var(--jade);
+  text-shadow: 0 0.1em #066453;
+}
+.pot[data-action='cut'] .tool {
+  background: var(--gold);
+}
+.pot[data-action='cut'] .pot-label {
+  color: #783913;
+  background: var(--gold);
+  border-color: #fffaaf;
+}
+.pot[data-action='water'] .pot-label {
+  background: var(--gold);
+  color: var(--cocoa);
+}
+.pot[data-action='wait'] .pot-label {
+  background: linear-gradient(to right, #308b44 var(--grow), #7f4826 var(--grow));
+}
+.pot:is([data-action='cut'], [data-action='select']) .stem {
+  filter: drop-shadow(0 0 0.18em #ffe314) drop-shadow(0 0 0.29em #ffff89);
+  animation: sway 0.65s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 6deg;
+  }
+}
+#bench .tap-guide {
+  font-size: 1.15em;
+  bottom: 2.24em;
+  right: -0.94em;
+  z-index: 2;
+}

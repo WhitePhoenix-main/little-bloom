@@ -2,9 +2,12 @@ import { bouquetName, flowerName, tr, voyageName } from './i18n'
 import { lakeBalance as config, type Branch, type Lake } from './lake'
 import { get, svg, blooms, coin, stars, icons } from './ui'
 import './workshop.css'
+import { charmValue, readyToGive, type Shift } from './shifts'
 import { quote, purchaseLevels } from './purchases'
 import { plan, line, target, pickTarget } from './buy-ui'
-import { rules } from './trails'
+import { charms, toolOffer } from './florist-tools'
+import { localName } from './campaign'
+import { balance } from './shop'
 
 const basket = svg(
   '<path d="M12 24Q17-5 24 11Q31-5 36 24" fill="none" stroke="#985531" stroke-width="4"/><path d="M5 18H43L38 39Q36 43 31 43H17Q11 43 10 39Z" fill="#db853c"/><path d="M12 27H37M14 35H35" stroke="#f8be68" stroke-width="4" stroke-linecap="round"/><rect x="2" y="16" width="44" height="8" rx="4" fill="#ffd178"/>',
@@ -21,7 +24,7 @@ const retail = svg(
 const branchNames = {
   basket: () => tr('Корзина', 'Basket'),
   wrap: () => tr('Упаковка', 'Wrapping'),
-  retail: () => tr('Розница', 'Retail'),
+  retail: () => tr('Урожай', 'Harvest'),
 }
 const signs = { basket, wrap: bow, retail }
 const branches = Object.keys(branchNames) as Branch[]
@@ -39,54 +42,34 @@ const decor = [
   ['Золотые вымпелы', 'Golden pennants'],
 ] as const
 
-export function lakeLabel(game: Lake, i: number, button: HTMLButtonElement) {
-  const keep = game.storing(i)
-  button.className = 'tag cargo ' + (keep ? 'stock' : 'cash')
-  button.title =
-    flowerName(i) +
-    (keep
-      ? tr(' · в запас. Нажмите для продажи', ' · storing. Tap to sell')
-      : tr(' · в продажу. Нажмите для сбора', ' · selling. Tap to store'))
-  button.setAttribute('aria-label', button.title)
-  button.setAttribute('aria-pressed', String(keep))
-  button.innerHTML =
-    (keep ? basket : coin) + `<span>${keep ? game.stock[i] + '/' + game.capacity : game.price(i)}</span>`
-  if (i === game.demand) {
-    button.classList.add('wanted')
-    button.innerHTML += `<small>×${config.demandMultiplier} · ${game.demandLeft} ${tr('с', 's')}</small>`
-  }
-}
 function progress(game: Lake) {
   const goal = game.nextGoal
   return goal
     ? `<div class="journey"><strong>${voyageName(game.stars - 1)}</strong><span>${tr('Премия', 'Reward')} +${goal.bonus} ${coin}</span>
-    <div>${tr('Цветы в букетах', 'Flowers sent')} · ${game.delivered}/${goal.flowers}</div>
-    <div>${tr('Улучшения', 'Upgrades')} · ${game.improvements}/${goal.upgrades}</div>
+    <div>${tr('Цветы в букетах', 'Flowers sent')} · ${Math.min(game.delivered, goal.flowers)}/${goal.flowers}</div>
+    <div>${tr('Улучшения', 'Upgrades')} · ${Math.min(game.improvements, goal.upgrades)}/${goal.upgrades}</div>
     <span class="meter"><i style="width:${100 * Math.min(1, game.delivered / goal.flowers, game.improvements / goal.upgrades)}%"></i></span></div>`
     : `<div class="journey"><strong>${tr('Все пять рейсов открыты!', 'All five routes unlocked!')}</strong></div>`
 }
-function modes(game: Lake) {
-  return `<div class="bins">${game.stock
-    .map(
-      (
-        n,
-        i,
-      ) => `<button class="bin ${game.storing(i) ? '' : 'selling'} ${game.demand === i ? 'hot' : ''}" id="bin-${i}" aria-pressed="${game.storing(i)}" title="${tr('Сменить режим', 'Switch mode')} · ${flowerName(i)}">
-    <strong>${blooms[i]}${n}/${game.capacity}</strong><small>${game.storing(i) ? tr('В запас', 'Store') : coin + ' ' + game.price(i) + tr(' · шт.', ' each')}</small></button>`,
-    )
-    .join('')}</div>`
-}
-function offers(game: Lake) {
+function offers(game: Lake, shift: Shift) {
   const cards = game.offers
     .map((o) => {
       const limit = Math.max(...o.need)
+      const canSend = shift.state.tickets.some((t) => t.recipe === o.id) && shift.canDispatch(game, o)
+      const ticket = shift.state.tickets.find((t) => t.recipe === o.id)
+      const price = o.reward + (ticket ? charmValue(ticket) : 0)
+      const missing = !ticket?.arrangement?.charm && ticket?.design.charm
       const hint =
         limit > game.capacity
           ? tr('Нужна корзина на ', 'Basket size ') + limit
-          : o.ready
+          : canSend
             ? tr('Отправить', 'Send')
-            : o.need.some((n, i) => n > game.stock[i] && !game.storing(i))
-              ? tr('Включите сбор', 'Start storing')
+            : o.ready
+              ? missing
+                ? tr('Добавьте · ', 'Add · ') + localName(charms[missing])
+                : ticket
+                  ? tr('На подносе', 'On tray')
+                  : tr('Нет заказа', 'No order')
               : tr('Ждём цветы', 'Waiting')
       const recipe = o.need
         .map((n, i) =>
@@ -100,28 +83,33 @@ function offers(game: Lake) {
         game.levels.retail && limit <= game.capacity
           ? `<button class="reserve" aria-pressed="${selected}" aria-label="${tr('Резерв', 'Reserve')} · ${bouquetName(o.id)}" id="reserve-${o.id}">${selected ? tr('✓ Резерв', '✓ Reserved') : tr('В резерв', 'Reserve')}</button>`
           : ''
-      return `<div class="dispatch"><button id="send-${o.id}" class="shipment" ${o.ready ? '' : 'disabled'}>
+      return `<div class="dispatch"><button id="send-${o.id}" class="shipment" ${canSend ? '' : 'disabled'}>
       <strong>${bouquetName(o.id)}</strong><span class="recipe">${recipe}</span>
-      <b class="buy"><span>+${o.reward} ${coin}</span><small>${hint}</small></b></button>${control}</div>`
+      <b class="buy"><span>+${price} ${coin}</span><small>${hint}</small></b></button>${control}</div>`
     })
     .join('')
-  const i = game.demand
   return (
     progress(game) +
-    modes(game) +
-    `<p class="market"><b>${flowerName(i)} ×${config.demandMultiplier} · ${coin} ${game.price(i)} · <span id="seconds">${game.demandLeft}</span> ${tr('с.', 's')}</b> ${tr('Нажмите на сорт для продажи вместо сбора. Излишки идут по обычной цене.', 'Tap a flower to sell it instead of storing it. Overflow sells at the regular price.')}</p>` +
+    `<p class="market">${
+      shift.preparing
+        ? tr(
+            'Выберите приоритетный букет. План смены сразу обновится.',
+            'Choose a priority bouquet to update the shift plan.',
+          )
+        : tr(
+            'Соберите букет по образцу и отдайте его гостю у прилавка. Меню нового рейса появится в следующей смене.',
+            'Match the sample and serve the guest at the counter. New route menus start next shift.',
+          )
+    }</p>` +
     (game.levels.retail
       ? `<p class="routing">${
           game.reserve === null
             ? tr(
-                'Резерв соберёт один букет, остальные цветы пойдут в продажу по спросу.',
-                'Reserve keeps one bouquet in stock and sells the rest at market prices.',
+                'Во время смены резерв меняет только порядок заказов.',
+                'During a shift, priority only changes the order of the requests.',
               )
             : bouquetName(game.reserve) +
-              tr(
-                ' · резерв до смены рейса. Касание сорта вернёт ручной режим.',
-                ' · reserved until the next route. Tap a flower for manual mode.',
-              )
+              tr(' · приоритет до смены рейса.', ' · priority until the next route.')
         }</p>`
       : '') +
     cards
@@ -147,27 +135,20 @@ function improvements(game: Lake, bulk: boolean) {
             ? `${tr('На сорт', 'Per variety')} · ${game.capacity}${done ? '' : ' → ' + config.capacity[next]}`
             : branch === 'wrap'
               ? `${tr('Букеты', 'Bouquets')} +${config.wrap[level]}%${done ? '' : ' → +' + config.wrap[next] + '%'}`
-              : `${done ? tr('Цена', 'Price') : tr('Новые цены', 'New prices')} · ${config.retail[next].join(' / ')}`
+              : `${tr('Стеблей за сбор', 'Stems per harvest')} · ${balance.shifts.stemsAtHarvest + level}${done ? '' : ' → ' + (balance.shifts.stemsAtHarvest + next)}`
         const benefit = done
           ? ''
           : branch === 'basket' && unlocked.length
             ? ' · +' + bouquetName(unlocked[0].id)
             : branch === 'wrap'
               ? ' · ' + bouquetName(sample.id) + ' +' + gain
-              : branch === 'retail'
-                ? ' · ' +
-                  flowerName(game.demand) +
-                  ' ×' +
-                  config.demandMultiplier +
-                  ' → ' +
-                  config.retail[next][game.demand] * config.demandMultiplier
-                : ''
+              : ''
         return line(
           game,
           branch,
           `<button data-price="${cost}" class="row ${done ? 'done' : ''}" id="upgrade-${branch}" ${game.coins < cost ? 'disabled' : ''}>
       <i class="icon kind-${branch}">${signs[branch]}</i><span>${branchNames[branch]()} <em>· ${level}/${config.costs[branch].length}</em>
-      ${count > 1 ? ` <em class="multi">+${count} ${tr('ур.', 'Lv.')}</em>` : ''}<small>${text}${benefit}${branch === 'retail' && !level ? tr(' · резерв букета', ' · bouquet reserve') : ''}</small></span><b class="buy">${done ? '✓' : coin + cost}</b></button>`,
+      ${count > 1 ? ` <em class="multi">+${count} ${tr('ур.', 'Lv.')}</em>` : ''}<small>${text}${benefit}${branch === 'retail' && !level ? tr(' · резерв букета', ' · bouquet reserve') : ''}</small><small class="tool-desc">${toolOffer(game, branches.indexOf(branch))}</small></span><b class="buy">${done ? '✓' : coin + cost}</b></button>`,
         )
       })
       .join('') +
@@ -179,17 +160,18 @@ function overview(game: Lake) {
   return `<div class="level">${stars(game.stars)}<strong>${game.finished ? tr('Причал расцвёл!', 'The pier is in bloom!') : voyageName(game.stars - 1)}</strong></div>
   <div class="numbers"><span>${tr('Букетов', 'Bouquets')}<b>${game.sent}</b></span><span>${tr('Выручка', 'Earnings')}<b>${coin} ${game.earned}</b></span><span>${tr('Цветов', 'Flowers')}<b>${game.delivered}</b></span></div>
   <p>${goal ? tr(`Следующий рейс — ${voyageName(game.stars)}. Награда за открытие — ${coin} ${goal.bonus}.`, `Unlock ${voyageName(game.stars)} next and earn ${coin} ${goal.bonus}.`) : tr('Все маршруты открыты. Букеты можно отправлять и дальше.', 'All routes unlocked. You can keep sending bouquets.')}</p>
-  <button class="continue" id="to-garden" ${game.stars < rules.pierStars ? 'disabled' : ''}>${tr('Сад опыления', 'Pollination Garden')} · ${game.stars < rules.pierStars ? '★ ' + rules.pierStars : tr('Лететь', 'Fly')}</button>
+  <button class="continue" id="to-map">${tr('Карта лавок', 'Shop map')} →</button>
   ${config.voyages.map((_, i) => `<div class="stop ${game.stars === i + 1 ? 'here' : ''}"><i>${game.stars > i ? icons.star : i + 1}</i><span>${voyageName(i)}<small>${tr(decor[i][0], decor[i][1])}</small></span></div>`).join('')}
   <button class="continue" id="back-home">${tr('Вернуться в лес', 'Back to the forest')}</button>`
 }
 
 export function workshop(
   game: Lake,
+  shift: Shift,
   refresh: () => void,
   travel: () => void,
-  dispatch: (need: number[], amount: number) => void,
-  garden: () => void,
+  dispatch: (need: number[], amount: number, recipe: number) => void,
+  map: () => void,
 ) {
   const panel = get('panel'),
     contents = get('contents'),
@@ -218,18 +200,18 @@ export function workshop(
     update()
   }
   function update() {
-    get('garden-link').hidden = game.stars < rules.pierStars
     if (game.time > until) toast.hidden = true
-    const timer = get('seconds')
-    if (timer && timer.textContent !== String(game.demandLeft)) timer.textContent = String(game.demandLeft)
     const state = [
       game.reserve,
+      ...shift.state.tickets.map((t) =>
+        [t.recipe, ...t.packed, t.design.charm, t.arrangement?.charm, readyToGive(t)].join('/'),
+      ),
       game.goal,
       bulk,
-      game.sales,
-      game.demand,
+      game.coins,
       game.improvements,
       game.sent,
+      ...game.stock,
       ...game.keep,
       page,
     ].join()
@@ -237,13 +219,13 @@ export function workshop(
     signature = state
     const goal = game.nextGoal
     get('rank').innerHTML =
-      stars(game.stars) +
-      `<small>${goal ? game.delivered + '/' + goal.flowers + tr(' цветов', ' flowers') : tr('Все рейсы', 'All routes')}</small>`
+      `<strong>${tr('Озёрный причал', 'Lakeside Pier')}</strong><small>${!goal ? tr('Все рейсы', 'All routes') : game.delivered < goal.flowers ? game.delivered + '/' + goal.flowers + tr(' цветов', ' flowers') : tr('Улучшения ', 'Upgrades ') + game.improvements + '/' + goal.upgrades}</small>`
     back.hidden = false
     back.removeAttribute('aria-pressed')
     back.title = tr('Вернуться в лесную лавку', 'Return to the Forest Shop')
+    back.setAttribute('aria-label', back.title)
     back.innerHTML = ship + `<span>${tr('В лес', 'Forest')}</span>`
-    const available = game.offers.filter((o) => o.ready).length
+    const available = shift.state.tickets.filter(readyToGive).length
     const capable = branches.filter((b) => game.coins >= game.upgradeCost(b)).length
     const canBuyGoal = game.goal !== null && game.coins >= quote(game, game.goal).cost
     if (!ready && canBuyGoal && page === null)
@@ -261,20 +243,9 @@ export function workshop(
       const focus = document.activeElement?.id
       const scroll = contents.scrollTop
       contents.innerHTML =
-        page === 'orders' ? offers(game) : page === 'rank' ? overview(game) : improvements(game, bulk)
+        page === 'orders' ? offers(game, shift) : page === 'rank' ? overview(game) : improvements(game, bulk)
       contents.scrollTop = scroll
       if (focus && contents.contains(get(focus))) get(focus).focus({ preventScroll: true })
-    }
-  }
-  function toggle(i: number) {
-    if (game.toggle(i)) {
-      notify(
-        flowerName(i) +
-          (game.storing(i)
-            ? tr(' · в запас', ' · storing')
-            : tr(' · в продажу за ', ' · selling for ') + coin + game.price(i)),
-      )
-      refresh()
     }
   }
   for (const key of Object.keys(titles) as Page[]) get(key).onclick = () => show(page === key ? null : key)
@@ -298,26 +269,28 @@ export function workshop(
       travel()
       return
     }
-    if (id === 'to-garden') {
-      garden()
+    if (id === 'to-map') {
+      map()
       return
     }
     if (id.startsWith('reserve-')) {
       if (game.selectRecipe(Number(id.slice(8)))) refresh()
       return
     }
-    if (id.startsWith('bin-')) {
-      toggle(Number(id.slice(4)))
-      return
-    }
     const rank = game.stars
     const goal = game.nextGoal
     if (id.startsWith('send-')) {
       const offer = game.offers.find((o) => o.id === Number(id.slice(5)))
-      if (!offer) return
+      if (
+        get('worktop').hidden ||
+        !offer ||
+        !shift.state.tickets.some((t) => t.recipe === offer.id) ||
+        !shift.canDispatch(game, offer)
+      )
+        return
       const amount = game.send(offer.id)
       if (!amount) return
-      dispatch(offer.need, amount)
+      dispatch(offer.need, amount, offer.id)
       notify(tr(`Отправлен букет «${bouquetName(offer.id)}»`, `Sent “${bouquetName(offer.id)}”`))
     } else if (id.startsWith('upgrade-')) {
       const key = id.slice(8) as Branch
@@ -326,8 +299,6 @@ export function workshop(
     } else return
     if (game.stars > rank)
       notify(voyageName(game.stars - 1) + tr(' · премия ', ' · reward ') + coin + goal!.bonus)
-    if (rank !== game.stars && game.stars === rules.pierStars)
-      notify(tr('Открыт Сад опыления · летим с Бусей!', 'Pollination Garden unlocked · fly with Busya!'))
     show(game.finished && rank !== game.stars ? 'rank' : null)
     refresh()
   }
@@ -336,9 +307,9 @@ export function workshop(
     notify,
     close: () => show(null),
     watering: () => false,
-    use(i: number) {
-      if (page) show(null)
-      else if (i >= 0) toggle(i)
+    use(_i: number) {
+      if (!page) return false
+      show(null)
       return true
     },
   }

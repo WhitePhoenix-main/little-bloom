@@ -1,0 +1,50 @@
+.outlet .tag svg {
+  width: 1.6em;
+}
+.outlet .tag:has(svg) .plus {
+  display: none;
+}
+.outlet .tag:not(.snip):has(svg) {
+  font-size: clamp(11px, 1.8vmin, 17px);
+  gap: 0.28em;
+  padding: 0.28em 0.62em 0.28em 0.34em;
+}
+.seed-book {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0.14em 0 1em;
+  gap: 0.25em;
+}
+.seed-book > span {
+  display: grid;
+  justify-items: center;
+  font-size: 0.8em;
+  padding: 0.51em 0.12em;
+  background: #ffe5af;
+  border-radius: 1em;
+}
+.seed-book svg {
+  width: 2.6em;
+}
+.outlet .recipe {
+  margin-left: auto;
+  font-size: 0.9em;
+}
+.outlet #contents .today {
+  background: #eff9d6;
+}
+.outlet #contents .row:not(button) {
+  font-size: 0.95em;
+}
+.outlet #contents .icon:has(.coin) {
+  background: linear-gradient(145deg, #ffe5a7, #ff994d);
+}
+.outlet #contents .icon .coin {
+  font-size: 1.35em;
+}
+.outlet #contents .kind-wrap {
+  background: #f9b779;
+}
+.outlet #contents .kind-yield {
+  background: #e2f1bb;
+}

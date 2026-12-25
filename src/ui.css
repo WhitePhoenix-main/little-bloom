@@ -251,6 +251,13 @@ button:enabled:active {
 #contents small .coin {
   font-size: 0.83em;
 }
+#contents .row .tool-desc {
+  display: block;
+  line-height: 1.21;
+  color: #127064;
+  margin-top: 0.22em;
+  white-space: normal;
+}
 #contents button:disabled {
   cursor: default;
 }

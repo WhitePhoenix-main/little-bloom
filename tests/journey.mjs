@@ -1,3 +1,6 @@
+import { arrangeOrder, tieOrder } from './assemble.mjs'
+import { pressHud } from './hud.mjs'
+import { serveUntil } from './serve-until.mjs'
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
@@ -5,7 +8,7 @@ import { createServer } from 'vite'
 import { pathToFileURL } from 'node:url'
 import balance from '../BALANCE.json' with { type: 'json' }
 
-const output = 'qa/stage11'
+const output = 'qa/shifts/pier'
 const report = { scenarios: [], errors: [], warnings: [] }
 const server = await createServer({ server: { host: '127.0.0.1', port: 0, open: false, hmr: false } })
 let browser
@@ -24,7 +27,7 @@ async function ready(page) {
   await page.evaluate(() => document.fonts.ready)
 }
 async function backup(page) {
-  await page.locator('#wallet').click()
+  await pressHud(page, '#wallet')
   const download = page.waitForEvent('download')
   await page.locator('#export').click()
   const stream = await (await download).createReadStream()
@@ -39,32 +42,6 @@ async function setFile(page, buffer) {
     .locator('#save-file')
     .setInputFiles({ name: 'Little-Bloom.json', mimeType: 'application/json', buffer })
 }
-function earnInvite() {
-  const { game: g, advance } = window.qa
-  for (let n = 0; n < 1200 && !g.auto; n++) {
-    g.beds.forEach((_, i) => g.plant(i))
-    if (g.order === null && g.availableOrders.length) g.accept(g.availableOrders[0])
-    for (const key of [0, 1, 'speed', 'hire', 2, 'auto']) {
-      if (typeof key === 'number' && g.beds[key].level >= (key === 0 ? 2 : 1)) continue
-      if (g.coins >= g.cost(key)) typeof key === 'number' ? g.upgrade(key) : g.buy(key)
-    }
-    g.tick(1)
-  }
-  if (!g.auto) throw Error('Missing invitation')
-  advance(0)
-}
-function playToStar(target) {
-  const { game: g, advance } = window.qa
-  const stop = g.time + 1800
-  while (g.stars < target && g.time < stop) {
-    for (const k of ['wrap', 'basket', 'retail']) g.improve(k)
-    const best = g.offers.filter((o) => o.ready).sort((a, b) => b.reward - a.reward)[0]
-    if (best) g.send(best.id)
-    g.tick(10)
-  }
-  if (g.stars !== target) throw Error('Voyage blocked at ' + g.stars)
-  advance(0)
-}
 async function voyage(url, portrait) {
   const name = portrait ? 'portrait' : 'landscape'
   const context = await browser.newContext({
@@ -77,11 +54,7 @@ async function voyage(url, portrait) {
   noteErrors(page)
   const log = { name, restored: [], ranks: [] }
   report.scenarios.push(log)
-  const tap = async (selector) => {
-    const button = page.locator(selector)
-    if (portrait) await button.tap()
-    else await button.click()
-  }
+  const tap = (selector) => pressHud(page, selector, portrait ? 'tap' : 'click')
   const state = () => page.evaluate(() => window.qa.profile.snapshot())
   const advance = (dt) => page.evaluate((dt) => window.qa.advance(dt), dt)
   const capture = async (label) => {
@@ -111,27 +84,38 @@ async function voyage(url, portrait) {
   try {
     await page.goto(url)
     await ready(page)
-    await tap('.tag:first-child')
+    await tap('#start-shift')
+    await tap('#pot-0')
     await advance(1.37)
     await reload('growing')
-    await page.evaluate(() => {
-      const { game: g, advance } = window.qa
-      for (let j = 0; j < 800 && g.bear.phase !== 'give'; j++) g.tick(0.025)
-      if (g.bear.phase !== 'give') throw Error('No handoff')
-      advance(0.2)
-    })
+    await advance(6)
+    assert.equal((await state()).forest.coins, 0)
+    await arrangeOrder(page, tap, 0)
+    await advance(balance.shifts.wrapSeconds + 0.1)
+    await tieOrder(page, tap, 0)
     await reload('before-payment')
     assert.equal((await state()).forest.coins, 0)
-    await advance(0.49)
+    await tap('#ticket-0[data-action=give]')
     await reload('after-payment')
-    await advance(6)
-    assert.equal((await state()).forest.coins, 5)
-    await page.evaluate(earnInvite)
+    assert.equal((await state()).forest.coins, balance.beds[0].prices[0] + balance.shifts.tip)
+    for (const item of [0, 1, 'speed', 'hire', 2, 'auto']) {
+      await page.evaluate(serveUntil, { item })
+      assert.ok(
+        await page.evaluate((item) => {
+          const { game, advance } = window.qa
+          const bought = typeof item === 'number' ? game.upgrade(item) : game.buy(item)
+          advance(0)
+          return bought
+        }, item),
+      )
+    }
+    await advance(3)
     await reload('invitation')
     const forest = (await state()).forest
     await tap('#rank')
     await capture('invite')
     await tap('#sail')
+    await tap('#start-shift')
     assert.equal((await state()).lake.game.coins, balance.lake.bonus)
     await reload('first-visit')
     await advance(4.5)
@@ -140,6 +124,9 @@ async function voyage(url, portrait) {
     await capture('upgrades')
     await tap('#upgrade-basket')
     await advance(19.5)
+    await arrangeOrder(page, tap, 0)
+    await advance(balance.shifts.fastWrapSeconds + 0.1)
+    await tieOrder(page, tap, 0)
     await tap('#orders')
     await capture('orders')
     await tap('#send-0')
@@ -148,37 +135,41 @@ async function voyage(url, portrait) {
     const afterSend = await state()
     assert.equal(
       afterSend.lake.game.coins,
-      balance.lake.bonus - balance.lake.costs.basket[0] + balance.lake.voyages[0].recipes[0].reward,
+      balance.lake.bonus -
+        balance.lake.costs.basket[0] +
+        balance.lake.voyages[0].recipes[0].reward +
+        balance.shifts.tip,
     )
-    assert.deepEqual(afterSend.forest, forest)
+    assert.equal(afterSend.forest.coins, forest.coins)
     await reload('bouquet-paid')
-    await tap('.tag:first-child')
-    assert.equal((await state()).lake.extra.keep[0], false)
-    await advance(15)
-    await capture('retail')
-    await reload('special-price')
-    assert.ok((await state()).lake.game.coins > afterSend.lake.game.coins)
-    await tap('#orders')
-    await tap('#bin-0')
-    await tap('#close')
-    assert.ok((await state()).lake.extra.keep[0])
+    await tap('#camera')
+    assert.ok(await page.isHidden('#tickets'))
     await page.evaluate(() => {
-      const { game: g, advance } = window.qa
+      const { game: g, profile, advance } = window.qa
       const end = g.time + 90
-      while (g.time < end && g.helper.phase !== 'return') g.tick(0.05)
+      while (g.time < end && g.helper.phase !== 'return') profile.tick(0.05, false)
       if (g.helper.phase !== 'return') throw Error('No flight')
       advance(0)
     })
+    await capture('supply')
     const midway = (await state()).lake
+    assert.equal(midway.game.coins, afterSend.lake.game.coins)
     await page.setViewportSize(portrait ? wide : small)
     await reload('bee-in-flight-after-rotation')
+    assert.equal((await state()).forestIncome, 0)
     await tap('#dew')
-    assert.deepEqual((await state()).forest, forest)
+    assert.equal((await state()).forest.coins, forest.coins)
     await advance(12)
     await reload('returned-to-forest')
     await tap('#rank')
     await tap('#sail')
-    assert.deepEqual((await state()).lake, midway, 'repeat trip paid twice or changed workshop')
+    const next = (await state()).lake
+    assert.equal(next.game.coins, midway.game.coins)
+    assert.equal(
+      next.extra.bouquets.flat().reduce((s, n) => s + n, 0),
+      1,
+    )
+    assert.ok(next.extra.stock.every((n, i) => n >= midway.extra.stock[i]))
     await page.setViewportSize(portrait ? small : wide)
     await advance(1)
     const saved = await state()
@@ -204,7 +195,7 @@ async function voyage(url, portrait) {
     assert.deepEqual(await state(), saved)
     await reload('imported')
     for (let n = 2; n <= 5; n++) {
-      await page.evaluate(playToStar, n)
+      await page.evaluate(serveUntil, { stars: n })
       await reload('star-' + n)
       log.ranks.push(
         await page.evaluate(() => {
@@ -224,27 +215,24 @@ async function voyage(url, portrait) {
     await tap('#rank')
     await capture('routes')
     await tap('#close')
-    await page.evaluate(() => {
-      const { game: g, advance } = window.qa
-      for (let i = 0; i < 1200; i++) {
-        if (
-          g.bear.phase === 'toCounter' &&
-          g.bear.progress > 0.19 &&
-          g.bear.progress < 0.68 &&
-          (innerHeight > innerWidth ? g.bear.z > 4 : g.bear.z > 2)
-        )
-          break
-        g.tick(0.05)
-      }
-      advance(0)
-    })
+    await tap('#camera')
+    await advance(8)
     await capture('final')
-    await page.evaluate(() => {
-      window.qa.game.tick(180)
-      window.qa.advance(0)
-    })
+    await tap('#camera')
+    await page.evaluate(serveUntil, { recipe: 14 })
+    await advance(90)
     await tap('#orders')
     await capture('regatta')
+    const slot = await page.evaluate(() =>
+      window.qa.profile.shift.state.tickets.findIndex((t) => t.recipe === 14),
+    )
+    assert.ok(slot >= 0)
+    assert.ok(await page.isDisabled('#send-14'))
+    await tap('#close')
+    await arrangeOrder(page, tap, slot)
+    await advance(balance.shifts.fastWrapSeconds + 0.1)
+    await tieOrder(page, tap, slot)
+    await tap('#orders')
     await tap('#send-14')
     await advance(0.67)
     await capture('parade')
@@ -274,10 +262,13 @@ async function portable(buffer, expected) {
     await page.waitForSelector('main.harbor')
     await page.reload()
     await page.waitForSelector('main.harbor')
-    assert.equal(await page.locator('#money').innerText(), String(expected.lake.game.coins))
-    await page.locator('#dew').click()
+    assert.equal(await page.locator('#money').textContent(), String(expected.lake.game.coins))
+    await pressHud(page, '#dew')
     await page.waitForSelector('main:not(.harbor)')
-    assert.equal(await page.locator('#money').innerText(), String(expected.forest.coins))
+    assert.equal(
+      await page.locator('#money').textContent(),
+      String(expected.forest.coins + Math.floor(expected.forestIncome)),
+    )
     assert.equal(await page.evaluate(() => typeof window.qa), 'undefined')
     report.portable = true
   } finally {

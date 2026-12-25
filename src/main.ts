@@ -1,28 +1,26 @@
 import './style.css'
-import { nurseryView } from './nursery-view'
-import { nurseryUI } from './nursery-ui'
-import { streamView } from './stream-view'
-import { streamUI } from './stream-ui'
-import { mailView } from './mail-view'
-import { mailUI } from './mail-ui'
-import { craftView } from './craft-view'
-import { craftUI } from './craft-ui'
-import { parkView } from './park-view'
-import { parkUI } from './park-ui'
-import { festivalView } from './festival-view'
-import { festivalUI } from './festival-ui'
+import { Outlet, shopName } from './campaign'
+import { outletControls } from './outlet-ui'
+import { shopMap } from './map-ui'
+import { floristBook } from './florist-book'
+import { setShopTheme } from './scene/theme'
 import { platform } from './platform'
 import { soundscape } from './audio'
-import { flowerName, language, tr } from './i18n'
+import { language, tr } from './i18n'
 import { preferences, options } from './settings'
-import { controls, blooms, get, icons } from './ui'
-import { flightUI } from './trail-ui'
-import { trailView } from './trail-view'
-import { lakeLabel, workshop } from './workshop'
+import { controls, artFor, flowerFor, get } from './ui'
+import { workshop } from './workshop'
+import { gardenUI } from './garden-ui'
+import { preparationUI } from './preparation-ui'
 import { Lake, lakeBalance } from './lake'
 import { openProfile, saveMenu } from './save-ui'
 import { lakeScene } from './scene/lake'
-import { parcel } from './scene/parcel'
+import { shiftUI } from './shift-ui'
+import { shopCounter } from './scene/counter'
+import './counter.css'
+import './counter-room.css'
+import './counter-hud.css'
+import type { Delivery } from './shifts'
 import { bee } from './scene/bee'
 import { decor } from './scene/decor'
 import { gifts } from './scene/gifts'
@@ -34,7 +32,6 @@ import { animal } from './scene/animals'
 import { growBed } from './scene/beds'
 import { createStall } from './scene/stall'
 import { garden } from './scene/garden'
-import { wish } from './scene/wish'
 import { meadow } from './scene/meadow'
 
 const portal = platform()
@@ -61,222 +58,63 @@ let layout = arrange(frame.portrait)
 const session = openProfile(layout)
 let profile = session.profile
 let game = profile.game
+const world = new Group()
+const counter = shopCounter(world)
 const actors = new Group()
-const speech = wish()
+world.add(actors)
+const main = document.querySelector('main')!
+const cameraButton = get('camera')
+const preview = new URLSearchParams(location.search)
+let inGarden = import.meta.env.DEV && preview.get('preview') === 'forest' && preview.get('view') === 'garden'
+let atCounter = false
+const stock = gardenUI(cameraButton, (i) => plant(i))
+const plan = preparationUI(
+  () => cameraButton.click(),
+  () => {
+    if (!profile.shift.start(game)) return
+    ui.close()
+    audio.play('store')
+    change()
+  },
+  change,
+)
 const life = meadow()
 const busya = bee()
 const ornaments = decor()
 const prizes = gifts()
-const shipment = parcel()
-actors.add(speech.root, life.root, busya.root, ornaments.root, prizes.root, shipment.root)
+actors.add(life.root, busya.root, ornaments.root, prizes.root)
 const scenes = new Map<boolean, Group>()
 const shores = new Map<boolean, ReturnType<typeof lakeScene> & { update: () => void }>()
 const bear = animal('bear')
 const plots = game.beds.map((_, i) => growBed(i))
-const rabbits = [animal('rabbit'), animal('rabbit')]
-const raccoons = [animal('raccoon'), animal('raccoon')]
-const cast = [...rabbits, ...raccoons]
-actors.add(bear.root, ...plots.map((b) => b.root), ...cast.map((a) => a.root))
-const updateActors = batch(actors, true)
-stage.scene.add(actors)
+actors.add(bear.root, ...plots.map((b) => b.root))
+let updateActors = batch(world, true)
+stage.scene.add(world)
 
 const money = document.querySelector<HTMLElement>('#money')!
 let ui: ReturnType<typeof controls>
 let saves: ReturnType<typeof saveMenu>
-let view: ReturnType<typeof trailView> | undefined
-let drag: number | null = null,
-  touched = -1
-const flying = () => !!profile.trail?.active
-const watering = () => !!profile.stream?.active
-const sailing = () => !!profile.mail?.active
-const crafting = () => !!profile.craft?.active
-const inPark = () => !!profile.park?.active
-const celebrating = () => !!profile.festival?.active
-let stageShow: ReturnType<typeof festivalView> | undefined
-function festivalSync(save = true) {
-  if (!celebrating() || !stageShow) return
-  const f = profile.festival!
-  director.render()
-  stageShow.show(f.frame(director.selection()))
-  stageShow.resize()
-  audio.festival(f.program + (f.mode === 'plan' ? 0 : 3))
-  if (!id || game.paused) draw()
-  if (save) saves.checkpoint(true)
-}
-function visitFestival() {
-  if (!profile.celebrate()) return
-  enter()
-  saves.checkpoint(true)
-  audio.play('star')
-}
-const director = festivalUI(
-  () => profile.festival!,
-  festivalSync,
-  () => saves.checkpoint(true),
-  visitFestival,
-  (s) => audio.play(s),
-  () => !celebrating() || game.paused,
-)
-let district: ReturnType<typeof parkView> | undefined
-function parkSync() {
-  if (!inPark() || !district) return
-  grounds.render()
-  district.show(profile.park!, grounds.walking())
-  district.resize()
-  // Interactive play already draws on the next animation frame. Manual
-  // stepping and paused previews still need a synchronous frame.
-  if (!id || game.paused) draw()
-  saves.checkpoint(true)
-}
-const grounds = parkUI(
-  () => profile.park!,
-  parkSync,
-  syncPause,
-  visitPark,
-  (s) => audio.play(s),
-  () => !inPark() || celebrating() || game.paused,
-  visitFestival,
-)
-function visitPark() {
-  if (!profile.seasons()) return
-  enter()
-  saves.checkpoint(true)
-  audio.play('star')
-}
-let lane: ReturnType<typeof craftView> | undefined
-const workbench = craftUI(
-  () => profile.craft!,
-  (station, action) => {
-    lane!.show(profile.craft!, station, action)
-    lane!.resize()
-    draw()
-    saves.checkpoint(true)
-  },
-  syncPause,
-  visitCraft,
-  (s) => audio.play(s),
-  () => !crafting() || inPark() || game.paused,
-  visitPark,
-)
-function visitCraft() {
-  if (!profile.street()) return
-  enter()
-  saves.checkpoint(true)
-  audio.play('upgrade')
-}
-let ocean: ReturnType<typeof mailView> | undefined
-const post = mailUI(
-  () => profile.mail!,
-  (before) => {
-    ocean!.show(profile.mail!, before)
-    ocean!.resize()
-    draw()
-    saves.checkpoint(true)
-  },
-  syncPause,
-  visitPost,
-  (s) => audio.play(s),
-  () => !sailing() || crafting() || game.paused,
-  visitCraft,
-)
-function visitPost() {
-  if (!profile.islands()) return
-  enter()
-  saves.checkpoint(true)
-  audio.play('ship')
-}
-const growing = () => !!profile.nursery?.active
-let creek: ReturnType<typeof streamView> | undefined
-const irrigation = streamUI(
-  () => profile.stream!,
-  (event) => {
-    creek!.show(profile.stream!, event)
-    creek!.resize()
-    draw()
-    saves.checkpoint(true)
-  },
-  syncPause,
-  visitStream,
-  (s) => audio.play(s),
-  () => !watering() || sailing() || game.paused,
-  visitPost,
-)
-function visitStream() {
-  if (!profile.terraces()) return
-  enter()
-  saves.checkpoint(true)
-  audio.play('ship')
-}
-let glass: ReturnType<typeof nurseryView> | undefined
-const laboratory = nurseryUI(
-  () => profile.nursery!,
-  (animate, inspect) => {
-    glass!.show(profile.nursery!, profile.trail!, animate, inspect)
-    glass!.resize()
-    draw()
-    saves.checkpoint(true)
-  },
-  syncPause,
-  visitLab,
-  (s) => audio.play(s),
-  () => !growing() || watering() || game.paused,
-  visitStream,
-)
-function visitLab() {
-  if (!profile.glasshouse()) return
-  enter()
-  saves.checkpoint(true)
-  audio.play('ship')
-}
-const flight = flightUI(
-  () => profile.trail!,
-  (layoutChanged) => {
-    if (layoutChanged) {
-      view!.show(profile.trail!)
-      view!.resize()
-    }
-    draw()
-    saves.checkpoint(true)
-  },
-  syncPause,
-  visitGarden,
-  (sound) => audio.play(sound),
-  () => !flying() || growing() || game.paused,
-  visitLab,
-)
-function visitGarden() {
-  if (!profile.garden()) return
-  enter()
-  saves.checkpoint(true)
-  audio.play('ship')
-}
 function notify(text: string) {
-  if (celebrating()) director.notify(text)
-  else if (inPark()) grounds.notify(text)
-  else if (crafting()) workbench.notify(text)
-  else if (sailing()) post.notify(text)
-  else if (watering()) irrigation.notify(text)
-  else if (growing()) laboratory.notify(text)
-  else if (flying()) flight.notify(text)
-  else ui.notify(text)
+  ui.notify(text)
 }
 let delightedAt = -10
 let previousPurchases = 0,
   previousStars = 0,
   previousDew = 0
 function countPurchases() {
-  return game instanceof Lake ? game.improvements : game.upgrades
+  return game instanceof Lake ? game.improvements : game.upgrades + game.basketLevel
 }
 function stars() {
   return game instanceof Lake ? game.stars : game.rank
 }
 function change() {
+  profile.shift.refill(game)
   const purchased = countPurchases() > previousPurchases
   const ranked = stars() > previousStars
   if (purchased || ranked) {
     delightedAt = game.time
     audio.play(ranked ? 'star' : 'upgrade')
-    if (game instanceof Lake && purchased) invest(layout.stall)
+    if ((game instanceof Lake || game instanceof Outlet) && purchased) invest(layout.stall)
     if (ranked && !reduced.matches)
       get('settings').animate?.(
         [{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }],
@@ -286,13 +124,22 @@ function change() {
   previousPurchases = countPurchases()
   previousStars = stars()
   previousDew = game.dew
-  draw()
+  if (
+    (purchased && atCounter) ||
+    main.classList.contains('planning') !== (!inGarden && profile.shift.preparing)
+  )
+    resize()
+  else draw()
   saves.checkpoint(true)
 }
 function enter() {
   game = profile.game
-  audio.lake(game instanceof Lake, flying())
-  if (!celebrating()) audio.festival(-1)
+  plan.invalidate()
+  audio.lake(game instanceof Lake, false)
+  const mapLabel = tr('Карта лавок', 'Shop map')
+  get('open-map').setAttribute('aria-label', mapLabel)
+  get('open-map').title = mapLabel
+  get('open-map').querySelector('span')!.textContent = tr('Карта', 'Map')
   busya.decorate(profile.trail?.pin ?? -1, profile.trail?.gold(profile.trail.pin) ?? false)
   delightedAt = -10
   previousPurchases = countPurchases()
@@ -300,236 +147,70 @@ function enter() {
   previousDew = game.dew
   document.documentElement.lang = language()
   document.title = tr('Little Bloom · Цветочная лавка', 'Little Bloom · Flower Shop')
-  canvas.setAttribute(
-    'aria-label',
-    game instanceof Lake
-      ? tr(
-          'Нажмите на грядку, чтобы переключаться между сбором и продажей.',
-          'Tap a bed to switch between storing and selling flowers.',
-        )
-      : tr(
-          'Посадите цветы на грядке. Медвежонок сам отнесёт их покупателю.',
-          'Tap a bed to plant flowers. Little Bear will deliver them.',
-        ),
-  )
   get('close').setAttribute('aria-label', tr('Закрыть', 'Close'))
   get('rank').setAttribute(
     'aria-label',
     game instanceof Lake
       ? tr('Маршруты причала', 'Pier routes')
-      : tr('Уровень лавки и приглашение', 'Shop level and invitation'),
+      : game instanceof Outlet
+        ? shopName(profile.location)
+        : tr('Ранг лесной лавки', 'Forest Shop rank'),
   )
   hover = -1
   last = 0
   effects.clear()
-  shipment.clear()
   get('effects').replaceChildren()
   get('panel').hidden = true
   get('toast').hidden = true
-  drag = null
   canvas.style.cursor = ''
-  const main = document.querySelector('main')!
-  main.classList.toggle('harbor', game instanceof Lake && !flying())
-  main.classList.toggle('flying', flying())
-  main.classList.toggle('breeding', growing() && !watering())
-  main.classList.toggle('irrigating', watering() && !sailing())
-  main.classList.toggle('sailing', sailing() && !crafting())
-  main.classList.toggle('crafting', crafting() && !inPark())
-  main.classList.toggle('at-park', inPark() && !celebrating())
-  main.classList.toggle('at-festival', celebrating())
-  main.classList.remove('park-tour', 'fest-show', 'fest-credits')
-  get('glasshouse').hidden = true
-  get('nursery').hidden = !growing() || watering()
-  get('terraces').hidden = !watering() || sailing()
-  get('mail').hidden = !sailing() || crafting()
-  get('craft').hidden = !crafting() || inPark()
-  get('park').hidden = !inPark() || celebrating()
-  get('festival').hidden = !celebrating()
-  actors.visible = !flying()
-  get('garden-link').hidden = get('flight').hidden = true
-  get('wallet').setAttribute(
-    'aria-label',
-    celebrating()
-      ? tr('Звёзды фестиваля и сохранение', 'Festival stars and save')
-      : inPark()
-        ? tr('Звёзды парка и сохранение', 'Park stars and save')
-        : crafting()
-          ? tr('Звёзды мастерских и сохранение', 'Workshop stars and save')
-          : sailing()
-            ? tr('Звёзды почты и сохранение', 'Mail stars and save')
-            : watering()
-              ? tr('Звёзды террас и сохранение', 'Terrace stars and save')
-              : growing()
-                ? tr('Коллекция и сохранение', 'Collection and saved game')
-                : flying()
-                  ? tr('Звёзды и сохранение', 'Stars and saved game')
-                  : tr('Монеты и сохранение', 'Coins and saved game'),
-  )
-  if (celebrating()) {
-    view?.hide()
-    glass?.hide()
-    creek?.hide()
-    ocean?.hide()
-    lane?.hide()
-    district?.hide()
-    canvas.setAttribute(
-      'aria-label',
-      tr(
-        'Фестиваль цветения. Выберите программу или экспонат.',
-        'Bloom Festival. Pick a programme or an exhibit.',
-      ),
-    )
-    stageShow ??= festivalView(stage)
-    director.setup()
-    festivalSync(false)
-    resize()
-    return
-  }
-  stageShow?.hide()
-  if (inPark()) {
-    view?.hide()
-    glass?.hide()
-    creek?.hide()
-    ocean?.hide()
-    lane?.hide()
-    canvas.setAttribute(
-      'aria-label',
-      tr(
-        'Парк четырёх сезонов. Выберите объект и место.',
-        'Four Seasons Park. Choose an object and a location.',
-      ),
-    )
-    district ??= parkView(stage)
-    grounds.setup()
-    district.show(profile.park!, false)
-    resize()
-    return
-  }
-  district?.hide()
-  if (crafting()) {
-    view?.hide()
-    glass?.hide()
-    creek?.hide()
-    ocean?.hide()
-    canvas.setAttribute(
-      'aria-label',
-      tr('Улица мастерских. Выберите дом и изделие.', 'Workshop Lane. Pick a shop and a product.'),
-    )
-    lane ??= craftView(stage)
-    workbench.setup()
-    lane.show(profile.craft!, workbench.selected())
-    resize()
-    return
-  }
-  lane?.hide()
-  if (sailing()) {
-    view?.hide()
-    glass?.hide()
-    creek?.hide()
-    canvas.setAttribute(
-      'aria-label',
-      tr('Почта островов. Выберите груз и порт назначения.', 'Island Post. Select cargo and a port.'),
-    )
-    ocean ??= mailView(stage)
-    post.setup()
-    ocean.show(profile.mail!)
-    resize()
-    return
-  }
-  ocean?.hide()
-  if (watering()) {
-    view?.hide()
-    glass?.hide()
-    canvas.setAttribute(
-      'aria-label',
-      tr(
-        'Задайте подачу воды сверху. Чтобы повернуть желоб, нажмите на грядку.',
-        'Set the top gates. Tap a bed to turn the chute.',
-      ),
-    )
-    creek ??= streamView(stage)
-    irrigation.setup()
-    creek.show(profile.stream!)
-    resize()
-    return
-  }
-  creek?.hide()
-  if (growing()) {
-    view?.hide()
-    canvas.setAttribute(
-      'aria-label',
-      tr(
-        'Оранжерея. Выберите два цветка и признак для скрещивания.',
-        'Greenhouse. Choose parents and a trait to cross.',
-      ),
-    )
-    glass ??= nurseryView(stage)
-    laboratory.setup()
-    glass.show(profile.nursery!, profile.trail!)
-    resize()
-    return
-  }
-  glass?.hide()
-  if (flying()) {
-    get('flight').hidden = false
-    canvas.setAttribute(
-      'aria-label',
-      tr(
-        'Проведите Бусю через все цветы к улью. Управляйте касаниями или стрелками.',
-        'Guide Busya through all flowers to the hive. Tap tiles or use arrow keys.',
-      ),
-    )
-    view ??= trailView(stage)
-    flight.setup()
-    view.show(profile.trail!)
-    resize()
-    return
-  }
-  view?.hide()
-  get('garden-link').innerHTML = icons.hire + tr('В сад', 'Garden')
-  get('garden-link').onclick = visitGarden
+  main.classList.toggle('harbor', game instanceof Lake)
+  main.classList.toggle('outlet', game instanceof Outlet)
+  get('wallet').setAttribute('aria-label', tr('Монеты и сохранение', 'Coins and saved game'))
+  profile.shift.refill(game)
   ui =
-    game instanceof Lake
-      ? workshop(
-          game,
-          change,
-          travel,
-          (need, amount) => {
-            audio.play('ship')
-            shipment.send(need, game.time)
-            burst(layout.queue[0], amount)
-          },
-          visitGarden,
-        )
-      : controls(
-          game,
-          change,
-          (i, bought) => {
-            const at = i < 0 ? layout.stall : layout.beds[i].at
-            if (bought) invest(at)
-            else burst(at, 0)
-          },
-          !!profile.lake,
-          travel,
-        )
+    game instanceof Outlet
+      ? outletControls(game, profile.shift, change)
+      : game instanceof Lake
+        ? workshop(
+            game,
+            profile.shift,
+            change,
+            () => go(0),
+            (need, amount, recipe) => {
+              if (game instanceof Lake) {
+                const result = profile.shift.shipped(game, recipe, amount, profile.tipBoost)
+                deliver(result ?? { need, amount, tip: 0, bonus: 0 })
+              }
+            },
+            openMap,
+          )
+        : controls(
+            game,
+            change,
+            (i, bought) => {
+              const at = i < 0 ? layout.stall : layout.beds[i].at
+              if (bought) invest(at)
+              else burst(at, 0)
+            },
+            !!profile.lake,
+            () => profile.unlocked(1),
+            () => go(1),
+          )
   resize()
 }
-function travel() {
-  const first = !profile.lake
-  if (!profile.travel(layout)) return
+function openMap() {
+  ui.close()
+  map.open()
+}
+function go(i: number) {
+  const first = i === 1 && !profile.lake
+  const collected = i === 0 ? profile.collected : 0
+  if (!profile.go(i, layout, true)) return
+  inGarden = false
   enter()
   saves.checkpoint(true)
   audio.play('star')
-  if (first)
-    ui.notify(
-      tr('Бонус за открытие · +', 'Opening bonus · +') +
-        lakeBalance.bonus +
-        tr(' монет. Собирайте букеты!', ' coins. Make bouquets!'),
-    )
-  else
-    ui.notify(
-      game instanceof Lake ? tr('Озёрный причал', 'Lakeside Pier') : tr('Лесная лавка', 'Forest Shop'),
-    )
+  ui.notify(shopName(i) + (first ? ' · +' + lakeBalance.bonus : collected ? ' · +' + collected : ''))
 }
 function project({ x, z }: Vec, y = 0) {
   const ratio = innerWidth / frame.w
@@ -542,78 +223,73 @@ function move(el: HTMLElement, p: { x: number; y: number }, scale = 1) {
   el.style.transform = 'translate3d(' + p.x + 'px,' + p.y + 'px,0) translate(-50%,-50%) scale(' + scale + ')'
 }
 
-const labels = balance.beds.map(({ seconds }, i) => {
+const labels = balance.beds.map((_, i) => {
   const button = document.createElement('button')
   button.className = 'tag'
   button.onclick = () => plant(i)
   document.querySelector('#plots')!.append(button)
   let previous = ''
   return () => {
-    const name = flowerName(i)
+    const name = flowerFor(i, profile.shift.outlet)
+    const blooms = artFor(profile.shift.outlet)
+    const seconds = Number(game.growSeconds(i).toFixed(2))
     const bed = game.beds[i],
       at = layout.beds[i].at
-    if (game instanceof Lake) {
-      const key = ['lake', language(), game.storing(i), game.stock[i], game.capacity, game.price(i)].join()
-      if (previous !== key) {
-        previous = key
-        button.hidden = button.disabled = false
-        button.style.visibility = ''
-        lakeLabel(game, i, button)
-      }
-      if (i === game.demand) {
-        const remaining = '×' + lakeBalance.demandMultiplier + ' · ' + game.demandLeft + tr(' с', ' s')
-        const small = button.querySelector('small')!
-        if (small.textContent !== remaining) small.textContent = remaining
-      }
-      move(button, project(at, frame.portrait ? 0.19 : innerWidth < 910 ? 0.235 : 2.025))
-      return
-    }
     const busy = bed.phase !== 'empty',
       closed = !bed.level,
       cost = game.cost(i)
     const picking = [game.bear, game.helper].some(
       (a) => a.phase === 'pick' && a.target === i && a.progress < 1,
     )
-    const water = busy && (ui.watering() || bed.dew)
+    const cut = !ui.watering() && profile.shift.canCut(game, i)
+    const full = !closed && !profile.shift.hasRoom(game, i)
+    const water = !full && busy && !cut && (ui.watering() || bed.dew)
     const above =
+      !full &&
       busy &&
       !frame.portrait &&
       innerWidth >= 910 &&
-      (i === 2 || (game.beds[2].phase !== 'empty' && (i === 1 || game.beds[1].phase !== 'empty')))
+      i !== 2 &&
+      game.beds[2].phase !== 'empty' &&
+      (i === 1 || game.beds[1].phase !== 'empty')
     const pos = project(at, above ? 2.025 : 0.235)
     const face = project(game.bear, 2.1)
     const overlap = Math.hypot(pos.x - face.x, pos.y - face.y) < (1.17 * innerWidth) / frame.w
-    button.hidden = (!water && bed.phase === 'ready') || (picking && !busy)
-    button.disabled = busy && (!water || bed.dew)
+    button.hidden = (!full && !cut && !water && bed.phase === 'ready') || (picking && !busy)
+    button.disabled = full || (!cut && busy && (!water || bed.dew))
     const canBuy = game.coins >= cost
     const key = [
       language(),
+      profile.location,
+      seconds,
+      game.price(i),
       closed,
       bed.phase,
       water,
+      cut,
       bed.dew,
       bed.level,
       canBuy,
       cost,
-      game.sales === 0,
+      full,
     ].join()
     if (key !== previous) {
       previous = key
-      const value = game.price(i)
       button.removeAttribute('aria-pressed')
-      button.title = closed
-        ? tr('Открыть · ', 'Unlock · ') + name
-        : water
-          ? tr('Золотая роса · ', 'Golden Dew · ') + name
-          : busy
-            ? name
-            : tr('Посадить · ', 'Plant · ') +
-              name +
-              ' · ' +
-              seconds +
-              tr(' с · ', ' s · ') +
-              value +
-              tr(' монет', ' coins')
+      button.title =
+        (full
+          ? tr('Запас полон', 'Stock full')
+          : cut
+            ? tr('Срезать', 'Cut')
+            : closed
+              ? tr('Открыть', 'Unlock')
+              : water
+                ? tr('Полить', 'Water')
+                : busy
+                  ? tr('Растёт', 'Growing')
+                  : tr('Посадить', 'Plant')) +
+        ' · ' +
+        name
       button.setAttribute('aria-label', button.title)
       button.className = 'tag'
       if (closed) {
@@ -622,23 +298,24 @@ const labels = balance.beds.map(({ seconds }, i) => {
         button.innerHTML = isFinite(cost)
           ? tr('Открыть ', 'Unlock ') + '<i class="coin"></i>' + cost
           : tr('После тюльпанов', 'After tulips')
+      } else if (full) {
+        button.classList.add('stocked')
+        button.innerHTML = blooms[i] + '✓ ' + profile.shift.available(game, i) + '/' + game.capacity
+      } else if (cut) {
+        button.classList.add('snip')
+        button.innerHTML = blooms[i] + tr('Срезать', 'Cut')
       } else if (water) {
         button.classList.add('water')
-        const total = value * balance.dew.multiplier
         button.innerHTML =
           (bed.dew ? '×' + balance.dew.multiplier : tr('Полить', 'Water')) +
-          ' <i class="coin"></i>' +
-          total +
+          blooms[i] +
           (bed.phase === 'growing' ? ' <span class="time"></span>' : '')
       } else if (busy) {
         button.classList.add('timer')
         button.innerHTML = '<span class="bar"><b></b></span><span class="time"></span>'
-      } else
-        button.innerHTML =
-          '<span class="plus">+</span>' +
-          (game.sales === 0 ? tr('Посадить', 'Plant') : '<i class="coin"></i>' + value)
+      } else button.innerHTML = '<span class="plus">+</span>' + blooms[i] + tr('Посадить', 'Plant')
     }
-    if (bed.phase === 'growing') {
+    if (bed.phase === 'growing' && !full) {
       button.style.setProperty('--fill', 100 * bed.progress + '%')
       const timer = button.querySelector('.time')!
       const time = Math.ceil(bed.remaining) + tr(' с', ' s')
@@ -651,6 +328,7 @@ const labels = balance.beds.map(({ seconds }, i) => {
 })
 
 function point(index: number, edge = false) {
+  if (atCounter) return counterPoint(index, edge)
   const bedYaw = yawForFrame(frame.portrait)
   const at = layout.beds[index].at
   const dx = edge ? bedWidth * 0.48 : 0
@@ -658,6 +336,7 @@ function point(index: number, edge = false) {
 }
 function hit(x: number, y: number) {
   const bedYaw = yawForFrame(frame.portrait)
+  if (atCounter) return -1
   // Sample the ray through the depth of the wooden box, including its front lip.
   const X = (x / innerWidth - 0.5) * frame.w
   const Z = ((y / innerHeight - 0.5) * frame.h + 0.47 * Math.cos(pitch)) / Math.sin(pitch)
@@ -680,12 +359,26 @@ function hit(x: number, y: number) {
 }
 let hover = -1
 function plant(i: number) {
-  if (game.paused || flying()) return
+  if (game.paused) return
+  if (i >= 0 && game.beds[i]?.level && ui.watering() && !profile.shift.canEnrich(game, i)) {
+    notify(
+      tr(
+        'Для двойного урожая освободите место в корзине.',
+        'Use some flowers to make room for a double harvest.',
+      ),
+    )
+    return
+  }
   if (ui.use(i)) {
     draw()
     return
   }
-  if (i >= 0 && game.plant(i)) {
+  const before = i >= 0 ? profile.shift.available(game, i) : 0
+  if (profile.shift.cut(game, i)) {
+    audio.play('pick')
+    burst(layout.beds[i].at, 0, i, undefined, profile.shift.available(game, i) - before)
+    change()
+  } else if (i >= 0 && profile.shift.hasRoom(game, i) && game.plant(i)) {
     hover = -1
     canvas.style.cursor = ''
     audio.play('plant')
@@ -693,53 +386,23 @@ function plant(i: number) {
     change()
   }
 }
-function swipe(i: number) {
-  // The finger remains at the entrance. Do not treat further movement there
-  // as a new route (or as an undo) on the far side of the portal.
-  if (flight.step(i) === 'portal') drag = null
+function deliver({ amount, bonus }: Delivery) {
+  audio.play(bonus ? 'star' : 'ship')
+  delightedAt = game.time
+  const guest = counter.queue.visits.find((v) => profile.shift.wasServed(v.ticket))
+  burst(layout.counter, amount, undefined, guest?.lane)
 }
-canvas.addEventListener('pointerdown', (e) => {
-  if (!flying() || growing() || game.paused || !e.isPrimary || e.button !== 0) return
-  drag = e.pointerId
-  canvas.setPointerCapture(e.pointerId)
-  touched = view!.hit(e.clientX, e.clientY)
-  swipe(touched)
-})
-canvas.addEventListener('lostpointercapture', (e) => {
-  if (drag === e.pointerId) drag = null
-})
 canvas.addEventListener('pointerup', (e) => {
-  if (flying()) {
-    if (drag === e.pointerId) drag = null
-    return
-  }
   if (e.isPrimary && e.button === 0) plant(hit(e.clientX, e.clientY))
 })
 canvas.addEventListener('pointermove', (e) => {
-  if (flying()) {
-    if (growing() || drag !== e.pointerId || game.paused) return
-    const to = view!.hit(e.clientX, e.clientY)
-    if (to < 0 || to === touched) return
-    const t = profile.trail!
-    const n = t.level.size,
-      from = t.tile
-    touched = to
-    // Sample skipped straight segments on fast touch swipes. Never cut a corner
-    // or pull the bee back over the board following an automatic portal jump.
-    const stride = from % n === to % n ? n : Math.floor(from / n) === Math.floor(to / n) ? 1 : 0
-    if (!stride || t.path.includes(to)) {
-      swipe(to)
-      return
-    }
-    for (let i = from; i !== to;) {
-      i += Math.sign(to - from) * stride
-      swipe(i)
-      if (t.tile !== i) break
-    }
-    return
-  }
   const i = hit(e.clientX, e.clientY)
-  hover = game.beds[i]?.phase === 'empty' || (i >= 0 && (ui.watering() || game instanceof Lake)) ? i : -1
+  hover =
+    game.beds[i]?.phase === 'empty' ||
+    profile.shift.canCut(game, i) ||
+    (i >= 0 && (ui.watering() || game instanceof Lake))
+      ? i
+      : -1
   canvas.style.cursor = hover < 0 ? '' : 'pointer'
 })
 canvas.addEventListener('pointerleave', () => {
@@ -748,12 +411,14 @@ canvas.addEventListener('pointerleave', () => {
 
 const effects = new Set<(t: number) => boolean>()
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+function moneyPoint() {
+  const target = get('wallet').querySelector('.coin')!.getBoundingClientRect()
+  return { x: target.left + target.width / 2, y: target.top + target.height / 2 }
+}
 function invest(at: Vec) {
   if (reduced.matches) return
-  const source = get('wallet').getBoundingClientRect()
-  const x = source.left + 24,
-    y = source.top + source.height / 2
-  const aim = project(at, at === layout.stall ? 1.58 : 0.72)
+  const { x, y } = moneyPoint()
+  const aim = atCounter ? counterEffect(at) : project(at, at === layout.stall ? 1.58 : 0.72)
   const start = game.time
   for (let i = 0; i < 3; i++) {
     const el = document.createElement('span')
@@ -773,11 +438,39 @@ function invest(at: Vec) {
     })
   }
 }
-function burst(at: Vec, amount: number, stored?: number) {
+function counterPoint(i: number, edge = false) {
+  const f = counter.view
+  const unit = innerHeight / f.h
+  return {
+    x: innerWidth / 2 + ((i - 1) * f.spacing + (edge ? 0.4 * f.pot : 0)) * unit,
+    y: innerHeight * f.base - f.pot * unit * 0.86,
+  }
+}
+function counterEffect(at: Vec, lane?: number) {
+  const i = layout.beds.findIndex((b) => b.at === at)
+  if (i >= 0) return counterPoint(i)
+  if (lane !== undefined) {
+    // Keep the payout beside the bouquet while the customer takes it.
+    const f = counter.view
+    const offset =
+      (lane ? 1 : -1) * (f.portrait ? -f.lane * 0.61 : Math.min(f.lane * 0.68, f.customer * 1.21))
+    return {
+      x: innerWidth * (0.5 + (f.x(lane) + offset) / f.w),
+      y: innerHeight * f.edge,
+    }
+  }
+  return { x: innerWidth * 0.874, y: innerHeight * 0.58 }
+}
+function burst(at: Vec, amount: number, stored?: number, lane?: number, stems = 1) {
   const t0 = game.time
   const layer = document.querySelector('#effects')!
-  const origin = project(at, amount || stored !== undefined ? 2.54 : 0.62)
-  const dest = document.querySelector('#wallet')!.getBoundingClientRect()
+  const origin = atCounter
+    ? counterEffect(at, lane)
+    : project(at, amount || stored !== undefined ? 2.54 : 0.62)
+  const dest = moneyPoint()
+  // The customer is still smiling when the payout starts. Rise beside
+  // the guest first, then cross the top of the shop to the wallet.
+  const besideGuest = atCounter && lane !== undefined
   for (let i = 0; i < (reduced.matches ? 1 : 8); i++) {
     const digit = (amount || stored !== undefined) && i === 0
     const coin = amount && i > 4
@@ -786,7 +479,7 @@ function burst(at: Vec, amount: number, stored?: number) {
     if (digit) {
       if (stored !== undefined) {
         el.classList.add('stock-up')
-        el.innerHTML = blooms[stored] + '+1'
+        el.innerHTML = artFor(profile.shift.outlet)[stored] + '+' + stems
       } else el.innerHTML = '<i class="coin"></i>+' + amount
     }
     layer.append(el)
@@ -798,11 +491,14 @@ function burst(at: Vec, amount: number, stored?: number) {
         return false
       }
       const theta = i * 2.399
-      const x = origin.x + (coin ? (dest.left + 23 - origin.x) * q * q : digit ? 0 : Math.cos(theta) * 64 * q)
+      const across = besideGuest ? q * q * q : q * q
+      const x = origin.x + (coin ? (dest.x - origin.x) * across : digit ? 0 : Math.cos(theta) * 64 * q)
       const y =
         origin.y +
         (coin
-          ? (dest.top + 23 - origin.y) * q * q - 68 * Math.sin(q * Math.PI)
+          ? besideGuest
+            ? (dest.y - origin.y) * q * (2 - q)
+            : (dest.y - origin.y) * q * q - 68 * Math.sin(q * Math.PI)
           : digit
             ? -61 * q
             : Math.sin(theta) * 46 * q - 19 * q)
@@ -816,46 +512,8 @@ function burst(at: Vec, amount: number, stored?: number) {
     })
   }
 }
-function draw(dt = 0) {
-  if (celebrating()) {
-    if (!dt || !director.modal()) stageShow!.draw(dt)
-    return
-  }
-  if (inPark()) {
-    district!.draw(dt)
-    return
-  }
-  if (crafting()) {
-    lane!.draw(dt)
-    return
-  }
-  if (sailing()) {
-    if (post.update(dt)) {
-      ocean!.show(profile.mail!)
-      ocean!.resize()
-    }
-    ocean!.draw(dt)
-    return
-  }
-  if (watering()) {
-    if (irrigation.update(dt)) {
-      creek!.show(profile.stream!)
-      creek!.resize()
-    }
-    creek!.draw(dt)
-    return
-  }
-  if (growing()) {
-    laboratory.update(dt)
-    glass!.draw(dt)
-    return
-  }
-  if (flying()) {
-    flight.update()
-    view!.draw(profile.trail!, flight.hint(), dt)
-    return
-  }
-  const { bear: b, time, customers } = game
+function drawGarden() {
+  const { bear: b, time } = game
   const joy = Math.max(0, Math.min(1, (time - delightedAt) / 1.18))
   bear.pose(b, b, time, false, joy === 1 ? 0 : Math.sin(Math.PI * joy) ** 2, frame.portrait)
   busya.root.visible = game.hired
@@ -865,45 +523,88 @@ function draw(dt = 0) {
     const shore = shores.get(frame.portrait)!
     shore.pose(game.stars, time)
     shore.update()
-    shipment.pose(time, frame.portrait)
   } else {
-    shipment.root.visible = false
-    ornaments.pose(game.rank, game.auto, time)
+    ornaments.pose(game.rank, game.auto, time, game instanceof Outlet ? game.installed : undefined)
     prizes.pose(game.gifts, frame.portrait, time)
     life.pose(time, frame.portrait)
   }
-  speech.pose(game, layout.queue[0], frame.portrait)
-  cast.forEach((a) => (a.root.visible = false))
-  customers.forEach((c, i) => {
-    const pool = c.kind === 'rabbit' ? rabbits : raccoons
-    const actor = pool.find((a) => !a.root.visible)!
-    actor.root.visible = true
-    actor.pose(c, game.helper.phase === 'give' ? game.helper : b, time, i === 0)
-  })
-  plots.forEach((p, i) => p.pose(game.beds[i], b, time, hover === i, game.helper))
-  if (money.textContent !== String(game.coins)) money.textContent = String(game.coins)
+  stock.update(profile)
+  plots.forEach((p, i) => p.pose(game.beds[i], b, time, hover === i, game.helper, profile.shift.state.cut[i]))
+}
+function draw() {
+  const time = game.time
+  const planning = !atCounter && !inGarden
+  counter.queue.sync(profile, !atCounter || reduced.matches)
+  if (planning) plan.update(profile)
+  else if (atCounter) counter.pose(profile, reduced.matches)
+  else drawGarden()
+  const digits = String(game.coins)
+  if (money.textContent !== digits) {
+    money.textContent = digits
+    money.style.setProperty('--digits', String(digits.length))
+    get('panel-cash').querySelector('b')!.textContent = digits
+    if (digits.length > 4) money.dataset.size = digits.length > 6 ? 'huge' : 'wide'
+    else delete money.dataset.size
+  }
   ui.update()
+  florist.update()
   settings.update()
-  labels.forEach((update) => update())
+  if (inGarden) labels.forEach((update) => update())
   for (const run of effects) if (!run(time)) effects.delete(run)
+  // The storefront covers the canvas. Crops still grow in advance().
+  if (planning) return
   updateActors()
-  stage.draw()
+  stage.draw(atCounter)
 }
 function resize() {
-  drag = null
+  atCounter = !inGarden && !profile.shift.preparing
+  main.classList.toggle('planning', !inGarden && profile.shift.preparing)
   frame = framing(innerWidth, innerHeight)
   layout = arrange(frame.portrait)
   game.setLayout(layout)
-  if (flying()) {
+  updateActors = setShopTheme(Math.max(-1, profile.location - 2), world, scenes) ?? updateActors
+  main.classList.toggle('counter', atCounter)
+  stock.switchView(atCounter)
+  actors.visible = !atCounter
+  counter.root.visible = atCounter
+  get('plots').hidden = atCounter
+  get('worktop').hidden = !atCounter
+  get('supply').setAttribute('aria-label', tr('Стойка с бумагой и лентами', 'Paper and ribbon rack'))
+  get('fittings').setAttribute(
+    'aria-label',
+    tr('Инструменты лавки · перенесите на поднос', 'Shop tools · drag to a tray'),
+  )
+  const label = !inGarden
+    ? tr('Сад', 'Garden')
+    : profile.shift.preparing
+      ? tr('К смене', 'Plan')
+      : tr('Прилавок', 'Counter')
+  get('orders').title = profile.shift.outlet
+    ? tr('Рецепты', 'Recipes')
+    : game instanceof Lake
+      ? tr('Букеты на рейс', 'Send Bouquets')
+      : tr('Заказы соседей', 'Neighbors’ Orders')
+  get('orders').setAttribute('aria-label', get('orders').title)
+  cameraButton.title = label
+  cameraButton.setAttribute('aria-label', label)
+  cameraButton.querySelector('span')!.textContent = label
+  canvas.setAttribute(
+    'aria-label',
+    atCounter
+      ? tr(
+          'Цветы перед вами. Собирайте букеты на подносах и отдавайте гостям.',
+          'Arrange flowers on the trays and serve your guests.',
+        )
+      : tr(
+          'Выращивайте цветы и улучшайте сад. Урожай попадает в запас для букетов.',
+          'Grow flowers and upgrade the garden. Harvests supply your bouquets.',
+        ),
+  )
+  if (atCounter) {
     scenes.forEach((g) => (g.visible = false))
     shores.forEach((s) => (s.actors.visible = s.backdrop.visible = false))
-    if (celebrating()) stageShow!.resize()
-    else if (inPark()) district!.resize()
-    else if (crafting()) lane!.resize()
-    else if (sailing()) ocean!.resize()
-    else if (watering()) creek!.resize()
-    else if (growing()) glass!.resize()
-    else view!.resize()
+    const f = counter.arrange(profile)
+    stage.resize(f.w, f.h, f.angle, 0, (f.edge - 0.5) * f.h)
     settings.resize()
     draw()
     return
@@ -941,25 +642,25 @@ function resize() {
   settings.resize()
   draw()
 }
+cameraButton.onclick = () => {
+  if (game.paused) return
+  ui.close()
+  inGarden = !inGarden
+  effects.clear()
+  get('effects').replaceChildren()
+  resize()
+}
 function advance(dt: number) {
-  if (flying()) {
-    draw(game.paused ? 0 : dt)
-    return
-  }
   const done = game.ordersDone.length
-  const events = profile.tick(dt)
+  const events = profile.tick(dt, atCounter)
   previousDew = game.dew
   if (game.ordersDone.length > done) {
     audio.play('order')
     delightedAt = game.time
-  } else if (events.length) {
-    const sale = events.find((e) => e.type === 'sale')
-    audio.play(sale ? (sale.amount ? 'sale' : 'store') : 'pick')
-  }
-  for (const event of events) {
-    if (event.type === 'sale')
-      burst(layout.queue[0], event.amount, event.amount === 0 ? event.bed : undefined)
-  }
+  } else if (events.some((e) => e.type === 'pick' && e.stems)) audio.play('pick')
+  for (const event of events)
+    if (event.type === 'pick' && event.stems)
+      burst(layout.beds[event.bed].at, 0, event.bed, undefined, event.stems)
   if (!game.paused) saves.checkpoint(events.length > 0)
   draw()
 }
@@ -983,25 +684,6 @@ document.addEventListener('visibilitychange', () => {
   last = 0
 })
 window.addEventListener('keydown', (e) => {
-  if (celebrating()) return director.key(e)
-  if (inPark()) return grounds.key(e)
-  if (crafting()) return workbench.key(e)
-  if (sailing()) {
-    post.key(e)
-    return
-  }
-  if (watering()) {
-    irrigation.key(e)
-    return
-  }
-  if (growing()) {
-    laboratory.key(e)
-    return
-  }
-  if (flying()) {
-    flight.key(e)
-    return
-  }
   if (e.key === 'Escape' && !game.paused) {
     ui.close()
     draw()
@@ -1009,6 +691,28 @@ window.addEventListener('keydown', (e) => {
 })
 window.addEventListener('resize', resize)
 let savePaused = document.hidden
+const map = shopMap(() => profile, syncPause, go)
+const book = floristBook(
+  () => profile,
+  syncPause,
+  change,
+  go,
+  () => audio.play('star'),
+)
+get('open-map').onclick = openMap
+const florist = shiftUI(
+  () => profile,
+  plant,
+  change,
+  deliver,
+  syncPause,
+  () => ui,
+  () => audio.play('store'),
+  go,
+  openMap,
+  book.open,
+  counter.queue,
+)
 const settings = options(
   prefs,
   stage,
@@ -1030,15 +734,11 @@ function syncPause() {
     savePaused ||
     document.hidden ||
     settings.paused() ||
-    flight.paused() ||
-    laboratory.paused() ||
-    irrigation.paused() ||
-    post.paused() ||
-    workbench.paused() ||
-    grounds.paused() ||
+    florist.paused() ||
+    map.paused() ||
+    book.paused() ||
     blocked
   if (game.paused) {
-    drag = null
     last = 0
     settings.interrupt()
   }
@@ -1064,12 +764,17 @@ window.addEventListener(
 window.addEventListener('contextmenu', (e) => e.preventDefault())
 game.paused = document.hidden
 enter()
+// Compile the shared garden and counter shaders once during startup.
+// The storefront itself never needs a continuous WebGL render loop.
+if (!atCounter && !inGarden) stage.draw()
 saves = saveMenu(
   session.journal,
   () => profile,
   () => layout,
   (incoming) => {
     profile = incoming
+    inGarden = false
+    profile.shift.prepare()
     enter()
   },
   notify,
@@ -1084,8 +789,6 @@ if (import.meta.env.DEV && new URLSearchParams(location.search).has('qa')) {
   Object.assign(window, {
     qa: {
       graphics: stage,
-      parkSync,
-      festivalSync,
       advance,
       get game() {
         return game
@@ -1094,7 +797,6 @@ if (import.meta.env.DEV && new URLSearchParams(location.search).has('qa')) {
         return profile
       },
       point,
-      tile: (i: number) => view!.point(i),
       live,
     },
   })

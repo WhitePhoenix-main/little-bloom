@@ -2,7 +2,7 @@
 export const slots = ['little-bloom:save:a', 'little-bloom:save:b'] as const
 export const fileLimit = 256 * 1024
 // Upgrade only after the player first visits a location.
-const latestVersion = 8
+const latestVersion = 13
 type Store = Pick<Storage, 'getItem' | 'setItem'>
 type RecordPair = [string | null, string | null]
 type Status = 'ok' | 'recovered' | 'corrupt' | 'newer' | 'unavailable' | 'conflict' | 'temporary'
@@ -14,7 +14,14 @@ function checksum(text: string) {
   return (hash >>> 0).toString(16)
 }
 export function encode(snapshot: unknown, revision = 1, savedAt = Date.now()) {
+  type ShiftFields = { preparing?: true; forestTier?: number }
+  type GardenFields = { harvests?: number; basketLevel?: number }
   const data = snapshot as {
+    awards?: string[]
+    forest?: GardenFields
+    shifts?: { forest?: ShiftFields; lake?: ShiftFields }
+    lake?: { game?: GardenFields; extra?: { manifest?: number[]; levels?: { basket?: number } } }
+    campaign?: { outlets?: ({ game?: GardenFields; shift?: ShiftFields } | null)[] }
     festival?: unknown
     park?: unknown
     craft?: unknown
@@ -22,19 +29,43 @@ export function encode(snapshot: unknown, revision = 1, savedAt = Date.now()) {
     stream?: unknown
     nursery?: unknown
   } | null
-  const version = data?.festival
+  const garden =
+    data?.forest?.harvests ||
+    data?.lake?.game?.harvests ||
+    data?.campaign?.outlets?.some((o) => o?.game?.harvests)
+  const planned =
+    data?.shifts?.forest?.preparing ||
+    data?.shifts?.forest?.forestTier !== undefined ||
+    data?.shifts?.lake?.preparing ||
+    data?.lake?.extra?.manifest ||
+    data?.campaign?.outlets?.some((o) => o?.shift?.preparing)
+  const expanded =
+    data?.forest?.basketLevel ||
+    (data?.lake?.extra?.levels?.basket ?? 0) > 1 ||
+    data?.campaign?.outlets?.some((o) => o?.game?.basketLevel)
+  const version = data?.awards?.length
     ? latestVersion
-    : data?.park
-      ? 7
-      : data?.craft
-        ? 6
-        : data?.mail
-          ? 5
-          : data?.stream
-            ? 4
-            : data?.nursery
-              ? 3
-              : 2
+    : expanded
+      ? 12
+      : planned
+        ? 11
+        : garden
+          ? 10
+          : data?.campaign
+            ? 9
+            : data?.festival
+              ? 8
+              : data?.park
+                ? 7
+                : data?.craft
+                  ? 6
+                  : data?.mail
+                    ? 5
+                    : data?.stream
+                      ? 4
+                      : data?.nursery
+                        ? 3
+                        : 2
   const body = { version, revision, savedAt, snapshot }
   return JSON.stringify({ ...body, checksum: checksum(JSON.stringify(body)) })
 }
@@ -54,16 +85,19 @@ export function decode<T>(text: string, restore: (data: unknown) => T) {
   if (
     !Number.isSafeInteger(v) ||
     v < 1 ||
-    (v >= 3 && !snapshot?.nursery) ||
-    (v >= 4 && !snapshot?.stream) ||
-    (v >= 5 && !snapshot?.mail) ||
-    (v >= 6 && !snapshot?.craft) ||
-    (v === 8 && !snapshot?.festival) ||
-    (v < 8 && snapshot?.festival) ||
-    (v >= 7 && !snapshot?.park) ||
-    (v < 7 && snapshot?.park) ||
-    (v < 6 && snapshot?.craft) ||
-    (v < 5 && snapshot?.mail) ||
+    (v >= 10 && !snapshot?.forest) ||
+    (v < 10 && (v === 9) !== !!snapshot?.campaign) ||
+    (v < 9 &&
+      ((v >= 3 && !snapshot?.nursery) ||
+        (v >= 4 && !snapshot?.stream) ||
+        (v >= 5 && !snapshot?.mail) ||
+        (v >= 6 && !snapshot?.craft) ||
+        (v === 8 && !snapshot?.festival) ||
+        (v < 8 && snapshot?.festival) ||
+        (v >= 7 && !snapshot?.park) ||
+        (v < 7 && snapshot?.park) ||
+        (v < 6 && snapshot?.craft) ||
+        (v < 5 && snapshot?.mail))) ||
     !Number.isSafeInteger(revision) ||
     revision < 1 ||
     !Number.isSafeInteger(savedAt) ||

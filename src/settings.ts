@@ -65,6 +65,7 @@ export function options(
   function update() {
     const p = current()
     const value = p.sunLeft > 0 ? Math.ceil(p.sunLeft) + tr(' с', ' s') : p.sunshine ? String(p.sunshine) : ''
+    badge.classList.toggle('running', p.sunLeft > 0)
     if (badge.textContent !== value) {
       badge.textContent = value
       badge.hidden = !value
@@ -104,22 +105,24 @@ export function options(
     const bonus = `×${String(multiplier).replace('.', tr(',', '.'))} · ${seconds}${tr(' с', ' s')}`
     const graphics = stage.stats()
     const reward =
-      !p.trail?.active &&
-      !active &&
-      (free || (p.forest.sales >= balance.sunshine.offerAfterSales && portal.enabled()))
+      !active && (free || (p.forest.bouquetStems >= balance.sunshine.offerAfterSales && portal.enabled()))
     const benefit = active
       ? tr('Осталось ', 'Remaining · ') + Math.ceil(p.sunLeft) + tr(' с', ' s')
       : free
-        ? tr('Зарядов за звёзды · ', 'Star rewards · ') + p.sunshine
-        : tr('Получайте заряд за каждую новую звезду', 'Earn one charge with each new star')
-    body.innerHTML = `<div class="choice"><span>${tr('Язык', 'Language')}</span>
+        ? tr('Заряды солнца · ', 'Sunshine charges · ') + p.sunshine
+        : tr(
+            `За задания и каждые ${balance.shifts.starsPerSunshine} ★`,
+            `From tasks and every ${balance.shifts.starsPerSunshine} stars`,
+          )
+    body.innerHTML = `${get('worktop').hidden ? '' : `<button id="pause-goals">${tr('Меню уровня · карта и сохранение', 'Level menu · map and save')} →</button>`}
+      <div class="choice"><span>${tr('Язык', 'Language')}</span>
       <button id="ru" lang="ru" aria-pressed="${language() === 'ru'}">Русский</button>
       <button id="en" lang="en" aria-pressed="${language() === 'en'}">English</button></div>
       <div class="sounds">${row('music', tr('Музыка', 'Music'), prefs.music)}${row('fx', tr('Звуки', 'Effects'), prefs.effects)}</div>
       <div class="choice"><span>${tr('Графика', 'Graphics')}</span>
       ${(['auto', 'eco', 'high'] as const).map((q, i) => `<button id="quality-${q}" aria-pressed="${prefs.quality === q}">${[tr('Авто', 'Auto'), tr('Эко', 'Eco'), tr('Макс.', 'High')][i]}</button>`).join('')}</div>
       <div class="performance"><button id="measure">${measuring ? tr('Замер идёт', 'Measuring') : tr('Замерить FPS', 'Test FPS')} · 15 ${tr('с', 's')}</button><small id="reading">${result || `${graphics.width}×${graphics.height} · ${tr('Играйте во время замера', 'Play during the test')}`}</small></div>
-      <div class="sunshine" ${p.trail?.active ? 'hidden' : ''}><strong>☀ ${tr('Темп игры', 'Game speed')} ${bonus}</strong>
+      <div class="sunshine"><strong>☀ ${tr('Темп игры', 'Game speed')} ${bonus}</strong>
       <small>${benefit}</small></div>
       <div class="alternatives"><button id="resume">${tr('Продолжить', 'Continue')}</button>
       ${reward ? `<button id="reward">${free ? tr('☀ Ускорить', '☀ Speed up') : tr('🎬 Реклама', '🎬 Watch ad')}<br>${bonus}</button>` : ''}</div>`
@@ -139,6 +142,12 @@ export function options(
     const id = button.id
     if (id === 'resume') {
       dialog.close()
+      return
+    }
+    if (id === 'pause-goals') {
+      dialog.close()
+      pause()
+      get('shift').click()
       return
     }
     if (id === 'measure') {

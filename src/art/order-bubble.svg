@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 340" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="cream" x2="0" y2="1">
+      <stop stop-color="#fffaf1"/>
+      <stop offset=".36" stop-color="#fffbf1"/>
+      <stop offset="1" stop-color="#fbf0d9"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#db9d7f"/>
+      <stop offset=".58" stop-color="#b97851"/>
+      <stop offset="1" stop-color="#9f5532"/>
+    </linearGradient>
+    <path id="body" d="M101 3C158 3 174 5 179 36Q182 61 182 166Q182 279 179 306C174 333 157 336 102 336C46 336 28 334 24 307Q22 295 22 275C21 261 17 251 3 245Q1 244 4 242C19 234 21 222 21 207Q20 76 24 38C27 7 42 3 101 3Z"/>
+  </defs>
+  <use href="#body" fill="#ab6340" transform="translate(0 2)"/>
+  <use href="#body" fill="url(#cream)" stroke="url(#edge)" stroke-width="2.5"/>
+  <use href="#body" fill="none" stroke="#f4ba94" stroke-opacity=".23" stroke-width="6"/>
+  <path d="M31 73C31 13 40 11 101 10Q147 9 163 18Q150 6 101 6C40 6 24 9 31 73Z" fill="#fff" opacity=".92"/>
+  <path d="M29 290C29 328 46 332 102 332C158 332 170 328 175 291" fill="none" stroke="#f5d6b3" stroke-width="3" opacity=".59"/>
+</svg>

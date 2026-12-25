@@ -1,0 +1,521 @@
+@import './customers.css';
+@import './bench.css';
+@import './awards.css';
+
+/* The game HUD stays outside the 3D hit regions. ems scale the illustrated controls as a unit. */
+main {
+  --hud-top: max(var(--edge), env(safe-area-inset-top));
+  --rim: #fff7cc;
+  --cocoa: #69321f;
+  --gold: linear-gradient(#fff598, #ffc344 45%, #ff9a1f);
+  --jade: linear-gradient(#57e3d3, #15bbaa 47%, #008b89);
+  --grass: linear-gradient(#ccfa78, #98df47 42%, #59b526);
+  --pop: 0 2px #c36927, 0 4px #7f4022, 0 7px 10px #61231346;
+  --glaze: inset 0 2px #ffffff90, inset 0 -3px #8f3d171f;
+  --hud-size: clamp(42px, 7.5vmin, 72px);
+  --inset-left: max(var(--edge), env(safe-area-inset-left));
+  --inset-right: max(var(--edge), env(safe-area-inset-right));
+}
+main header {
+  top: var(--hud-top);
+  height: var(--hud-size);
+  right: calc(var(--inset-right) + var(--hud-size) + var(--gap));
+  font-size: clamp(14px, 2.45vmin, 23px);
+  gap: var(--gap);
+}
+main #settings,
+header .tile,
+#shift {
+  height: var(--hud-size);
+  border: 0.14em solid var(--rim);
+  box-shadow: var(--glaze), var(--pop);
+}
+main #settings,
+main #open-map {
+  top: var(--hud-top);
+  width: var(--hud-size);
+  min-height: 0;
+  min-width: 0;
+  flex: none;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--gold);
+  justify-content: center;
+}
+main #open-map {
+  background: var(--jade);
+}
+#open-map svg {
+  width: 80%;
+  filter: drop-shadow(0 2px #006766);
+}
+#open-map span {
+  display: none;
+}
+main #sun-time {
+  top: calc(100% + 9px);
+  font-size: 12px;
+  padding: 0.3em 0.42em;
+}
+#shift {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.12em 0.53em 0.12em 0;
+  background: linear-gradient(#a75e3b, #653222);
+  color: white;
+  border-radius: 1.75em 1.15em 1.15em 1.75em;
+  flex: none;
+}
+.level-badge {
+  display: grid;
+  place-content: center;
+  gap: 0.08em;
+  height: calc(var(--hud-size) + 2px);
+  aspect-ratio: 1;
+  background: var(--jade);
+  border-radius: 50%;
+  border: 0.12em solid #fff9d6;
+  margin-left: -0.14em;
+  font-size: 1.34em;
+  line-height: 0.94;
+  text-shadow: 0 2px #076464;
+  box-shadow:
+    var(--glaze),
+    0 2px #075157,
+    2px 0 4px #49161f66;
+}
+.level-badge small {
+  font-size: 0.54em;
+  color: #fff9b2;
+}
+.progress-score {
+  width: 5.25em;
+  display: grid;
+  gap: 0.07em;
+}
+.medals {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14em;
+}
+.medals i {
+  display: flex;
+  color: #f8cc8d;
+  opacity: 0.5;
+}
+.medals svg {
+  width: 1.23em;
+  stroke: #542614;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.medals i.lit {
+  color: #ffdc2f;
+  opacity: 1;
+  filter: drop-shadow(0 0.075em #fb8818);
+}
+.day-track {
+  position: relative;
+  border-radius: 1em;
+  background: #4d251f;
+  box-shadow:
+    inset 0 2px 3px #20100f59,
+    0 1px #ffc56585;
+  overflow: hidden;
+  font-size: 0.86em;
+  line-height: 1.17;
+}
+.day-track b {
+  position: relative;
+  text-shadow: 0 1px 2px #4e2917;
+}
+.day-track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(#a8ea36, #529f26);
+  transition: width 0.25s;
+}
+main #wallet {
+  order: 2;
+  margin-left: auto;
+  min-width: 0;
+  max-width: calc(20vw - var(--inset-right) - var(--hud-size) - var(--gap));
+  height: 82%;
+  font-size: 1.27em;
+  gap: 0.26em;
+  padding: 0.04em 0.48em 0.04em 0;
+  color: #fff9dc;
+  background: linear-gradient(#784224, #552816);
+  box-shadow:
+    inset 0 3px #40211470,
+    0 3px #b76933,
+    0 6px 12px #61231340;
+}
+#wallet .coin {
+  font-size: 1.43em;
+  margin-left: -0.16em;
+  border: 2px solid #fff292;
+}
+#money {
+  min-width: 1.4em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#money[data-size='wide'] {
+  font-size: 0.8em;
+}
+#money[data-size='huge'] {
+  font-size: 0.66em;
+}
+#wallet:has(#money[data-size]) #disk {
+  display: none;
+}
+#disk {
+  color: #90e6ca;
+}
+main #rank,
+main #dew {
+  position: absolute;
+  top: calc(100% + var(--gap));
+  height: auto;
+  margin: 0;
+  background: linear-gradient(#fffdf1, #ffdd94);
+  font-size: 0.88em;
+  padding: 0.32em 0.74em;
+  color: var(--cocoa);
+}
+main #rank {
+  right: 0;
+  max-width: calc(20vw - var(--inset-right) - var(--hud-size) - var(--gap));
+  gap: 0.14em;
+  line-height: 1.12;
+}
+main #dew {
+  left: 0;
+  gap: 0.2em;
+}
+main #dew[aria-pressed='true'] {
+  background: var(--gold);
+}
+main #dew svg {
+  width: 2em;
+}
+.tag.snip svg {
+  width: 1.55em;
+}
+.tag.snip {
+  background: var(--grass);
+  color: #365119;
+}
+main #meter {
+  bottom: calc(var(--floor) + var(--dock) + 26px);
+  left: auto;
+  right: var(--inset-right);
+  top: auto;
+  transform: none;
+}
+main #toast {
+  top: auto;
+  bottom: max(calc(var(--floor) + var(--dock) + 36px), 18.6vmin);
+  left: 50%;
+  width: max-content;
+  max-width: 60%;
+  pointer-events: none;
+}
+main:has(#celebration:not([hidden], .compact)) #toast {
+  display: none;
+}
+main:has(#panel:not([hidden])) :is(#toast, #celebration, .tap-guide) {
+  display: none;
+}
+@media (min-aspect-ratio: 89/100) and (max-width: 1099px) {
+  main {
+    --hud-size: clamp(38px, 5.6vw, 56px);
+    --gap: 7px;
+    --edge: clamp(7px, 1.5vw, 16px);
+  }
+  main header {
+    font-size: clamp(11px, 1.67vw, 17px);
+  }
+  main #sun-time {
+    padding: 0.22em 0.36em;
+    font-size: 10px;
+  }
+  main #rank {
+    font-size: 0.92em;
+    max-width: 16vw;
+  }
+  main #rank small {
+    font-size: 0.84em;
+  }
+  main nav {
+    font-size: clamp(12px, 1.8vw, 16px);
+    --pot-width: 6.25em;
+  }
+  main nav .tile {
+    padding-right: 0.64em;
+    max-width: 29%;
+  }
+  main nav .tile span {
+    font-size: 0.93em;
+  }
+  main #wallet {
+    max-width: 16vw;
+  }
+  #wallet #money {
+    min-width: 1em;
+  }
+  #celebration.compact {
+    font-size: 1.37vw;
+  }
+}
+@media (max-aspect-ratio: 89/100), (max-width: 840px) {
+  main nav {
+    gap: 0;
+    align-items: flex-end;
+  }
+  main nav .tile {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    border-radius: 50%;
+    padding: 0;
+    width: 3.72em;
+    height: 3.72em;
+    margin-bottom: 1.2em;
+  }
+  main nav .tile > span {
+    display: block;
+    position: absolute;
+    width: 6.4em;
+    font-size: 0.84em;
+    line-height: 1;
+    color: white;
+    text-shadow:
+      0 0.12em #74351b,
+      0 0 0.24em #7a2c15;
+    -webkit-text-stroke: 0.23em #74351b;
+    paint-order: stroke fill;
+    top: 100%;
+    margin-top: 0.56em;
+  }
+  main nav #orders > span {
+    left: max(calc(0px - var(--inset-left)), calc(50% - 3.2em));
+  }
+  main nav #improve > span {
+    right: max(calc(0px - var(--inset-right)), calc(50% - 3.2em));
+  }
+  main nav .tile span small {
+    display: none;
+  }
+  main nav :is(#orders, #improve) .icon {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-shadow:
+      inset 0 0.22em 0.1em #ffffff70,
+      inset 0 -0.22em #96351235;
+  }
+  main nav .tile .badge {
+    top: -0.19em;
+    right: -0.25em;
+  }
+  main nav .tile.ready {
+    border-color: #ffff86;
+    box-shadow:
+      var(--pop),
+      0 0 1em 0.14em #ffe743;
+  }
+}
+@media (max-aspect-ratio: 89/100) {
+  main {
+    --edge: clamp(7px, 2.4vw, 16px);
+    --hud-size: clamp(36px, 11vw, 62px);
+    --gap: clamp(4px, 1.84vw, 12px);
+    --guest-top: calc(var(--hud-top) + var(--hud-size) + clamp(13px, 3.8vw, 28px));
+  }
+  main header {
+    font-size: clamp(11px, 3.29vw, 19px);
+  }
+  main #shift {
+    padding-right: 0.35em;
+    gap: 0.22em;
+  }
+  .progress-score {
+    width: 4.7em;
+  }
+  .day-track {
+    font-size: 1em;
+  }
+  main #wallet {
+    max-width: none;
+    font-size: 1.26em;
+    padding-right: 0.38em;
+  }
+  #wallet #money {
+    min-width: 1.15em;
+  }
+  #wallet:not(.unsaved) #disk {
+    display: none;
+  }
+  main #rank {
+    max-width: none;
+    position: static;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--hud-size);
+    height: var(--hud-size);
+    padding: 0;
+    border-radius: 50%;
+    background: linear-gradient(#ddafff, #9351c4);
+  }
+  #rank::before {
+    content: '★';
+    color: #ffdc2f;
+    font-size: 2.23em;
+    line-height: 1;
+    text-shadow: 0 0.1em #964d1a;
+    -webkit-text-stroke: 0.05em #fffb99;
+  }
+  main #rank strong,
+  main #rank small {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  main #sun-time {
+    top: calc(100% + 6px);
+    right: 0.1em;
+    padding: 0.1em 0.42em;
+    font-size: 10px;
+  }
+  main #sun-time::before {
+    width: 0.67em;
+    height: 0.67em;
+  }
+  main:has(#sun-time:not([hidden])) #celebration.compact {
+    margin-top: 11px;
+  }
+  main #dew {
+    position: fixed;
+    top: auto;
+    bottom: calc(var(--floor) + var(--dock) + 2.82em);
+    left: auto;
+    right: var(--inset-right);
+    padding: 0.32em 0.45em;
+    font-size: 1em;
+    border-radius: 2em;
+  }
+  main #meter {
+    right: auto;
+    left: var(--inset-left);
+    top: calc(var(--guest-top) + min(26vw, 14dvh, 171px) + 1em);
+    bottom: auto;
+  }
+  main #toast {
+    top: 33%;
+    bottom: auto;
+    max-width: 85%;
+  }
+  main #meter:not([hidden]) ~ #toast {
+    top: 41%;
+  }
+  main nav {
+    font-size: min(3.5vw, 1.74dvh, 20px);
+    --pot-width: min(18vw, 10dvh, 6em);
+  }
+  main nav .tile {
+    width: 4.05em;
+    height: 4.05em;
+  }
+  main nav #bench {
+    gap: 0.56em;
+  }
+  main nav .pot-label {
+    height: 2.04em;
+  }
+  main nav .tile > span {
+    font-size: max(0.84em, 10px);
+  }
+  main nav .pot-label {
+    font-size: max(0.92em, 10px);
+  }
+  main #celebration.compact {
+    top: var(--guest-top);
+    font-size: min(3.25vw, 17px);
+  }
+  .compact .shift-result {
+    max-width: 94vw;
+    padding: 0.56em 0.66em;
+  }
+  .compact .next-actions {
+    flex: 1;
+  }
+  .compact .prize {
+    min-width: 7em;
+  }
+  .compact #next-shift {
+    font-size: 1em;
+  }
+  .compact .next-actions button {
+    padding: 0.56em 0.41em;
+  }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 89/100) {
+  main {
+    --edge: clamp(5px, 2.2vmin, 11px);
+    --hud-size: clamp(35px, 10.6vmin, 44px);
+    --gap: 6px;
+  }
+  main header {
+    font-size: clamp(10px, 2.95vmin, 13px);
+  }
+  main #rank {
+    font-size: 1em;
+    max-width: 14vw;
+    padding: 0.42em 0.4em;
+    line-height: 1.04;
+  }
+  main #sun-time {
+    font-size: 10px;
+    padding: 0.22em 0.4em;
+  }
+  main #rank small {
+    display: none;
+  }
+  main #dew {
+    font-size: 1.1em;
+  }
+  main nav {
+    font-size: clamp(10px, 2.93vmin, 13px);
+    --pot-width: 6.05em;
+  }
+  main nav .pot {
+    font-size: 0.94em;
+  }
+  main #meter {
+    left: auto;
+    right: var(--inset-right);
+    bottom: calc(var(--floor) + var(--dock) + 23px);
+    font-size: 10px;
+  }
+  main #toast {
+    max-width: 40%;
+    bottom: calc(var(--floor) + var(--dock) + 24px);
+  }
+  main #celebration {
+    font-size: min(3.41dvh, 15px);
+  }
+  main #celebration.compact {
+    font-size: min(1.38vw, 13px);
+  }
+  .outlet .tag:not(.snip):has(svg) {
+    font-size: 10px;
+  }
+}

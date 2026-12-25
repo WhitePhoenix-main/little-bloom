@@ -8,7 +8,8 @@ import {
   Vector2,
   type Object3D,
 } from 'three'
-import { ball, box, group, part, random, shade, wood } from './primitives'
+import { ball, box, group, mat, part, random, shade, wood } from './primitives'
+import { onShopChange } from './theme'
 import { makeFlower, smooth } from './flowers'
 import { bedDepth, bedWidth } from '../layout'
 import { balance, type Bear, type Bed, type Bee } from '../sim'
@@ -169,6 +170,12 @@ function marker(parent: Object3D, kind: number) {
 function trim(parent: Group, index: number) {
   const band = part(parent, beam, [0x85d7a8, 0xff876f, 0xbb95f1][index], 0, 0.218, 0)
   band.scale.set(1.015, 0.451, 1.022)
+  const paint = band.material
+  let local = false
+  onShopChange(band, (shop) => {
+    local = !!shop
+    band.material = shop ? mat(shop.flowers[index].color) : paint
+  })
   const badge = group(parent, 0, 0.271, bedDepth / 2 + 0.033)
   badge.rotation.x = -0.231
   ball(badge, 0xffbd3d, 0, 0, 0, 0.229, 0.229, 0.085)
@@ -199,7 +206,7 @@ function trim(parent: Group, index: number) {
     rosette(group(vine, 0.359 * x, 0.014, 0.025), 0.113, 0xfff8e2)
   }
   return (level: number, pop: number) => {
-    band.visible = level >= 2
+    band.visible = local || level >= 2
     badge.visible = level >= 3
     brass.visible = level >= 4
     vines.visible = level >= 5
@@ -227,7 +234,7 @@ export function growBed(index: number) {
   let last = -1,
     lastLevel = -1,
     changed = -1
-  function pose(bed: Bed, worker: Bear, time: number, hover: boolean, helper?: Bee) {
+  function pose(bed: Bed, worker: Bear, time: number, hover: boolean, helper?: Bee, cut = false) {
     const closed = bed.level === 0
     if (bed.level !== lastLevel) {
       if (lastLevel >= 0) changed = time
@@ -254,6 +261,7 @@ export function growBed(index: number) {
     const p = closed ? 0 : bed.progress
     plants.forEach(({ root, grow }, i) => {
       if (p !== last) grow(Math.max(0, p - Math.sin(i * 0.65) * 0.05))
+      if (p === 1 && i) root.visible = !cut
       root.rotation.y = seed.rotation.y
       root.rotation.z =
         (0.038 * Math.sin(time * 2.31 + i * 3) + 0.052 * Math.cos(i * 5)) *

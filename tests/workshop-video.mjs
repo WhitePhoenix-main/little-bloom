@@ -1,3 +1,5 @@
+import { finishLocation } from './finish-location.mjs'
+import { pressHud } from './hud.mjs'
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
@@ -83,11 +85,12 @@ try {
   })
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
-  const press = (selector) => (portrait ? page.locator(selector).tap() : page.locator(selector).click())
+  const press = (selector) => pressHud(page, selector, portrait ? 'tap' : 'click')
   await page.goto('http://127.0.0.1:' + server.httpServer.address().port + '/?qa')
   await page.waitForFunction(() => window.qa?.game)
   await page.evaluate(() => document.fonts.ready)
   console.log('Forest', await page.evaluate(playForest))
+  await page.evaluate(finishLocation)
   await press('#rank')
   await press('#sail')
   const start = await page.evaluate(playLake, portrait)

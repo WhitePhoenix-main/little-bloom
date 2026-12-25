@@ -1,0 +1,692 @@
+{
+  "scenarios": {
+    "landscape": {
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "deviceScaleFactor": 1,
+      "input": "mouse",
+      "errors": [],
+      "warnings": [],
+      "sales": [
+        {
+          "purchase": "speed",
+          "cost": 80,
+          "coins": 47,
+          "earned": 172,
+          "sales": 0,
+          "harvests": 5,
+          "dew": 0,
+          "order": 0,
+          "ordersDone": [],
+          "rank": 2,
+          "time": 29.75,
+          "upgrades": 3,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "hire",
+          "cost": 145,
+          "coins": 12,
+          "earned": 282,
+          "sales": 0,
+          "harvests": 6,
+          "dew": 0,
+          "order": 0,
+          "ordersDone": [],
+          "rank": 2,
+          "time": 36.75,
+          "upgrades": 4,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-2",
+          "cost": 225,
+          "coins": 15,
+          "earned": 510,
+          "sales": 0,
+          "harvests": 10,
+          "dew": 1,
+          "order": null,
+          "ordersDone": [
+            0
+          ],
+          "rank": 2,
+          "time": 49.75,
+          "upgrades": 5,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-1",
+          "cost": 65,
+          "coins": 14,
+          "earned": 574,
+          "sales": 0,
+          "harvests": 12,
+          "dew": 1,
+          "order": 2,
+          "ordersDone": [
+            0
+          ],
+          "rank": 3,
+          "time": 55.75,
+          "upgrades": 6,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "auto",
+          "cost": 525,
+          "coins": 66,
+          "earned": 1151,
+          "sales": 0,
+          "harvests": 22,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 3,
+          "time": 84.25,
+          "upgrades": 7,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-2",
+          "cost": 160,
+          "coins": 19,
+          "earned": 1264,
+          "sales": 0,
+          "harvests": 28,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 3,
+          "time": 118.75,
+          "upgrades": 8,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-0",
+          "cost": 240,
+          "coins": 104,
+          "earned": 1589,
+          "sales": 0,
+          "harvests": 31,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 3,
+          "time": 126.25,
+          "upgrades": 9,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-1",
+          "cost": 450,
+          "coins": 21,
+          "earned": 1956,
+          "sales": 0,
+          "harvests": 37,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 3,
+          "time": 138.75,
+          "upgrades": 10,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-2",
+          "cost": 640,
+          "coins": 45,
+          "earned": 2620,
+          "sales": 0,
+          "harvests": 43,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 4,
+          "time": 154.75,
+          "upgrades": 11,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-0",
+          "cost": 800,
+          "coins": 26,
+          "earned": 3401,
+          "sales": 0,
+          "harvests": 53,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 4,
+          "time": 177.75,
+          "upgrades": 12,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-1",
+          "cost": 1050,
+          "coins": 69,
+          "earned": 4494,
+          "sales": 0,
+          "harvests": 65,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 4,
+          "time": 208.75,
+          "upgrades": 13,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-2",
+          "cost": 1300,
+          "coins": 104,
+          "earned": 5829,
+          "sales": 0,
+          "harvests": 76,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 4,
+          "time": 233.25,
+          "upgrades": 14,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-0",
+          "cost": 1375,
+          "coins": 72,
+          "earned": 7172,
+          "sales": 0,
+          "harvests": 88,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 4,
+          "time": 264.75,
+          "upgrades": 15,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-1",
+          "cost": 1625,
+          "coins": 74,
+          "earned": 8799,
+          "sales": 0,
+          "harvests": 102,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 4,
+          "time": 302.25,
+          "upgrades": 16,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-2",
+          "cost": 1950,
+          "coins": 56,
+          "earned": 10731,
+          "sales": 0,
+          "harvests": 114,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 5,
+          "time": 330.25,
+          "upgrades": 17,
+          "complete": true,
+          "gifts": 0
+        }
+      ],
+      "device": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "gpu": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (16GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "visibility": "simulated document.hidden + visibilitychange",
+      "first": {
+        "coins": 7,
+        "earned": 7,
+        "sales": 0,
+        "harvests": 1,
+        "dew": 0,
+        "order": null,
+        "ordersDone": [],
+        "rank": 1,
+        "time": 8.75,
+        "upgrades": 0,
+        "complete": false,
+        "gifts": 0
+      },
+      "finished": {
+        "coins": 22260,
+        "earned": 32935,
+        "sales": 0,
+        "harvests": 234,
+        "dew": 3,
+        "order": null,
+        "ordersDone": [
+          0,
+          2,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "rank": 5,
+        "time": 620.75,
+        "upgrades": 17,
+        "complete": true,
+        "gifts": 3
+      },
+      "render": {
+        "frames": 273,
+        "milliseconds": 2500,
+        "fps": 109.2
+      }
+    },
+    "portrait": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "deviceScaleFactor": 1,
+      "input": "emulated touch",
+      "errors": [],
+      "warnings": [],
+      "sales": [
+        {
+          "purchase": "speed",
+          "cost": 80,
+          "coins": 47,
+          "earned": 172,
+          "sales": 0,
+          "harvests": 5,
+          "dew": 0,
+          "order": 0,
+          "ordersDone": [],
+          "rank": 2,
+          "time": 38.025,
+          "upgrades": 3,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "hire",
+          "cost": 145,
+          "coins": 12,
+          "earned": 282,
+          "sales": 0,
+          "harvests": 6,
+          "dew": 0,
+          "order": 0,
+          "ordersDone": [],
+          "rank": 2,
+          "time": 45.525,
+          "upgrades": 4,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-2",
+          "cost": 225,
+          "coins": 15,
+          "earned": 510,
+          "sales": 0,
+          "harvests": 10,
+          "dew": 1,
+          "order": null,
+          "ordersDone": [
+            0
+          ],
+          "rank": 2,
+          "time": 59.025,
+          "upgrades": 5,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-1",
+          "cost": 65,
+          "coins": 14,
+          "earned": 574,
+          "sales": 0,
+          "harvests": 12,
+          "dew": 1,
+          "order": 2,
+          "ordersDone": [
+            0
+          ],
+          "rank": 3,
+          "time": 65.025,
+          "upgrades": 6,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "auto",
+          "cost": 525,
+          "coins": 66,
+          "earned": 1151,
+          "sales": 0,
+          "harvests": 22,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 3,
+          "time": 94.525,
+          "upgrades": 7,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-2",
+          "cost": 160,
+          "coins": 19,
+          "earned": 1264,
+          "sales": 0,
+          "harvests": 28,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 3,
+          "time": 129.025,
+          "upgrades": 8,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-0",
+          "cost": 240,
+          "coins": 104,
+          "earned": 1589,
+          "sales": 0,
+          "harvests": 31,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 3,
+          "time": 136.525,
+          "upgrades": 9,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-1",
+          "cost": 450,
+          "coins": 21,
+          "earned": 1956,
+          "sales": 0,
+          "harvests": 37,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 3,
+          "time": 153.525,
+          "upgrades": 10,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-2",
+          "cost": 640,
+          "coins": 45,
+          "earned": 2620,
+          "sales": 0,
+          "harvests": 44,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 4,
+          "time": 171.525,
+          "upgrades": 11,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-0",
+          "cost": 800,
+          "coins": 26,
+          "earned": 3401,
+          "sales": 0,
+          "harvests": 54,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 4,
+          "time": 200.025,
+          "upgrades": 12,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-1",
+          "cost": 1050,
+          "coins": 69,
+          "earned": 4494,
+          "sales": 0,
+          "harvests": 68,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 4,
+          "time": 236.525,
+          "upgrades": 13,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-2",
+          "cost": 1300,
+          "coins": 104,
+          "earned": 5829,
+          "sales": 0,
+          "harvests": 80,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 4,
+          "time": 268.525,
+          "upgrades": 14,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-0",
+          "cost": 1375,
+          "coins": 72,
+          "earned": 7172,
+          "sales": 0,
+          "harvests": 89,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 4,
+          "time": 296.525,
+          "upgrades": 15,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-1",
+          "cost": 1625,
+          "coins": 74,
+          "earned": 8799,
+          "sales": 0,
+          "harvests": 105,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 4,
+          "time": 337.525,
+          "upgrades": 16,
+          "complete": false,
+          "gifts": 0
+        },
+        {
+          "purchase": "upgrade-2",
+          "cost": 1950,
+          "coins": 56,
+          "earned": 10731,
+          "sales": 0,
+          "harvests": 118,
+          "dew": 3,
+          "order": null,
+          "ordersDone": [
+            0,
+            2
+          ],
+          "rank": 5,
+          "time": 374.025,
+          "upgrades": 17,
+          "complete": true,
+          "gifts": 0
+        }
+      ],
+      "device": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+        "gpu": "ANGLE (Intel, Intel(R) Arc(TM) 140T GPU (16GB) (0x00007D51) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "visibility": "simulated document.hidden + visibilitychange",
+      "first": {
+        "coins": 7,
+        "earned": 7,
+        "sales": 0,
+        "harvests": 1,
+        "dew": 0,
+        "order": null,
+        "ordersDone": [],
+        "rank": 1,
+        "time": 10.525,
+        "upgrades": 0,
+        "complete": false,
+        "gifts": 0
+      },
+      "finished": {
+        "coins": 22260,
+        "earned": 32935,
+        "sales": 0,
+        "harvests": 243,
+        "dew": 3,
+        "order": null,
+        "ordersDone": [
+          0,
+          2,
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "rank": 5,
+        "time": 716.525,
+        "upgrades": 17,
+        "complete": true,
+        "gifts": 3
+      },
+      "render": {
+        "frames": 292,
+        "milliseconds": 2500,
+        "fps": 116.8
+      }
+    }
+  },
+  "chrome": "159.0.8154.59",
+  "passed": true
+}

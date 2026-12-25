@@ -1,4 +1,7 @@
 import * as THREE from 'three'
+import { branchFlower } from './branch-flowers'
+import { crest } from './branch-props'
+import { shopTheme } from './theme'
 import { ball, box, group, part, rod, shade, wood } from './primitives'
 
 const stripeWidth = 0.61
@@ -94,12 +97,9 @@ function daisy(parent: THREE.Object3D, r: number) {
   ball(parent, 0xffbd19, 0, 0, r * 0.18, r * 0.36, r * 0.36, r * 0.23)
 }
 
-function canopy(stall: THREE.Group) {
-  const stripe = makeStripe()
-  for (let i = -3; i <= 3; i++) {
-    part(stall, stripe, i % 2 ? coral : cream, i * stripeWidth, 0, 0)
-  }
-
+// All stores share one mould for the sign, the cloth and the two jugs.
+const stripe = makeStripe()
+const sign = (() => {
   const shape = new THREE.Shape()
   shape.moveTo(-2.093, 0)
   shape.lineTo(2.093, 0)
@@ -110,34 +110,49 @@ function canopy(stall: THREE.Group) {
   shape.lineTo(-1.79, 0.398)
   shape.quadraticCurveTo(-2.093, 0.398, -2.093, 0.135)
   shape.closePath()
-  const sign = new THREE.ExtrudeGeometry(shape, {
+  return new THREE.ExtrudeGeometry(shape, {
     depth: 0.255,
     bevelSize: 0.04,
     bevelThickness: 0.04,
     bevelSegments: 4,
     curveSegments: 20,
   })
+})()
+
+function canopy(stall: THREE.Group) {
+  const color = shopTheme()?.color ?? coral
+  for (let i = -3; i <= 3; i++) {
+    part(stall, stripe, i % 2 ? color : cream, i * stripeWidth, 0, 0)
+  }
   part(stall, sign, wood(0xe59a50), 0, 2.98, -0.794)
   const emblem = group(stall, 0, 3.502, -0.41)
   emblem.rotation.x = -0.085
   emblem.scale.setScalar(0.438)
-  daisy(emblem, 1)
+  if (shopTheme()) crest(emblem)
+  else daisy(emblem, 1)
 }
 
-function register(stall: THREE.Group) {
-  const till = group(stall, -1.41, 1, 0.475)
-  shade(till, 0, 0.003, 0, 0.57, 0.44, 0.44)
-  box(till, 0xffdfb3, 0, 0.138, 0, 0.72, 0.28, 0.555, 0.067)
-  box(till, 0xf6ce96, 0, 0.315, 0, 0.177, 0.13, 0.145, 0.043)
-  const head = group(till, 0, 0.54, -0.01)
-  head.rotation.x = -0.16
-  box(head, cream, 0, 0, 0, 0.65, 0.371, 0.16, 0.073)
-  box(head, 0x8cc998, 0, 0, 0.084, 0.511, 0.246, 0.065, 0.031)
+// A seedling crate marks the garden workbench. Checkout lives in the shop.
+export function seedlings(stall: THREE.Group) {
+  const boxwood = group(stall, -1.34, 1, 0.42)
+  shade(boxwood, 0, 0.003, 0, 0.59, 0.46, 0.44)
+  box(boxwood, wood(0xb46930), 0, 0.16, 0, 0.89, 0.32, 0.58, 0.06)
+  box(boxwood, 0x68422c, 0, 0.32, 0, 0.81, 0.08, 0.5, 0.05)
+  for (const z of [-0.28, 0.28]) {
+    for (const y of [0.09, 0.265]) box(boxwood, wood(0xf6bb68), 0, y, z, 0.95, 0.155, 0.065, 0.025)
+    for (const x of [-0.38, 0.38]) box(boxwood, 0xe19346, x, 0.18, z, 0.1, 0.39, 0.1, 0.025)
+  }
+  for (const side of [-1, 0, 1]) {
+    const x = side * 0.24,
+      y = side ? 0.53 : 0.68
+    rod(boxwood, 0x588f37, [x, 0.32, 0], [x, y, 0], 0.023)
+    for (const d of [-1, 1])
+      ball(boxwood, d === 1 ? 0xb6df51 : 0x7dba32, x + d * 0.085, y, 0, 0.135, 0.075, 0.06).rotation.z =
+        d * 0.62
+  }
 }
 
-function bouquet(stall: THREE.Group, tulips: boolean) {
-  const vase = group(stall, tulips ? -1.08 : 1.18, 1.154, -0.068)
-  shade(vase, 0, 0.003, 0, 0.43, 0.38, 0.62)
+const jug = (() => {
   const outline = [
     [0, 0],
     [0.114, 0],
@@ -155,10 +170,15 @@ function bouquet(stall: THREE.Group, tulips: boolean) {
     [0.14, 0.253],
     [0, 0.243],
   ]
-  const jug = new THREE.LatheGeometry(
+  return new THREE.LatheGeometry(
     outline.map(([x, y]) => new THREE.Vector2(x, y)),
     24,
   )
+})()
+
+function bouquet(stall: THREE.Group, tulips: boolean) {
+  const vase = group(stall, tulips ? -1.08 : 1.18, 1.154, -0.068)
+  shade(vase, 0, 0.003, 0, 0.43, 0.38, 0.62)
   part(vase, jug, honey)
   if (tulips) {
     const handle = new THREE.TorusGeometry(0.091, 0.032, 8, 24)
@@ -174,6 +194,12 @@ function bouquet(stall: THREE.Group, tulips: boolean) {
     leaf.rotation.z = i * -0.99
     const bloom = group(vase, x, y, z)
     bloom.rotation.z = -i * 0.465
+    const shop = shopTheme()
+    if (shop) {
+      bloom.scale.setScalar(0.375)
+      branchFlower(bloom, shop.flowers[i === 0 ? 2 : tulips ? 1 : 0])(1)
+      continue
+    }
     if (!tulips) {
       bloom.rotation.x = -0.53
       daisy(bloom, 0.148)
@@ -191,21 +217,28 @@ export function createStall(): THREE.Group {
   const stall = new THREE.Group()
   stall.name = 'Flower stall'
   const boards = [wood(0xdf9249, true), wood(0xe69d51, true)]
+  const paint = shopTheme()
+  const planks = paint
+    ? [
+        wood(paint.color, true),
+        wood(new THREE.Color(paint.color).lerp(new THREE.Color(cream), 0.087).getHex(), true),
+      ]
+    : boards
   shade(stall, 0, 0.01, 0, 2.91, 1.24, 0.37)
   box(stall, wood(0xb47036, true), 0, 0.416, 0, 3.97, 0.832, 1.47, 0.068)
   for (let i = 0; i < 10; i++) {
-    box(stall, boards[i % 2], (i - 4.5) * 0.4, 0.414, 0.705, 0.399, 0.825, 0.147, 0.027)
+    box(stall, planks[i % 2], (i - 4.5) * 0.4, 0.414, 0.705, 0.399, 0.825, 0.147, 0.027)
   }
   for (const side of [-1, 1]) {
     for (let i = 0; i < 4; i++) {
-      box(stall, boards[i % 2], side * 1.933, 0.414, (i - 1.5) * 0.35 - 0.062, 0.148, 0.825, 0.351, 0.028)
+      box(stall, planks[i % 2], side * 1.933, 0.414, (i - 1.5) * 0.35 - 0.062, 0.148, 0.825, 0.351, 0.028)
     }
     box(stall, boards[1], side * 1.876, 1.955, -0.399, 0.291, 2.1, 0.83, 0.064)
   }
   box(stall, wood(0xc7813e, true), 0, 2.075, -0.705, 3.74, 2.18, 0.199, 0.043)
   box(stall, wood(0xedac61), 0, 0.899, 0, 4.114, 0.202, 1.66, 0.078)
   box(stall, wood(0xe79d50), 0, 1.075, -0.238, 3.55, 0.158, 0.885, 0.052)
-  register(stall)
+  seedlings(stall)
   bouquet(stall, true)
   bouquet(stall, false)
   canopy(stall)

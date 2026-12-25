@@ -1,0 +1,133 @@
+/* Leave the work surface clear for stems, wrapping and handoff. */
+.tray-tools {
+  position: absolute;
+  z-index: 1;
+  left: calc(50% - var(--seat));
+  pointer-events: none;
+}
+.tray-tools[data-lane='1'] {
+  left: calc(50% + var(--seat));
+}
+.tray-tools button {
+  position: absolute;
+  translate: 0 -50%;
+  top: 2%;
+  width: clamp(29px, calc(var(--pad-size) * 0.38), 46px);
+  left: -2%;
+  aspect-ratio: 1;
+  background: linear-gradient(#fffef2, #ffdc9e);
+  border-radius: 50%;
+  border: 2px solid #fff9db;
+  padding: 0.12em;
+  box-shadow:
+    inset 0 -3px #f4b352,
+    0 3px #99492a,
+    0 5px 8px #8e3f2970;
+  pointer-events: auto;
+}
+.tray-tools[data-lane='1'] .undo {
+  left: auto;
+  right: -2%;
+}
+.tray-tools svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+.order-hint:empty,
+main:not(.counter) .order-hint {
+  display: none;
+}
+.order-hint {
+  position: absolute;
+  top: calc(100% + 0.81em);
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-size: 0.83em;
+  line-height: 1.24;
+  padding: 0.36em 0.74em;
+  border-radius: 2em;
+  color: #61321b;
+  background: #fff9d9;
+  box-shadow:
+    0 0.19em #be742e,
+    0 0.22em 0.55em #7d46125e;
+  pointer-events: none;
+}
+.tray-count:not(:empty) {
+  position: absolute;
+  top: -7%;
+  right: 0;
+  border: 0.14em solid #fff9db;
+  background: #86432b;
+  color: #fff;
+  padding: 0.18em 0.42em;
+  font-size: clamp(10px, min(3.12vw, 2dvh), 20px);
+  border-radius: 1em;
+  line-height: 1;
+  box-shadow: 0 0.13em #60311b;
+  pointer-events: none;
+}
+#pad-1 .tray-count {
+  left: 0;
+  right: auto;
+}
+.tray-label:not(:empty) {
+  display: block;
+  position: absolute;
+  bottom: -7%;
+  left: 50%;
+  translate: -50% 0;
+  font-size: clamp(10px, min(3.55vw, 2.1dvh), 20px);
+  line-height: 1;
+  color: #fffce7;
+  -webkit-text-stroke: 0.2em #874528;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 3px #68250780;
+  pointer-events: none;
+}
+.pot[data-action='select'],
+.pad {
+  touch-action: none;
+}
+.pot[aria-pressed='true'] .planter::after {
+  content: '';
+  position: absolute;
+  inset: 9% 1% 3%;
+  border-radius: 10%;
+  box-shadow:
+    0 0 0.9em 0.6em #ffea5599,
+    inset 0 0 0.65em 0.34em #fffda3;
+  border: 2px solid #ffffdc;
+}
+.held-bloom {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: clamp(43px, 8vmin, 82px);
+  filter: drop-shadow(0 5px 5px #7f331883);
+}
+.held-bloom > svg {
+  display: block;
+  width: 100%;
+}
+#worktop .pad.drop-hover,
+#worktop[data-carry] #register.drop-hover,
+.pot.cut-target.drop-hover .planter,
+.ticket.drop-hover .slip {
+  outline: 4px solid #fffde0;
+  box-shadow: 0 0 24px 6px #ffec69;
+}
+#worktop .pad .tap-guide {
+  left: 67%;
+  top: 62%;
+}
+@media (max-height: 450px) {
+  .tray-tools .undo {
+    width: clamp(20px, 7dvh, 30px);
+  }
+}

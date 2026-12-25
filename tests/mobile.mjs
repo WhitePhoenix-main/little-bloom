@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
+import { pressHud } from './hud.mjs'
 import { createServer } from 'vite'
 
 const output = 'qa/stage11/mobile'
@@ -618,11 +619,12 @@ async function checkParkResources() {
     '#lab-back',
     '#atlas',
     '#album-pier',
-    '#dew',
   )
+  await pressHud(page, '#dew')
   await compare('forest')
   await page.setViewportSize(landscape)
-  await click('#rank', '#sail')
+  await pressHud(page, '#rank')
+  await click('#sail')
   await compare('lake')
   await page.setViewportSize(portrait)
   await click('#garden-link', '#glasshouse', '#to-stream', '#to-mail', '#mail-map', '#mail-craft')

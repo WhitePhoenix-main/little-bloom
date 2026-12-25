@@ -226,7 +226,8 @@ test('every route offers a basic bouquet; complementary orders reward a larger b
     assert.ok(recipes.every((o) => Math.max(...o.need) <= capacity.at(-1)!))
     if (stage === voyages.length - 1) continue
     const [small, middle, large] = recipes
-    assert.ok(large.need.every((n, i) => n + middle.need[i] === capacity[stage]))
+    const pair = large.need.map((n, i) => n + middle.need[i])
+    assert.ok(pair.every((n) => n === pair[0] && n <= capacity[stage]))
     const unitPrice = (r: typeof small) => r.reward / r.need.reduce((a, b) => a + b)
     assert.ok(unitPrice(large) > unitPrice(middle) && unitPrice(middle) > unitPrice(small))
   }

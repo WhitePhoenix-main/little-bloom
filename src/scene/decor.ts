@@ -9,7 +9,9 @@ import {
   TubeGeometry,
   Vector3,
 } from 'three'
-import { ball, box, group, part, rod, shade, texture } from './primitives'
+import { ball, box, group, mat, part, rod, shade, texture } from './primitives'
+import { fittings, seedDrive } from './branch-props'
+import { onShopChange } from './theme'
 
 const gold = 0xffbb39
 const mint = 0x69c994
@@ -146,7 +148,8 @@ function ribbons(root: Group) {
 function seeder(root: Group) {
   const pot = group(root, -0.65, 1, 0.541)
   shade(pot, 0, 0.004, 0, 0.456, 0.353, 0.4)
-  box(pot, mint, 0, 0.146, 0, 0.5, 0.286, 0.42, 0.091)
+  const base = box(pot, mint, 0, 0.146, 0, 0.5, 0.286, 0.42, 0.091)
+  onShopChange(base, (shop) => (base.material = mat(shop?.color ?? mint)))
   box(pot, cream, 0, 0.288, 0, 0.544, 0.1, 0.444, 0.046)
   ball(pot, 0xad6332, 0, 0.307, 0, 0.221, 0.079, 0.178)
   ball(pot, gold, 0, 0.136, 0.214, 0.067, 0.067, 0.031)
@@ -164,7 +167,7 @@ function seeder(root: Group) {
       0.073,
     ).rotation.z = -s * 0.974
   }
-  return { pot, sprout }
+  return { pot, sprout, drive: seedDrive(pot) }
 }
 
 export function decor() {
@@ -173,8 +176,10 @@ export function decor() {
   const { cord, bulbs } = lights(root)
   const garden = rooftop(root)
   const bows = ribbons(root)
-  const { pot, sprout } = seeder(root)
-  function pose(rank: number, auto: boolean, time: number) {
+  const { pot, sprout, drive } = seeder(root)
+  const placeTools = fittings(root)
+  function pose(rank: number, auto: boolean, time: number, installed?: boolean[]) {
+    placeTools(installed)
     rail.visible = rank >= 2
     cord.visible = rank >= 3
     garden.visible = rank >= 4
@@ -182,7 +187,10 @@ export function decor() {
     pot.visible = auto
     if (rail.visible) flags.forEach((f, i) => (f.rotation.x = -0.24 - 0.134 * Math.sin(time * 2.85 + i)))
     if (cord.visible) bulbs.forEach((b, i) => (b.rotation.z = 0.127 * Math.sin(time * 1.76 + i * 0.931)))
-    if (auto) sprout.rotation.y = time * 2.2
+    if (auto) {
+      sprout.rotation.y = time * 2.2
+      drive(time)
+    }
   }
   return { root, pose }
 }

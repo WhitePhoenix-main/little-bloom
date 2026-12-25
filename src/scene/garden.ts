@@ -1,8 +1,10 @@
 import {
   BufferGeometry,
   CatmullRomCurve3,
+  Color,
   Float32BufferAttribute,
   Group,
+  Mesh,
   MeshBasicMaterial,
   MeshStandardMaterial,
   Path,
@@ -13,6 +15,8 @@ import {
   Vector3,
 } from 'three'
 import { ball, box, group, part, random, shade, texture, wood } from './primitives'
+import { beam, hoop, cream, pine, gold, tuft } from './craft-street-parts'
+import { shopIndex, shopTheme } from './theme'
 
 type Point = [number, number]
 type Spot = [number, number, number]
@@ -101,6 +105,29 @@ function surface(grass: boolean) {
 
 const sand = surface(false)
 const grass = surface(true)
+const climate = [
+  // Path, verge, tree canopy, foliage.
+  [0xe8c08a, 0xbacd57, 0xe7b338, 0xaac53a],
+  [0xe2c7a8, 0x71bc85, 0x4ba272, 0x47ac80],
+  [0xe6c6a0, 0x5ebed4, 0x85b84c, 0x64b864],
+  [0xf8d6a0, 0x3bbccd, 0x70c563, 0x57b86c],
+  [0xdcae94, 0xbaa1a0, 0xa788b2, 0x849353],
+  [0xeac09b, 0xc0be60, 0xe48448, 0xb1b439],
+  [0xe2b4a3, 0x9c92cc, 0xe476aa, 0x9567b0],
+]
+// Reuse the two grain maps. Multipliers are in linear colour space.
+function tint(surface: MeshStandardMaterial, base: number, colour: number) {
+  const paint = surface.clone()
+  paint.color.set(colour)
+  const original = new Color(base)
+  paint.color.r /= original.r
+  paint.color.g /= original.g
+  paint.color.b /= original.b
+  return paint
+}
+const paths = climate.map(([path]) => tint(sand, 0xe1bf93, path))
+const margins = climate.map(([, margin]) => tint(grass, 0xa6c151, margin))
+const aquatic = () => shopIndex === 2 || shopIndex === 3
 const base = new PlaneGeometry(88, 88)
 const baseUV = base.getAttribute('uv')
 for (let i = 0; i < baseUV.count; i++) baseUV.setXY(i, 88 * baseUV.getX(i), 88 * baseUV.getY(i))
@@ -111,7 +138,9 @@ const fringe = new MeshBasicMaterial({
   depthWrite: false,
 })
 
-function ground(root: Group, points: Point[]) {
+const foam = new MeshStandardMaterial({ color: 0xbceee5, roughness: 1 })
+function ground(points: Point[], shore: boolean) {
+  const root = new Group()
   const path = part(root, base, sand)
   path.rotation.x = -Math.PI / 2
   path.castShadow = false
@@ -121,7 +150,7 @@ function ground(root: Group, points: Point[]) {
   )
   const rand = random(44)
   const bumps = Math.ceil(curve.getLength() / 0.105)
-  const edge = curve.getSpacedPoints(bumps * 4)
+  const edge = curve.getSpacedPoints(bumps * (shore ? 1 : 4))
   edge.pop()
   const rim: number[] = [],
     uv: number[] = [],
@@ -143,14 +172,22 @@ function ground(root: Group, points: Point[]) {
       sway = (rand() - 0.5) * 0.065
     }
     const tip = Math.sin((i * Math.PI) / 4) ** 2
-    const section = [
-      [sway * tip, 0],
-      [0.027 + sway * tip, 0.033 + peak * tip],
-      [0.062 + sway * tip, lawn + peak * tip],
-      [0.107, lawn + 0.014 * tip],
-      [0.17, lawn],
-      [0.21, lawn],
-    ]
+    const ripple = 0.032 * Math.sin(i * 0.369)
+    const section = shore
+      ? [
+          [ripple, 0],
+          [0.063 + ripple, 0.043],
+          [0.121 + ripple, 0.056],
+          [0.196 + ripple, lawn],
+        ]
+      : [
+          [sway * tip, 0],
+          [0.027 + sway * tip, 0.033 + peak * tip],
+          [0.062 + sway * tip, lawn + peak * tip],
+          [0.107, lawn + 0.014 * tip],
+          [0.17, lawn],
+          [0.21, lawn],
+        ]
     const stride = section.length
     const j = (i + 1) % edge.length
     for (let k = 0; k < stride; k++) {
@@ -176,7 +213,7 @@ function ground(root: Group, points: Point[]) {
   border.setAttribute('uv', new Float32BufferAttribute(uv, 2))
   border.setIndex(indices)
   border.computeVertexNormals()
-  part(root, border, grass).castShadow = false
+  part(root, border, shore ? foam : grass).castShadow = false
   const contact = new BufferGeometry()
   contact.setAttribute('position', new Float32BufferAttribute(ao, 3))
   contact.setAttribute('color', new Float32BufferAttribute(rgba, 4))
@@ -192,6 +229,23 @@ function ground(root: Group, points: Point[]) {
   const flat = part(root, new ShapeGeometry(field), grass, 0, lawn)
   flat.rotation.x = -Math.PI / 2
   flat.castShadow = false
+  return root
+}
+
+// Reuse a lawn and a shoreline for each orientation.
+const aprons = new Map<string, Group>()
+function courtyardFloor(portrait: boolean) {
+  const key = [portrait, aquatic()].join()
+  if (!aprons.has(key)) aprons.set(key, ground(portrait ? tallCourtyard : courtyard, aquatic()))
+  const floor = aprons.get(key)!.clone()
+  if (shopTheme())
+    floor.traverse((mesh) => {
+      if (mesh instanceof Mesh) {
+        if (mesh.material === grass) mesh.material = margins[shopIndex]
+        if (mesh.material === sand) mesh.material = paths[shopIndex]
+      }
+    })
+  return floor
 }
 
 // The base flares into five shallow roots and narrows again above the lawn.
@@ -233,6 +287,11 @@ const trunk = trunkGeometry()
 function clover(parent: Group, x: number, z: number, size: number) {
   const g = group(parent, x, lawn, z)
   g.scale.setScalar(size)
+  if (aquatic()) {
+    ball(g, 0xb6f3f5, 0, 0.008, 0, 0.184, 0.007, 0.031).castShadow = false
+    ball(g, 0xb6f3f5, 0.122, 0.008, 0.092, 0.093, 0.007, 0.022).castShadow = false
+    return
+  }
   for (const s of [-1, 0, 1]) {
     ball(
       g,
@@ -250,15 +309,40 @@ function clover(parent: Group, x: number, z: number, size: number) {
 function tree(parent: Group, x: number, z: number, size: number) {
   const g = group(parent, x, lawn, z)
   g.scale.setScalar(size)
+  if (aquatic()) {
+    ball(g, shopIndex === 2 ? 0x95c35a : 0xf0c78e, 0, -0.072, 0, 1.05, 0.233, 0.942)
+    hoop(g, 0xb4e9e7, 0, 0.013, 0, 1.063).scale.y *= 0.929
+  }
   shade(g, 0.08, 0.008, 0.01, 1.22, 0.93, 0.41)
   part(g, trunk, wood(0xc7823d, true))
   const crown = group(g, 0, 1.83, 0)
   crown.rotation.y = Math.sin(z) * 0.29
-  ball(crown, 0x95b63a, -0.62, -0.019, -0.05, 0.69, 0.74, 0.72)
-  ball(crown, 0x9ebb39, 0.55, 0.13, -0.08, 0.78, 0.85, 0.77)
-  ball(crown, 0xadca42, 0.01, 0.51, -0.08, 0.85, 0.78, 0.88)
-  ball(crown, 0xb6cf45, -0.08, -0.09, 0.49, 0.654, 0.655, 0.645)
-  ball(crown, 0x92b53b, 0.025, 0.02, -0.57, 0.76, 0.72, 0.69)
+  if (shopIndex === 3 || shopIndex === 1) {
+    for (let i = 0; i < 8; i++) {
+      const axis = group(crown)
+      axis.rotation.y = (tau * i) / 8
+      ball(axis, i % 2 ? 0x59ab55 : 0x70be6d, 0, 0.117, 0.585, 0.315, 0.164, 0.827).rotation.x =
+        i % 2 ? 0.356 : -0.482
+    }
+    for (const i of [-1, 0, 1])
+      ball(crown, shopIndex === 3 ? 0xa6643e : 0xf69f2f, 0.208 * i, -0.249, 0.435, 0.182, 0.212, 0.182)
+    return
+  }
+  const hue = shopIndex === 5 && x > 0 ? 0xf499a6 : climate[shopIndex]?.[2]
+  const tone = (base: number, amount: number) => (hue ? new Color(hue).multiplyScalar(amount) : base)
+  ball(crown, tone(0x95b63a, 0.92), -0.62, -0.019, -0.05, 0.69, 0.74, 0.72)
+  ball(crown, tone(0x9ebb39, 1), 0.55, 0.13, -0.08, 0.78, 0.85, 0.77)
+  ball(crown, tone(0xadca42, 1.11), 0.01, 0.51, -0.08, 0.85, 0.78, 0.88)
+  ball(crown, tone(0xb6cf45, 1.18), -0.08, -0.09, 0.49, 0.654, 0.655, 0.645)
+  ball(crown, tone(0x92b53b, 0.9), 0.025, 0.02, -0.57, 0.76, 0.72, 0.69)
+  if (shopIndex === 6) {
+    for (const s of [-1, 1]) {
+      const lamp = group(crown, 0.63 * s, -0.626 + s * 0.089, 0.355)
+      beam(lamp, pine, 0, 0.221, 0, 0.027, 0.552, 0.027)
+      ball(lamp, 0xffd75a, 0, 0, 0, 0.168, 0.204, 0.166)
+      for (const i of [-1, 1]) tuft(lamp, gold, 0, i * 0.191, 0, 0.079, 0.055, 0.079)
+    }
+  }
   for (const i of [-1, 0, 1]) clover(g, 0.48 * i, 0.514 - 0.246 * Math.abs(i), 0.81)
 }
 
@@ -267,19 +351,35 @@ function bush(parent: Group, x: number, z: number, size: number) {
   g.scale.setScalar(size)
   g.rotation.y = Math.cos(x + z) * 0.46
   shade(g, 0, 0.006, 0, 1.24, 0.81, 0.35)
-  ball(g, 0x92b83d, -0.48, 0.24, -0.02, 0.52, 0.56, 0.58)
-  ball(g, 0x9fc036, 0.51, 0.28, 0, 0.49, 0.5, 0.5)
-  ball(g, 0xb3d142, -0.014, 0.54, -0.22, 0.67, 0.67, 0.66)
-  ball(g, 0xa7c83e, -0.014, 0.26, 0.38, 0.48, 0.53, 0.49)
+  const hue = climate[shopIndex]?.[3]
+  const tone = (base: number, amount: number) => (hue ? new Color(hue).multiplyScalar(amount) : base)
+  if (aquatic()) {
+    ball(g, shopIndex === 2 ? 0x98b74e : 0xf0c78e, 0, -0.027, 0, 1.043, 0.185, 0.947)
+    g.scale.y *= 0.75
+  }
+  ball(g, tone(0x92b83d, 0.87), -0.48, 0.24, -0.02, 0.52, 0.56, 0.58)
+  ball(g, tone(0x9fc036, 0.95), 0.51, 0.28, 0, 0.49, 0.5, 0.5)
+  ball(g, tone(0xb3d142, 1.15), -0.014, 0.54, -0.22, 0.67, 0.67, 0.66)
+  ball(g, tone(0xa7c83e, 1), -0.014, 0.26, 0.38, 0.48, 0.53, 0.49)
 }
 
 function fence(parent: Group, start: Point, end: Point) {
+  if (aquatic()) return
   const dx = end[0] - start[0],
     dz = end[1] - start[1]
   const length = Math.hypot(dx, dz)
   const posts = Math.round(length / 1.49)
   const g = group(parent, start[0], 0, start[1])
   g.rotation.y = Math.atan2(-dz, dx)
+  if (shopIndex === 1 && dz < -5) {
+    for (let i = 0; i < posts; i++) {
+      const x = ((i + 0.5) * length) / posts
+      beam(g, 0x83d5c8, x, 0.994, 0, length / posts, 1.984, 0.089)
+      beam(g, cream, x, 0.963, 0, 0.093, 2.1, 0.151)
+    }
+    beam(g, cream, length / 2, 1.082, 0.059, length, 0.097, 0.158)
+    return
+  }
   box(g, wood(0xe4a153), length / 2, 0.467, 0, length, 0.292, 0.226, 0.069)
   for (let i = 0; i <= posts; i++) {
     const x = (i * length) / posts
@@ -299,6 +399,10 @@ function daisy(parent: Group, x: number, z: number, size: number) {
   const g = group(parent, x, lawn, z)
   g.scale.setScalar(size)
   shade(g, 0, 0.009, 0, 0.33, 0.31, 0.32)
+  if (aquatic()) {
+    ball(g, 0x8bc457, 0, 0.021, 0, 0.362, 0.041, 0.312)
+    hoop(g, 0xacf1f4, 0, 0.012, 0, 0.418).scale.y *= 0.792
+  }
   for (const i of [-1, 1]) {
     ball(g, 0x90b833, i * 0.11, 0.07, 0.009, 0.085, 0.157, 0.088).rotation.z = -i * 0.94
   }
@@ -306,7 +410,16 @@ function daisy(parent: Group, x: number, z: number, size: number) {
   head.rotation.set(-1.04 + Math.cos(3 * x) * 0.154, Math.sin(7 * z) * 0.318, x + z)
   for (let i = 0; i < 5; i++) {
     const a = (i * tau) / 5
-    ball(head, 0xfffaeb, -0.125 * Math.sin(a), 0.125 * Math.cos(a), 0, 0.085, 0.101, 0.059).rotation.z = a
+    ball(
+      head,
+      shopTheme()?.flowers[0].color ?? 0xfffaeb,
+      -0.125 * Math.sin(a),
+      0.125 * Math.cos(a),
+      0,
+      0.085,
+      0.101,
+      0.059,
+    ).rotation.z = a
   }
   ball(head, 0xffbf22, 0, 0, 0.046, 0.078, 0.078, 0.061)
 }
@@ -314,9 +427,19 @@ function daisy(parent: Group, x: number, z: number, size: number) {
 export function garden(portrait: boolean): Group {
   const root = new Group()
   root.name = 'Garden'
-  ground(root, portrait ? tallCourtyard : courtyard)
+  root.add(courtyardFloor(portrait))
   const scatter = (build: typeof bush, spots: Spot[]) => {
-    for (const spot of spots) build(root, ...spot)
+    for (const spot of spots) {
+      // Leave space for the local landmark by the footpath.
+      if (
+        shopTheme() &&
+        (portrait
+          ? Math.abs(spot[0] + 2.56) < 0.6 && Math.abs(spot[1] + 0.51) < 0.89
+          : Math.abs(spot[0] + 5.28) < 0.93 && Math.abs(spot[1] + 0.33) < 0.92)
+      )
+        continue
+      build(root, ...spot)
+    }
   }
   if (portrait) {
     fence(root, [-8.3, 0.8], [0.87, -13.7])

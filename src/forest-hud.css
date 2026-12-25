@@ -1,0 +1,386 @@
+/* The existing coin, map and settings actions are shared with the counter.
+   Scope all their new sizes and artwork to the Forest Shop map. */
+.forest-sides,
+.forest-resource {
+  display: none;
+}
+main.planning:has(#preparation.forest) {
+  --bar-h: clamp(36px, min(6.6vw, 7.9dvh), 100px);
+  --side-unit: clamp(43px, min(8.7vw, 11.6dvh), 137px);
+  --portrait-size: calc(0.94 * var(--side-unit));
+  --side-gap: min(1.55vw, 2.25dvh);
+  --west: max(var(--side-gap), env(safe-area-inset-left));
+  --east: max(var(--side-gap), env(safe-area-inset-right));
+  --north: max(1.6dvh, env(safe-area-inset-top));
+  --row-one: calc(var(--north) + var(--portrait-size) + 1.8dvh);
+  --row-two: calc(var(--row-one) + 17dvh);
+  --row-three: calc(var(--row-two) + 16dvh);
+}
+main.planning:has(.forest) header {
+  top: max(-0.2em, calc(env(safe-area-inset-top) - 0.2em));
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  font-size: var(--bar-h);
+  width: min(61vw, 98dvh, 1180px);
+  height: 1.2em;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr 1fr;
+  padding: 0.315em 0.4em 0.155em;
+  gap: 0.46em;
+  border-radius: 0 0 0.29em 0.29em;
+  /* The same grain shows through the carved counters. */
+  background:
+    linear-gradient(#fff0ac52 12%, transparent 44%, #a34b131c 88%, #68230340),
+    #d48a3b url('./art/maple.webp?inline') center 15% / 100% 155% no-repeat;
+  border: 0.025em solid #793912;
+  box-shadow:
+    inset 0 0 0 0.026em #ffdf86c9,
+    inset 0 -0.055em 0.035em #ab5419,
+    0 0.047em #b86022,
+    0 0.074em #723010,
+    0 0.115em 0.065em #50200b73;
+}
+main.planning:has(.forest) header :is(.forest-resource, #wallet) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  order: 0;
+  height: 100%;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding: 0 0.1em 0 0.58em;
+  margin: 0;
+  gap: 0;
+  font-size: inherit;
+  color: #fffdf3;
+  text-shadow:
+    0 0.027em 0.024em #552207,
+    0 0 0.045em #501903;
+  border: 0;
+  border-radius: 1em;
+  background: linear-gradient(#572008cc, #6c2809ce 34%, #863510b8 83%, #9a4212b0);
+  box-shadow:
+    inset 0 0.054em 0.048em #421704bd,
+    inset 0 0 0 0.014em #6b290ba8,
+    0 -0.014em #7a330c,
+    0 0.027em 0.011em #ffe098eb;
+  font-variant-numeric: tabular-nums;
+}
+main.planning:has(.forest) header :is(.forest-resource, #wallet) b {
+  font-size: 0.43em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  padding: 0.08em 0;
+  line-height: 1.2;
+}
+main.planning:has(.forest) header #wallet #money[data-size='wide'] {
+  font-size: 0.35em;
+}
+main.planning:has(.forest) header #wallet #money[data-size='huge'] {
+  font-size: 0.29em;
+}
+main.planning:has(.forest) header #forest-stars {
+  color: #fff376;
+}
+main.planning:has(.forest) header #forest-power {
+  padding-right: 0.8em;
+}
+main.planning:has(.forest) header .forest-resource img,
+main.planning:has(.forest) #wallet .coin {
+  font-size: inherit;
+  width: 0.92em;
+  height: 0.92em;
+  margin: 0;
+  top: 50%;
+  left: -0.21em;
+  transform: translateY(-50%);
+  position: absolute;
+  border: none;
+  filter: drop-shadow(0 0.04em 0.027em #78321291);
+}
+main.planning:has(.forest) #wallet .coin {
+  width: 0.86em;
+  height: 0.86em;
+  left: -0.16em;
+}
+main.planning:has(.forest) #wallet #disk {
+  display: none;
+}
+main.planning:has(.forest) #wallet.unsaved #disk {
+  display: block;
+  width: 0.29em;
+  position: absolute;
+  color: #fff;
+  right: 0;
+  bottom: -0.07em;
+  background: #e82727;
+  border-radius: 0.07em;
+  padding: 0.034em;
+}
+#forest-power i {
+  position: absolute;
+  right: 0;
+  display: grid;
+  place-items: center;
+  height: 1.25em;
+  width: 1.25em;
+  border-radius: 50%;
+  border: 0.055em solid #5f7510;
+  font-size: 0.62em;
+  line-height: 0.92;
+  font-style: normal;
+  background: linear-gradient(#cdf952 2%, #81d715 46%, #5cbc0c 55%, #3b990a);
+  text-shadow:
+    0 0.055em #218205,
+    0 0 0.05em #218205;
+  box-shadow:
+    inset 0 0.05em 0.07em #ffffa4,
+    inset 0 -0.046em 0.04em #227608,
+    0 0.06em 0.05em #70341075;
+}
+
+/* The edges stay still while the painted road scrolls under them. */
+.forest .forest-sides {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.forest-sides button {
+  position: absolute;
+  pointer-events: auto;
+  font-size: var(--side-unit);
+}
+#forest-profile,
+main.planning:has(.forest) #settings {
+  width: var(--portrait-size);
+  height: var(--portrait-size);
+  top: var(--north);
+  padding: 0;
+  border: 0.045em solid #fffaf0;
+  box-shadow:
+    inset 0 0.03em 0.055em #78462491,
+    0 0 0 0.013em #ac622e,
+    0 0.046em #a95625,
+    0 0.083em 0.059em #58261170;
+}
+#forest-profile {
+  left: var(--west);
+  border-radius: 22%;
+  background: linear-gradient(155deg, #5fc3ff, #d8f8ff 55%, #74d8ca);
+}
+#forest-profile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 17%;
+  background: url('./art/bear.webp?inline') 50% 32% / 112% auto no-repeat;
+}
+#forest-profile b {
+  position: absolute;
+  bottom: -0.34em;
+  right: 0;
+  display: grid;
+  place-items: center;
+  height: 1.44em;
+  min-width: 1.44em;
+  padding: 0 0.16em;
+  border: 0.078em solid #ffdc65;
+  border-radius: 38% 38% 55% 55%;
+  color: white;
+  font-size: 0.25em;
+  background: linear-gradient(#719ff9, #2357c5);
+  text-shadow: 0 0.08em #204489;
+  box-shadow: 0 0.08em #97491b;
+}
+main.planning:has(.forest) #settings {
+  font-size: var(--side-unit);
+  right: var(--east);
+  border-color: #ffce52;
+  border-radius: 50%;
+  background:
+    url('./art/gear.webp?inline') center / 89% no-repeat,
+    linear-gradient(#5fd7ff, #1875cd 75%, #134b9e);
+}
+main.planning:has(.forest) :is(#settings, #open-map) svg {
+  display: none;
+}
+.forest-action,
+main.planning:has(.forest) #open-map {
+  font-size: var(--side-unit);
+  width: max(1.18em, 62px);
+  height: 1.13em;
+  border: none;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0.3em;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  filter: drop-shadow(0 0.042em 0.027em #5325168f);
+}
+.forest-action {
+  left: var(--west);
+}
+#forest-rewards,
+#forest-workshop,
+main.planning:has(.forest) #open-map {
+  left: auto;
+  right: var(--east);
+}
+#forest-orders,
+main.planning:has(.forest) #open-map {
+  top: var(--row-one);
+}
+main.planning:has(.forest) #open-map {
+  position: fixed;
+}
+#forest-goals,
+#forest-rewards {
+  top: var(--row-two);
+}
+#forest-flowers,
+#forest-workshop {
+  top: var(--row-three);
+}
+.forest-action img,
+main.planning:has(.forest) #open-map::before {
+  width: 0.94em;
+  height: 0.94em;
+  filter: drop-shadow(0.012em 0 #fff) drop-shadow(-0.012em 0 #fff) drop-shadow(0 -0.015em #fff)
+    drop-shadow(0 0.017em #994e22);
+}
+#forest-orders::before,
+main.planning:has(.forest) #open-map::before {
+  content: '';
+  position: absolute;
+  top: 0.025em;
+  width: 0.91em;
+  height: 0.91em;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 0.032em solid #ffc556;
+  background: linear-gradient(#73cfff, #2c78cf);
+  box-shadow:
+    inset 0 0.026em 0.03em #174584,
+    0 0.027em #a34a24;
+}
+#forest-orders img {
+  width: 0.83em;
+  height: 0.83em;
+  margin-top: 0.04em;
+  filter: drop-shadow(0 0.02em 0.025em #542815bf);
+}
+main.planning:has(.forest) #open-map::before {
+  background:
+    url('./art/map.webp?inline') 50% 45% / 96% 96% no-repeat,
+    linear-gradient(#50f4e3, #048788);
+  filter: none;
+}
+.forest-action span,
+main.planning:has(.forest) #open-map span {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  background: linear-gradient(#fffffa 12%, #fff9eb 58%, #ffe6bf 100%);
+  border: 0.065em solid #da8738;
+  border-radius: 0.85em;
+  box-shadow:
+    inset 0 0.07em #fff,
+    0 0.09em #a45122;
+  color: #763919;
+  font-size: max(0.189em, 10px);
+  min-width: 5.62em;
+  padding: 0.18em 0.42em 0.22em;
+  white-space: nowrap;
+  line-height: 1.04;
+  text-shadow: 0 0.063em white;
+}
+#forest-workshop span {
+  font-size: max(0.17em, 9px);
+  padding-block: 0.27em;
+}
+.forest-action b {
+  position: absolute;
+  top: -0.03em;
+  right: 0.11em;
+  font-size: 0.24em;
+  min-width: 1.46em;
+  padding: 0.12em;
+  color: white;
+  border: 0.065em solid #bd211c;
+  border-radius: 50%;
+  background: linear-gradient(#ff9394, #ff443c 45%, #e31224);
+  text-shadow: 0 0.06em 0.06em #9b141a;
+  box-shadow:
+    inset 0 0.085em 0.06em #ffc8bf,
+    0 0.08em 0.12em #6b270c63;
+}
+main.planning:has(.forest):has(#panel:not([hidden])) #open-map {
+  visibility: hidden;
+}
+main.planning:has(.forest):has(#panel:not([hidden])) header {
+  interactivity: inert;
+}
+main.planning:has(.forest) #toast {
+  top: calc(var(--bar-h) + 1em + env(safe-area-inset-top));
+  left: 50%;
+  max-width: 58vw;
+}
+@media (max-aspect-ratio: 9/10) {
+  main.planning:has(#preparation.forest) {
+    --side-unit: min(14.5vw, 9.5dvh);
+    --portrait-size: min(12.1vw, 9.5dvh);
+    --side-gap: 1.6vw;
+    --row-one: calc(var(--north) + var(--portrait-size) + 1.7dvh);
+    --row-two: calc(var(--row-one) + 1.4 * var(--side-unit));
+    --row-three: calc(var(--row-two) + 1.4 * var(--side-unit));
+  }
+}
+@media (max-aspect-ratio: 9/10), (max-width: 470px) {
+  main.planning:has(#preparation.forest) {
+    --bar-h: clamp(34px, 9.5vw, 75px);
+  }
+  main.planning:has(.forest) header {
+    width: 70vw;
+    gap: 0.22em;
+    padding-inline: 0.18em;
+  }
+  main.planning:has(.forest) header :is(.forest-resource, #wallet) b {
+    font-size: 0.4em;
+  }
+  main.planning:has(.forest) header .forest-resource img,
+  main.planning:has(.forest) header #wallet .coin {
+    width: 0.77em;
+    height: 0.77em;
+    left: -0.12em;
+  }
+  main.planning:has(.forest) header #forest-power {
+    padding-right: 0.58em;
+  }
+  main.planning:has(.forest) header #forest-power b {
+    font-size: 0.36em;
+  }
+  #forest-power i {
+    font-size: 0.46em;
+  }
+}
+@media (max-height: 420px) and (orientation: landscape) {
+  main.planning:has(#preparation.forest) {
+    --bar-h: 34px;
+    --side-unit: min(9vw, 12.6dvh);
+    --portrait-size: var(--side-unit);
+    --row-one: calc(var(--north) + 14dvh);
+    --row-two: calc(var(--row-one) + 16dvh);
+    --row-three: calc(var(--row-two) + 16dvh);
+  }
+  main.planning:has(.forest) header {
+    width: min(64vw, 103dvh);
+  }
+}

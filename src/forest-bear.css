@@ -1,0 +1,66 @@
+.fb-part {
+  position: absolute;
+  pointer-events: none;
+  background: center / contain no-repeat;
+}
+.fb-body {
+  width: 82%;
+  aspect-ratio: 480 / 543;
+  bottom: -4.5%;
+  left: 15%;
+  background-image: url('./art/bear-body.webp?inline');
+}
+.fb-face {
+  width: 65%;
+  aspect-ratio: 1;
+  top: -5%;
+  left: 6.5%;
+  transform-origin: 59% 82%;
+  background-image: url('./art/bear.webp?inline');
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fb-face {
+    animation:
+      fb-nod 6.8s ease-in-out infinite,
+      fb-breathe 3.4s ease-in-out infinite;
+  }
+  .fb-face::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('./art/bear-blink.webp?inline') 0 0 / contain no-repeat;
+    mask-image: radial-gradient(ellipse 29% 21% at 62% 46%, black 82%, transparent);
+    opacity: 0;
+    animation: fb-blink 4.7s linear infinite;
+  }
+}
+@keyframes fb-breathe {
+  50% {
+    translate: 0 -1.2%;
+  }
+}
+@keyframes fb-nod {
+  0%,
+  35%,
+  100% {
+    transform: rotate(0);
+  }
+  16% {
+    transform: rotate(5deg);
+  }
+  70% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes fb-blink {
+  0%,
+  71%,
+  75%,
+  100% {
+    opacity: 0;
+  }
+  72%,
+  74% {
+    opacity: 1;
+  }
+}

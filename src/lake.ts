@@ -28,9 +28,41 @@ export class Lake extends Game {
   stock = this.beds.map(() => 0)
   keep = this.beds.map(() => true)
   reserve: number | null = null
+  // Keep the promised recipes available through the last handoff even if
+  // that shift earns a new route. The next plan uses the new route.
+  manifest?: number[]
   levels = { basket: 0, wrap: 0, retail: 0 }
   sent = 0
   delivered = 0
+  private tips = 0
+  private handPicked = 0
+
+  override get harvestExtra() {
+    return this.levels.retail
+  }
+  gather(i: number, amount?: number) {
+    const limit =
+      amount !== undefined || this.reserve === null ? this.capacity : recipes[this.reserve].need[i]
+    if (
+      this.paused ||
+      this.beds[i]?.phase !== 'ready' ||
+      (amount === undefined && !this.storing(i)) ||
+      this.stock[i] >= limit
+    )
+      return false
+    const stems = Math.min(
+      amount ?? balance.shifts.stemsAtHarvest + balance.shifts.handCutExtra,
+      limit - this.stock[i],
+    )
+    this.stock[i] += stems
+    this.handPicked += stems
+    return true
+  }
+
+  payTips(amount: number) {
+    this.tips += amount
+    this.credit(amount)
+  }
 
   // Counts by price tier let us reconcile the wallet on load. The save stays
   // the same size even after the player keeps trading at five stars.
@@ -55,7 +87,7 @@ export class Lake extends Game {
   override get availableOrders(): number[] {
     return []
   }
-  override water(_i: number) {
+  override get canWater() {
     return false
   }
   // Only game time advances demand, including after a trip or a reload.
@@ -73,7 +105,11 @@ export class Lake extends Game {
   get improvements() {
     return sum(Object.values(this.levels))
   }
-  get capacity() {
+  // The pier already owns its own basket branch, with voyage rewards.
+  override get basketUpgrades() {
+    return []
+  }
+  override get capacity() {
     return capacity[this.levels.basket]
   }
   get stars() {
@@ -93,7 +129,7 @@ export class Lake extends Game {
     return value(id, level)
   }
   get offers() {
-    const stage = this.stars - 1
+    const stage = this.manifest ? recipes[this.manifest[0]].stage : this.stars - 1
     return recipes
       .filter((r) => r.stage === stage)
       .map(({ id, name, need }) => ({
@@ -103,6 +139,21 @@ export class Lake extends Game {
         reward: value(id, this.levels.wrap),
         ready: need.every((n, i) => this.stock[i] >= n),
       }))
+  }
+
+  planOrders(goal: number) {
+    const offers = this.offers.filter((o) => Math.max(...o.need) <= this.capacity)
+    const priority = offers.find((o) => o.id === this.reserve)
+    const rest = offers.filter((o) => o !== priority)
+    let next = 0
+    return Array.from({ length: goal }, (_, i) => {
+      if (priority && (!rest.length || i % lakeBalance.priorityEvery === 0)) return priority.id
+      return rest[next++ % rest.length].id
+    })
+  }
+  finishOrders() {
+    if (this.manifest && recipes[this.manifest[0]].stage !== this.stars - 1) this.reserve = null
+    delete this.manifest
   }
 
   storing(i: number) {
@@ -180,9 +231,12 @@ export class Lake extends Game {
       stock: [...this.stock],
       keep: [...this.keep],
       reserve: this.reserve,
+      ...(this.manifest && { manifest: [...this.manifest] }),
       bouquets: this.bouquets.map((row) => [...row]),
       singles: this.singles.map((row) => [...row]),
       specials: this.specials.map((row) => [...row]),
+      tips: this.tips,
+      handPicked: this.handPicked,
     }
   }
 
@@ -192,6 +246,7 @@ export class Lake extends Game {
     const { bear, helper } = this.snapshot()
     valid(
       this.auto &&
+        !this.bouquetStems &&
         this.speed &&
         this.hired &&
         !this.dew &&
@@ -250,13 +305,19 @@ export class Lake extends Game {
           )
         : emptySales()
     const purchases = sum(Object.values(next))
+    const { shifts } = balance
+    const maxHarvests = this.crops + 2 + this.beds.filter((b) => b.phase === 'ready').length
+    const handPicked =
+      'handPicked' in raw
+        ? count(raw.handPicked, maxHarvests * (shifts.stemsAtHarvest + shifts.handCutExtra + next.retail))
+        : 0
     const bouquets = list(raw.bouquets, recipes.length).map((row, id) => {
       const { need, stage } = recipes[id]
       const goal = voyages[stage].goal
       const unlocked =
         purchases >= goal.upgrades && delivered >= goal.flowers && Math.max(...need) <= capacity[next.basket]
       return list(row, wrap.length).map((entry, level) => {
-        const n = count(entry, unlocked && level <= next.wrap ? this.sales : 0)
+        const n = count(entry, unlocked && level <= next.wrap ? this.sales + handPicked : 0)
         sent += n
         delivered += n * sum(need)
         earned += n * value(id, level)
@@ -266,12 +327,20 @@ export class Lake extends Game {
     for (const { goal } of voyages) {
       if (purchases >= goal.upgrades && delivered >= goal.flowers) earned += goal.bonus
     }
+    const maxTip = shifts.tip * shifts.maxCombo + shifts.chapterTip * 7 + balance.counter.charmCoins
+    const tips =
+      'tips' in raw
+        ? count(raw.tips, sent * (maxTip + Math.max(...shifts.bonus) + 2 * shifts.extraStarCoins))
+        : 0
+    earned += tips
     const spent = sum(branches.map((k) => sum(costs[k].slice(0, next[k]))))
     valid(
-      flowers + delivered === this.sales &&
+      flowers + delivered === this.sales + handPicked &&
         earned === this.earned &&
         this.coins === lakeBalance.bonus + earned - spent,
     )
+    this.handPicked = handPicked
+    this.tips = tips
     this.levels = next
     this.stock = stock
     this.keep = keep
@@ -280,6 +349,22 @@ export class Lake extends Game {
     this.bouquets = bouquets
     this.sent = sent
     this.delivered = delivered
+    delete this.manifest
+    if ('manifest' in raw) {
+      const ids = raw.manifest
+      valid(Array.isArray(ids) && ids.length > 0 && ids.length <= Math.max(...shifts.sizes))
+      const stage = recipes[ids[0]]?.stage
+      valid(
+        stage < this.stars &&
+          ids.every(
+            (id) =>
+              Number.isInteger(id) &&
+              recipes[id]?.stage === stage &&
+              Math.max(...recipes[id].need) <= this.capacity,
+          ),
+      )
+      this.manifest = [...ids]
+    }
     const reserve = 'reserve' in raw ? raw.reserve : null
     valid(
       reserve === null ||

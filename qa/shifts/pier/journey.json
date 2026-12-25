@@ -1,0 +1,120 @@
+{
+  "scenarios": [
+    {
+      "name": "landscape",
+      "restored": [
+        "growing",
+        "before-payment",
+        "after-payment",
+        "invitation",
+        "first-visit",
+        "bouquet-paid",
+        "bee-in-flight-after-rotation",
+        "returned-to-forest",
+        "imported",
+        "star-2",
+        "star-3",
+        "star-4",
+        "star-5",
+        "last-order"
+      ],
+      "ranks": [
+        {
+          "stars": 2,
+          "coins": 200,
+          "sent": 7,
+          "delivered": 27,
+          "time": 45.31666666666667,
+          "improvements": 4
+        },
+        {
+          "stars": 3,
+          "coins": 808,
+          "sent": 21,
+          "delivered": 111,
+          "time": 101.31666666666666,
+          "improvements": 7
+        },
+        {
+          "stars": 4,
+          "coins": 1733,
+          "sent": 40,
+          "delivered": 257,
+          "time": 171.81666666666666,
+          "improvements": 10
+        },
+        {
+          "stars": 5,
+          "coins": 1297,
+          "sent": 53,
+          "delivered": 381,
+          "time": 229.31666666666666,
+          "improvements": 12
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "portrait",
+      "restored": [
+        "growing",
+        "before-payment",
+        "after-payment",
+        "invitation",
+        "first-visit",
+        "bouquet-paid",
+        "bee-in-flight-after-rotation",
+        "returned-to-forest",
+        "imported",
+        "star-2",
+        "star-3",
+        "star-4",
+        "star-5",
+        "last-order"
+      ],
+      "ranks": [
+        {
+          "stars": 2,
+          "coins": 200,
+          "sent": 7,
+          "delivered": 27,
+          "time": 44.61666666666667,
+          "improvements": 4
+        },
+        {
+          "stars": 3,
+          "coins": 808,
+          "sent": 21,
+          "delivered": 111,
+          "time": 107.11666666666666,
+          "improvements": 7
+        },
+        {
+          "stars": 4,
+          "coins": 1733,
+          "sent": 40,
+          "delivered": 257,
+          "time": 171.11666666666667,
+          "improvements": 10
+        },
+        {
+          "stars": 5,
+          "coins": 1297,
+          "sent": 53,
+          "delivered": 381,
+          "time": 222.61666666666667,
+          "improvements": 12
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "browser": "159.0.8154.59",
+  "portable": true,
+  "manualTransfer": true,
+  "recovered": true,
+  "staleTabProtected": true,
+  "passed": true
+}

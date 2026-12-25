@@ -34,7 +34,7 @@ function unlocked() {
         if (!g.beds[k].level) g.upgrade(k)
       } else g.buy(k)
     }
-    profile.tick(1)
+    g.tick(1)
   }
   assert.ok(profile.travel(arrange(true)))
   assert.ok(!profile.garden())
@@ -44,7 +44,7 @@ function unlocked() {
     lake.improve('wrap')
     const offer = lake.offers.find((o) => o.ready)
     if (offer) lake.send(offer.id)
-    profile.tick(7)
+    lake.tick(7)
   }
   assert.equal(lake.stars, rules.pierStars)
   return profile
@@ -276,7 +276,7 @@ test('a v4 journal unlocks island post and migrates through the park to all thre
   const checkpoint = () => {
     const state = guest.snapshot()
     const save = encode(state)
-    assert.equal(JSON.parse(save).version, 8)
+    assert.equal(JSON.parse(save).version, state.forest.harvests || state.lake?.game.harvests ? 10 : 8)
     assert.ok(Buffer.byteLength(save) < fileLimit)
     guest = read(save)
     assert.deepEqual(guest.snapshot(), state)
@@ -521,7 +521,7 @@ test('v1 journals upgrade without losing pier inventory, reward or the two shop 
   copy.tick(3600)
   assert.deepEqual({ ...copy.snapshot(), trail: null }, before)
   const saved = encode(copy.snapshot())
-  assert.equal(JSON.parse(saved).version, 2)
+  assert.equal(JSON.parse(saved).version, 10)
   const restored = decode(saved, (s) => Profile.restore(s, arrange(true))).value
   assert.ok(restored.trail!.active)
   restored.trail!.restart()

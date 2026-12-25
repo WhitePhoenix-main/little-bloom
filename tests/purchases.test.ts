@@ -13,7 +13,7 @@ function saved(p: Profile) {
 function earn(p: Profile, amount: number) {
   while (p.game.coins < amount && p.game.time < 5000) {
     p.game.beds.forEach((_, i) => p.game.plant(i))
-    p.tick(5)
+    p.game.tick(5)
   }
   assert.ok(p.game.coins >= amount)
 }

@@ -1,3 +1,5 @@
+import { serveUntil } from './serve-until.mjs'
+import { arrangeOrder, tieOrder } from './assemble.mjs'
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
@@ -69,6 +71,8 @@ async function runScenario(browser, url, name, viewport) {
     await page.goto(url)
     await page.waitForFunction(() => window.qa?.game && !window.qa.game.paused)
     await page.evaluate(() => document.fonts.ready.then(() => window.qa.advance(0)))
+    if (await page.isVisible('#start-shift')) await page.locator('#start-shift').click()
+    await page.locator('#camera').click()
   }
   const advance = (seconds) => page.evaluate((dt) => window.qa.advance(dt), seconds)
   const click = ({ x, y }) => {
@@ -94,7 +98,9 @@ async function runScenario(browser, url, name, viewport) {
   const capture = async (phase) => {
     const size = await page.evaluate(() => ({ width: innerWidth, height: innerHeight }))
     assert.deepEqual(size, viewport)
-    for (const id of ['orders', 'rank', 'improve']) await button(id)
+    const progress = (await page.locator('main.counter').count()) ? 'shift' : 'rank'
+    for (const id of [(await page.isVisible('#orders')) ? 'orders' : 'camera', progress, 'improve'])
+      await button(id)
     if (await page.isVisible('#panel')) {
       await button('close')
       assert.equal(
@@ -111,7 +117,7 @@ async function runScenario(browser, url, name, viewport) {
         ),
       )
     }
-    await page.screenshot({ path: 'qa/stage11/forest/' + name + '-' + phase + '.png' })
+    await page.screenshot({ path: 'qa/shifts/forest/' + name + '-' + phase + '.png' })
   }
   const state = () =>
     page.evaluate(() => {
@@ -119,7 +125,7 @@ async function runScenario(browser, url, name, viewport) {
         coins,
         earned,
         sales,
-        helperSales,
+        harvests,
         dew,
         order,
         ordersDone,
@@ -133,7 +139,7 @@ async function runScenario(browser, url, name, viewport) {
         coins,
         earned,
         sales,
-        helperSales,
+        harvests,
         dew,
         order,
         ordersDone,
@@ -150,22 +156,18 @@ async function runScenario(browser, url, name, viewport) {
     if (touch) await el.tap({ timeout: 3500 })
     else await el.click({ timeout: 3500 })
   }
-  // Fast forward only through waiting and repeated planting. Never write to the wallet.
-  const saveFor = async (item) =>
-    page.evaluate((item) => {
-      const { game: g, advance } = window.qa
-      const limit = g.time + 600
-      while (g.coins < g.cost(item)) {
-        if (g.time > limit || g.paused) throw Error('Cannot afford ' + item)
-        g.beds.forEach((b, i) => {
-          if (!g.auto && b.level && b.phase === 'empty') g.plant(i)
-        })
-        if (g.auto && g.order === null && g.availableOrders.length) g.accept(g.availableOrders[0])
-        g.tick(0.5)
-      }
-      advance(0)
-      return g.cost(item)
-    }, item)
+  const counter = async () => {
+    if (await page.isHidden('#tickets')) await press('camera')
+  }
+  const garden = async () => {
+    if (await page.isHidden('#garden-stock')) await press('camera')
+  }
+  const saveFor = async (item) => {
+    await counter()
+    const price = await page.evaluate(serveUntil, { item })
+    await garden()
+    return price
+  }
   const buy = async (item) => {
     const cost = await saveFor(item)
     const before = await state()
@@ -196,34 +198,45 @@ async function runScenario(browser, url, name, viewport) {
     await bed(0, true)
     assert.equal(await page.evaluate(() => window.qa.game.beds[0].remaining), balance.beds[0].seconds - 0.75)
     await page.evaluate(() => {
-      const { game: g, advance } = window.qa
-      for (let j = 0; j < 800 && g.bear.phase !== 'give'; j++) g.tick(0.025)
+      const { game: g, profile, advance } = window.qa
+      for (let j = 0; j < 800 && g.bear.phase !== 'give'; j++) profile.tick(0.025, false)
       if (g.bear.phase !== 'give' || g.bear.flower !== 0) throw Error('First handoff missed')
       advance(0)
     })
     report.visibility = await visibilityTest(page)
     await advance(0.75)
+    assert.equal((await state()).coins, 0)
+    assert.equal((await state()).sales, 0)
+    await counter()
+    const action = (selector) => press(selector.slice(1))
+    await arrangeOrder(page, action, 0)
+    await advance(balance.shifts.wrapSeconds + 0.1)
+    await tieOrder(page, action, 0)
+    await press('ticket-0')
     const first = await state()
-    assert.equal(first.coins, 5)
-    assert.equal(first.sales, 1)
+    assert.equal(first.coins, balance.beds[0].prices[0] + balance.shifts.tip)
+    assert.equal(first.sales, 0)
     report.first = first
-    for (let i = 0; i < 2; ++i) {
-      await bed(0)
-      await advance(12)
-    }
-    assert.equal((await state()).coins, 15)
+    await saveFor(0)
+    const funds = (await state()).coins
     await press('improve')
     await capture('shop')
     await press('upgrade-0')
-    assert.equal((await state()).coins, 0)
-    await saveFor(1)
-    await bed(1, true)
+    assert.equal((await state()).coins, funds - balance.beds[0].costs[1])
+    await counter()
+    await page.evaluate(serveUntil, { item: 1, dew: 1 })
+    await garden()
+    await capture('ready-to-buy')
+    if (touch) await page.locator('#garden-stock button').nth(1).tap()
+    else await bed(1, true)
     await press('upgrade-1')
     assert.ok(await page.evaluate(() => window.qa.game.beds[1].phase === 'growing'))
+    await counter()
     await press('orders')
     await capture('orders')
     await press('order-0')
     assert.equal((await state()).order, 0)
+    await garden()
     const drops = (await state()).dew
     assert.ok(drops >= 1)
     await press('dew')
@@ -235,8 +248,11 @@ async function runScenario(browser, url, name, viewport) {
     await capture('water')
     await buy('speed')
     await buy('hire')
+    await counter()
+    await page.evaluate(serveUntil, { order: true })
     assert.deepEqual((await state()).ordersDone, [0])
     await buy(2)
+    await counter()
     await press('orders')
     await press('order-2')
     await buy(1)
@@ -246,8 +262,10 @@ async function runScenario(browser, url, name, viewport) {
     await press('close')
     const beforeAuto = await state()
     await advance(30)
-    assert.ok((await state()).helperSales > beforeAuto.helperSales)
-    assert.ok((await state()).sales > beforeAuto.sales + 2)
+    assert.equal((await state()).coins, beforeAuto.coins)
+    assert.equal((await state()).sales, 0)
+    assert.ok((await state()).harvests > 0)
+    assert.ok(await page.evaluate(() => window.qa.game.hired))
     await capture('team')
     for (let n = 0; n < 10; n++) {
       const i = await page.evaluate(() => {
@@ -269,6 +287,7 @@ async function runScenario(browser, url, name, viewport) {
     await advance(4)
     await capture('complete')
     await press('continue')
+    await counter()
     for (
       let n = 0;
       n < balance.orders.length && (await state()).ordersDone.length < balance.orders.length;
@@ -278,51 +297,17 @@ async function runScenario(browser, url, name, viewport) {
         await press('orders')
         await press('order-' + (await page.evaluate(() => window.qa.game.availableOrders[0])))
       }
-      await page.evaluate(() => {
-        const { game: g, advance } = window.qa
-        const limit = g.time + 300
-        while (g.time < limit && g.order !== null) g.tick(0.5)
-        advance(0)
-      })
+      await page.evaluate(serveUntil, { order: true })
     }
     report.finished = await state()
     assert.equal(report.finished.ordersDone.length, balance.orders.length)
     assert.equal(report.finished.gifts, balance.gifts.length)
-    await advance(4)
-    await page.evaluate(() => {
-      const { game: g, advance } = window.qa
-      for (let j = 0; j < 1800; ++j) {
-        const bear = g.bear,
-          bee = g.helper
-        const walking = bear.phase === 'toCounter' && bear.progress > 0.14 && bear.progress < 0.8
-        const separated = Math.hypot(bear.x - bee.x, 0.52 * (bear.z - bee.z)) > 2
-        if (
-          walking &&
-          separated &&
-          bee.phase !== 'give' &&
-          (innerHeight > innerWidth ? bear.z > 4.5 : bear.z > 2)
-        )
-          break
-        g.tick(0.05)
-      }
-      advance(0)
-    })
+    await garden()
+    await advance(15)
     await capture('final')
     await press('dew')
-    report.unobscuredWaterButtons = await page.evaluate(() => {
-      const notice = document.getElementById('toast').getBoundingClientRect()
-      return [...document.querySelectorAll('.tag.water')].filter((el) => {
-        const box = el.getBoundingClientRect()
-        return (
-          box.width > 0 &&
-          (box.right <= notice.left ||
-            box.left >= notice.right ||
-            box.bottom <= notice.top ||
-            box.top >= notice.bottom)
-        )
-      }).length
-    })
-    assert.equal(report.unobscuredWaterButtons, balance.beds.length)
+    assert.ok(await page.isVisible('#garden-stock'))
+    assert.equal(await page.locator('#plots .stocked').count(), balance.beds.length)
     await capture('watering')
     await press('dew')
     report.render = await page.evaluate(async () => {
@@ -350,7 +335,7 @@ async function runScenario(browser, url, name, viewport) {
   }
 }
 
-await mkdir('qa/stage11/forest', { recursive: true })
+await mkdir('qa/shifts/forest', { recursive: true })
 const server = await createServer({ server: { host: '127.0.0.1', port: 0, open: false, hmr: false } })
 let browser
 try {
@@ -377,5 +362,5 @@ try {
 } finally {
   await browser?.close()
   await server.close()
-  await writeFile('qa/stage11/forest/results.json', JSON.stringify(results, null, 2) + '\n')
+  await writeFile('qa/shifts/forest/results.json', JSON.stringify(results, null, 2) + '\n')
 }

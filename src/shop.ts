@@ -23,6 +23,22 @@ export abstract class Shop {
   goal: Item | null = null
   coins = 0
   sales = 0
+  harvests = 0
+  // Storage is local to the till. It does not unlock beds or tools.
+  basketLevel = 0
+  get basketUpgrades() {
+    return balance.shifts.basketUpgrades
+  }
+  get capacity() {
+    return this.basketUpgrades[this.basketLevel - 1]?.capacity ?? balance.shifts.basket
+  }
+  get basketSpent() {
+    return this.basketUpgrades.slice(0, this.basketLevel).reduce((sum, step) => sum + step.cost, 0)
+  }
+  get crops() {
+    return this.sales + this.harvests
+  }
+  bouquetStems = 0
   earned = 0
   dew = 0
   speed = false
@@ -86,7 +102,7 @@ export abstract class Shop {
       item === 'hire' &&
       !this.hired &&
       this.beds[1].level &&
-      (this.backlog || this.sales >= balance.hireAfterSales)
+      (this.backlog || this.crops >= balance.hireAfterSales)
     )
       return balance.hireCost
     if (item === 'auto' && !this.auto && this.hired && this.beds.every((b) => b.level))
@@ -114,34 +130,58 @@ export abstract class Shop {
     }
     return true
   }
+  growSeconds(i: number) {
+    return balance.beds[i].seconds
+  }
+  get harvestExtra() {
+    return 0
+  }
+  get canWater() {
+    return true
+  }
   plant(i: number) {
     const bed = this.beds[i]
     if (this.paused || !bed?.level || bed.phase !== 'empty') return false
     bed.phase = 'growing'
-    bed.remaining = balance.beds[i].seconds
+    bed.remaining = this.growSeconds(i)
     bed.readyAt = this.time + bed.remaining
     return true
   }
   water(i: number) {
     const bed = this.beds[i]
-    if (this.paused || this.dew < 1 || !bed?.level || bed.dew || bed.phase === 'empty') return false
+    if (!this.canWater || this.paused || this.dew < 1 || !bed?.level || bed.dew || bed.phase === 'empty')
+      return false
     this.dew--
     bed.dew = true
     return true
   }
-  protected payout(i: number, enriched: boolean) {
-    const units = enriched ? balance.dew.multiplier : 1
-    let amount = this.price(i) * units
+  private supply(i: number, units: number) {
     const id = this.order
     if (id !== null) {
       const rest = this.remaining[id]
       rest[i] = Math.max(0, rest[i] - units)
       if (!rest.some(Boolean)) {
-        amount += balance.orders[id].reward
         this.ordersDone.push(id)
         this.order = null
+        return balance.orders[id].reward
       }
     }
+    return 0
+  }
+  // One crop supplies the counter and the florist. Only a counter handoff moves the queue.
+  sellBouquet(need: number[]) {
+    let amount = 0
+    for (const [i, n] of need.entries()) {
+      this.bouquetStems += n
+      amount += this.price(i) * n + this.supply(i, n)
+    }
+    this.coins += amount
+    this.earned += amount
+    return amount
+  }
+  protected payout(i: number, enriched: boolean) {
+    const units = enriched ? balance.dew.multiplier : 1
+    const amount = this.price(i) * units + this.supply(i, units)
     this.coins += amount
     this.earned += amount
     this.sales++

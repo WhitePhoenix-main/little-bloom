@@ -21,6 +21,22 @@ import {
 import { pitch } from '../layout'
 import { detail, isContact } from './primitives'
 
+// Keep the source models alive when swapping flowers. Only the instance
+// buffers and cloned paints belong to the batch. Geometry and maps are shared.
+const instances = new WeakMap<InstancedMesh, Mesh[]>()
+export function unbatch(parent: Group) {
+  for (const child of [...parent.children]) {
+    if (!(child instanceof InstancedMesh)) continue
+    const sources = instances.get(child)
+    if (!sources) continue
+    for (const mesh of sources) mesh.layers.set(0)
+    child.removeFromParent()
+    child.dispose()
+    child.material.dispose()
+    instances.delete(child)
+  }
+}
+
 // Preserve the character hierarchies. Repeated opaque parts use per-instance colours
 // and are submitted once per geometry instead of once per petal.
 export function batch(parent: Group, dynamic: boolean) {
@@ -47,6 +63,7 @@ export function batch(parent: Group, dynamic: boolean) {
     paint.onBeforeCompile = (first.material as MeshStandardMaterial).onBeforeCompile
     paint.color.set(0xffffff)
     const batch = new InstancedMesh(first.geometry, paint, meshes.length)
+    instances.set(batch, meshes)
     if (dynamic) batch.instanceMatrix.setUsage(DynamicDrawUsage)
     batch.frustumCulled = false
     batch.castShadow = first.castShadow
@@ -104,7 +121,8 @@ float sampleAO(vec2 delta,float z,float r) {
   return clamp(h/r,-1.,1.)*(1.-smoothstep(.15,.55,abs(h)));
 }
 void main() {
-  vec3 c=texture2D(beauty,vUv).rgb;
+  vec4 pixel=texture2D(beauty,vUv);
+  vec3 c=pixel.rgb;
   #if MSAA == 0
     // The economy profile omits MSAA. Soften contrast edges with two colour taps.
     float luminance=dot(c,vec3(.299,.587,.114));
@@ -129,8 +147,11 @@ void main() {
   float glow=pow(max(0.,1.-length((vUv-vec2(-.025,1.04))*vec2(1.2,1.))),4.);
   c+=vec3(.56,.39,.066)*glow;
   c+=.011*(noise-.5)*sqrt(c);
-  gl_FragColor=vec4(c,1.);
+  // The bouquet and local tools share the canvas with the painted counter.
+  // Convert coverage edges in straight colour, then premultiply for the browser.
+  gl_FragColor=vec4(c/max(pixel.a,0.001),pixel.a);
   #include <colorspace_fragment>
+  gl_FragColor.rgb*=pixel.a;
 }
 `
 export type Quality = 'auto' | 'eco' | 'high'
@@ -142,7 +163,7 @@ const presets = {
 }
 
 export function studio(canvas: HTMLCanvasElement) {
-  const renderer = new WebGLRenderer({ canvas, powerPreference: 'high-performance' })
+  const renderer = new WebGLRenderer({ canvas, alpha: true, powerPreference: 'high-performance' })
   // Collect the whole frame, including the shadow and postprocessing passes.
   renderer.info.autoReset = false
   renderer.shadowMap.enabled = true
@@ -296,10 +317,11 @@ export function studio(canvas: HTMLCanvasElement) {
       adaptiveScale,
     }
   }
-  function draw() {
+  function draw(overIllustration = false) {
     if (mode === 'auto' && mobile) adapt()
     updateVisibleRoots()
     renderer.info.reset()
+    renderer.setClearAlpha(overIllustration ? 0 : 1)
     renderer.setRenderTarget(target)
     renderer.render(scene, camera)
     renderer.setRenderTarget(null)

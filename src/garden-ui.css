@@ -1,0 +1,215 @@
+main.counter :is(#garden-stock, #garden-note),
+main:not(.counter) :is(#orders, #tickets, #celebration, #bench) {
+  display: none !important;
+}
+main:not(.counter) nav #camera {
+  position: relative;
+  inset: auto;
+  font-size: inherit;
+  color: white;
+  padding: 0.22em 0.9em 0.22em 0.46em;
+}
+main:not(.counter) #camera svg {
+  width: 2.55em;
+}
+#garden-note {
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  top: var(--hud-top);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: clamp(14px, 2.4vmin, 22px);
+  text-align: center;
+  padding: 0.35em 1.15em;
+  color: var(--cocoa);
+  background: linear-gradient(#fffde7, #ffedc2);
+  border: 0.16em solid var(--rim);
+  border-radius: 1.55em;
+  box-shadow: var(--glaze), var(--pop);
+}
+#garden-note div,
+#garden-note b,
+#garden-stock,
+#garden-stock button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#garden-note b {
+  margin-left: 0.35em;
+  gap: 0.08em;
+}
+#garden-note svg {
+  width: 1.52em;
+  height: 1.52em;
+}
+#garden-note small {
+  color: #96512a;
+  font-size: 0.76em;
+}
+#garden-stock {
+  color: var(--cocoa);
+  padding: 0.32em;
+  gap: 0.32em;
+  background: linear-gradient(#ecaa63, #cc7236);
+  border: 0.19em solid #ffe6a4;
+  border-radius: 1.6em;
+  box-shadow: var(--glaze), var(--pop);
+}
+main nav #garden-stock button {
+  position: relative;
+  color: inherit;
+  height: calc(var(--dock) - 0.7em);
+  width: clamp(106px, 17vmin, 162px);
+  gap: 0.32em;
+  padding: 0.25em;
+  border-radius: 1.12em;
+  background: linear-gradient(#ffffef, #ffe5b8);
+  box-shadow:
+    inset 0 -3px #f4bf80,
+    0 2px #a55927;
+  opacity: 1;
+  filter: none;
+}
+main nav #garden-stock .ready {
+  background: linear-gradient(#faffcf, #bcef72);
+  box-shadow:
+    inset 0 -3px #81b750,
+    0 2px #a55927;
+}
+#garden-stock .locked span {
+  font-size: 0.87em;
+}
+#garden-stock .locked i svg + svg {
+  position: absolute;
+  width: 0.92em;
+  height: 0.92em;
+  right: -0.12em;
+  bottom: -0.04em;
+}
+#garden-stock i {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  width: 2.25em;
+  height: 2.25em;
+}
+#garden-stock svg {
+  width: 100%;
+  height: 100%;
+}
+#garden-stock button span {
+  display: block;
+  text-align: center;
+  font-size: 1.04em;
+}
+#garden-stock small {
+  justify-content: center;
+  font-size: 0.72em;
+  line-height: 1;
+}
+main #plots .tag.stocked {
+  background: linear-gradient(#eefcb7, #a9de72);
+  opacity: 1;
+  color: #345a29;
+}
+main #plots .tag :is(svg) {
+  width: 1.65em;
+  height: 1.65em;
+}
+@media (max-aspect-ratio: 1/1), (max-width: 930px) {
+  #garden-note {
+    top: calc(var(--hud-top) + var(--hud-size) + 0.65em);
+    font-size: clamp(12px, 2.2vmin, 17px);
+  }
+}
+@media (max-width: 680px), (max-height: 460px) {
+  main:not(.counter) nav {
+    gap: 4px;
+  }
+  main:not(.counter) nav #camera,
+  main:not(.counter) nav #improve {
+    height: var(--dock);
+    width: var(--dock);
+    padding: 0;
+    flex-shrink: 0;
+  }
+  main:not(.counter) nav :is(#improve, #camera) > span {
+    display: none;
+  }
+  main:not(.counter) nav #camera svg {
+    width: 70%;
+  }
+  #garden-stock {
+    flex: 1;
+    max-width: 315px;
+    gap: 3px;
+    padding: 3px;
+    border-width: 2px;
+  }
+  main nav #garden-stock button {
+    flex: 1;
+    width: auto;
+    height: var(--dock);
+    gap: 1px;
+  }
+  #garden-stock i {
+    width: 2.1em;
+    height: 2.1em;
+  }
+  #garden-stock span {
+    font-size: clamp(11px, 3vw, 15px);
+  }
+  main:not(.counter) nav #camera {
+    border-radius: 1em;
+    flex-direction: column;
+    gap: 0.1em;
+  }
+  main:not(.counter) nav #camera svg {
+    width: 52%;
+    height: 52%;
+  }
+  main:not(.counter) nav #camera span {
+    position: static;
+    width: auto;
+    transform: none;
+    margin: 0;
+    line-height: 1;
+    display: block;
+    font-size: clamp(9px, 2.4vmin, 10px);
+  }
+  #garden-note small {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  main:has(#sun-time:not([hidden])) #garden-note.for-shift {
+    top: calc(var(--hud-top) + var(--hud-size) + 2.45em);
+  }
+  #garden-note.for-shift {
+    padding-inline: 0.72em;
+  }
+  main nav #garden-stock button {
+    flex-direction: column;
+    padding: 0;
+    height: 62px;
+  }
+  main nav #garden-stock button span {
+    font-size: 12px;
+  }
+  main nav #garden-stock button.locked span {
+    font-size: clamp(9px, 2.9vw, 12px);
+  }
+  #garden-stock i {
+    width: 2em;
+    height: 2em;
+  }
+}
+@media (orientation: landscape) and (max-height: 460px) {
+  #garden-note {
+    top: calc(var(--hud-top) + var(--hud-size) + 0.45em);
+    padding: 0.15em 0.8em;
+    font-size: 11px;
+  }
+}

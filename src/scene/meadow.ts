@@ -1,10 +1,13 @@
 import { Group, MeshBasicMaterial } from 'three'
 import { ball, group, random } from './primitives'
+import { landmark } from './branch-props'
+import { shopIndex } from './theme'
 
 // The tangent of the flight path steers the thorax. Each wing hinges separately
 // from its root, with the smaller lobes following the same downstroke.
 export function meadow() {
   const root = new Group()
+  const poseLandmark = landmark(root)
   const insect = group(root)
   ball(insect, 0x964828, 0, 0, 0, 0.033, 0.036, 0.129)
   ball(insect, 0x7d4329, 0, 0.006, 0.1, 0.043, 0.041, 0.045)
@@ -22,6 +25,8 @@ export function meadow() {
     return { dot, light, x: rand() - 0.5, z: rand() - 0.5, phase: rand(), speed: 0.076 + rand() * 0.083 }
   })
   function pose(t: number, portrait: boolean) {
+    poseLandmark(t, portrait)
+    insect.visible = shopIndex < 0
     const s = t * 0.96
     const radius = portrait ? 0.469 : 0.57
     insect.position.set(

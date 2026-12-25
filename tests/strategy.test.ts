@@ -4,6 +4,7 @@ import { arrange } from '../src/layout'
 import { Profile } from '../src/profile'
 import { balance } from '../src/sim'
 
+// Exercise the archived standalone shop for old-save compatibility.
 // Earn the starting funds with a single free crop, then let both workers rest.
 function hired(extra = 0) {
   const p = new Profile(arrange(false))
@@ -12,10 +13,10 @@ function hired(extra = 0) {
   while (g.coins < cost || g.sales < balance.hireAfterSales) {
     assert.ok(g.time < 3600)
     if (g.beds[0].phase === 'empty') assert.ok(g.plant(0))
-    p.tick(1)
+    p.game.tick(1)
   }
   assert.ok(g.upgrade(1) && g.buy('hire'))
-  p.tick(30)
+  p.game.tick(30)
   assert.ok(g.beds.every((b) => b.phase === 'empty'))
   assert.equal(g.dew, balance.dew.capacity)
   return p
@@ -27,7 +28,7 @@ function reopen(p: Profile, portrait = true) {
 }
 function next(p: Profile, type: 'pick' | 'sale') {
   for (let n = 0; n < 60 * 120; n++) {
-    const found = p.tick(1 / 120).find((e) => e.type === type)
+    const found = p.game.tick(1 / 120).find((e) => e.type === type)
     if (found) return found
   }
   throw Error('Timed out waiting for ' + type)
@@ -61,7 +62,7 @@ test('order watering waits for two useful units and stays with the picked flower
   assert.equal(sale(copy).amount, reward)
   assert.equal(copy.forest.need(0), g.need(0) - balance.dew.multiplier)
   const after = reopen(copy, false)
-  assert.deepEqual(after.tick(30), [])
+  assert.deepEqual(after.game.tick(30), [])
   assert.equal(after.forest.coins, g.coins + reward)
   assert.equal(after.forest.sales, g.sales + 1)
 })
@@ -160,7 +161,7 @@ test('a new route releases the reserve, and oversized recipes cannot be selected
   assert.ok(!g.selectRecipe(id))
   g.paused = false
   while (g.stars === 1 && g.time < 600) {
-    p.tick(1)
+    p.game.tick(1)
     if (!g.levels.wrap) g.improve('wrap')
     if (g.stars === 1 && g.offers[0].ready) assert.ok(g.send(id))
   }

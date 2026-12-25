@@ -1,28 +1,22 @@
 import { Journal, slots, encode, decode, fileLimit } from './journal'
 import { Profile } from './profile'
 import type { Layout } from './sim'
+import { claimIdle } from './idle'
 import { tr } from './i18n'
-import { levels, rules } from './trails'
-import { greenhouse, requests, varieties, type Cross } from './nursery'
-import { fields, streamRules } from './stream'
-import { voyages } from './mail'
-import { mailRules } from './mail-rules'
-import { craftRules, orderCount } from './craft-rules'
-import { parks, parkRules } from './park-levels'
-import { openExhibition } from './festival-preview'
+import { shopName, levelCount, shopCount, Outlet } from './campaign'
+import { Lake } from './lake'
+import { branches } from './florist-tools'
 import './save.css'
 
 // A development-only visit for reviewing the new location without opening or
 // overwriting the player's local profile. Production never enters this branch.
 const demo = import.meta.env.DEV ? new URLSearchParams(location.search).get('preview') : null
-const gardenDemo = demo === 'garden'
-const festivalDemo = demo === 'festival'
-const parkDemo = demo === 'park' || festivalDemo
-const craftDemo = demo === 'craft' || parkDemo
-const mailDemo = demo === 'mail' || craftDemo
-const streamDemo = demo === 'terraces' || mailDemo
-const nurseryDemo = demo === 'nursery' || streamDemo
-const preview = gardenDemo || nurseryDemo || demo === 'lake'
+const destination = demo
+  ? ['lake', 'garden', 'nursery', 'terraces', 'mail', 'craft', 'park', 'festival'].indexOf(demo) + 1
+  : 0
+const preview = destination > 0 || demo === 'forest'
+const equipped = preview && new URLSearchParams(location.search).has('tools')
+const savePrefix = demo + (equipped ? ':tools' : '') + ':'
 
 function firstCrossing(layout: Layout) {
   const profile = new Profile(layout)
@@ -37,73 +31,45 @@ function firstCrossing(layout: Layout) {
     }
     g.tick(1)
   }
-  if (profile.travel(layout)) profile.game.tick(24)
-  if (gardenDemo || nurseryDemo) {
-    const pier = profile.lake!
-    while (pier.stars < rules.pierStars && pier.time < 1800) {
-      for (const key of ['wrap', 'basket', 'retail'] as const) pier.improve(key)
-      const offer = pier.offers.find((o) => o.ready)
-      if (offer) pier.send(offer.id)
-      pier.tick(5)
+  // Build real, restorable saves for deeper previews by filling regular orders.
+  while (profile.location < destination) {
+    const { game, shift } = profile
+    for (let second = 0; second < 1800 && !profile.unlocked(profile.location + 1); second++) {
+      if (shift.done) shift.next(game)
+      game.beds.forEach((_, i) => game.plant(i))
+      profile.tick(1)
+      for (const ticket of [...shift.state.tickets]) {
+        shift.pack(game, ticket)
+        if (ticket.design.charm && !ticket.wrapping && ticket.arrangement?.finish === 'paper') {
+          shift.tie(game, ticket, ticket.design.ribbon)
+          shift.useTool(game, ticket, ticket.design.charm)
+        }
+        shift.serve(game, ticket, profile.tipBoost)
+      }
     }
-    profile.garden()
-    if (nurseryDemo) {
-      const trail = profile.trail!
-      for (let c = 0; c < greenhouse.requiredBlooms; c++) {
-        for (let j = 0; j < rules.toBloom; j++) {
-          trail.select(c * rules.chapterSize + j)
-          for (const cell of trail.level.solution.slice(1)) trail.move(cell)
-        }
-      }
-      profile.glasshouse()
-      if (streamDemo) {
-        const n = profile.nursery!
-        for (let i = 0; i < streamRules.requiredStories * greenhouse.tasksPerStory; i++) {
-          n.select(i)
-          for (const pair of requests[i].solution) {
-            n.choose(pair as Cross)
-            n.pollinate()
-          }
-        }
-        profile.terraces()
-        if (mailDemo) {
-          const s = profile.stream!
-          for (let i = 0; i < mailRules.requiredChapters * streamRules.chapterSize; i++) {
-            s.select(i)
-            for (const plan of s.level.solution) {
-              s.choose(plan)
-              s.pour()
-            }
-          }
-          profile.islands()
-          if (craftDemo) {
-            const m = profile.mail!
-            for (let i = 0; i < craftRules.requiredChapters * mailRules.chapterSize; i++) {
-              m.select(i)
-              m.hire(m.level.crew)
-              m.append(m.level.solution)
-              while (m.plan.length && m.sail()) {
-                /* sail the first chapter */
-              }
-            }
-            profile.street()
-            if (parkDemo) {
-              const c = profile.craft!
-              for (let i = 0; i < parkRules.requiredStories * craftRules.storySize; i++) {
-                c.select(i)
-                if (c.deciding) c.choose(0)
-                for (const a of c.hint()) c.act(a)
-                c.deliver()
-              }
-              profile.seasons()
-              if (import.meta.env.DEV && festivalDemo) {
-                openExhibition(profile.park!)
-                profile.celebrate()
-              }
-            }
-          }
-        }
-      }
+    if (!profile.go(profile.location + 1, layout, profile.location + 1 === destination))
+      throw Error('Preview blocked')
+  }
+  if (destination === 1) profile.game.tick(24)
+  // Earn the demo equipment by ordinary harvests before seating the first guests.
+  if (equipped) {
+    const { game } = profile
+    for (let second = 0; second < 1800; second++) {
+      if (game instanceof Outlet) {
+        game.spec.equipment.forEach((_, i) => game.equip(i))
+        if (game.installed.every(Boolean)) break
+      } else if (game instanceof Lake) {
+        for (const key of branches) if (!game.levels[key]) game.improve(key)
+        if (branches.every((key) => game.levels[key])) break
+      } else break
+      game.beds.forEach((_, i) => game.plant(i))
+      game.tick(1)
+    }
+    const { shift } = profile
+    shift.prepare()
+    for (let i = 0; i < 60; i++) {
+      profile.tick(1)
+      if (shift.preparation(game).every((row) => !row.missing)) break
     }
   }
   return profile
@@ -117,15 +83,17 @@ export function openProfile(layout: Layout) {
     /* Storage access can be disabled by the browser. */
   }
   const journal = new Journal(
-    storage && (gardenDemo || nurseryDemo)
+    storage && (destination > 1 || equipped || demo === 'forest')
       ? {
-          getItem: (key) => storage!.getItem(demo + ':' + key),
-          setItem: (key, text) => storage!.setItem(demo + ':' + key, text),
+          getItem: (key) => storage!.getItem(savePrefix + key),
+          setItem: (key, text) => storage!.setItem(savePrefix + key, text),
         }
       : storage,
   )
   const loaded = journal.load((value) => Profile.restore(value, layout))
   const profile = loaded ?? (preview ? firstCrossing(layout) : new Profile(layout))
+  profile.resumeCampaign(layout)
+  profile.shift.prepare()
   return { journal, profile }
 }
 
@@ -150,96 +118,38 @@ export function saveMenu(
   const clock = (when: number) =>
     new Date(when).toLocaleString(tr('ru-RU', 'en-US'), { dateStyle: 'short', timeStyle: 'medium' })
   const coins = (n: number) => n + tr(' мон.', n === 1 ? ' coin' : ' coins')
-  const describe = (profile: Profile) =>
-    `${tr('Лесная лавка', 'Forest Shop')} · ★ ${profile.forest.rank} · ${coins(profile.forest.coins)}\n` +
-    (profile.lake
-      ? `${tr('Озёрный причал', 'Lakeside Pier')} · ★ ${profile.lake.stars} · ${coins(profile.lake.coins)}`
-      : tr('Озёрный причал ещё не открыт', 'Lakeside Pier is still locked')) +
-    (profile.trail
-      ? '\n' + tr('Сад опыления', 'Pollination Garden') + ' · ' + profile.trail.cleared + '/' + levels.length
-      : '') +
-    (profile.nursery
-      ? '\n' +
-        tr('Оранжерея', 'Greenhouse') +
-        ' · ' +
-        profile.nursery.solved +
-        '/' +
-        requests.length +
-        ' · ' +
-        tr('Сорта', 'Varieties') +
+  const describe = (profile: Profile) => {
+    const progress = Array.from({ length: shopCount }, (_, i) => i).filter((i) => profile.unlocked(i))
+    const i = profile.location
+    return [
+      shopName(i) + ' · ' + coins(profile.game.coins),
+      tr('Открыто лавок', 'Shops open') +
         ' ' +
-        profile.nursery.known.length +
+        progress.length +
         '/' +
-        varieties.length
-      : '') +
-    (profile.stream
-      ? '\n' + tr('Террасы ручья', 'Stream Terraces') + ' · ' + profile.stream.solved + '/' + fields.length
-      : '') +
-    (profile.mail
-      ? '\n' + tr('Почта островов', 'Island Post') + ' · ' + profile.mail.solved + '/' + voyages.length
-      : '') +
-    (profile.craft
-      ? '\n' + tr('Улица мастерских', 'Workshop Lane') + ' · ' + profile.craft.solved + '/' + orderCount
-      : '') +
-    (profile.park
-      ? '\n' +
-        tr('Парк четырёх сезонов', 'Four Seasons Park') +
+        shopCount +
         ' · ' +
-        profile.park.solved +
+        tr('Уровни', 'Levels') +
+        ' ' +
+        profile.cleared(i) +
         '/' +
-        parks.length
-      : '') +
-    (profile.festival
-      ? '\n' +
-        tr('Фестиваль цветения', 'Bloom Festival') +
-        ' · ' +
-        profile.festival.performed +
-        '/3 · ' +
-        profile.festival.total +
-        ' ★'
-      : '')
+        levelCount(i) +
+        ' · ★ ' +
+        profile.stars(i),
+      ...(i === 0 ? [] : [shopName(0) + ' · ' + coins(profile.forest.coins)]),
+      ...(profile.lake && i !== 1 ? [shopName(1) + ' · ' + coins(profile.lake.coins)] : []),
+    ].join('\n')
+  }
   let feedback = () => ''
   function message(render: () => string) {
     feedback = render
     result.textContent = feedback()
   }
   function relabel() {
-    if (preview)
-      document.title = festivalDemo
-        ? tr('Демо · Фестиваль цветения', 'Demo · Bloom Festival')
-        : parkDemo
-          ? tr('Демо · Парк четырёх сезонов', 'Demo · Four Seasons Park')
-          : craftDemo
-            ? tr('Демо · Улица мастерских', 'Demo · Workshop Lane')
-            : mailDemo
-              ? tr('Демо · Почта островов', 'Demo · Island Post')
-              : streamDemo
-                ? tr('Демо · Террасы ручья', 'Demo · Stream Terraces')
-                : nurseryDemo
-                  ? tr('Демо · Оранжерея', 'Demo · Greenhouse')
-                  : gardenDemo
-                    ? tr('Демо · Сад опыления', 'Demo · Pollination Garden')
-                    : tr('Демо · Озёрный причал', 'Demo · Lakeside Pier')
+    if (preview) document.title = tr('Демо · ', 'Demo · ') + shopName(current().location)
     get('vault-title').textContent = preview ? tr('Демоверсия', 'Demo') : tr('Сохранение', 'Save Game')
     get('dismiss').setAttribute('aria-label', tr('Закрыть', 'Close'))
-    get('wallet').setAttribute(
-      'aria-label',
-      current().festival?.active
-        ? tr('Звёзды фестиваля и сохранение', 'Festival stars and save')
-        : current().park?.active
-          ? tr('Звёзды парка и сохранение', 'Park stars and save')
-          : current().craft?.active
-            ? tr('Звёзды мастерских и сохранение', 'Workshop stars and save')
-            : current().mail?.active
-              ? tr('Звёзды почты и сохранение', 'Mail stars and save')
-              : current().stream?.active
-                ? tr('Звёзды террас и сохранение', 'Terrace stars and save')
-                : current().nursery?.active
-                  ? tr('Коллекция и сохранение', 'Collection and save')
-                  : current().trail?.active
-                    ? tr('Звёзды и сохранение', 'Stars and saved game')
-                    : tr('Монеты и сохранение', 'Coins and saved game'),
-    )
+    get('wallet').setAttribute('aria-label', tr('Монеты и сохранение', 'Coins and saved game'))
     get('sync').textContent = tr('Загрузить свежую игру', 'Load latest save')
     get('export').textContent = tr('Скачать копию', 'Download a copy')
     get('import').textContent = tr('Из файла', 'Load from file')
@@ -323,7 +233,12 @@ export function saveMenu(
       text[state]
     status.textContent = text[state]
     status.classList.toggle('warning', warn)
-    get('save-summary').textContent = describe(current())
+    const profile = current()
+    const rest = tr(
+      'Пока вас нет, сады выращивают цветы до заполнения корзин. Заказы и чаевые подождут.',
+      'Gardens refill your baskets while you are away. Orders and tips wait for you.',
+    )
+    get('save-summary').textContent = describe(profile) + (warn ? '' : '\n' + rest)
     get('sync').hidden = state !== 'conflict'
     get('save-now').hidden = state === 'conflict' || state === 'newer' || state === 'temporary'
     get('save-now').textContent =
@@ -346,11 +261,14 @@ export function saveMenu(
     if (!dialog.open) dialog.showModal()
     pause(true)
   }
+  // visibilitychange and pagehide often arrive together. Keep the first
+  // departure timestamp and consume it once, even on a back/forward restore.
+  let away = true
   function checkpoint(force = false) {
-    if (journal.status === 'temporary') return
+    if (away || journal.status === 'temporary') return
     const game = current().game
     if (!force && game.time - lastCheckpoint < 2) return
-    if (!force && !game.sales && !game.beds.some((b) => b.phase !== 'empty')) return
+    if (!force && !game.crops && !game.beds.some((b) => b.phase !== 'empty')) return
     lastCheckpoint = game.time
     const prior = journal.status
     if (prior === 'conflict' || prior === 'newer' || prior === 'corrupt') return
@@ -364,6 +282,21 @@ export function saveMenu(
   function sync() {
     if (journal.changed() && !dialog.open) show()
     if (dialog.open) display()
+  }
+  function suspend() {
+    checkpoint(true)
+    away = true
+    pause(true)
+  }
+  function resume() {
+    if (!document.hidden && away) {
+      away = false
+      const amount = claimIdle(current(), journal)
+      if (amount) notify(tr('Сады пополнили запас цветов · +', 'Flowers harvested while away · +') + amount)
+      if (journal.status === 'unavailable') display()
+    }
+    sync()
+    pause(document.hidden)
   }
   function pause(hidden: boolean) {
     const paused = hidden || dialog.open || journal.status === 'conflict'
@@ -417,6 +350,7 @@ export function saveMenu(
       if (file.size > fileLimit) throw Error('Oversized save')
       const entry = decode(await file.text(), (data) => Profile.restore(data, layout()))
       if (!dialog.open || journal.status === 'conflict') return
+      entry.value.resumeCampaign(layout())
       pending = entry.value
       temporary = journal.status === 'unavailable' || journal.status === 'temporary'
       display()
@@ -483,23 +417,13 @@ export function saveMenu(
   window.addEventListener('storage', (e) => {
     if (e.key === null || slots.some((k) => k === e.key)) sync()
   })
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) checkpoint(true)
-    else sync()
-    pause(document.hidden)
-  })
-  window.addEventListener('pagehide', () => {
-    checkpoint(true)
-    pause(true)
-  })
-  window.addEventListener('pageshow', () => {
-    sync()
-    pause(document.hidden)
-  })
+  document.addEventListener('visibilitychange', () => (document.hidden ? suspend() : resume()))
+  window.addEventListener('pagehide', suspend)
+  window.addEventListener('pageshow', resume)
+  resume()
   relabel()
   if (journal.status === 'recovered') notify(tr('Загружена резервная копия', 'Backup restored'))
   else if (journal.status !== 'ok') show()
-  else if (preview && !gardenDemo && !nurseryDemo)
-    notify(tr('Демо · основное сохранение не изменится', 'Demo · your main save stays safe'))
+  else if (preview) notify(tr('Демо · основное сохранение не изменится', 'Demo · your main save stays safe'))
   return { checkpoint, paused: () => dialog.open, relabel }
 }

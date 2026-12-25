@@ -1,5 +1,7 @@
 import { Group, MathUtils, type Object3D } from 'three'
 import { ball, group, rod } from './primitives'
+import { branchFlower } from './branch-flowers'
+import { onShopChange } from './theme'
 
 export const smooth = MathUtils.smoothstep
 const leaf = 0x8dbb36,
@@ -18,20 +20,7 @@ export function daisy(parent: Object3D, size = 1) {
   return flower
 }
 
-// All flowers share an origin at the base of the cut stem.
-export function makeFlower(parent: Object3D, kind: number) {
-  const root = group(parent)
-  const greens = group(root)
-  const stalk = group(root)
-  const crown = group(root)
-  rod(stalk, stem, [0, 0, 0], [0, 0.91, 0], 0.052)
-  ball(stalk, stem, 0, 0, 0, 0.052, 0.054, 0.052)
-  const leaves = [-1, 1].map((s) => {
-    const axis = group(greens, 0, 0.2, 0)
-    axis.rotation.y = s === -1 ? -0.22 : -0.3
-    ball(axis, s === -1 ? leaf : 0x9bc63c, 0, 0.26, 0, 0.13, 0.31, 0.095)
-    return axis
-  })
+function forestFlower(crown: Group, kind: number) {
   const petals: Group[] = []
   if (kind === 0) {
     daisy(crown, 1.05)
@@ -68,6 +57,34 @@ export function makeFlower(parent: Object3D, kind: number) {
       ball(axis, 0xe2beff, 0, 0.864, 0, 0.077, 0.105, 0.08)
     }
   }
+  return (open: number) => {
+    if (kind === 0) crown.rotation.x = -0.24 - 0.53 * open
+    petals.forEach((petal, i) => (petal.rotation.x = 0.051 + 0.113 * open + (i % 2) * 0.045))
+  }
+}
+
+// All flowers share an origin at the base of the cut stem.
+export function makeFlower(parent: Object3D, kind: number) {
+  const root = group(parent)
+  const greens = group(root)
+  const stalk = group(root)
+  const crown = group(root)
+  rod(stalk, stem, [0, 0, 0], [0, 0.91, 0], 0.052)
+  ball(stalk, stem, 0, 0, 0, 0.052, 0.054, 0.052)
+  const leaves = [-1, 1].map((s) => {
+    const axis = group(greens, 0, 0.2, 0)
+    axis.rotation.y = s === -1 ? -0.22 : -0.3
+    ball(axis, s === -1 ? leaf : 0x9bc63c, 0, 0.26, 0, 0.13, 0.31, 0.095)
+    return axis
+  })
+  let unfurl = forestFlower(crown, kind)
+  let opened = 1
+  onShopChange(crown, (shop) => {
+    crown.clear()
+    crown.rotation.x = 0
+    unfurl = shop ? branchFlower(crown, shop.flowers[kind]) : forestFlower(crown, kind)
+    unfurl(opened)
+  })
   function grow(t: number) {
     const shoot = smooth(t, 0, 0.22)
     const stretch = smooth(t, 0.23, 0.79)
@@ -80,8 +97,8 @@ export function makeFlower(parent: Object3D, kind: number) {
     crown.visible = t > 0.4
     crown.position.y = 0.9 * stalk.scale.y
     crown.scale.setScalar(0.35 * smooth(t, 0.4, 0.7) + 0.65 * open)
-    if (kind === 0) crown.rotation.x = -0.24 - 0.53 * open
-    petals.forEach((petal, i) => (petal.rotation.x = 0.051 + 0.113 * open + (i % 2) * 0.045))
+    unfurl(open)
+    opened = open
   }
   grow(1)
   return { root, grow }

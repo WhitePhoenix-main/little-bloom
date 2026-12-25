@@ -1,0 +1,125 @@
+{
+  "frames": {
+    "bunny": {
+      "frame": {
+        "x": 91,
+        "y": 0,
+        "w": 544,
+        "h": 640
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 544,
+        "h": 640
+      },
+      "sourceSize": {
+        "w": 544,
+        "h": 640
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.959375
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.959375
+      }
+    },
+    "raccoon": {
+      "frame": {
+        "x": 642,
+        "y": 0,
+        "w": 544,
+        "h": 640
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 544,
+        "h": 640
+      },
+      "sourceSize": {
+        "w": 544,
+        "h": 640
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.95625
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.95625
+      }
+    },
+    "bear": {
+      "frame": {
+        "x": 96,
+        "y": 644,
+        "w": 524,
+        "h": 600
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 524,
+        "h": 600
+      },
+      "sourceSize": {
+        "w": 524,
+        "h": 600
+      },
+      "anchor": {
+        "x": 0.5343511450381679,
+        "y": 0.945
+      },
+      "pivot": {
+        "x": 0.5343511450381679,
+        "y": 0.945
+      }
+    },
+    "leya": {
+      "frame": {
+        "x": 625,
+        "y": 644,
+        "w": 544,
+        "h": 600
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 544,
+        "h": 600
+      },
+      "sourceSize": {
+        "w": 544,
+        "h": 600
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.945
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.945
+      }
+    }
+  },
+  "meta": {
+    "image": "customers.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 1254,
+      "h": 1254
+    },
+    "scale": "1"
+  }
+}

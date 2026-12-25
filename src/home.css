@@ -1,0 +1,571 @@
+/* The level trail and the supply list share one screen. Keep the primary
+   actions visible even when the small landscape layout moves the HUD. */
+main.planning #preparation {
+  --side: 51%;
+  --controls: min(17dvh, 12vw, 155px);
+  display: grid;
+  grid-template-areas: 'scene plan' 'links plan';
+  grid-template-columns: var(--side) 1fr;
+  grid-template-rows: minmax(0, 1fr) var(--controls);
+  padding: 0;
+  isolation: isolate;
+  overflow: hidden;
+  backdrop-filter: none;
+  background: #81daff;
+  font-size: min(1.59vw, 2.45dvh, 26px);
+}
+main.planning #preparation:has(#plan-reserve:not([hidden])) {
+  font-size: min(1.59vw, 2.3dvh, 25px);
+}
+.bloom-land {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+.bloom-world {
+  grid-area: scene;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  min-height: 0;
+}
+.bloom-logo,
+.bloom-house,
+.bloom-shop {
+  position: absolute;
+  pointer-events: none;
+}
+.bloom-logo {
+  z-index: 1;
+  width: 69%;
+  height: 24%;
+  top: 2%;
+  left: 20%;
+  filter: drop-shadow(0 3px 1px #8b534550);
+}
+.bloom-shop {
+  width: 100%;
+  height: 64%;
+  top: 21%;
+  left: 0;
+}
+.bloom-house {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.bloom-journey {
+  position: absolute;
+  inset: auto 8% 2%;
+  height: 14%;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  font-size: min(2.2vw, 4dvh, 42px);
+}
+.bloom-road {
+  position: absolute;
+  inset: 32% -30% 27%;
+  transform: rotate(-1deg);
+  opacity: 0.95;
+  border-radius: 32% 80% 47% 60%;
+  background: #ffdd90;
+  box-shadow:
+    inset 0 0.16em #d2a653,
+    0 0.15em #b8e965;
+}
+.bloom-road::before {
+  content: '';
+  position: absolute;
+  inset: 52% 12%;
+  border-top: 0.2em dotted #db9450;
+}
+.bloom-step {
+  display: grid;
+  place-items: center;
+  flex: none;
+  position: relative;
+  height: 2.27em;
+  width: 2.27em;
+  border: 0.13em solid #fff9db;
+  border-radius: 50%;
+  color: #fff;
+  text-shadow: 0 0.11em #96552b;
+  background: linear-gradient(#ffe143, #ff9e1d);
+  box-shadow:
+    inset 0 0.13em #fff7aa,
+    inset 0 -0.16em #f18e11,
+    0 0.17em #b85319,
+    0 0.32em 0.2em #99572a65;
+}
+.bloom-node {
+  position: relative;
+}
+.bloom-node:nth-child(odd) {
+  margin-top: -0.56em;
+}
+.bloom-step.today {
+  transform: scale(1.1);
+  outline: 0.12em solid #ffcc25;
+}
+.bloom-step.today i {
+  position: absolute;
+  bottom: 114%;
+  width: 0.87em;
+  height: 0.87em;
+  transform: rotate(45deg);
+  border-radius: 20% 30%;
+  border-bottom: 0.28em solid #fff;
+  border-right: 0.28em solid #fff;
+  filter: drop-shadow(0 0.08em #cc5921);
+}
+.bloom-step.won {
+  background: linear-gradient(#baeb55, #4db826);
+  box-shadow:
+    inset 0 0.12em #eaff91,
+    0 0.17em #367c27,
+    0 0.32em 0.2em #29602652;
+  text-shadow: 0 2px #337b24;
+}
+.bloom-step.later {
+  background: linear-gradient(#bcb7d6, #76669c);
+  box-shadow:
+    inset 0 0.1em #f1e7fa,
+    0 0.17em #594980,
+    0 0.32em 0.2em #5d39865c;
+  text-shadow: 0 2px #584176;
+}
+.bloom-node svg,
+.bloom-node b {
+  pointer-events: none;
+  position: absolute;
+  bottom: -0.22em;
+  right: -0.37em;
+  width: 1.04em;
+  background: #706099;
+  padding: 0.12em;
+  border-radius: 50%;
+  box-shadow: 0 0.06em #5c4476;
+}
+.bloom-node b {
+  font-size: 0.68em;
+  background: #159454;
+  width: 1.44em;
+  color: white;
+}
+.home-shortcuts {
+  position: relative;
+  grid-area: links;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 94%;
+  height: 100%;
+  padding: 0 0 max(1.8dvh, env(safe-area-inset-bottom));
+  font-size: min(1.35vw, 2.38dvh, 26px);
+}
+.home-shortcuts button {
+  position: relative;
+  width: 6.7em;
+  height: 5.3em;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  isolation: isolate;
+}
+.home-shortcuts button::before {
+  content: '';
+  position: absolute;
+  inset: 0.28em 50% auto;
+  transform: translateX(-50%);
+  width: 4.15em;
+  height: 4.02em;
+  border: 0.18em solid #fff9d6;
+  border-radius: 32%;
+  background: linear-gradient(#ffb450, #ed5527);
+  box-shadow: var(--glaze), var(--pop);
+  z-index: -1;
+}
+#home-album::before {
+  background: linear-gradient(#b7a3ff, #9354e5);
+}
+#home-upgrades::before {
+  background: linear-gradient(#60e5ff, #1184d4);
+}
+#home-sun::before {
+  background: linear-gradient(#69efcf, #08af91);
+}
+.home-shortcuts svg {
+  height: 3.85em;
+  width: 3.85em;
+  filter: drop-shadow(0 0.12em 0.08em #76292566);
+}
+.home-shortcuts span {
+  position: absolute;
+  bottom: 0;
+  color: #fffbee;
+  background: linear-gradient(#bc7036, #88421f);
+  border: 0.14em solid #ffdf97;
+  border-radius: 0.9em;
+  padding: 0.24em 0.55em;
+  font-size: 0.94em;
+  line-height: 1;
+  text-shadow: 0 0.08em #672a11;
+  box-shadow:
+    0 0.15em #65321d,
+    0 0.21em 0.35em #68361959;
+}
+.home-shortcuts b {
+  position: absolute;
+  top: -0.28em;
+  right: 0.47em;
+  min-width: 1.67em;
+  border: 0.13em solid #fff7c0;
+  background: linear-gradient(#ff7483, #e21d3a);
+  padding: 0.14em 0.24em;
+  color: white;
+  border-radius: 1em;
+  box-shadow: 0 0.13em #a0301c;
+}
+#home-sun b {
+  background: linear-gradient(#ffc934, #fa8019);
+  text-shadow: 0 1px #813a0d;
+}
+main.planning #sun-time {
+  display: none;
+}
+main.planning #toast {
+  pointer-events: none;
+  bottom: auto;
+  top: 3%;
+  font-size: clamp(11px, 1.9dvh, 16px);
+}
+main.planning:has(#panel:not([hidden])) #preparation {
+  filter: brightness(0.66);
+}
+main.planning:has(#panel:not([hidden])) #preparation :is(.home-shortcuts, .bloom-journey) {
+  visibility: hidden;
+}
+@media (min-width: 810px) and (min-height: 510px) {
+  main.planning #panel[data-page='improve'] {
+    width: min(50em, 93vw);
+  }
+  main.planning #panel[data-page='improve'] #contents {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.64em 0.8em;
+    padding: 0.8em 1em 1.15em;
+  }
+  main.planning #panel[data-page='improve'] #contents > * {
+    margin: 0;
+  }
+  main.planning #panel[data-page='improve'] #contents > :not(.deal, .row),
+  main.planning #panel[data-page='improve'] #contents > .basket-row {
+    grid-column: 1/-1;
+  }
+}
+main.planning .plan-board {
+  grid-area: plan;
+  width: min(28.1em, 45vw);
+  margin: min(7.7dvh, 90px) 2.3vw 0 0;
+  box-shadow:
+    inset 0 -0.33em #ffbf66,
+    0 0.25em #e47727,
+    0 0.5em #984325,
+    0 0.82em 1.65em #43312052;
+}
+main.planning .plan-head {
+  margin: 0.94em 0 0.48em;
+}
+main.planning .plan-head b {
+  display: flex;
+  align-items: center;
+  gap: 0.24em;
+  color: white;
+  text-shadow: 0 1px #7f4227;
+  background: linear-gradient(#9c4827, #c67237);
+  box-shadow:
+    inset 0 0.15em #743922,
+    0 0.1em #fff;
+  font-size: 1.05em;
+  padding: 0.25em 0.6em;
+}
+main.planning .plan-place {
+  font-size: 1.12em;
+}
+main.planning .plan-head h1 {
+  font-size: 1.95em;
+}
+#plan-goals {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 0.21em;
+  color: #8d5227;
+  width: 100%;
+  margin: 0 auto 0.65em;
+  font-size: 0.87em;
+}
+#plan-goals span {
+  display: flex;
+  gap: 0.22em;
+  align-items: center;
+}
+#plan-goals svg {
+  width: 1.55em;
+  filter: drop-shadow(0 1px #dd9725);
+}
+main.planning .plan-row {
+  min-height: 3.52em;
+}
+main.planning .plan-actions button {
+  font-size: 1.12em;
+}
+@media (min-aspect-ratio: 11/10) and (min-height: 521px) {
+  main.planning #open-map {
+    border-radius: 1.5em;
+    width: auto;
+    padding: 0 0.76em 0 0.24em;
+    color: white;
+    text-shadow: 0 2px #017c7c;
+    gap: 0.21em;
+  }
+  main.planning #open-map svg {
+    width: calc(0.83 * var(--hud-size));
+  }
+  main.planning #open-map span {
+    display: inline;
+  }
+}
+@media (max-aspect-ratio: 11/10) {
+  main.planning #preparation,
+  main.planning #preparation:has(#plan-reserve:not([hidden])) {
+    grid-template-columns: 100%;
+    --controls: min(21vw, 11dvh);
+    grid-template-areas: 'scene' 'plan' 'links';
+    grid-template-rows: minmax(0, 1fr) auto var(--controls);
+    padding-bottom: max(1.7dvh, env(safe-area-inset-bottom));
+    row-gap: min(2.5dvh, 5vw);
+    font-size: min(3.43vw, 1.93dvh, 23px);
+  }
+  main.planning .plan-board {
+    width: min(27em, 94vw);
+    margin: 0;
+    padding: 1.15em 0.76em 1em;
+  }
+  main.planning .plan-head {
+    margin: 0.87em 0 0.38em;
+  }
+  main.planning .plan-actions button {
+    height: 3.12em;
+    font-size: 1.12em;
+  }
+  .home-shortcuts {
+    width: min(99%, 65dvh);
+    font-size: min(3.35vw, 1.9dvh);
+    padding: 0;
+  }
+  .bloom-world {
+    max-width: 85dvh;
+  }
+  .bloom-logo {
+    width: 45%;
+    height: 28%;
+    top: 0;
+    left: 20%;
+  }
+  main.planning #toast {
+    top: var(--hud-top);
+    font-size: min(2.7vw, 15px);
+    max-width: 45%;
+    left: 42%;
+    padding: 0.4em 0.6em;
+  }
+  main.planning:has(#toast:not([hidden])) .bloom-logo {
+    visibility: hidden;
+  }
+  .bloom-shop {
+    top: 19%;
+    height: 63%;
+    width: 100%;
+  }
+  .bloom-journey {
+    font-size: min(4.75vw, 2.75dvh);
+    inset: auto 5% 2%;
+    height: 20%;
+  }
+  .bloom-road {
+    inset: 30% -40% 24%;
+  }
+  #plan-goals {
+    font-size: 0.91em;
+  }
+}
+@media (max-aspect-ratio: 11/10) and (min-aspect-ratio: 7/10) {
+  main.planning #preparation,
+  main.planning #preparation:has(#plan-reserve:not([hidden])) {
+    font-size: min(3.38vw, 2.02dvh, 23px);
+    grid-template-areas: 'scene scene' 'links plan';
+    grid-template-columns: 1fr 2.4fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: 0 0 4dvh;
+  }
+  main.planning .plan-board {
+    width: min(27em, 64vw);
+  }
+  .bloom-world {
+    width: 80vw;
+    max-width: 100%;
+  }
+  .bloom-journey {
+    font-size: 2.66dvh;
+  }
+  .home-shortcuts {
+    height: 100%;
+    flex-direction: column;
+    font-size: 2.22dvh;
+  }
+}
+@media (min-aspect-ratio: 11/10) and (max-height: 520px) {
+  main.planning #preparation,
+  main.planning #preparation:has(#plan-reserve:not([hidden])) {
+    --side: 44%;
+    --controls: 20dvh;
+    font-size: min(1.88vw, 2.91dvh);
+  }
+  main.planning .plan-board {
+    width: min(29.8em, 53vw);
+    margin: 0 1.1vw 0 0;
+    padding: 1.1em 1em 0.9em;
+  }
+  main.planning .plan-row {
+    min-height: 3.05em;
+  }
+  main.planning .plan-head {
+    margin: 0.55em 0 0.17em;
+  }
+  main.planning #plan-goals {
+    font-size: 1em;
+    margin-bottom: 0.3em;
+  }
+  main.planning .plan-actions button {
+    height: 3.1em;
+    font-size: 1.24em;
+  }
+  main.planning .plan-place {
+    font-size: 1.16em;
+  }
+  main.planning .plan-basket {
+    margin: 0.36em 0 0.56em;
+  }
+  main.planning header {
+    right: calc(56% + var(--hud-size) + 2 * var(--gap));
+  }
+  main.planning #settings {
+    right: calc(56% + var(--gap));
+  }
+  main.planning #wallet {
+    display: flex;
+    max-width: 23vw;
+  }
+  .bloom-logo {
+    width: 63%;
+    height: 21%;
+    top: 15%;
+    left: 18%;
+  }
+  .bloom-shop {
+    top: 32%;
+    height: 54%;
+  }
+  .home-shortcuts {
+    font-size: min(1.55vw, 2.85dvh);
+    width: 98%;
+  }
+  .bloom-journey {
+    font-size: min(2.36vw, 3.98dvh);
+    inset: auto 4% 1%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bear-wave {
+    transform-origin: -64px 78px;
+    animation: bloom-wave 5s infinite ease-in-out;
+  }
+  .bear-head {
+    animation: bloom-nod 4.7s ease-in-out infinite;
+  }
+  .bear-eye {
+    transform-origin: 0 -26px;
+    animation: bloom-wink 4.5s linear infinite;
+  }
+  .drifting {
+    animation: drift 20s infinite alternate ease-in-out;
+  }
+  .bloom-sparks {
+    animation: bloom-glow 2.3s infinite ease-in-out alternate;
+  }
+  .bloom-step.today i {
+    animation: bloom-tip 1.25s infinite ease-in-out;
+  }
+}
+@keyframes bloom-wave {
+  0%,
+  12%,
+  24%,
+  100% {
+    transform: rotate(0);
+  }
+  6%,
+  18% {
+    transform: rotate(-18deg);
+  }
+}
+@keyframes bloom-nod {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px) rotate(3deg);
+  }
+}
+@keyframes bloom-wink {
+  0%,
+  44%,
+  47%,
+  100% {
+    transform: scaleY(1);
+  }
+  45%,
+  46% {
+    transform: scaleY(0.04);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(-3%);
+  }
+  to {
+    transform: translateX(4%);
+  }
+}
+@keyframes bloom-glow {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes bloom-tip {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -0.23em;
+  }
+}

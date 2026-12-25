@@ -1,10 +1,12 @@
+import { finishLocation } from './finish-location.mjs'
+import { pressHud } from './hud.mjs'
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 import balance from '../BALANCE.json' with { type: 'json' }
 
-const dir = 'qa/stage11/motion'
+const dir = 'qa/campaign/motion'
 
 // Inspect the displayed rigs, including the scale and orientation of the stem.
 function stem(owner) {
@@ -82,6 +84,8 @@ async function run(browser, url, portrait) {
   await page.goto(url)
   await page.waitForFunction(() => window.qa?.game)
   await page.evaluate(() => document.fonts.ready)
+  await page.locator('#start-shift').click()
+  await page.locator('#camera').click()
   await page.locator('#plots .tag').first().click()
   await next('bear', 'pick', balance.contact)
   compare(await page.evaluate(planter, portrait), await page.evaluate(stem, 'bear'), view + ' bed to bear')
@@ -120,8 +124,11 @@ async function run(browser, url, portrait) {
         advance(0)
       })
       await shot('forest-team')
-      await page.locator('#rank').click()
+      await page.evaluate(finishLocation)
+      await pressHud(page, '#rank')
       await page.locator('#sail').click()
+      if (await page.isVisible('#start-shift')) await page.locator('#start-shift').click()
+      await page.locator('#camera').click()
       await next(worker, 'pick', balance.contact)
       compare(await page.evaluate(planter, portrait), await page.evaluate(stem, worker), view + ' bed to bee')
       await next(worker, 'return', 0.45)

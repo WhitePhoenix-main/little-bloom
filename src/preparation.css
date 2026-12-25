@@ -1,0 +1,451 @@
+/* Keep the map, save and settings buttons available before the shift. */
+main:not(.planning) #preparation,
+main.planning :is(#plots, #garden-note, #shift, #dew, #rank, nav, #effects) {
+  display: none !important;
+}
+main.planning #wallet {
+  max-width: 39vw;
+}
+main.planning #toast {
+  top: auto;
+  bottom: var(--floor);
+}
+main.planning #panel {
+  top: 50%;
+  left: 50%;
+  right: auto;
+  translate: -50% -50%;
+  bottom: auto;
+  max-height: 92dvh;
+}
+main.planning:has(#panel:not([hidden])) .plan-board {
+  visibility: hidden;
+}
+#preparation {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #ffdb932a 10%, #57332655 82%, #482b285c);
+  backdrop-filter: blur(2px);
+  text-align: center;
+  color: var(--cocoa);
+  padding: 2em 0;
+  font-size: min(3.55vw, 2.88dvh, 23px);
+  overflow-y: auto;
+  touch-action: pan-y;
+}
+#preparation:has(#plan-reserve:not([hidden])) {
+  font-size: min(3.55vw, 2.65dvh, 22px);
+}
+#preparation:not(:has(.plan-row:nth-child(4))) {
+  font-size: min(3.55vw, 3.2dvh, 23px);
+}
+@media (max-aspect-ratio: 13/10) and (min-width: 481px) {
+  #preparation,
+  #preparation:has(#plan-reserve:not([hidden])),
+  #preparation:not(:has(.plan-row:nth-child(4))) {
+    font-size: min(3.55vw, 2.54dvh, 22px);
+  }
+}
+.plan-board {
+  position: relative;
+  width: min(26.5em, 94vw);
+  border-radius: 1.65em;
+  padding: 1.45em 1.13em 1.35em;
+  background: linear-gradient(#ffda92, #fff6cf 20%, #fff8df 64%, #ffe1a0);
+  border: 0.22em solid #fff4bf;
+  box-shadow:
+    inset 0 -0.3em #ffbf66,
+    0 0.22em #ec8c36,
+    0 0.42em #8e451d,
+    0 0.85em 1.6em #52251e5c;
+  animation: pop-in 0.32s ease-out;
+}
+.plan-awning {
+  position: absolute;
+  display: flex;
+  top: -0.56em;
+  left: -0.62em;
+  right: -0.62em;
+  height: 2.5em;
+  filter: drop-shadow(0 0.19em #af582a) drop-shadow(0 0.29em 0.18em #864f2726);
+}
+.plan-awning i {
+  flex: 1;
+  background: linear-gradient(#ffffff60, transparent 62%, #0001 64%), var(--shop-color);
+  box-shadow:
+    inset 0 0.15em #fff7,
+    inset 0 -0.14em #0001;
+  border-radius: 0.16em 0.16em 50% 50%;
+}
+.plan-awning i:nth-child(even) {
+  background: linear-gradient(#ffffef, #fff0c8 62%, #ffda99 64%);
+}
+.plan-awning i:first-child {
+  border-top-left-radius: 75%;
+}
+.plan-awning i:last-child {
+  border-top-right-radius: 75%;
+}
+.plan-place {
+  z-index: 1;
+  position: relative;
+  width: max-content;
+  max-width: 90%;
+  margin: -0.72em auto 0.4em;
+  color: #fffce7;
+  padding: 0.44em 1.68em;
+  background: linear-gradient(#d78946, #bc652e);
+  border-radius: 1.8em;
+  border: 0.15em solid #ffe4a3;
+  box-shadow:
+    inset 0 0.12em #fff5,
+    0 0.16em #90431c,
+    0 0.25em 0.5em #b3642933;
+  text-shadow: 0 0.09em #8d441e;
+}
+.plan-place svg {
+  position: absolute;
+  top: -0.31em;
+  left: -1.68em;
+  width: 3.12em;
+  filter: drop-shadow(0 0.12em 0.08em #a74b244a);
+}
+.plan-place svg:last-child {
+  left: auto;
+  right: -1.68em;
+  transform: scaleX(-1);
+}
+.plan-head,
+.plan-actions,
+.plan-actions button,
+.plan-flower {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.plan-head {
+  gap: 0.75em;
+  margin: 0.87em 0 0.85em;
+}
+#plan-title {
+  margin: 0;
+  font-size: 1.76em;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-shadow: 0 0.07em white;
+}
+.plan-head b {
+  font-size: 0.9em;
+  border-radius: 1em;
+  color: #8d431a;
+  padding: 0.35em 0.78em;
+  background: linear-gradient(#ffe69d, #ffcd72);
+  box-shadow: inset 0 0.12em #f1ad50;
+}
+.plan-list {
+  border-radius: 1.12em;
+  background: #ffe3a9;
+  box-shadow:
+    inset 0 0.12em #efb86a,
+    0 0.1em #fff;
+  padding: 0.24em;
+}
+.plan-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16% 15% 23%;
+  align-items: center;
+}
+.plan-labels {
+  font-size: 0.79em;
+  color: #86411c;
+  padding: 0.35em 0 0.47em;
+}
+.plan-labels span:first-child {
+  text-align: left;
+  padding-left: 1em;
+}
+.plan-row {
+  border-radius: 0.9em;
+  padding: 0.31em 0;
+  min-height: 3.56em;
+  background: linear-gradient(#fffefa, #fff7df);
+  box-shadow:
+    0 0.11em #e4ab67,
+    inset 0 -0.12em #ffedd0;
+}
+.plan-row + .plan-row {
+  margin-top: 0.21em;
+}
+.plan-flower {
+  justify-content: flex-start;
+  text-align: left;
+  padding-left: 0.48em;
+  gap: 0.38em;
+}
+.plan-flower svg {
+  flex: 0 0 2.62em;
+  height: 2.62em;
+  filter: drop-shadow(0 0.1em 0.08em #9b592d44);
+}
+.plan-flower span {
+  font-size: 0.88em;
+  flex: 1;
+  padding-right: 0.25em;
+}
+.plan-flower i,
+.plan-flower b {
+  display: block;
+  border-radius: 1em;
+  height: 0.49em;
+}
+.plan-flower i {
+  background: #f3d9b1;
+  box-shadow: inset 0 0.13em #e9c28e;
+  margin-top: 0.3em;
+}
+.plan-flower b {
+  background: linear-gradient(#bfe953, #6dc246);
+  box-shadow: inset 0 -0.09em #5ca32e;
+}
+.plan-need,
+.plan-have {
+  font-size: 1.34em;
+}
+.plan-have {
+  color: #137a71;
+}
+.plan-missing {
+  display: inline-block;
+  min-width: 2.15em;
+  padding: 0.16em 0.34em;
+  color: #b64725;
+  border-radius: 0.95em;
+  background: #ffe0bb;
+  font-size: 1.1em;
+}
+.plan-row.stocked .plan-missing {
+  color: #416e1b;
+  background: #dbf49b;
+}
+.plan-row small {
+  display: block;
+  color: #8c4d2a;
+  font-size: 0.68em;
+  margin-top: 0.08em;
+}
+.plan-basket {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 0.46em;
+  width: 100%;
+  margin: 0.63em auto 0.8em;
+  padding: 0.26em 0.48em;
+  border-radius: 1.05em;
+  background: linear-gradient(#fff6d0, #ffe5aa);
+  box-shadow:
+    inset 0 0 0 0.105em #efba6c,
+    0 0.12em #fff7da;
+}
+.plan-basket .icon {
+  background: none;
+  box-shadow: none;
+  width: 2.85em;
+  height: 2.85em;
+}
+.plan-basket .icon svg {
+  width: 100%;
+}
+.plan-basket span {
+  flex: 1;
+  line-height: 1.12;
+}
+.plan-basket small {
+  display: block;
+  font-size: 0.77em;
+  color: #885126;
+  margin-top: 0.2em;
+}
+.plan-basket.stocked small {
+  color: #357522;
+}
+.plan-basket .buy {
+  min-width: 6.05em;
+  background: linear-gradient(#ffe97b, #ffbf30);
+  color: #793907;
+  border: 0.14em solid #fff9d6;
+  border-radius: 1.6em;
+  box-shadow:
+    0 0.17em #c96619,
+    0 0.25em 0.28em #92482646;
+  font-size: 0.97em;
+}
+.plan-basket:disabled .buy {
+  background: #fae3b2;
+  border-color: #efc887;
+  color: #885126;
+  box-shadow: none;
+}
+.basket-up {
+  width: 0.88em;
+  height: 1em;
+}
+#contents .basket-row {
+  margin-bottom: 0.6em;
+}
+.basket-row + .deal {
+  margin-top: 0.46em;
+}
+.plan-actions {
+  gap: 0.72em;
+}
+.plan-actions button {
+  gap: 0.42em;
+  height: 3.05em;
+  padding: 0.22em 0.55em;
+  border-radius: 1.45em;
+  border: 0.16em solid var(--rim);
+  color: white;
+  font-size: 1.06em;
+  box-shadow: var(--glaze), var(--pop);
+}
+#prepare-garden {
+  flex: 2;
+  background: var(--jade);
+  text-shadow: 0 0.1em #007873;
+}
+#prepare-garden svg {
+  width: 2.04em;
+  filter: drop-shadow(0 0.1em #127568);
+}
+#start-shift {
+  flex: 3;
+  background: linear-gradient(#b5ed58, #70c831 52%, #48aa20);
+  text-shadow:
+    0 0.1em #31781b,
+    0 0 0.25em #4b9b20;
+}
+#start-shift i {
+  border: solid transparent;
+  border-width: 0.44em 0 0.44em 0.63em;
+  border-left-color: white;
+  filter: drop-shadow(0 0.1em #388c1d);
+}
+.plan-actions button:active {
+  transform: translateY(3px);
+}
+#plan-reserve {
+  font-size: 0.85em;
+  padding: 0.7em 1em 0;
+  color: #166c61;
+}
+#garden-note.for-shift {
+  pointer-events: auto;
+}
+#garden-note .met {
+  color: #397b2b;
+}
+#garden-note.for-shift span {
+  margin-left: 0.4em;
+  color: #b75a1d;
+  font-size: 1.3em;
+}
+main #garden-note:not(.for-shift) {
+  filter: none;
+  opacity: 1;
+}
+@media (max-width: 480px) {
+  .plan-board {
+    padding-inline: 0.7em;
+  }
+  .plan-flower {
+    gap: 0.18em;
+    padding-left: 0.2em;
+  }
+  .plan-flower svg {
+    flex-basis: 2.28em;
+    height: 2.28em;
+  }
+  .plan-flower span {
+    font-size: 0.94em;
+  }
+  .plan-row {
+    min-height: 4.07em;
+  }
+  .plan-actions button {
+    height: 3.5em;
+  }
+  .plan-labels {
+    font-size: 0.93em;
+  }
+  .plan-row small {
+    font-size: 0.78em;
+  }
+  .plan-basket {
+    gap: 0.32em;
+    padding-block: 0.48em;
+    font-size: 1.04em;
+  }
+  .plan-basket .buy {
+    font-size: 0.93em;
+    padding-inline: 0.52em;
+  }
+  .plan-place {
+    font-size: 1.12em;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #preparation,
+  #preparation:has(#plan-reserve:not([hidden])),
+  #preparation:not(:has(.plan-row:nth-child(4))) {
+    padding: 1em 0;
+    font-size: min(3.18dvh, 2.37vw);
+  }
+  .plan-board {
+    width: 31em;
+    padding-block: 1.22em 1em;
+  }
+  .plan-head {
+    margin: 0.52em 0;
+  }
+  .plan-row {
+    padding-block: 0.16em;
+    min-height: 3.06em;
+  }
+  .plan-basket {
+    margin: 0.4em auto 0.62em;
+    padding-block: 0.18em;
+  }
+  .plan-basket .buy,
+  .plan-basket span {
+    font-size: 1.1em;
+  }
+  #plan-reserve {
+    padding-top: 0.5em;
+    font-size: 1em;
+  }
+  main.planning #wallet {
+    display: none;
+  }
+  .plan-actions button {
+    height: 3.35em;
+    font-size: 1.17em;
+  }
+  .plan-row small {
+    font-size: 0.79em;
+  }
+  .plan-labels,
+  .plan-flower span {
+    font-size: 1em;
+  }
+  main.planning #toast {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plan-board {
+    animation: none;
+  }
+}

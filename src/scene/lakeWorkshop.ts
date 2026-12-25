@@ -1,5 +1,6 @@
 import { CylinderGeometry, ExtrudeGeometry, Group, Shape, Sprite, SpriteMaterial, TorusGeometry } from 'three'
 import { rosette } from './decor'
+import { seedlings } from './stall'
 import { ball, box, group, part, rod, shade, texture, wood } from './primitives'
 
 const cream = 0xfff1cf
@@ -85,17 +86,7 @@ function counter(parent: Group) {
   for (let i = 0; i < 4; i++) part(buoy, band, coral).rotation.z = (i * Math.PI) / 2 + 0.29
   box(parent, wood(0xf8c385), 0, 0.916, 0, 4.21, 0.198, 1.697, 0.093)
   box(parent, cream, 0, 0.114, 0.751, 3.927, 0.135, 0.13, 0.048)
-  const till = group(parent, -1.47, 1.016, 0.47)
-  shade(till, 0, 0.004, 0, 0.578, 0.401, 0.37)
-  box(till, green, 0, 0.114, 0, 0.713, 0.223, 0.531, 0.087)
-  box(till, cream, 0, 0.238, 0, 0.726, 0.123, 0.564, 0.055)
-  box(till, honey, 0, 0.351, -0.11, 0.174, 0.13, 0.143, 0.037)
-  const screen = group(till, 0, 0.521, -0.112)
-  screen.rotation.x = -0.31
-  box(screen, cream, 0, 0, 0, 0.601, 0.329, 0.168, 0.064)
-  box(screen, 0x73caa4, 0, 0, 0.085, 0.484, 0.216, 0.058, 0.027)
-  for (let i = -1; i <= 1; i++)
-    ball(till, i === 1 ? honey : coral, i * 0.128, 0.307, 0.113, 0.053, 0.027, 0.049)
+  seedlings(parent)
   vase(parent, 1.369, petal)
   vase(parent, -0.818, coral)
   const spool = new CylinderGeometry(0.127, 0.127, 0.205, 18)

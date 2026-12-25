@@ -1,0 +1,12 @@
+/* Draw the flying coins over the wallet until they reach it. */
+main.planning #preparation.forest {
+  isolation: auto;
+}
+main.planning:has(#preparation.forest) .forest-prize {
+  pointer-events: none;
+  position: absolute;
+  width: 1em;
+  height: 1em;
+  z-index: 4;
+  filter: drop-shadow(0 0.035em 0.035em #86350980);
+}

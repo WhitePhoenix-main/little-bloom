@@ -1,0 +1,422 @@
+#shift-info {
+  background: #fff5da;
+  font: inherit;
+  font-size: clamp(15px, 2.12vmin, 19px);
+  line-height: 1.32;
+  color: inherit;
+  max-height: 93dvh;
+  width: min(24em, 94vw);
+  overflow: auto;
+  touch-action: pan-y;
+  border: 3px solid #fffdf0;
+  border-radius: 1.5em;
+  box-shadow: 0 5px #c78446;
+  padding: 1.14em;
+}
+#shift-info .heading {
+  margin: -1.14em -1.14em 0;
+  padding: 0.6em 0.9em;
+}
+#shift-info p {
+  font-size: 0.91em;
+}
+#shift-info::backdrop {
+  background: #53290055;
+  backdrop-filter: blur(4px);
+}
+#hide-shift {
+  background: #f8dfaf;
+  border-radius: 50%;
+  width: 1.5em;
+  height: 1.5em;
+  font-size: 1.33em;
+}
+.shift-goals {
+  background: #fffdf1;
+  padding: 0.7em;
+  border-radius: 0.83em;
+  font-size: 0.91em;
+}
+.shift-goals div {
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+}
+.shift-goals b {
+  margin-left: auto;
+}
+
+/* Show the award once. It can fold up so idle play remains available. */
+#celebration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  font-size: clamp(14px, 2.4vmin, 22px);
+  display: grid;
+  place-items: center;
+  color: var(--cocoa);
+  background: radial-gradient(ellipse at center, #ffe39330, #4420307d);
+}
+.shift-result {
+  display: grid;
+  justify-items: stretch;
+  text-align: center;
+  position: relative;
+  width: min(90vw, 22em);
+  padding: 0 1.15em 1.2em;
+  background: linear-gradient(#fffde6, #ffe1a0);
+  border: 0.22em solid var(--rim);
+  border-radius: 1.75em;
+  box-shadow:
+    inset 0 -0.33em #ffc060,
+    0 0.23em #d78237,
+    0 0.42em #8e451d,
+    0 1em 2em #57241b66;
+  pointer-events: auto;
+  animation: pop-in 0.36s cubic-bezier(0.15, 0.55, 0.49, 1.52);
+}
+.victory {
+  position: relative;
+  margin: -0.72em -1.84em 0.62em;
+  background: linear-gradient(#ff9472, #ff6247 40%, #d63226);
+  border: 0.18em solid #ffe6a1;
+  box-shadow:
+    var(--glaze),
+    0 0.2em #ac4f20,
+    0 0.48em 0.5em #b763292b;
+  padding: 0.62em 1.8em 0.62em 1em;
+  color: white;
+  text-shadow: 0 0.13em #bb3c20;
+  border-radius: 1.24em;
+}
+.victory strong {
+  font-size: 1.39em;
+}
+#collapse {
+  position: absolute;
+  right: 0.43em;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 1.6em;
+  width: 1em;
+}
+.prize {
+  display: grid;
+  place-items: center;
+  gap: 0.45em;
+  padding: 0.6em 0;
+  position: relative;
+}
+.prize .medals {
+  font-size: 3.34em;
+  gap: 0.04em;
+}
+.prize .medals i {
+  rotate: -15deg;
+  opacity: 1;
+  color: #e3be83;
+}
+.prize .medals svg {
+  stroke: #d69e58;
+  stroke-width: 3;
+}
+.prize .medals i.lit {
+  color: #ffd83c;
+  animation: star-in 0.46s 0.14s cubic-bezier(0.15, 0.55, 0.49, 1.7) backwards;
+}
+.prize .medals .lit svg {
+  stroke: #f38d15;
+  filter: drop-shadow(0 0 0.11em #ffcf47);
+}
+.prize .medals i:nth-child(2) {
+  rotate: 0deg;
+  translate: 0 -0.14em;
+  scale: 1.2;
+  animation-delay: 0.28s;
+}
+.prize .medals i:last-child {
+  rotate: 15deg;
+  animation-delay: 0.42s;
+}
+@keyframes star-in {
+  from {
+    transform: scale(0.3) rotate(-35deg);
+    opacity: 0;
+  }
+}
+.prize > span:last-child {
+  font-size: 1.28em;
+}
+.prize .coin,
+.tally .coin {
+  margin-left: 0.22em;
+}
+.tally {
+  display: flex;
+  justify-content: space-around;
+  gap: 0.5em;
+  background: #fff9e0;
+  font-size: 0.9em;
+  padding: 0.68em 0.42em;
+  border-radius: 1em;
+}
+.tally span {
+  display: grid;
+  gap: 0.32em;
+  color: #994d22;
+}
+.tally b {
+  font-size: 1.23em;
+  color: var(--cocoa);
+}
+.discovery {
+  color: #098364;
+  margin: 0.9em 0 -0.3em;
+  font-size: 1.08em;
+}
+.next-actions {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.48em;
+  margin-top: 1em;
+}
+.next-actions button,
+#resume-shift {
+  background: var(--gold);
+  box-shadow:
+    var(--glaze),
+    0 0.17em #b96119;
+  border-radius: 1em;
+  padding: 0.66em 0.68em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18em;
+  line-height: 1.13;
+}
+.next-actions svg {
+  width: 1.72em;
+}
+.next-actions #next-shift {
+  padding: 0.66em 0.44em;
+}
+#next-shift,
+#resume-shift {
+  background: var(--grass);
+  color: #284e11;
+  font-size: 1.17em;
+  box-shadow:
+    var(--glaze),
+    0 0.16em #368222;
+  flex: 1;
+}
+#celebration.compact {
+  background: none;
+  place-items: start center;
+  top: var(--hud-top);
+  font-size: min(1.37vw, 20px);
+}
+.compact .shift-result {
+  width: max-content;
+  max-width: 37em;
+  padding: 0.5em 1em;
+  display: flex;
+  align-items: center;
+  gap: 0.72em;
+}
+.compact .prize {
+  padding: 0;
+  gap: 0.22em;
+}
+.compact .prize .medals {
+  font-size: 1.4em;
+}
+.compact .prize > span:last-child {
+  font-size: 0.92em;
+}
+.compact .next-actions {
+  margin: 0;
+}
+.compact :is(.tally, .victory, .discovery) {
+  display: none;
+}
+.compact .result-loot {
+  display: none;
+}
+.result-loot,
+.result-loot span,
+#result-tasks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+}
+.result-loot {
+  justify-content: space-around;
+  margin-top: 0.62em;
+  font-size: 0.95em;
+}
+.result-loot svg {
+  width: 1.68em;
+}
+#result-tasks {
+  border-radius: 1.45em;
+  padding: 0.2em 0.46em;
+  color: #fff;
+  background: var(--jade);
+  text-shadow: 0 1px #007368;
+  box-shadow:
+    var(--glaze),
+    0 0.16em #007368;
+}
+#result-tasks b {
+  font-size: 0.9em;
+  padding: 0.2em 0.42em;
+  background: #fa3c35;
+  border-radius: 1em;
+  border: 1px solid #fff;
+}
+#celebration:not(.compact) .shift-result {
+  background:
+    radial-gradient(ellipse at top, #fffad4 6%, transparent 65%),
+    linear-gradient(#ffbd57, #fff5c3 58%, #ffd486);
+  width: min(90vw, 23.5em);
+}
+.prize > .medals {
+  position: relative;
+}
+.prize > .medals::before,
+.prize > .medals::after {
+  content: '✦';
+  position: absolute;
+  left: -0.95em;
+  top: 20%;
+  font-size: 0.62em;
+  color: #ffd02a;
+  text-shadow:
+    0 0.06em #f39017,
+    0 0 0.24em white;
+}
+.prize > .medals::after {
+  left: auto;
+  right: -0.95em;
+}
+.compact .prize > .medals::before,
+.compact .prize > .medals::after {
+  display: none;
+}
+#shift-info details {
+  border: 1px solid #efcc89;
+  background: #fffbef;
+  margin-top: 0.5em;
+  border-radius: 0.84em;
+  padding: 0.08em 0.65em;
+}
+#shift-info details summary {
+  padding: 0.6em 0;
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  main #celebration:not(.compact) .shift-result {
+    font-size: min(3.88dvh, 15px);
+  }
+  .result-loot {
+    margin-top: 0.34em;
+  }
+}
+
+.shift-goals {
+  margin-top: 0.74em;
+}
+.shift-goals .medals i {
+  color: #d39d58;
+}
+.shift-goals .medals i.lit {
+  color: #ffdc2f;
+}
+.shift-goals .medals svg {
+  stroke: #e39737;
+  stroke-width: 3;
+}
+.shift-goals > div {
+  padding: 0.37em 0.12em;
+}
+.shift-goals div + div {
+  border-top: 1px dashed #e2c29c;
+}
+#level-map {
+  background: #ffe5a7;
+  border-radius: 1em;
+  margin-top: 0.7em;
+  padding: 0.6em;
+  width: 100%;
+  font-size: 0.87em;
+}
+.shift-links {
+  display: flex;
+  gap: 0.42em;
+  margin-top: 0.65em;
+}
+.shift-links button {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  padding: 0.3em 0.16em 0.44em;
+  border-radius: 0.96em;
+  font-size: 0.88em;
+  background: linear-gradient(#fffef4, #ffedc1);
+  box-shadow:
+    inset 0 0 0 0.11em #fff,
+    0 0.16em #e7ae65;
+}
+.shift-links svg {
+  width: 2.45em;
+}
+#shift-info details {
+  font-size: 0.9em;
+}
+#shift-info summary {
+  color: #0e7065;
+  cursor: pointer;
+}
+#resume-shift {
+  margin-top: 0.83em;
+  width: 100%;
+}
+main :is(#panel, #options, #vault, #shift-info) {
+  box-shadow:
+    var(--pop),
+    0 1em 3em #51240042;
+  border-color: #fff8cc;
+}
+main :is(#shift-info, #vault, #panel, #options) .heading {
+  background: linear-gradient(#42d8be, #00a393);
+  box-shadow:
+    inset 0 3px #8df9da,
+    0 3px #087873;
+  color: #fffce9;
+  text-shadow: 0 2px #007267;
+}
+main :is(#panel, #vault) .heading {
+  padding-block: 0.54em;
+}
+main #options .heading {
+  margin-bottom: 0.58em;
+}
+#contents button:enabled .buy,
+main #options #resume {
+  background: var(--grass);
+  box-shadow:
+    inset 0 2px #e9ff9f,
+    0 3px #4e931b;
+  color: #325310;
+}
+main .heading :is(#hide-shift, #close, #prefs-close, #dismiss) {
+  background: linear-gradient(#ff9874, #f04c37);
+  color: white;
+  box-shadow:
+    inset 0 2px #ffc89b,
+    0 3px #a83720;
+  text-shadow: 0 1px #ac361d;
+}

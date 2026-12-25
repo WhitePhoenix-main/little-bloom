@@ -1,0 +1,476 @@
+#florist-book {
+  --frame: #138575;
+  --top: #3ce4bf;
+  --base: #04a797;
+  background: linear-gradient(#ffe49f, #fff5cd 24%, #fff8df 80%, #ffdea1);
+  border: 0.22em solid #fff9dc;
+  border-radius: 1.65em;
+  color: var(--cocoa);
+  box-shadow:
+    inset 0 -0.3em #ffa94d,
+    0 0.28em #ce722a,
+    0 0.46em #883b20,
+    0 1.1em 2em #38161969;
+  width: min(27em, 94vw);
+  max-width: 94vw;
+  max-height: 92dvh;
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  font-size: clamp(14px, min(3.88vw, 2.7dvh), 23px);
+  text-align: center;
+}
+#florist-book[open] {
+  display: flex;
+  flex-direction: column;
+  animation: pop-in 0.2s ease-out;
+}
+#florist-book::backdrop {
+  background: #2c1f3a75;
+  backdrop-filter: blur(4px);
+}
+#florist-book[data-section='album'] {
+  --frame: #693995;
+  --top: #be8eff;
+  --base: #9051db;
+}
+#florist-book[data-section='tasks'] {
+  --frame: #b8461c;
+  --top: #ffa13a;
+  --base: #f86c2f;
+}
+#florist-book[data-section='sun'] {
+  --frame: #1d6db4;
+  --top: #5ad5fa;
+  --base: #1498e6;
+}
+.book-heading,
+.book-intro,
+.goal-card,
+.book-turn,
+.book-bonus,
+.book-stamps,
+.book-stamp,
+.stamp-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.book-heading {
+  z-index: 1;
+  background: linear-gradient(var(--top), var(--base));
+  border-bottom: 0.17em solid var(--frame);
+  box-shadow:
+    inset 0 0.16em #fffffe55,
+    0 0.2em 0.35em #95420035;
+  padding: 0.42em 0.77em;
+  gap: 0.52em;
+}
+.book-heading h2 {
+  flex: 1;
+  color: white;
+  font-size: 1.55em;
+  letter-spacing: -0.03em;
+  text-shadow: 0 0.09em var(--frame);
+  margin: 0;
+}
+.book-heading > svg {
+  width: 2.84em;
+  filter: drop-shadow(0 0.12em 0.08em #7d3e2e77);
+}
+#book-close,
+#level-back,
+.book-turn button {
+  color: white;
+  border: 0.08em solid var(--rim);
+  width: 1.6em;
+  font-size: 1.58em;
+  height: 1.6em;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0.07em #fff7,
+    0 0.1em #ad3929;
+  text-shadow: 0 0.06em #b23624;
+  line-height: 1;
+  background: linear-gradient(#ff9868, #ff4a3e);
+}
+#level-back {
+  background: linear-gradient(var(--top), var(--base));
+  border-color: var(--frame);
+  text-shadow: 0 0.06em var(--frame);
+  box-shadow:
+    inset 0 0.07em #fff7,
+    0 0.1em var(--frame);
+}
+.book-content {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #f5b053 transparent;
+  padding: 1em 1em 1.4em;
+}
+.book-content p {
+  color: #824325;
+  line-height: 1.35;
+  font-size: 0.95em;
+  margin: 0.85em 0.32em;
+}
+.book-content .book-ok {
+  background: linear-gradient(#c0ed60, #7dcf2d 51%, #4daf21);
+  min-height: 2.86em;
+  font-size: 1.07em;
+  border-radius: 1.6em;
+  color: #fff;
+  text-shadow: 0 0.12em #367c21;
+  border: 0.15em solid var(--rim);
+  padding: 0.42em 1.4em;
+  box-shadow: var(--glaze), var(--pop);
+}
+.book-intro {
+  justify-content: space-between;
+  padding: 0 0.28em;
+  margin-bottom: 0.6em;
+  gap: 0.45em;
+  font-size: 1.04em;
+}
+.book-intro button,
+.book-bonus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38em;
+  border-radius: 1.4em;
+  padding: 0.3em 0.76em;
+  background: linear-gradient(#ffde87, #ffc05b);
+  box-shadow:
+    inset 0 0.09em #f0a239,
+    0 0.08em #fff;
+}
+.book-intro button {
+  color: white;
+  background: linear-gradient(#9b552a, #713721);
+  box-shadow: inset 0 0.1em #76331c;
+}
+.book-intro svg,
+.book-bonus svg,
+.goal-card button svg {
+  width: 1.67em;
+}
+.goal-card {
+  text-align: left;
+  min-height: 4.22em;
+  background: linear-gradient(white, #fff8e6);
+  border-radius: 0.95em;
+  padding: 0.47em;
+  gap: 0.6em;
+  box-shadow:
+    0 0.14em #dfa35b,
+    0 0.22em 0.28em #dc924326;
+}
+.goal-card + .goal-card {
+  margin-top: 0.47em;
+}
+.goal-card > i {
+  width: 3.11em;
+  min-width: 3.11em;
+  aspect-ratio: 1;
+  padding: 0.24em;
+  border-radius: 0.8em;
+  background: linear-gradient(#fff0b0, #ffce72);
+  display: grid;
+  place-items: center;
+}
+.goal-card > i svg {
+  width: 100%;
+  height: auto;
+  max-height: 2.76em;
+}
+.goal-card > div {
+  flex: 1;
+}
+.goal-card strong {
+  font-size: 0.92em;
+  display: block;
+}
+.book-meter {
+  height: 1.26em;
+  position: relative;
+  border-radius: 1em;
+  background: #ad7150;
+  margin-top: 0.26em;
+  box-shadow: inset 0 0.16em #82522f;
+  overflow: hidden;
+  text-align: center;
+  font-size: 0.84em;
+}
+.book-meter i {
+  background: linear-gradient(#c8f05d, #46b82d);
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+}
+.book-meter b {
+  position: relative;
+  color: white;
+  line-height: 1.2;
+  text-shadow: 0 1px 2px #4e2917;
+}
+.goal-card button,
+.prize-taken {
+  width: 5em;
+  flex: none;
+  padding: 0.36em 0.14em;
+  border-radius: 1.15em;
+  font-size: 0.92em;
+  background: #ffebb8;
+  color: #93532c;
+}
+.goal-card button span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.18em;
+}
+.goal-card.claimable {
+  background: #f9ffdb;
+  box-shadow:
+    inset 0 0 0 0.14em #b0db56,
+    0 0.16em #7cb53a;
+}
+.goal-card button:enabled {
+  background: var(--grass);
+  color: #2e590e;
+  box-shadow:
+    inset 0 0.13em #eaffe5,
+    0 0.18em #498a27;
+}
+.goal-card.paid > i,
+.prize-taken {
+  text-align: center;
+  background: #e0f6bf;
+  color: #267b22;
+}
+.prize-taken {
+  width: 3.3em;
+  font-size: 1.4em;
+}
+.book-turn {
+  justify-content: space-between;
+  gap: 0.35em;
+}
+.book-turn button {
+  background: var(--jade);
+  box-shadow:
+    var(--glaze),
+    0 0.11em #087569;
+  text-shadow: 0 0.06em #087569;
+  flex: none;
+}
+.book-turn button:disabled {
+  filter: saturate(0.25);
+  opacity: 0.55;
+}
+.book-turn strong,
+.book-turn small {
+  display: block;
+}
+.book-turn strong {
+  font-size: 1.15em;
+}
+.book-turn small,
+.stamp-title {
+  color: #90522b;
+}
+.stamp-title {
+  justify-content: space-between;
+  margin: 0.86em 0 0.36em;
+  font-size: 0.92em;
+}
+.stamp-title span {
+  border-radius: 1em;
+  padding: 0.2em 0.62em;
+  background: #f8d499;
+}
+.book-stamps {
+  gap: 0.56em;
+  align-items: stretch;
+}
+.book-stamp {
+  position: relative;
+  flex: 1;
+  flex-direction: column;
+  background: #fffef1;
+  box-shadow:
+    0 0.17em #e0a961,
+    inset 0 0 0 0.15em #fff;
+  padding: 0.44em 0.15em 0.63em;
+  font-size: 0.92em;
+  border-radius: 1.07em;
+  min-width: 0;
+}
+.book-stamp i {
+  display: block;
+  position: relative;
+  width: 4.55em;
+  max-width: 90%;
+  margin-bottom: 0.22em;
+}
+.book-stamp i svg {
+  width: 100%;
+  aspect-ratio: 1;
+  display: block;
+  filter: drop-shadow(0 0.1em 0.14em #732c0b42);
+}
+.book-stamp.unseen i {
+  filter: saturate(0.22);
+  opacity: 0.56;
+}
+.book-stamp[aria-pressed='true'] {
+  background: #fff0aa;
+  box-shadow:
+    0 0.17em #9b64cc,
+    inset 0 0 0 0.19em #be85e8;
+}
+#album-hint {
+  min-height: 2.7em;
+  display: grid;
+  align-items: center;
+}
+.book-stamp span {
+  position: absolute;
+  right: 9%;
+  bottom: 27%;
+  width: 1.84em;
+  padding: 0.29em;
+  background: #9667be;
+  border-radius: 50%;
+  border: 0.12em solid #fff;
+}
+.book-stamp span svg {
+  display: block;
+}
+.book-bonus {
+  margin-bottom: 0.83em;
+  font-size: 0.93em;
+  flex-wrap: wrap;
+}
+.book-bonus span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+  white-space: nowrap;
+  margin-inline: 0.25em;
+}
+.book-bonus .coin {
+  font-size: 0.85em;
+}
+.boost-label {
+  font-size: 1.32em;
+  margin-bottom: 0.64em;
+}
+.sun-medal {
+  display: grid;
+  place-items: center;
+  width: 8em;
+  margin: 0 auto 0.48em;
+  background: repeating-conic-gradient(#ffda5580 0deg 12deg, transparent 12deg 24deg);
+  border-radius: 50%;
+  box-shadow: 0 0 1em #ffdd4c40;
+}
+.sun-medal svg {
+  width: 76%;
+  margin: 12% 0;
+}
+#florist-book[data-section='sun'] .book-ok {
+  display: flex;
+  width: fit-content;
+  margin: 0.6em auto;
+}
+@media (max-width: 364px) {
+  .book-content {
+    padding-inline: 0.6em;
+  }
+  .book-stamp {
+    font-size: 0.82em;
+  }
+  .book-heading h2 {
+    font-size: 1.29em;
+  }
+  .goal-card {
+    gap: 0.4em;
+  }
+  .goal-card > i {
+    width: 2.57em;
+    min-width: 2.57em;
+  }
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  #florist-book {
+    font-size: clamp(12px, 3.8dvh, 16px);
+    width: min(42em, 93vw);
+  }
+  .quest-scroll {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.48em;
+  }
+  .goal-card + .goal-card {
+    margin-top: 0;
+  }
+  .goal-card {
+    gap: 0.4em;
+  }
+  .goal-card > i {
+    width: 2.37em;
+    min-width: 2.37em;
+  }
+  .album-pages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.32em 1em;
+    align-items: center;
+  }
+  .book-turn {
+    grid-column: span 2;
+  }
+  .stamp-title {
+    grid-row: 2;
+    margin: 0.1em 0;
+  }
+  .book-stamp {
+    font-size: 0.87em;
+  }
+  .book-stamp i {
+    width: 3.48em;
+  }
+  .album-pages p {
+    font-size: 0.86em;
+    margin: 0.5em 0;
+  }
+  #florist-book[data-section='sun'] .book-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+  }
+  .sun-medal {
+    grid-row: span 3;
+  }
+  .boost-label {
+    margin-bottom: 0;
+  }
+  #florist-book[data-section='sun'] .book-bonus {
+    margin: 0 auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paid-out button {
+    animation: prize-glow 0.52s;
+  }
+  @keyframes prize-glow {
+    50% {
+      transform: scale(1.13) rotate(-5deg);
+      filter: brightness(1.32);
+    }
+  }
+}

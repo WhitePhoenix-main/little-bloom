@@ -20,6 +20,9 @@ export type GameState = {
   coins: number
   earned: number
   sales: number
+  harvests?: number
+  basketLevel?: number
+  bouquetStems?: number
   helperSales: number
   speed: boolean
   hired: boolean
@@ -43,7 +46,7 @@ const range = (n: number, min = 0, max = Number.MAX_SAFE_INTEGER) =>
 const count = (n: number, max = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(n) && n >= 0 && n <= max
 const list = (a: unknown[], length: number) => Array.isArray(a) && a.length === length
 
-function checkShop(s: GameState, time: number) {
+function checkShop(s: GameState, time: number, durations: number[], extra: number) {
   check(
     count(s.coins) && count(s.earned) && count(s.sales, s.steps) && count(s.helperSales, s.sales),
     'ledger',
@@ -55,7 +58,8 @@ function checkShop(s: GameState, time: number) {
   )
   check(list(s.beds, balance.beds.length), 'beds')
   for (const [i, b] of s.beds.entries()) {
-    const { seconds, prices } = balance.beds[i]
+    const { prices } = balance.beds[i]
+    const seconds = durations[i]
     check(count(b.level, prices.length), 'bed level')
     check(i === 0 ? b.level > 0 : !b.level || s.beds[i - 1].level > 0, 'bed unlock')
     check(typeof b.dew === 'boolean' && range(b.readyAt) && range(b.progress, 0, 1), 'plant')
@@ -97,7 +101,22 @@ function checkShop(s: GameState, time: number) {
         'order availability',
       )
   }
-  check(minimumSales <= s.sales, 'order history')
+  const stems = s.bouquetStems === undefined ? 0 : s.bouquetStems
+  check(s.harvests === undefined || count(s.harvests, s.steps - s.sales), 'harvests')
+  const maxCuts = s.sales + (s.harvests ?? 0) + 2 + s.beds.filter((b) => b.phase === 'ready').length
+  check(
+    count(
+      stems,
+      maxCuts *
+        Math.max(
+          balance.shifts.basket,
+          (balance.shifts.stemsAtHarvest + balance.shifts.handCutExtra + extra) *
+            (s.basketLevel ? balance.dew.multiplier : 1),
+        ),
+    ),
+    'bouquet stems',
+  )
+  check(minimumSales <= s.sales + stems, 'order history')
 }
 
 function checkMotion(m: MotionState) {
@@ -171,9 +190,9 @@ function checkCustomers(s: GameState, time: number) {
     'queue',
   )
   const seller = [bear, helper].find((w) => w.phase === 'give')
-  // The sale is recorded at contact. Only after the animation finishes does
-  // the paid customer move from the head of the queue to the exit.
-  const paid = seller !== undefined && seller.progress >= balance.contact
+  // An old handoff may resume on either side of payment. Putting flowers
+  // away in the garden uses the same gesture, without a customer receipt.
+  const paid = seller !== undefined && seller.progress >= balance.contact && customers[0].paidAt !== null
   const first = s.sales - Number(paid)
   // The scene has two models per species. Never admit a queue that cannot be drawn.
   for (const parity of [0, 1])
@@ -196,12 +215,19 @@ function checkCustomers(s: GameState, time: number) {
   }
 }
 
-export function validateGameState(raw: unknown, hz: number): asserts raw is GameState {
+export function validateGameState(
+  raw: unknown,
+  hz: number,
+  durations = balance.beds.map((b) => b.seconds),
+  extra = 0,
+  basketLevels = balance.shifts.basketUpgrades.length,
+): asserts raw is GameState {
   check(raw && typeof raw === 'object', 'snapshot')
   const s = raw as GameState
+  check(s.basketLevel === undefined || count(s.basketLevel, basketLevels), 'basket level')
   // Rounding near a frame boundary can leave a tiny negative remainder.
   check(count(s.steps) && range(s.fraction, -1.01e-9, 1) && s.fraction < 1, 'clock')
-  checkShop(s, s.steps / hz)
+  checkShop(s, s.steps / hz, durations, extra)
   checkWorkers(s)
   checkCustomers(s, s.steps / hz)
 }

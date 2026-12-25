@@ -1,0 +1,39 @@
+# Исходники текстур покупателей
+
+Все три листа подготовлены встроенным ImageGen с прозрачным фоном. Это исходные детали для подвижных слоёв. [Кадры в игре и видео](../../../qa/guests/REPORT.md) показывают результат сборки. [Игровые файлы и повторная упаковка](../counter-guests.md).
+
+## Одежда и аксессуары
+
+[Лист костюмов](wardrobe.png). Образцы в порядке передачи — [прежние костюмы](wardrobe-guide.png), [Зайка](../../../src/art/guest-bunny.webp), [мишка на карте](../../../src/art/bear.webp).
+
+```text
+Use case: style-transfer. Deliver one transparent production game texture atlas (landscape 4:3) of exactly 12 separate cutout clothing and accessory pieces for four animated animal customers. Image 1 is the design reference for the wardrobe ONLY. Image 2 and 3 show the desired fully modeled rendering style, dimensionality and warm light of an existing game, use this style instead of flat graphic outlines. Soft 3D-rendered illustrated fabric, rounded seams, warm golden key light high left, delicate rimlight, rich occlusion in folds, soft ambient shadows ON the objects, satiny highlights. Beautifully sculpted shapes, vibrant saturated colors, no dark contour lines. Face-on front camera.
+Layout: four equal columns and three rows, one centered object per cell. Every item is a separate floating texture, no parts touching at all, generous clear transparent gutters between ALL items. NO ANIMALS, NO HEADS, NO BODIES, NO HANDS OR PAWS, no words, borders, boxes, charts, background or floor. Invisible mannequin CLOTHES ONLY.
+ROW 1, left to right — four equally scaled, front view, chubby pear-shaped, generously filled SLEEVELESS torso garments from neckline down to hips. Short and wide, about as wide as tall. No arms. (1) coral red blouse with rounded cream collar, worn beneath rich blue denim dungaree bib pinafore with thick straps, two gold buttons, pale topstitching, front pocket embroidered with a daisy. (2) Turquoise and ivory striped shirt under mustard orange courier vest with lapels, diagonally slung warm brown leather strap from upper left down to a small attached satchel at lower right. (3) smart deep blue jacket with fine light blue windowpane checks, folded lapels, gold buttons, white shirt, leave the neck bare for a separate bow tie. (4) Sunny yellow dress with white rounded collar, purple satin waist sash, small golden buttons, no bow.
+ROW 2, left to right — separate accessories on their own. (1) hair clip of two ivory daisies with gold centers and a few bright green leaves. (2) dimensional turquoise baseball cap with a cream central front panel, a small round golden badge with a green leaf logo, a curved bill reaching a bit to viewer's RIGHT and yellow top button. (3) rich red silk bow tie with gold center. (4) plump tilted purple French beret, ivory daisy pin at the left.
+ROW 3, left to right — just ONE separate vertically oriented rounded sleeve, shoulder at top, cuff at bottom in each cell. (1) short coral red puff sleeve with cream cuff trim (2) short ivory sleeve with a teal stripe near cuff (3) one long, straight, deep blue windowpane plaid suit jacket sleeve with cuff and golden button (4) short violet puff sleeve with cream trim. Transparent background.
+```
+
+## Уши, лапы и очки
+
+[Лист деталей](parts.png). Для этого и следующего листа использованы портреты [Зайки](../../../src/art/guest-bunny.webp), [Енота](../../../src/art/guest-raccoon.webp), [Мишки](../../../src/art/guest-bear.webp) и [Леи](../../../src/art/guest-lea.webp).
+
+```text
+Use case: precise-object-edit. Make one production 4-column by 3-row sprite sheet of 12 SEPARATE isolated pieces of these animal characters to rig in a mobile flower shop game, on a transparent background. Match these four input animal portraits precisely for style, fur color, materials and lighting. Same charming 3D dimensional rendering, soft velvety fur with delicate golden upper left light, subtle tufts and rich shaded undersides. Keep textures readable at small scale. NO outlines. No heads or complete characters. No labels or numbers, no frames. Keep all items uncropped, completely apart with generous transparent gutters on all sides. Square canvas.
+TOP ROW: isolated right ears, one single front facing ear per cell, rounded base, standing upright as for animation, base at the bottom. Left to right: (1) tall cream bunny ear with pink inside, like image 1; (2) grey raccoon triangular rounded ear, like image 2 with charcoal and warm salmon inside; (3) one circular cinnamon teddy bear ear with round peach center, like image 3; (4) tall snow white bunny ear with blush pink inside like image 4.
+MIDDLE ROW: Four round, slightly curled, soft plump front paws, knuckles upwards and wrist below, back of paw facing us, no forearm or sleeves. Clean rounded mitten shapes with two gentle grooves indicating three toes on each paw like the reference paws, no pads or claws, no long fingers. Left to right exactly one of each: (1) pale cream paw, (2) dark warm charcoal raccoon paw, (3) cinnamon brown bear paw, (4) white bunny paw.
+BOTTOM ROW: (1) a single round cream bunny paw turned PALM OUT with pink paw pads, like a wave. (2) a short rounded capsule of dark warm charcoal raccoon fur standing vertically, no digits, no clothing (will be used for a furry arm). (3) a single pair of circular glossy deep burgundy glasses with brass hinges, straight-on and wide, empty transparent lenses, no eyes (4) a short rounded cylinder of warm ivory bunny fur standing vertically, no digits (will be used for a furry arm). Floating pieces and real transparency only.
+```
+
+## Шерсть
+
+[Лист подвижных голов](fur.png). Глаза, брови, нос и улыбка добавляются отдельно в игре.
+
+```text
+Use case: precise-object-edit. Turn the four existing character portraits into a single game texture atlas for animation. Need the blank BASE FUR LAYERS for their four heads. Eyes, eyebrows, entire nose/muzzle, mouths, ears, props and clothes are animated in separate layers in game, so remove these from each input, leaving clean fluffy fur as described. All four heads must be FRONT facing, isolated silhouettes separately floating in a perfect 2x2 grid with generous transparent gutters, landscape canvas. One complete base head per cell, from the top of the forehead to the chin. NO ears at all. No facial features. Beautiful 3D rounded soft velvety plush volumes, plump lifted cheeks, delicate highlights from upper left front, darker shaded right side with warm gradient across the cheeks, golden rim light picking out a few fine wisps of fur, soft shadow under each forelock, soft rosy blush on cheeks. Match rendering, color and silhouettes precisely to the reference fur. No lines or flat vector art.
+TOP LEFT: reference 1 bunny — round slightly wider than tall pale golden vanilla cream fur head with a cute voluminous little swept curl on top of forehead, tufty plump cheeks, softly blended, lighter cream lower face.
+TOP RIGHT: reference 2 raccoon — wider slightly triangular cute warm grey fluffy head fur with distinct broad charcoal mask markings around eyes exactly as in reference including cream rims and ivory lower face, tufted cheeks, cute silver tuft on crown. Keep the dark fur patches, no eyes painted in them.
+BOTTOM LEFT: reference 3 bear — rounded cinnamon brown bear head with lifted rounded cheeks, a cute little swirl of hair on top. Include his slightly raised oval light tan muzzle patch of fur on the lower face, no nose or mouth.
+BOTTOM RIGHT: reference 4 bunny — creamy snow-white bunny head, white fluffy forelock tufts, especially fluffy round cheeks, soft blush. Remove her pink bow completely.
+These are neutral clean blank fur texture layers for four cute mascots, 4 distinct shapes, no eyes, no brows, no noses, no mouths, no ears, no bodies, no paws, no accessories, no floor shadow, no outline, no text or dividing lines, true transparent background between pieces.
+```

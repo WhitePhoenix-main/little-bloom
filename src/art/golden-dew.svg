@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="leaf" x1="0" x2=".28" y1="0" y2="1">
+      <stop stop-color="#f2ff71"/>
+      <stop offset=".18" stop-color="#acfc31"/>
+      <stop offset=".55" stop-color="#5fcc11"/>
+      <stop offset="1" stop-color="#047335"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".2" y1=".1" x2=".6" y2="1">
+      <stop stop-color="#fffdd5"/>
+      <stop offset=".4" stop-color="#ffed5c"/>
+      <stop offset=".89" stop-color="#ff9900"/>
+      <stop offset="1" stop-color="#fd6203"/>
+    </linearGradient>
+    <radialGradient id="gold" cx=".49" cy=".03" r=".96">
+      <stop stop-color="#fff378"/>
+      <stop offset=".37" stop-color="#ffd223"/>
+      <stop offset=".69" stop-color="#ff9300"/>
+      <stop offset=".87" stop-color="#ff6900"/>
+      <stop offset="1" stop-color="#ffa606"/>
+    </radialGradient>
+    <radialGradient id="light" cy=".93" r=".87">
+      <stop stop-color="#fffde2"/>
+      <stop offset=".3" stop-color="#fff678"/>
+      <stop offset="1" stop-color="#ffde17" stop-opacity="0"/>
+    </radialGradient>
+    <path id="petal" d="M50 86Q14 97 6 55Q38 48 50 86Z"/>
+    <g id="sprout">
+      <use href="#petal" fill="url(#leaf)" stroke="#62421b" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M10 56Q32 61 47 84Q20 78 10 56" fill="#befb42"/>
+      <path d="M12 60Q32 67 46 85Q25 78 12 60" fill="#39941d"/>
+      <path d="M11 57Q27 56 33 63" fill="none" stroke="#f4ff9d" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use href="#sprout" transform="translate(-1 2)"/>
+  <use href="#sprout" transform="translate(97 10) rotate(-12) scale(-1 .9)"/>
+  <path d="M48 5Q51 2 54 7C61 23 78 37 78 55C78 89 21 92 21 55C21 37 39 22 48 5Z"
+        fill="url(#edge)" stroke="#9e3d0c" stroke-width="3"/>
+  <path d="M50 11C56 25 73 38 73 55C73 83 26 85 26 55C26 40 43 26 50 11Z" fill="url(#gold)"/>
+  <ellipse cx="49" cy="58" rx="22.5" ry="17.5" fill="url(#light)"/>
+  <path d="M47 19Q43 30 39 39C35 49 26 46 32 37Q37 29 47 19Z" fill="#fffde7"/>
+  <ellipse cx="31.5" cy="51" rx="3.4" ry="4" fill="white"/>
+  <path d="M57 25Q74 44 71 56Q69 43 57 25" fill="#ffef67"/>
+  <path d="M37 68Q49 73 63 65Q52 79 37 68" fill="#fffcb6"/>
+  <path d="M75 11Q76 23 86 24Q77 26 75 37Q73 26 64 24Q74 22 75 11" fill="#fffce9"/>
+</svg>

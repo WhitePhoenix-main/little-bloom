@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core'
+import { pressHud } from './hud.mjs'
 import { createServer } from 'vite'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
@@ -156,7 +157,7 @@ try {
   await p.goto(url + '&preview=lake')
   await wait(p)
   assert.ok(await p.isHidden('#garden-link'))
-  await p.click('#rank')
+  await pressHud(p, '#rank')
   assert.ok(await p.isDisabled('#to-garden'))
   await p.click('#close')
   const lakeDemo = await snap(p)
@@ -216,7 +217,7 @@ try {
   await p.click('#to-pier')
   await p.waitForSelector('main.harbor')
   await shot(p, 'pier')
-  await p.click('#rank')
+  await pressHud(p, '#rank')
   await p.click('#to-garden')
   await p.waitForSelector('main.flying')
   for (let i = 0; i < levels.length; i++) {

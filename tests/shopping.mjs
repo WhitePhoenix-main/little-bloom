@@ -1,9 +1,13 @@
+import { arrangeOrder, tieOrder } from './assemble.mjs'
+import { pressHud } from './hud.mjs'
+import { serveUntil } from './serve-until.mjs'
 import { mkdir, writeFile } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
+import balance from '../BALANCE.json' with { type: 'json' }
 import { createServer } from 'vite'
 
-const output = 'qa/stage11/shopping'
+const output = 'qa/campaign/shopping'
 await mkdir(output, { recursive: true })
 const report = { errors: [], scenarios: [] }
 const server = await createServer({ server: { host: '127.0.0.1', port: 0, open: false, hmr: false } })
@@ -21,7 +25,7 @@ try {
     const page = await context.newPage()
     page.on('pageerror', (err) => report.errors.push(err.message))
     page.setDefaultTimeout(7500)
-    const tap = async (id) => page.locator('#' + id).tap()
+    const tap = (id) => pressHud(page, '#' + id, 'tap')
     const state = () => page.evaluate(() => window.qa.profile.snapshot())
     const advance = (dt) => page.evaluate((n) => window.qa.advance(n), dt)
     const ready = async () => {
@@ -63,18 +67,10 @@ try {
       if (problems.length) report.errors.push([name, width, problems])
       await page.screenshot({ path: output + '/' + width + '-' + name + '.png' })
     }
-    const earn = async (goal) =>
-      page.evaluate((goal) => {
-        const { game: g, advance } = window.qa
-        while (g.coins < goal && g.time < 4500) {
-          g.beds.forEach((_, i) => g.plant(i))
-          g.tick(3)
-        }
-        advance(0)
-        if (g.coins < goal) throw Error('Target unreachable')
-      }, goal)
+    const earn = (coins) => page.evaluate(serveUntil, { coins })
     await page.goto('http://127.0.0.1:' + server.httpServer.address().port + '/?qa')
     await ready()
+    await tap('start-shift')
     if (lang === 'en') {
       await tap('settings')
       await tap('en')
@@ -87,7 +83,9 @@ try {
     await earn(15)
     await tap('improve')
     await capture('goal')
-    assert.match(await page.locator('#improve small').innerText(), /15/)
+    assert.ok(
+      (await page.locator('#improve small').innerText()).includes(String(30 - (await state()).forest.coins)),
+    )
     await reload()
     assert.equal((await state()).goals[0], 1)
     await earn(95)
@@ -110,7 +108,7 @@ try {
     await advance(5)
     await reload()
     assert.equal((await state()).sunLeft, 55)
-    await earn(145)
+    await page.evaluate(serveUntil, { item: 'hire' })
     await tap('improve')
     await tap('hire')
     await tap('orders')
@@ -123,7 +121,11 @@ try {
     await tap('upgrade-2')
     await tap('improve')
     await tap('auto')
-    await tap('sail')
+    assert.ok((await state()).forest.auto)
+    await tap('close')
+    await tap('open-map')
+    await page.locator('[data-shop="1"]').tap()
+    await tap('start-shift')
     await tap('improve')
     await tap('upgrade-retail')
     await tap('orders')
@@ -132,25 +134,38 @@ try {
     await reload()
     assert.equal((await state()).lake.extra.reserve, 0)
     await advance(130)
-    assert.deepEqual((await state()).lake.extra.stock, [1, 1, 1])
+    assert.deepEqual((await state()).lake.extra.stock, [3, 3, 3])
+    const press = (selector) => page.locator(selector).tap()
+    await arrangeOrder(page, press, 0)
+    await advance(1)
+    await tieOrder(page, press, 0)
     await tap('orders')
     await capture('ready', '#reserve-0')
     await tap('send-0')
-    assert.deepEqual((await state()).lake.extra.stock, [0, 0, 0])
+    assert.deepEqual((await state()).lake.extra.stock, [2, 2, 2])
+    await tap('orders')
+    await tap('reserve-0')
+    assert.equal((await state()).lake.extra.reserve, null)
+    await tap('close')
+    const twoLevels = balance.lake.costs.wrap[0] + balance.lake.costs.wrap[1]
+    await earn(twoLevels)
     await tap('improve')
     await tap('pin-wrap')
     await tap('max')
     const cost = Number(await page.locator('#upgrade-wrap').getAttribute('data-price'))
+    assert.equal(cost, twoLevels)
     await capture('pier-bulk', '#upgrade-wrap')
     const wallet = (await state()).lake.game.coins
+    const stars = () => page.evaluate(() => window.qa.game.stars)
+    const previous = await stars()
     await tap('upgrade-wrap')
-    assert.equal((await state()).lake.game.coins, wallet - cost)
+    const rewards = balance.lake.voyages
+      .slice(previous, await stars())
+      .reduce((coins, v) => coins + v.goal.bonus, 0)
+    assert.equal((await state()).lake.game.coins, wallet - cost + rewards)
     assert.ok((await state()).lake.extra.levels.wrap >= 2)
     await reload()
-    await tap('orders')
-    await tap('bin-1')
     assert.equal((await state()).lake.extra.reserve, null)
-    await tap('close')
     await tap('dew')
     assert.equal((await state()).dewMode, 'orders')
     report.scenarios.push({ width, height, lang, cost, levels: (await state()).lake.extra.levels })

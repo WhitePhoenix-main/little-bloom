@@ -1,0 +1,546 @@
+/* Every overlay uses the 16:9 strip through the centre of both paintings. */
+main.planning:has(.forest) {
+  --forest-red: url('./art/red.webp?inline');
+}
+main.planning #preparation.forest {
+  display: block;
+  background: #75bfe8;
+  font-size: min(3.35vw, 2.64dvh, 23px);
+  touch-action: none;
+  overflow: clip;
+  padding: 0;
+  --centre: 50dvh;
+}
+.forest .bloom-land {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+#preparation.forest .bloom-world {
+  width: max(100vw, 178dvh);
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  max-height: 104dvh;
+  position: absolute;
+  left: 50%;
+  top: var(--centre);
+  transform: translate(calc(-50% + var(--pan, 0px)), -50%);
+}
+.forest.pannable {
+  cursor: grab;
+}
+.forest.dragging,
+.forest.dragging button {
+  cursor: grabbing;
+}
+.forest .bloom-shop,
+.forest-picture,
+.forest .bloom-journey {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.forest .bloom-journey {
+  display: block;
+  pointer-events: none;
+}
+.forest .bloom-logo {
+  display: none;
+}
+.forest-host {
+  position: absolute;
+  height: 26.4%;
+  aspect-ratio: 11 / 12;
+  bottom: 27.5%;
+  left: 39%;
+  transform: translateX(-50%);
+}
+.forest-host::before {
+  content: '';
+  position: absolute;
+  inset: 87% -7% -2% 20%;
+  transform: rotate(-6deg);
+  background:
+    radial-gradient(ellipse at 34% 50%, #74381c9e, transparent 43%),
+    radial-gradient(ellipse closest-side, #73381d83 40%, transparent);
+}
+.forest-light,
+.forest-glint {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+}
+.forest-light {
+  width: 7%;
+  left: 52.1%;
+  top: 40.3%;
+  background: radial-gradient(closest-side, #fffcab99, #ffd12455 35%, transparent);
+}
+.forest-glint {
+  width: 1.05%;
+  opacity: 0.6;
+  clip-path: polygon(0 50%, 40% 40%, 50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%);
+  background: white;
+}
+.forest #plan-goals {
+  position: absolute;
+  top: 18%;
+  left: 32%;
+  width: 36%;
+  height: 45%;
+  margin: 0;
+  border-radius: 24%;
+}
+#forest-pier {
+  position: absolute;
+  z-index: 1;
+  width: 12%;
+  aspect-ratio: 1.8;
+  left: 84%;
+  top: 67%;
+  color: #fffbc9;
+  background: url('./art/pier.webp?inline') center / contain no-repeat;
+  font-size: min(2.93dvh, 3.65vw);
+  line-height: 1;
+  text-shadow: 0 0.11em #7d3326;
+  transform: rotate(-6deg);
+  filter: drop-shadow(0 0.19em 0.08em #7b351588);
+}
+#forest-pier span {
+  position: absolute;
+  left: 44%;
+  top: 36%;
+  translate: -50% -50%;
+}
+/* The road is drawn beneath the controls so it always meets their centres. */
+.forest .bloom-journey {
+  width: min(39.2%, 71vw);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(16px, min(4.05dvh, 6.5vw), 50px);
+}
+.forest-route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0.88;
+  stroke-width: 0.23em;
+  filter: drop-shadow(0 0.047em 0.028em #b36a2c61);
+}
+.forest .bloom-node {
+  pointer-events: auto;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+.forest .bloom-step {
+  width: 2.64em;
+  height: 2.1em;
+  border: 0.04em solid #b66b2b;
+  border-radius: 50%;
+  color: #fffefb;
+  text-shadow:
+    0 0.075em #742e19,
+    0 0.12em 0.05em #943a1d75;
+  -webkit-text-stroke: 0.11em #8b3c23;
+  paint-order: stroke fill;
+  padding-bottom: 0.06em;
+  background: linear-gradient(#ffab2d 0%, #ffcf39 35%, #ffe871 89%, #fff8ac);
+  box-shadow:
+    inset 0 -0.07em 0.06em #fff7b2,
+    inset 0 0 0.14em #f68f02,
+    0 0.12em #f9ad1e,
+    0 0.16em #ba6721,
+    0 0.28em 0.13em #8f460269;
+}
+.forest .bloom-step.later {
+  border-color: #9c7d68;
+  background: radial-gradient(ellipse at 60% 83%, #e5d7c6, #c2b19e 90%);
+  box-shadow:
+    inset 0 -0.08em 0.04em #fffae78f,
+    inset 0 0.07em 0.1em #9379664a,
+    0 0.13em #b3987f,
+    0 0.17em #8f7260,
+    0 0.27em 0.12em #77371863;
+}
+.forest .bloom-step::after {
+  content: '';
+  position: absolute;
+  width: 0.18em;
+  height: 0.08em;
+  border-radius: 50%;
+  background: white;
+  right: 8%;
+  bottom: 23%;
+  transform: rotate(-37deg);
+  box-shadow: 0.24em -0.07em 0 -0.015em #ffffffc4;
+}
+.forest .bloom-step.today {
+  transform: scale(1.055);
+  border-color: #408bb9;
+  background: radial-gradient(ellipse at 50% 83%, #dafdff, #8eeafe 53%, #48b1fb 92%);
+  box-shadow:
+    inset 0 -0.075em 0.045em #edffff,
+    inset 0 0.04em 0.09em #2294d98c,
+    0 0.13em #45c8fd,
+    0 0.18em #3788ca,
+    0 0.29em 0.18em #7643167a,
+    0 0.04em 0.38em 0.09em #fffcb4;
+}
+.forest .bloom-step.today:not(:focus-visible) {
+  outline: 0;
+}
+.forest .bloom-node svg {
+  background: none;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+  left: 50%;
+  translate: -50% 0;
+  filter: drop-shadow(0 0.055em 0.037em #8e3f117d);
+}
+.forest .bloom-node .forest-key {
+  width: 1.53em;
+  bottom: 93%;
+}
+.forest .bloom-node .forest-wings {
+  width: 148%;
+  top: 26%;
+}
+.forest-rating,
+.forest-cleared {
+  position: absolute;
+  pointer-events: none;
+  top: 77%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  filter: drop-shadow(0 0.077em 0.036em #a949168c);
+}
+.forest-rating img {
+  width: 1.02em;
+  height: 1.02em;
+  margin: 0 -0.04em;
+}
+.forest-rating img:nth-child(2):not(:last-child) {
+  translate: 0 12%;
+}
+.forest-cleared {
+  font-size: 0.65em;
+  width: 1.44em;
+  height: 1.44em;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(#94e73f, #38a412);
+  color: white;
+  border-radius: 50%;
+  border: 0.08em solid #fffaaf;
+}
+.forest-objectives {
+  display: none;
+}
+.forest .forest-objectives,
+.forest-objectives span {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 0.2em;
+}
+.forest .forest-objectives {
+  margin-bottom: 0.65em;
+  font-size: 0.86em;
+}
+.forest-objectives img {
+  width: 1.6em;
+}
+.forest .plan-basket .icon img {
+  width: 100%;
+}
+/* Two inventory controls on the left, five action buttons on the right. */
+.forest-dock {
+  position: absolute;
+  left: var(--inset-left);
+  right: var(--inset-right);
+  bottom: max(2.15dvh, env(safe-area-inset-bottom));
+  font-size: clamp(40px, min(8.05dvh, 10.85vw), 96px);
+  display: flex;
+  gap: 0.11em;
+  align-items: flex-end;
+  pointer-events: none;
+}
+.forest .plan-actions,
+.forest .home-shortcuts {
+  display: contents;
+  font-size: inherit;
+}
+.forest :is(#start-shift, #prepare-garden) {
+  flex: none;
+  font-size: inherit;
+}
+.forest .forest-dock button {
+  position: relative;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  font-size: inherit;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  padding: 0;
+  color: #fff;
+  border: 0.045em solid #fffdf0;
+  border-radius: 50%;
+  background: linear-gradient(#85d6ff 0%, #519bf1 32%, #2567d2 73%, #104cae 98%);
+  box-shadow:
+    inset 0 0 0 0.019em #1854b1,
+    inset 0 0.036em 0.025em #d9fbff,
+    inset 0 -0.035em 0.035em #0d4183,
+    0 0 0 0.014em #865337,
+    0 0.04em #c79460,
+    0 0.08em 0.06em #5e28188f;
+}
+.forest .home-shortcuts button::before {
+  content: none;
+}
+.forest .home-shortcuts svg {
+  width: 0.63em;
+  height: 0.63em;
+  filter: drop-shadow(0 0.022em 0.018em #073581);
+}
+.forest #home-tasks {
+  margin-left: auto;
+}
+.forest .home-shortcuts b,
+.forest #home-sun b {
+  font-size: 0.28em;
+  top: -0.5em;
+  right: -0.055em;
+  border: 0.065em solid #b11221;
+  background: linear-gradient(#ff9394, #ff443c 45%, #e31224);
+  text-shadow: 0 0.06em 0.06em #9b141a;
+  box-shadow:
+    inset 0 0.085em 0.06em #ffc8bf,
+    0 0.08em 0.12em #6b270c63;
+  z-index: 1;
+}
+.forest #start-shift {
+  background: linear-gradient(#c3fb3d, #87d307 31%, #4aa909 68%, #258604);
+  box-shadow:
+    inset 0 0 0 0.019em #437d07,
+    inset 0 0.036em 0.025em #fffaa5,
+    inset 0 -0.035em 0.035em #185c14,
+    0 0 0 0.014em #865337,
+    0 0.04em #c79460,
+    0 0.08em 0.06em #5e28188f;
+}
+.forest #start-shift i {
+  margin-left: 0.09em;
+  border-width: 0.235em 0 0.235em 0.37em;
+  border-left-color: #fff;
+  filter: drop-shadow(0 0.025em 0.016em #235e12);
+}
+.forest #prepare-garden,
+.forest #forest-stock-open {
+  width: 1.24em;
+  height: 1.24em;
+}
+.forest #prepare-garden {
+  background: radial-gradient(
+    circle,
+    #feef92 54%,
+    #fab106 56%,
+    #f5bc18 59%,
+    #a61626 61%,
+    #f33647 67%,
+    #ffc0ba 70%
+  );
+  box-shadow:
+    0 0 0 0.012em #ac532e,
+    0 0.045em #ac5715,
+    0 0.08em 0.07em #6a33179e;
+}
+.forest #prepare-garden img {
+  width: 0.87em;
+  filter: drop-shadow(0 0.022em 0.017em #6e2b1666);
+}
+.forest #forest-stock-open img {
+  position: absolute;
+  top: -0.09em;
+  width: 1.11em;
+}
+#forest-stock-open b {
+  position: absolute;
+  bottom: -0.25em;
+  font-size: 0.27em;
+  color: #823e20;
+  background: linear-gradient(#fff, #ffefce);
+  border-radius: 1em;
+  border: 0.055em solid #e4a857;
+  min-width: 90%;
+  padding: 0.1em 0.35em;
+  box-shadow: 0 0.08em #a65526;
+}
+.forest .forest-dock button > span {
+  position: absolute;
+  inset: auto;
+  bottom: calc(100% + 0.68em);
+  white-space: nowrap;
+  font-size: 0.26em;
+  padding: 0.38em 0.8em;
+  border-radius: 1.5em;
+  color: #773713;
+  text-shadow: none;
+  border: 0.09em solid #ffc95e;
+  background: #fff5da;
+  box-shadow: 0 0.13em 0.21em #68290055;
+  pointer-events: none;
+}
+.forest .forest-dock button:not(:hover):not(:focus-visible) > span {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  padding: 0;
+  border: none;
+}
+@media (hover: none) {
+  .forest .forest-dock button:hover:not(:focus-visible) > span {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    padding: 0;
+    border: none;
+  }
+}
+.forest #start-shift span {
+  right: 0;
+}
+.forest #prepare-garden span {
+  left: 0;
+}
+#forest-stock {
+  font-size: inherit;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  max-width: none;
+}
+#forest-stock::backdrop {
+  background: #26153780;
+  backdrop-filter: blur(3px);
+}
+main.planning #forest-stock .plan-board {
+  width: min(28em, 92vw);
+  margin: 0;
+}
+#forest-close {
+  position: absolute;
+  top: -0.78em;
+  right: -0.43em;
+  width: 1.65em;
+  height: 1.65em;
+  font-size: 1.55em;
+  border-radius: 50%;
+  background: var(--forest-red) center / contain no-repeat;
+  color: white;
+  z-index: 2;
+}
+main.planning:has(.forest) .coin::before,
+main.planning:has(.forest) .coin::after {
+  display: none;
+}
+main.planning:has(.forest) .coin {
+  background: url('./art/coin.webp?inline') center / contain no-repeat;
+  box-shadow: none;
+}
+main.planning:has(#panel:not([hidden])) .forest :is(.forest-dock, .forest-sides, #plan-goals, #forest-pier) {
+  visibility: hidden;
+}
+@media (max-aspect-ratio: 3/2) {
+  #preparation.forest .bloom-world {
+    width: max(100vw, min(148dvh, 200vw));
+    min-height: 50dvh;
+  }
+  .forest-picture {
+    height: 222.2%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  main.planning #preparation.forest {
+    --centre: 45dvh;
+  }
+  #preparation.forest .bloom-world {
+    width: min(131dvh, 200vw);
+  }
+  .forest-dock {
+    font-size: min(10.85vw, 7.65dvh);
+    bottom: max(3.1dvh, env(safe-area-inset-bottom));
+  }
+  .forest .bloom-journey:has(.bloom-node:nth-of-type(4)) {
+    font-size: min(3.9dvh, 5.25vw);
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  main.planning #preparation.forest {
+    --centre: 49dvh;
+  }
+  .forest-dock {
+    font-size: 11.25vw;
+    gap: 0.095em;
+  }
+}
+@media (max-height: 420px) and (orientation: landscape) {
+  .forest .bloom-journey {
+    translate: 0 -1.15dvh;
+  }
+  .forest-dock {
+    bottom: max(2.1dvh, env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .forest-key {
+    animation: forest-hover 1.45s ease-in-out infinite alternate;
+  }
+  .forest-glint {
+    animation: forest-glint 3.9s ease-in-out infinite;
+  }
+  .forest-light {
+    animation: forest-light 3s ease-in-out infinite alternate;
+  }
+}
+@keyframes forest-glint {
+  0%,
+  45%,
+  100% {
+    opacity: 0;
+    scale: 0.3;
+  }
+  21% {
+    opacity: 0.93;
+    scale: 1;
+  }
+}
+@keyframes forest-light {
+  from {
+    opacity: 0.32;
+  }
+  to {
+    opacity: 0.94;
+  }
+}
+@keyframes forest-hover {
+  to {
+    transform: translateY(-13%) rotate(5deg);
+  }
+}

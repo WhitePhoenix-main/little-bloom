@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
+import { pressHud } from './hud.mjs'
 import { createServer } from 'vite'
 
-const output = 'qa/stage11/settings'
+const output = 'qa/shifts/settings'
 const portrait = { width: 320, height: 568 }
 const landscape = { width: 568, height: 320 }
 const report = {
@@ -15,7 +16,7 @@ const report = {
 }
 const server = await createServer({ server: { host: '127.0.0.1', port: 0, open: false, hmr: false } })
 let browser, page
-const tap = (id) => page.locator('#' + id).tap()
+const tap = (id) => pressHud(page, '#' + id, 'tap')
 const stats = () => page.evaluate(() => window.qa.graphics.stats())
 const current = () => page.evaluate(() => ({ time: window.qa.game.time, paused: window.qa.game.paused }))
 const resume = () => page.waitForFunction(() => !window.qa.game.paused)
@@ -44,7 +45,9 @@ function layout(root) {
   const items =
     root === 'hud'
       ? [
-          ...document.querySelectorAll('header button, nav button, #settings, #meter, #plots button, #toast'),
+          ...document.querySelectorAll(
+            'header button, nav button, #tickets button, #settings, #meter, #plots button, #toast',
+          ),
         ].filter(visible)
       : [document.getElementById(root)]
   for (const [i, el] of items.entries()) {
@@ -114,7 +117,7 @@ async function sounds(music, fx) {
 }
 async function preferences() {
   await check('start-ru')
-  await page.locator('#plots button:not([hidden]):not(:disabled)').first().tap()
+  await page.locator('#pot-0').tap()
   assert.equal(await page.evaluate(() => window.qa.game.beds[0].phase), 'growing')
   await settings()
   assert.equal(await text('prefs-title'), 'Настройки')
@@ -272,11 +275,13 @@ try {
   await audio.send('WebAudio.enable')
   await page.goto(url)
   await ready()
+  await tap('start-shift')
   await preferences()
   await menus('forest')
   // Built-in, isolated demo reaches the pier using the normal game simulation.
   await page.goto(url + '&preview=lake')
   await ready()
+  await tap('start-shift')
   assert.equal(await page.evaluate(() => window.qa.profile.active), 'lake')
   await menus('lake')
   await measurement()

@@ -3,6 +3,23 @@ import { balance, type Game } from './sim'
 import type { Perk } from './shop'
 
 export type Item = number | Perk | Branch
+
+// Always quote one step. The preparation board and the garden share this purchase.
+export function basketOffer(game: Game): { capacity: number; cost: number } | undefined {
+  if (!(game instanceof Lake)) return game.basketUpgrades[game.basketLevel]
+  const capacity = balance.lake.capacity[game.levels.basket + 1]
+  if (capacity !== undefined) return { capacity, cost: game.upgradeCost('basket') }
+}
+
+export function expandBasket(game: Game, displayedCost: number) {
+  const offer = basketOffer(game)
+  if (game.paused || !offer || offer.cost !== displayedCost || game.coins < offer.cost) return false
+  if (game instanceof Lake) return purchaseLevels(game, 'basket', offer.cost)
+  game.coins -= offer.cost
+  game.basketLevel++
+  return true
+}
+
 const isBranch = (key: Item): key is Branch => key === 'basket' || key === 'wrap' || key === 'retail'
 
 // A quote only includes levels that can be paid for up front. Voyage rewards

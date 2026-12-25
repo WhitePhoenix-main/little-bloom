@@ -3,10 +3,12 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { unzipSync } from 'fflate'
 import { chromium } from 'playwright-core'
+import { pressHud } from './hud.mjs'
+import { arrangeOrder, tieOrder } from './assemble.mjs'
 import balance from '../BALANCE.json' with { type: 'json' }
 
 const root = 'http://127.0.0.1:8137/index.html'
-const out = 'qa/stage11/portals'
+const out = 'qa/counter/portals'
 const sdkURLs = {
   yandex: new URL('/sdk.js', root).href,
   poki: 'https://game-cdn.poki.com/scripts/v2/poki-sdk.js',
@@ -123,40 +125,45 @@ async function trigger(page, ...actions) {
     for (const action of actions) window.probe.ads.at(-1)[action]()
   }, actions)
 }
-// Exercise the real planting, growth, handoff and payout in production.
-// The clock advances one frame per step, within the game's 250 ms frame cap.
-async function sellDaisy(page, level = 1) {
-  const price = balance.beds[0].prices[level - 1]
-  const money = async () => Number(await page.locator('#money').textContent())
-  const start = await money()
+// Break the first streak in ad scenarios. Three stars would give a free charge instead.
+async function expireStreak(page) {
   await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000))
   try {
-    await page.locator('#plots .tag').first().click()
-    for (let frame = 0; frame < 100; frame++) {
-      await page.clock.fastForward(250)
-      if (frame % 4 === 3 && (await money()) > start) break
-    }
-    assert.equal(await money(), start + price, 'a daisy should pay once')
+    for (let t = 0; t <= balance.shifts.comboSeconds; t += 0.25) await page.clock.fastForward(250)
+    assert.ok(await page.isHidden('#combo'))
   } finally {
     await page.clock.resume()
   }
 }
-async function starWithoutAds(page, log) {
-  const purchase = async (id) => {
-    await page.locator('#improve').click()
-    await page.locator('#upgrade-' + id).click()
-    await page.locator('#panel').waitFor({ state: 'hidden' })
+async function sellDaisy(page, served, freeStar) {
+  const click = (id) => page.locator(id).click()
+  if (served === 1) {
+    await click('.bloom-step.today')
+    await click('#florist-book [data-action=play]')
+    await click('#pot-0')
+    await page.locator('#pot-0[data-action=select]').waitFor()
+  } else if (served === 2 && !freeStar) await expireStreak(page)
+  const slot = (served - 1) % balance.shifts.tickets
+  await arrangeOrder(page, click, slot, [0])
+  await page.locator('#ticket-' + slot + '[data-action=tie]').waitFor()
+  await tieOrder(page, click, slot)
+  await click('#ticket-' + slot + '[data-action=give]')
+  assert.equal(await page.textContent('#shift .day-track b'), served + '/' + balance.shifts.sizes[0])
+  if (served === 1) {
+    assert.equal(Number(await page.textContent('#money')), balance.beds[0].prices[0] + balance.shifts.tip)
+    assert.ok(await page.isVisible('#combo'))
   }
-  await purchase(0)
-  const price = balance.beds[1].costs[0]
-  while (Number(await page.locator('#money').textContent()) < price) await sellDaisy(page, 2)
-  await purchase(1)
-  await page.locator('#sun-time').waitFor()
+  if (served === balance.shifts.sizes[0]) await click('#collapse')
+}
+async function starWithoutAds(page, log) {
+  assert.equal(await page.locator('.prize .lit').count(), balance.shifts.starsPerSunshine)
+  assert.ok(await page.isHidden('#sun-time'))
   await page.locator('#settings').click()
   const reward = page.locator('#reward')
   assert.match(await reward.innerText(), /Speed up|Ускорить/)
   await reward.click()
   await activity(page, true)
+  await page.locator('main.counter #sun-time.running').waitFor()
   const { snapshot } = await journal(page)
   assert.equal(snapshot.claimed, 1)
   assert.equal(snapshot.sunLeft, balance.sunshine.seconds)
@@ -177,10 +184,15 @@ async function ad(page, n) {
   return before
 }
 async function rewards(page, log) {
-  await page.locator('#plots .tag').first().click()
+  // The first bed can already be full. Unlocking the second always starts a fresh crop.
+  await page.locator('#register').click()
+  const funds = Number(await page.innerText('#panel-cash b'))
+  await page.locator('#upgrade-1').click()
+  await page.locator('#camera').click()
   const before = await ad(page, 1)
-  assert.equal(before.snapshot.forest.beds[0].phase, 'growing')
-  const timer = page.locator('#plots .timer .time').first()
+  assert.equal(before.snapshot.forest.coins, funds - balance.beds[1].costs[0])
+  assert.equal(before.snapshot.forest.beds[1].phase, 'growing')
+  const timer = page.locator('#plots .tag').nth(1).locator('.time')
   const left = await timer.textContent()
   // Cover a full autosave interval while a stem would otherwise be growing.
   await page.waitForTimeout(2350)
@@ -313,7 +325,7 @@ async function check(browser, target, html, mode) {
           ],
     )
     log.startup = initial
-    if (!noStorage) await page.locator('#wallet').click()
+    if (!noStorage) await pressHud(page, '#wallet')
     await page.locator('#vault[open]').waitFor()
     if (noStorage) {
       assert.match(await page.locator('#save-status').innerText(), /could not save|не смог сохранить/)
@@ -341,13 +353,18 @@ async function check(browser, target, html, mode) {
     }
     log.offerChecks = []
     const minimum = balance.sunshine.offerAfterSales
+    const freeStar = target === 'crazygames-basic'
     for (let sales = 0; sales <= minimum; sales++) {
-      if (sales > 0) await sellDaisy(page)
+      if (sales > 0) await sellDaisy(page, sales, freeStar)
       await page.locator('#settings').click()
       if (!missing) await activity(page, false)
       const offered = await page.locator('#reward').count()
-      assert.equal(offered, Number(ads && sales >= minimum), 'ad visibility at ' + sales + ' sales')
-      if (!noStorage) assert.equal((await journal(page)).snapshot.forest.sales, sales)
+      assert.equal(
+        offered,
+        Number((ads || freeStar) && sales >= minimum),
+        'reward visibility at ' + sales + ' sales',
+      )
+      if (!noStorage) assert.equal((await journal(page)).snapshot.forest.bouquetStems, sales)
       log.offerChecks.push({ sales, offered: !!offered })
       if (sales < minimum) {
         await page.locator('#resume').click()
@@ -363,7 +380,7 @@ async function check(browser, target, html, mode) {
       await page.locator('#prefs-title').textContent(),
       log.switched === 'en' ? 'Settings' : 'Настройки',
     )
-    assert.equal(await page.locator('#reward').count(), Number(ads))
+    assert.equal(await page.locator('#reward').count(), Number(ads || freeStar))
     await page.locator('#resume').click()
     if (!missing) await activity(page, true)
     if (mode === 'mock' && ads) await rewards(page, log)

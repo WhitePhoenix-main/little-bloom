@@ -1,0 +1,376 @@
+/* One hanging board, with separate hit areas for the wallet and the level. */
+main.counter {
+  --board-w: min(63vw, 94dvh, 1100px);
+  --wallet-w: 29%;
+  --board-h: clamp(36px, min(9.9dvh, 12.6vw), 119px);
+  --board-top: env(safe-area-inset-top);
+  --board-edge: max(1.45vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  --board-disc: clamp(34px, min(6.7vw, 8.2dvh), 86px);
+}
+@media (max-aspect-ratio: 1/1) {
+  main.counter {
+    --board-w: 68vw;
+    --wallet-w: 34%;
+    --board-h: min(9.5dvh, 14vw, 116px);
+    --board-disc: min(11.5vw, 7.9dvh, 94px);
+    --board-edge: max(2vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+}
+main.counter #celebration.compact {
+  top: calc(var(--board-top) + var(--board-h) + 3.2dvh);
+}
+main.counter header {
+  inset: var(--board-top) 0 auto;
+  margin-inline: auto;
+  font-size: var(--board-h);
+  width: min(var(--board-w), 100vw - 2 * (var(--board-edge) + var(--board-disc) + 1vw));
+  height: 1em;
+  gap: 0;
+}
+main.counter header :is(#open-map, #rank),
+main.counter.harbor header #dew,
+main.counter #shift :is(.level-badge, .medals),
+main.counter #sun-time:not(.running),
+main:not(.counter) :is(.streak-track, #panel-cash) {
+  display: none;
+}
+main.counter header :is(#shift, #wallet) {
+  position: absolute;
+  margin: 0;
+  height: 1em;
+  font-size: inherit;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  border-radius: 0 0 0.42em 0.42em;
+  color: #fffdf6;
+  font-variant-numeric: tabular-nums;
+}
+main.counter header #shift {
+  inset: 0 0 auto var(--wallet-w);
+}
+main.counter header::before,
+main.counter #wallet::before {
+  content: '';
+  position: absolute;
+  inset: -0.35em 0.04em 0.09em;
+  transform: perspective(7em) rotateX(-7deg);
+  border-radius: 0 0 0.37em 0.37em;
+  border: 0.026em solid #9d4019;
+  background: linear-gradient(#ffbd53 22%, #fa8240 42%, #ef6230 67%, #cc4821 96%);
+  box-shadow:
+    inset 0 -0.045em 0.05em #a53318,
+    inset 0.035em 0.08em 0.055em #ffcd78,
+    inset -0.025em 0.03em 0.05em #ffbd6a,
+    0 0.03em #873416,
+    0 0.07em 0.055em #45191275;
+}
+main.counter header #wallet {
+  inset: 0 auto auto 0;
+  width: var(--wallet-w);
+  max-width: none;
+  gap: 0;
+  container-type: inline-size;
+}
+main.counter #wallet::before {
+  inset: -0.3em 0 0.012em 0.02em;
+  transform: perspective(4em) rotateX(-8deg);
+  border-radius: 0 0 0.32em 0.32em;
+  background: linear-gradient(#ffc45a 15%, #ff9341 38%, #fc7a32 69%, #ea571e);
+}
+main.counter #wallet::after {
+  content: '';
+  position: absolute;
+  inset: 13% 8% 23% 10%;
+  border-radius: 1em;
+  background: linear-gradient(#963312, #c44a18 46%, #ec692c);
+  box-shadow:
+    inset 0 0.036em 0.047em #782707a6,
+    0 0.024em 0.01em #ffae5d;
+}
+main.counter #wallet .coin {
+  position: absolute;
+  z-index: 1;
+  inset: 45% auto auto 6%;
+  translate: 0 -50%;
+  width: min(0.72em, 37cqw);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  font-size: inherit;
+  filter: drop-shadow(0 0.024em 0.024em #7d280a);
+}
+main.counter #wallet #money {
+  position: absolute;
+  z-index: 1;
+  inset: 45% 10% auto min(43cqw, calc(6cqw + 0.72 * var(--board-h)));
+  translate: 0 -50%;
+  min-width: 0;
+  font-size: min(0.38em, 72cqw / var(--digits, 1));
+  line-height: 1.3;
+}
+main.counter #wallet:has(#money[data-size]) .coin {
+  width: min(0.66em, 30cqw);
+}
+main.counter #wallet #money[data-size] {
+  left: 36%;
+  font-size: min(0.35em, 83cqw / var(--digits));
+}
+main.counter header:has(#money[data-size]) {
+  --wallet-w: clamp(30%, 2.32em, 41%);
+}
+main.counter header:has(#money[data-size='huge']) {
+  --wallet-w: clamp(32%, 2.72em, 44%);
+}
+main.counter #wallet #disk {
+  display: none;
+}
+main.counter #wallet.unsaved #disk {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  top: 61%;
+  left: 8%;
+  width: 0.27em;
+  color: #ee3c31;
+  border-radius: 18%;
+  background: #fff9db;
+}
+
+main.counter #shift .progress-score {
+  position: absolute;
+  inset: 0 8% 0 max(13%, 0.5em);
+  display: block;
+  width: auto;
+}
+main.counter #shift .day-track {
+  position: absolute;
+  inset: 11% 0 auto;
+  height: 53%;
+  display: grid;
+  place-items: center;
+  font-size: max(13px, 0.38em);
+  background: linear-gradient(#78301a, #a54121 40%, #b85327);
+  box-shadow:
+    inset 0 0.09em 0.09em #5d1b14aa,
+    0 0.055em 0.02em #ffb267;
+}
+main.counter #shift .day-track i {
+  background: linear-gradient(#effe8f, #aee641 27%, #71ca1a 53%, #54a913 84%, #429209);
+  box-shadow:
+    inset 0 0 0 0.045em #558215,
+    inset 0.06em 0.07em 0.08em #fff88c;
+  border-radius: 1em;
+}
+main.counter #wallet #money,
+main.counter #shift .day-track b {
+  text-shadow:
+    0 0.06em 0.025em #652510,
+    0 0 0.13em #622212;
+  -webkit-text-stroke: 0.08em #703016a8;
+  paint-order: stroke fill;
+}
+main.counter #shift .progress-score::after {
+  content: '';
+  position: absolute;
+  top: 1%;
+  left: 0;
+  width: 0.84em;
+  height: 0.84em;
+  translate: -50% 0;
+  background: url('./art/bouquet.webp?inline') center / contain no-repeat;
+  filter: drop-shadow(0 0.027em 0.019em #742908ba);
+}
+
+main.counter .streak-track {
+  position: absolute;
+  inset: 72% 3% auto 20%;
+  height: 16%;
+  border-radius: 1em;
+  background: linear-gradient(#013971, #076cae);
+  box-shadow:
+    0 0 0 0.023em #943715,
+    0 0.035em 0.025em #ffb66d;
+}
+.streak-track i,
+.streak-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.streak-track i {
+  background: linear-gradient(#dcffff, #54f6ff 31%, #0ac3fd 67%, #3bffff);
+  box-shadow: inset 0 0 0 0.015em #138baa;
+}
+.streak-track::after {
+  background: linear-gradient(to right, #943715 0.024em, transparent 0.024em) 0 0 /
+    calc(100% / var(--segments)) 100%;
+}
+/* The dial counts down the time left to keep this streak. */
+.streak-track::before,
+.streak-track #combo {
+  box-sizing: border-box;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  font-size: max(10px, 0.22em);
+  height: 1.94em;
+  min-width: 1.94em;
+  padding: 0 0.19em;
+  border-radius: 2em;
+  color: white;
+  text-shadow:
+    0 0.085em 0 #054773,
+    0 0 0.17em #023253;
+  box-shadow: 0 0.08em 0.08em #55271296;
+  background:
+    linear-gradient(#28dffc, #0676bb) padding-box,
+    conic-gradient(#fff5ad calc(var(--time) * 1turn), #055594 0) border-box;
+  border: 0.14em solid transparent;
+  z-index: 1;
+}
+.streak-track:has(#combo[hidden])::before {
+  content: '';
+  min-width: 1.86em;
+  height: 1.86em;
+  border-color: #b6f3ff;
+  background:
+    radial-gradient(ellipse 42% 23% at 42% 18%, #fff 20%, #ffffff00 100%),
+    radial-gradient(ellipse at 38% 18%, #fff 6%, #8deeff 28%, #00c6ed 55%, #047fb5 74%, #24dfff);
+}
+main.counter #settings,
+main.counter header #dew {
+  position: absolute;
+  margin: 0;
+  inset: auto;
+  font-size: var(--board-disc);
+  padding: 0;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 0.044em solid #ffc66a;
+  box-shadow:
+    inset 0 0.045em 0.025em #fff7ab,
+    inset 0 -0.07em 0.06em #b5381266,
+    0 0.04em #883214,
+    0 0.075em 0.06em #55241680;
+}
+main.counter #settings {
+  right: var(--board-edge);
+  top: calc(var(--board-top) + (var(--board-h) - var(--board-disc)) / 2);
+  background: linear-gradient(#ffcd5c 0%, #ffa72b 36%, #f47e12 60%, #ee6e17 96%);
+  border-color: #fff3bb;
+}
+main.counter #settings svg {
+  width: 75%;
+}
+main.counter #settings #sun-time {
+  font-size: max(9px, 0.23em);
+  inset: auto 0 -0.5em auto;
+  padding: 0.06em 0.28em;
+  border-width: 0.09em;
+  gap: 0.15em;
+}
+main.counter #sun-time::before {
+  background: url('./art/sun.webp?inline') center / contain no-repeat;
+  width: 1.05em;
+  height: 1.05em;
+  box-shadow: none;
+}
+main.counter header #dew {
+  top: calc((var(--board-h) - var(--board-disc)) / 2);
+  left: calc(50% - 50vw + var(--board-edge));
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  background: radial-gradient(circle at 50% 62%, #ffbb46, #eb6728 62%, #9f3719 78%);
+  border-color: #ffbf63;
+  box-shadow:
+    inset 0 0.04em 0.025em #fff7ad,
+    inset 0 -0.06em 0.05em #ac340d,
+    0 0 0 0.025em #96340f,
+    0 0.06em #8d310d,
+    0 0.095em 0.075em #53221188;
+}
+main.counter header #dew svg {
+  position: absolute;
+  inset: 0.01em;
+  width: 0.89em;
+  height: 0.89em;
+  filter: drop-shadow(0 0.035em 0.023em #6828009e);
+}
+main.counter header #dew[aria-pressed='true'] {
+  background: radial-gradient(#8dfbe1, #089d91 69%, #006b69);
+  border-color: #fffcb0;
+  box-shadow:
+    inset 0 0.04em 0.04em #045a52,
+    0 0 0 0.035em #159a77,
+    0 0 0.15em #fff86a;
+}
+main.counter header #dew small {
+  display: none;
+}
+main.counter header #dew span {
+  position: absolute;
+  right: -0.33em;
+  bottom: -0.31em;
+  display: grid;
+  place-items: center;
+  font-size: max(11px, 0.29em);
+  width: 1.52em;
+  height: 1.52em;
+  color: white;
+  line-height: 1;
+  text-shadow: 0 0.06em 0.04em #801710;
+  border: 0.076em solid #922113;
+  border-radius: 50%;
+  background: linear-gradient(#ff8173, #f33b37 38%, #d7181e 76%, #a70f17);
+  box-shadow:
+    inset 0 0.085em 0.07em #ffb389,
+    0 0.08em 0.076em #60200fa6;
+}
+
+main.counter #panel-cash,
+.shift-links.shift-account button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+  padding: 0.42em;
+  font-size: 0.83em;
+}
+main.counter #panel-cash {
+  margin-left: auto;
+  margin-right: 0.45em;
+  color: #733818;
+  text-shadow: none;
+  background: #ffe4a8;
+  border-radius: 1em;
+}
+#panel-cash .coin,
+#panel .heading #close {
+  flex-shrink: 0;
+}
+#options #pause-goals {
+  background: linear-gradient(#fffdf1, #ffedc1);
+  box-shadow:
+    inset 0 0 0 0.11em white,
+    0 0.16em #e7ae65;
+}
+#shift-wallet {
+  flex: 1.6;
+}
+main.counter:has(#wallet.unsaved) #shift-wallet::after {
+  content: '!';
+  color: white;
+  background: #df3017;
+  border: 0.083em solid #fff3bb;
+  border-radius: 50%;
+  width: 1.35em;
+  line-height: 1.2;
+}

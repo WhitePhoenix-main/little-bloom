@@ -8,7 +8,553 @@
   "hireCost": 145,
   "hireAfterSales": 13,
   "orderChoices": 3,
+  "forestMap": { "dragThresholdPx": 7 },
+  "campaign": {
+    "introLevels": 3,
+    "shops": [
+      {
+        "name": ["Сад опыления", "Pollinator Garden"],
+        "basketUpgrades": [{ "capacity": 8, "cost": 45 }, { "capacity": 9, "cost": 65 }],
+        "color": "#ef9a34",
+        "flowers": [
+          { "name": ["Клевер", "Clover"], "color": "#ed629b", "center": "#ffb1cf", "shape": "pom", "price": 5, "seconds": 3 },
+          { "name": ["Васильки", "Cornflowers"], "color": "#5386f1", "center": "#52429a", "shape": "star", "price": 8, "seconds": 4 },
+          { "name": ["Лютики", "Buttercups"], "color": "#ffce2c", "center": "#f78215", "shape": "cup", "price": 10, "seconds": 5 }
+        ],
+        "recipes": [
+          { "name": ["Роса", "Dewdrop"], "need": [2, 0, 0] },
+          { "name": ["Нектар", "Nectar"], "need": [0, 1, 1] },
+          { "name": ["Лужайка", "Meadow"], "need": [1, 1, 0] },
+          { "name": ["Соты", "Honeycomb"], "need": [1, 0, 2] },
+          { "name": ["Небосвод", "Blue Skies"], "need": [0, 3, 1] },
+          { "name": ["Пасека", "Apiary"], "need": [2, 1, 2] }
+        ],
+        "levels": [
+          { "orders": [0, 1, 2, 1], "tipSeconds": 14, "bonus": 25 },
+          { "orders": [2, 0, 3, 1, 3], "tipSeconds": 13, "bonus": 30 },
+          { "orders": [4, 2, 1, 0, 4, 3], "tipSeconds": 12, "bonus": 40 },
+          { "orders": [3, 1, 5, 2, 4, 5, 1], "tipSeconds": 10, "bonus": 55 }
+        ],
+        "equipment": [
+          { "name": ["Медовая поилка", "Bee fountain"], "kind": "grow", "action": "bloom", "cost": 70, "value": 0.8 },
+          { "name": ["Плетёный улей", "Woven hive"], "kind": "yield", "action": "mix", "cost": 110, "value": 1 },
+          { "name": ["Баночка для чаевых", "Tip jar"], "kind": "tip", "action": "bee", "cost": 65, "value": 4 },
+          { "name": ["Сеялка Буси", "Busya’s seeder"], "kind": "auto", "action": "sprigs", "cost": 185, "value": 1 }
+        ]
+      },
+      {
+        "name": ["Оранжерея", "Glasshouse"],
+        "basketUpgrades": [{ "capacity": 8, "cost": 55 }, { "capacity": 10, "cost": 85 }],
+        "color": "#3dae85",
+        "flowers": [
+          { "name": ["Фуксии", "Fuchsias"], "color": "#e73482", "center": "#792ebc", "shape": "bell", "price": 6, "seconds": 3 },
+          { "name": ["Орхидеи", "Orchids"], "color": "#ffba3d", "center": "#d04168", "shape": "fan", "price": 9, "seconds": 5 },
+          { "name": ["Гиацинты", "Hyacinths"], "color": "#9e6ceb", "center": "#d9b6ff", "shape": "spire", "price": 11, "seconds": 6 }
+        ],
+        "recipes": [
+          { "name": ["Бабочка", "Butterfly"], "need": [0, 2, 0] },
+          { "name": ["Кисточка", "Tassel"], "need": [1, 0, 1] },
+          { "name": ["Качели", "Swings"], "need": [2, 1, 0] },
+          { "name": ["Под стеклом", "Under Glass"], "need": [0, 1, 2] },
+          { "name": ["Тропики", "Tropics"], "need": [1, 2, 1] },
+          { "name": ["Витраж", "Stained Glass"], "need": [3, 0, 2] }
+        ],
+        "levels": [
+          { "orders": [1, 0, 2, 1], "tipSeconds": 14, "bonus": 30 },
+          { "orders": [3, 1, 2, 3, 0], "tipSeconds": 12, "bonus": 40 },
+          { "orders": [4, 2, 1, 0, 3, 4], "tipSeconds": 11, "bonus": 50 },
+          { "orders": [1, 3, 5, 2, 4, 0, 5], "tipSeconds": 10, "bonus": 60 }
+        ],
+        "equipment": [
+          { "name": ["Фитолампа", "Grow light"], "kind": "grow", "action": "bloom", "cost": 85, "value": 0.75 },
+          { "name": ["Стеклянная витрина", "Glass showcase"], "kind": "price", "action": "crystal", "cost": 105, "value": 3 },
+          { "name": ["Катушка лент", "Ribbon spool"], "kind": "wrap", "action": "knot", "cost": 120, "value": 0.6 },
+          { "name": ["Посевной модуль", "Seed dispenser"], "kind": "auto", "action": "sprigs", "cost": 250, "value": 1 }
+        ]
+      },
+      {
+        "name": ["Террасы ручья", "Brook Terraces"],
+        "basketUpgrades": [{ "capacity": 9, "cost": 60 }, { "capacity": 10, "cost": 95 }],
+        "color": "#329ac9",
+        "flowers": [
+          { "name": ["Незабудки", "Forget-me-nots"], "color": "#58bafa", "center": "#ffbf1b", "shape": "star", "price": 7, "seconds": 3 },
+          { "name": ["Купальницы", "Globeflowers"], "color": "#ff8a2c", "center": "#ffd152", "shape": "cup", "price": 9, "seconds": 4 },
+          { "name": ["Ирисы", "Irises"], "color": "#7d54cf", "center": "#fff0b0", "shape": "fan", "price": 12, "seconds": 6 }
+        ],
+        "recipes": [
+          { "name": ["Ручеёк", "Brook"], "need": [2, 0, 1] },
+          { "name": ["Брызги", "Splashes"], "need": [1, 1, 0] },
+          { "name": ["Капель", "Raindrops"], "need": [0, 2, 1] },
+          { "name": ["Перекат", "Shallows"], "need": [3, 1, 0] },
+          { "name": ["Тихий плёс", "Still Water"], "need": [1, 0, 3] },
+          { "name": ["Водопад", "Waterfall"], "need": [1, 2, 2] }
+        ],
+        "levels": [
+          { "orders": [1, 2, 0, 2, 1], "tipSeconds": 13, "bonus": 30 },
+          { "orders": [3, 0, 1, 2, 3], "tipSeconds": 12, "bonus": 40 },
+          { "orders": [2, 4, 1, 0, 3, 4, 2], "tipSeconds": 10, "bonus": 55 },
+          { "orders": [1, 5, 3, 4, 0, 2, 5, 1], "tipSeconds": 9, "bonus": 65 }
+        ],
+        "equipment": [
+          { "name": ["Капельный полив", "Drip lines"], "kind": "grow", "action": "drop", "cost": 95, "value": 0.7 },
+          { "name": ["Острый секатор", "Pruning shears"], "kind": "yield", "action": "bunch", "cost": 145, "value": 1 },
+          { "name": ["Резак для лент", "Ribbon cutter"], "kind": "wrap", "action": "knot", "cost": 140, "value": 0.55 },
+          { "name": ["Водяное колесо", "Waterwheel"], "kind": "auto", "action": "sprigs", "cost": 320, "value": 1 }
+        ]
+      },
+      {
+        "name": ["Почта островов", "Island Post"],
+        "basketUpgrades": [{ "capacity": 9, "cost": 55 }, { "capacity": 11, "cost": 70 }],
+        "color": "#ee7255",
+        "flowers": [
+          { "name": ["Гибискус", "Hibiscus"], "color": "#ee4640", "center": "#ffcf35", "shape": "fan", "price": 8, "seconds": 4 },
+          { "name": ["Плюмерии", "Frangipani"], "color": "#fff1ad", "center": "#f9911c", "shape": "star", "price": 11, "seconds": 5 },
+          { "name": ["Дельфиниум", "Larkspur"], "color": "#5676de", "center": "#bdb8ff", "shape": "spire", "price": 13, "seconds": 6 }
+        ],
+        "recipes": [
+          { "name": ["Привет!", "Hello!"], "need": [1, 1, 1] },
+          { "name": ["Маяк", "Beacon"], "need": [0, 0, 2] },
+          { "name": ["Весточка", "A Note"], "need": [2, 2, 0] },
+          { "name": ["Прибой", "Surf"], "need": [0, 3, 1] },
+          { "name": ["Две бухты", "Twin Bays"], "need": [2, 0, 2] },
+          { "name": ["Авиапочта", "Air Mail"], "need": [3, 1, 2] }
+        ],
+        "levels": [
+          { "orders": [1, 0, 2, 0, 1], "tipSeconds": 13, "bonus": 40 },
+          { "orders": [2, 3, 0, 1, 3, 2], "tipSeconds": 12, "bonus": 45 },
+          { "orders": [1, 4, 0, 3, 2, 1, 4], "tipSeconds": 10, "bonus": 55 },
+          { "orders": [2, 5, 3, 1, 0, 4, 5, 3], "tipSeconds": 9, "bonus": 70 }
+        ],
+        "equipment": [
+          { "name": ["Почтовый штемпель", "Postmark stamp"], "kind": "wrap", "action": "press", "cost": 125, "value": 0.5 },
+          { "name": ["Стойка открыток", "Postcard rack"], "kind": "tip", "action": "letter", "cost": 95, "value": 6 },
+          { "name": ["Лоток для посылок", "Parcel tray"], "kind": "price", "action": "mix", "cost": 190, "value": 4 },
+          { "name": ["Сортировщик семян", "Seed sorter"], "kind": "auto", "action": "sprigs", "cost": 465, "value": 1 }
+        ]
+      },
+      {
+        "name": ["Улица мастерских", "Artisan Row"],
+        "basketUpgrades": [{ "capacity": 9, "cost": 0 }, { "capacity": 11, "cost": 90 }, { "capacity": 13, "cost": 120 }],
+        "color": "#a678ce",
+        "flowers": [
+          { "name": ["Бархатцы", "Marigolds"], "color": "#ffa023", "center": "#ffd953", "shape": "pom", "price": 9, "seconds": 3 },
+          { "name": ["Маки", "Poppies"], "color": "#f34e42", "center": "#674059", "shape": "cup", "price": 12, "seconds": 5 },
+          { "name": ["Колокольчики", "Bluebells"], "color": "#7c79ec", "center": "#c3bbff", "shape": "bell", "price": 14, "seconds": 6 }
+        ],
+        "recipes": [
+          { "name": ["Глина", "Clay"], "need": [3, 1, 0] },
+          { "name": ["Колокольный звон", "Chimes"], "need": [0, 1, 2] },
+          { "name": ["Кисти", "Paintbrushes"], "need": [2, 0, 1] },
+          { "name": ["Киноварь", "Vermilion"], "need": [1, 3, 0] },
+          { "name": ["Кружево", "Lace"], "need": [1, 1, 3] },
+          { "name": ["Мозаика", "Mosaic"], "need": [2, 2, 2] }
+        ],
+        "levels": [
+          { "orders": [2, 1, 0, 1, 2], "tipSeconds": 12, "bonus": 40 },
+          { "orders": [3, 1, 2, 0, 3, 1], "tipSeconds": 11, "bonus": 50 },
+          { "orders": [0, 4, 2, 1, 3, 4, 2], "tipSeconds": 10, "bonus": 65 },
+          { "orders": [5, 2, 4, 0, 3, 1, 5, 4], "tipSeconds": 9, "bonus": 75 }
+        ],
+        "equipment": [
+          { "name": ["Садовые ножницы", "Garden snips"], "kind": "yield", "action": "bunch", "cost": 140, "value": 1 },
+          { "name": ["Узорная печать", "Embossing press"], "kind": "price", "action": "seal", "cost": 215, "value": 5 },
+          { "name": ["Станок для бантов", "Bow maker"], "kind": "wrap", "action": "knot", "cost": 160, "value": 0.5 },
+          { "name": ["Заводная сеялка", "Clockwork seeder"], "kind": "auto", "action": "sprigs", "cost": 460, "value": 1 }
+        ]
+      },
+      {
+        "name": ["Парк четырёх сезонов", "Four Seasons Park"],
+        "basketUpgrades": [{ "capacity": 9, "cost": 0 }, { "capacity": 11, "cost": 100 }, { "capacity": 13, "cost": 135 }],
+        "color": "#77aa42",
+        "flowers": [
+          { "name": ["Крокусы", "Crocuses"], "color": "#a55ce0", "center": "#ffce2d", "shape": "cup", "price": 9, "seconds": 4 },
+          { "name": ["Львиный зев", "Snapdragons"], "color": "#ff7165", "center": "#ffb692", "shape": "spire", "price": 12, "seconds": 5 },
+          { "name": ["Хризантемы", "Chrysanthemums"], "color": "#ffcd39", "center": "#ffed98", "shape": "pom", "price": 15, "seconds": 7 }
+        ],
+        "recipes": [
+          { "name": ["Оттепель", "Thaw"], "need": [3, 0, 1] },
+          { "name": ["Аллея", "Promenade"], "need": [1, 2, 0] },
+          { "name": ["Светлячки", "Fireflies"], "need": [0, 1, 2] },
+          { "name": ["Сенокос", "Haymaking"], "need": [2, 3, 0] },
+          { "name": ["Листопад", "Falling Leaves"], "need": [1, 0, 4] },
+          { "name": ["Иней", "Frost"], "need": [2, 1, 2] },
+          { "name": ["Круглый год", "All Year"], "need": [2, 3, 2] }
+        ],
+        "levels": [
+          { "orders": [0, 1, 2, 1, 0], "tipSeconds": 12, "bonus": 45 },
+          { "orders": [3, 1, 0, 2, 3, 1], "tipSeconds": 11, "bonus": 55 },
+          { "orders": [2, 4, 1, 3, 2, 4, 0], "tipSeconds": 10, "bonus": 65 },
+          { "orders": [0, 5, 4, 2, 1, 3, 5, 2], "tipSeconds": 9, "bonus": 75 },
+          { "orders": [3, 6, 1, 4, 5, 2, 0, 6], "tipSeconds": 9, "bonus": 80 }
+        ],
+        "equipment": [
+          { "name": ["Дождеватель", "Sprinkler"], "kind": "grow", "action": "bloom", "cost": 165, "value": 0.7 },
+          { "name": ["Фонтан желаний", "Wishing fountain"], "kind": "tip", "action": "clover", "cost": 140, "value": 8 },
+          { "name": ["Прививочный нож", "Grafting knife"], "kind": "yield", "action": "bunch", "cost": 235, "value": 2 },
+          { "name": ["Посевная тележка", "Seed cart"], "kind": "auto", "action": "sprigs", "cost": 550, "value": 1 }
+        ]
+      },
+      {
+        "name": ["Фестиваль цветения", "Bloom Festival"],
+        "basketUpgrades": [{ "capacity": 10, "cost": 0 }, { "capacity": 12, "cost": 125 }, { "capacity": 18, "cost": 195 }],
+        "color": "#dc5083",
+        "flowers": [
+          { "name": ["Пионы", "Peonies"], "color": "#ed4586", "center": "#ff9fc4", "shape": "pom", "price": 10, "seconds": 4 },
+          { "name": ["Лилии", "Lilies"], "color": "#fff2cb", "center": "#ff892f", "shape": "fan", "price": 13, "seconds": 5 },
+          { "name": ["Астры", "Asters"], "color": "#6953cc", "center": "#ffc333", "shape": "star", "price": 16, "seconds": 7 }
+        ],
+        "recipes": [
+          { "name": ["Бант", "Bow"], "need": [2, 2, 0] },
+          { "name": ["Парад", "Parade"], "need": [1, 0, 2] },
+          { "name": ["Регата", "Regatta"], "need": [0, 3, 1] },
+          { "name": ["Гирлянда", "Garland"], "need": [4, 1, 1] },
+          { "name": ["Салют", "Fireworks"], "need": [1, 2, 3] },
+          { "name": ["Первый бал", "First Dance"], "need": [2, 4, 2] },
+          { "name": ["На бис!", "Encore!"], "need": [3, 2, 3] }
+        ],
+        "levels": [
+          { "orders": [1, 0, 2, 1, 2, 0], "tipSeconds": 12, "bonus": 50 },
+          { "orders": [3, 0, 1, 2, 3, 1], "tipSeconds": 11, "bonus": 60 },
+          { "orders": [2, 4, 3, 1, 0, 4, 1], "tipSeconds": 10, "bonus": 70 },
+          { "orders": [3, 5, 4, 1, 2, 0, 5, 4], "tipSeconds": 9, "bonus": 80 },
+          { "orders": [6, 0, 5, 3, 4, 1, 2, 6], "tipSeconds": 8, "bonus": 100 }
+        ],
+        "equipment": [
+          { "name": ["Машинка для лент", "Ribbon machine"], "kind": "wrap", "action": "knot", "cost": 185, "value": 0.45 },
+          { "name": ["Золотая ваза", "Golden vase"], "kind": "price", "action": "star", "cost": 235, "value": 5 },
+          { "name": ["Букетный нож", "Florist’s knife"], "kind": "yield", "action": "bunch", "cost": 295, "value": 2 },
+          { "name": ["Карусель семян", "Seed carousel"], "kind": "auto", "action": "sprigs", "cost": 715, "value": 1 }
+        ]
+      }
+    ]
+  },
+  "counter": {
+    "walkIn": 0.94,
+    "stagger": 0.17,
+    "handoff": 0.36,
+    "walkOut": 0.94,
+    "turnaround": 0.48,
+    "guests": {
+      "artScale": 0.475,
+      "bouquetHeight": 85,
+      "gripHeight": 319,
+      "gripOffset": [1, -2, 1, -2],
+      "paws": {
+        "restX": [[50, 51], [60, 62], [57, 57], [60, 59]],
+        "restY": [308, 308, 304, 307.5]
+      },
+      "greetings": {
+        "bunny": {
+          "raise": [0.02, 0.3, 0.7, 1.04],
+          "first": [0.02, 0.27, 0.29, 0.5],
+          "second": [0.5, 0.69, 0.72, 1.04],
+          "lift": [6, 14, 9],
+          "inward": 9,
+          "turn": 22,
+          "tilt": 5,
+          "bounce": 3.5
+        },
+        "raccoon": {
+          "first": [0.03, 0.25, 0.28, 0.49],
+          "second": [0.44, 0.68, 0.71, 0.99],
+          "lift": [13, 16],
+          "inward": 6,
+          "turn": 13,
+          "lean": 3,
+          "tilt": 5,
+          "glance": 1.8
+        },
+        "bear": {
+          "bow": [0.12, 0.52, 0.59, 1.04],
+          "inward": 6,
+          "turn": 6,
+          "dip": 11.5,
+          "shoulders": 3,
+          "tilt": 5,
+          "lookDown": 3.6
+        },
+        "leya": {
+          "gather": [0.05, 0.44, 0.68, 1.09],
+          "lift": [12, 16],
+          "inward": 17,
+          "turn": 19,
+          "tilt": 7
+        }
+      },
+      "catch": {
+        "open": [52, 59, 57, 58],
+        "readyHeight": 300,
+        "hold": [37, 39, 42, 40],
+        "closeStart": 0.46,
+        "stagger": 0.065,
+        "settle": 1.7,
+        "flightEase": 2.2,
+        "flightTilt": 6,
+        "curl": [15, 19, 19, 20]
+      },
+      "greeting": 1.12,
+      "leadIn": 0.18,
+      "followThrough": 0.085,
+      "breathSeconds": [2.67, 3.03, 3.53, 2.92],
+      "settle": [1.32, 1.8, 2.1, 1.57],
+      "idle": 6.8,
+      "idleOffset": [-0.62, 0.25, 1.16, -0.18],
+      "waiting": {
+        "start": 2.6,
+        "full": 11,
+        "period": [3.35, 3.92, 4.58, 4.14],
+        "drift": 0.19,
+        "bunny": {
+          "tap": [0.17, 0.35, 0.37, 0.545],
+          "delays": [0, 0.38, 0.84],
+          "heights": [10, 7, 11],
+          "watch": [0, 0.34, 1.17, 1.72],
+          "turn": 10,
+          "tilt": -5.8,
+          "bob": 2.6,
+          "glance": -3.4,
+          "lookDown": 2.9
+        },
+        "raccoon": {
+          "peek": [0, 0.41, 0.86, 1.34],
+          "back": [1.01, 1.43, 1.57, 2.05],
+          "lean": 7,
+          "tilt": 9,
+          "recoil": 0.48,
+          "glance": 5.2,
+          "lookDown": 2.7
+        },
+        "bear": {
+          "inhale": [0, 0.62, 0.77, 1.27],
+          "exhale": [0.81, 1.33, 1.63, 2.39],
+          "eyes": [0.64, 0.88, 1.36, 1.66],
+          "raise": 6,
+          "drop": 5,
+          "dip": 7,
+          "tilt": 4,
+          "lookDown": 2.6
+        },
+        "leya": {
+          "prop": [0, 0.49, 1.47, 2.07],
+          "up": [0.62, 0.89, 1.33, 1.69],
+          "lift": 14,
+          "inward": 9,
+          "turn": 16,
+          "tilt": -8,
+          "dip": 1.5,
+          "glance": 3,
+          "lookUp": 3.8
+        }
+      },
+      "blink": 0.165,
+      "mouth": {
+        "bunny": {
+          "rest": [17, 0, 5, 0],
+          "hello": [18, 12, 4.8, 0.8],
+          "flower": [7.6, 9.5, -4.8, 0],
+          "ready": [18, 0, 6, 0],
+          "thanks": [19, 13, 5, 0.5],
+          "waiting": [14, 0, 2, 0],
+          "impatient": [8, 5, -3, 0],
+          "puff": [1.01, 1.3, 1.43, 1.91],
+          "waveDip": 0.42
+        },
+        "raccoon": {
+          "rest": [17, 9, 4, 1.2],
+          "hello": [18, 14, 6, 3.2],
+          "flower": [12, 10, 1, -2],
+          "ready": [18, 0, 7.8, 1.4],
+          "thanks": [19, 13, 5, 2.5],
+          "waiting": [14, 0, 2.5, -1.5],
+          "impatient": [15, 5, 2.5, 4],
+          "grin": 3
+        },
+        "bear": {
+          "rest": [18, 0, 5.5, 0],
+          "hello": [19, 10, 4, 0.6],
+          "flower": [14, 4, 3, 0],
+          "ready": [19, 0, 7, 0],
+          "thanks": [19, 12, 5.5, 1],
+          "waiting": [15, 0, 2.5, 0],
+          "impatient": [9, 8, -3.2, 0]
+        },
+        "leya": {
+          "rest": [13, 7.8, 2.4, -1],
+          "hello": [15, 10, 4, -1.5],
+          "flower": [9, 7, -1.5, 0],
+          "ready": [14, 0, 6, -1],
+          "thanks": [16, 10, 4.5, -0.5],
+          "waiting": [12, 0, 1.5, 0],
+          "impatient": [11, 3.5, 1, -2],
+          "soften": 6
+        }
+      },
+      "expression": {
+        "blinkInterval": [3.1, 3.8, 4.3, 3.5],
+        "blinkSpeed": [1.12, 1, 0.86, 0.95],
+        "headDelay": [0.09, 0.11, 0.14, 0.1],
+        "lookInterval": [3.6, 2.9, 5.2, 4.1],
+        "lookAside": [3.3, 3.8, 2.5, -3.2],
+        "lookDown": [3.6, 3.2, 3.6, 3.1],
+        "lookBack": [0.52, 0.61, 0.44, 0.58],
+          "lookUp": [1.9, 1.6, 0, 1.8],
+        "shiftSeconds": 0.115,
+        "irisGrowth": 0.045,
+          "lidFollow": 0.043,
+        "smileSquint": [0.09, 0.12, 0.19, 0.1],
+        "brows": {
+            "greeting": [[7, 3, -6, 2], [4, 3, -6, -6], [3, 2, -8, 0], [3, 4, -7, -4]],
+            "watch": [[-3, -3, 9, -5], [4, 4, 2, 9], [-4, -3, 10, 0], [5, 4, -6, -5]],
+          "flower": [[13, 5, -4, 0], [9, 5, -5, -4], [10, 4, -7, 1], [8, 4, -3, 1]],
+          "thanks": [[6, 3, -11, 1], [4, 5, -6, -7], [6, 5, -12, -1], [0, 3, -12, 1]],
+          "readyLift": 4,
+          "blinkDip": 3,
+          "concern": 5
+        },
+        "reactionDelay": [0.02, 0.06, 0.12, 0.08],
+        "waitingSeconds": 3.5
+      },
+      "reaction": 0.72,
+      "thanks": 0.32,
+      "joy": {
+        "bunny": {
+          "squint": [-0.28, 0.16, 0.67, 1.03],
+          "hop": [-0.05, 0.42, 0.46, 1.0],
+          "landing": [0.8, 1.07, 1.09, 1.42],
+          "height": 14,
+          "settle": 2.5,
+          "bounce": 3,
+          "tilt": 2,
+          "smile": 3
+        },
+        "raccoon": {
+          "wink": [0.04, 0.39, 0.67, 1.02],
+          "show": [-0.24, 0.4, 0.6, 1.27],
+          "lean": 11,
+          "tilt": 7,
+          "glance": 2,
+          "chin": 11,
+          "lift": 0,
+          "roll": -15
+        },
+        "bear": {
+          "grin": [-0.3, 0.14, 0.87, 1.26],
+          "first": [-0.23, 0.13, 0.17, 0.47],
+          "second": [0.47, 0.74, 0.78, 1.13],
+          "echo": 0.75,
+          "shoulders": 5,
+          "chin": 3,
+          "tilt": 4,
+          "lookUp": 1.25,
+          "laugh": 12,
+          "pause": 7
+        },
+        "leya": {
+          "squint": [-0.01, 0.4, 1.05, 1.46],
+          "hug": [-0.18, 0.54, 0.89, 1.45],
+          "tilt": -9,
+          "lean": -4,
+          "lift": 7,
+          "roll": -12,
+          "blush": 0.22
+        }
+      },
+      "ears": {
+        "lag": [0.063, 0.038, 0.058, 0.043],
+        "stagger": [0.031, 0.048, 0.019, 0.034],
+        "swing": [6.8, 6, 4.7, 7.4],
+        "bounce": [3.8, 4.5, 3.9, 5.2],
+        "breath": [0.85, 0.65, 0.9, 0.75],
+        "listen": [[5, 2], [6, -2], [3, 3], [2, 7]],
+        "flower": [[10, 8], [8, 11], [7, 6], [8, 12]],
+        "ready": [3, 2, 2, 3],
+        "bunny": {
+          "tipLag": 0.072, "tipGain": 1.22, "baseGain": 0.78,
+          "wave": [6, 10], "tap": [-6, 2], "flick": [4, -2],
+          "hop": [-9, -8], "land": [7, 6]
+        },
+        "raccoon": {
+          "first": [10, -5], "second": [-4, 9], "peek": [-7, 10], "wink": [-10, 9]
+        },
+        "bear": {
+          "bow": [-7, -6], "sigh": [-9, -8], "laugh": [8, 7]
+        },
+        "leya": {
+          "wink": [12, -6], "rest": [-8, -4], "up": [5, 13], "hug": [-9, -13]
+        }
+      },
+      "stride": 0.32
+    },
+    "cutSeconds": 0.42,
+    "tieSeconds": 0.36,
+    "drawerSeconds": 0.74,
+    "charmCoins": 3,
+    "charmEvery": 2,
+    "charmSets": {
+      "leaf": ["leaf", "acorn", "mushroom"],
+      "shell": ["fish", "shell", "anchor"],
+      "bee": ["butterfly", "ladybug", "bee"],
+      "crystal": ["crystal", "cactus", "sun"],
+      "drop": ["lotus", "drop", "frog"],
+      "letter": ["feather", "letter", "postage"],
+      "seal": ["button", "thread", "seal"],
+      "clover": ["clover", "kite", "maple"],
+      "star": ["balloon", "moon", "star"]
+    },
+    "toolSeconds": 0.52,
+    "dragPixels": 8,
+    "holdDelayMs": 440,
+    "holdRepeatMs": 180,
+    "visibleStems": 8,
+    "packaging": [
+      ["peach", "mint"],
+      ["sky", "berry"],
+      ["lilac", "gold"],
+      ["peach", "berry"],
+      ["lilac", "mint"],
+      ["sky", "gold"],
+      ["lilac", "berry"],
+      ["sky", "mint"],
+      ["peach", "gold"]
+    ]
+  },
+  "shifts": {
+    "sizes": [3, 4, 5, 6, 6, 7, 8],
+    "tickets": 2,
+    "stemsAtHarvest": 3,
+    "handCutExtra": 1,
+    "starsPerSunshine": 3,
+    "basket": 6,
+    "basketUpgrades": [{ "capacity": 9, "cost": 25 }, { "capacity": 12, "cost": 45 }, { "capacity": 14, "cost": 65 }],
+    "flightMs": 420,
+    "wrapSeconds": 1.5,
+    "fastWrapSeconds": 0.85,
+    "tipSeconds": [14, 12, 10, 9, 8],
+    "comboSeconds": 12,
+    "tip": 2,
+    "maxCombo": 5,
+    "starCombo": 3,
+    "starTippedRatio": 0.6,
+    "bonus": [15, 25, 35, 45, 50, 60, 75],
+    "extraStarCoins": 5,
+    "chapterTip": 1,
+    "recipes": [
+      [[1,0,0], [1,0,0], [1,0,0], [2,0,0], [1,0,0], [3,0,0]],
+      [[0,1,0], [1,1,0], [2,1,0], [0,1,0], [1,2,0], [2,0,0], [0,2,0], [1,1,0]],
+      [[0,0,1], [1,1,0], [0,1,1], [2,0,1], [0,2,0], [1,1,1], [1,0,1], [1,2,0], [0,1,2], [2,1,0]]
+    ]
+  },
   "sunshine": { "seconds": 60, "multiplier": 1.5, "offerAfterSales": 3 },
+  "milestones": {
+    "bouquets": { "goal": 1, "sun": 1 },
+    "levels": { "goal": 3, "sun": 1 },
+    "basket": { "goal": 1, "sun": 1 },
+    "tools": { "goal": 3, "sun": 1 },
+    "decor": { "goal": 2, "sun": 1 },
+    "stars": { "goal": 25, "sun": 2 },
+    "shops": { "goal": 5, "sun": 2 },
+    "finale": { "goal": 36, "sun": 3 }
+  },
   "festival": {
     "requiredSeasons": 4,
     "sunshinePerShow": 1,
@@ -176,9 +722,10 @@
   ],
   "lake": {
     "bonus": 60,
+    "priorityEvery": 2,
     "demandSeconds": 54,
     "demandMultiplier": 2,
-    "capacity": [3, 5, 7, 9, 12],
+    "capacity": [3, 5, 14, 30, 60],
     "wrap": [0, 15, 35, 60, 90],
     "retail": [[6, 10, 14], [9, 14, 19], [13, 18, 23], [16, 22, 28], [20, 27, 34]],
     "costs": {
@@ -244,5 +791,16 @@
   "contact": 0.6,
   "queueDelay": 0.53,
   "idleYaw": 0.62,
-  "waitingYaw": -1.06
+  "waitingYaw": -1.06,
+  "idle": {
+    "sowSeconds": 3,
+    "supplyStepSeconds": 1,
+    "maxHours": 4,
+    "minimumSeconds": 30,
+    "salesPerBedPerHour": 6,
+    "hirePercent": 30,
+    "autoPercent": 50,
+    "shiftPercent": 5,
+    "boostedShifts": 8
+  }
 }

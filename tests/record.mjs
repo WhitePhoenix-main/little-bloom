@@ -59,6 +59,7 @@ try {
   await page.goto('http://127.0.0.1:' + server.httpServer.address().port + '/?qa')
   await page.waitForFunction(() => window.qa?.game)
   await page.evaluate(() => document.fonts.ready)
+  await page.locator('#camera').click()
   const start = await page.evaluate(playToFinalOrder)
   console.log('Starting shot', start)
   if (!check) await mkdir('qa/stage4', { recursive: true })

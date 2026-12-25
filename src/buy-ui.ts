@@ -3,6 +3,8 @@ import { pin, quote, type Item } from './purchases'
 import type { Game } from './sim'
 import './buy.css'
 
+export const coin = '<i class="coin"></i>'
+
 const mark =
   '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4Q5 2 7 2H17Q19 2 19 4V21L12 16L5 21Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
 
@@ -15,7 +17,7 @@ function name(key: Item) {
         auto: tr('Автопосев', 'Auto-Plant'),
         basket: tr('Корзина', 'Basket'),
         wrap: tr('Упаковка', 'Wrapping'),
-        retail: tr('Розница', 'Retail'),
+        retail: tr('Урожай', 'Harvest'),
       }[key]
 }
 export function line(game: Game, key: Item, row: string) {

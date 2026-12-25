@@ -1,10 +1,15 @@
+import { shops, flowerIcon } from './catalogue'
+import { localName, type Outlet } from './campaign'
 import { balance, type Game } from './sim'
 import { lakeBalance } from './lake'
 import type { Perk } from './shop'
 import { flowerName, giftName, orderName, orderNote, tr } from './i18n'
 import './ui.css'
-import { quote, purchaseLevels } from './purchases'
-import { plan, line, target, pickTarget } from './buy-ui'
+import { basketOffer, expandBasket, quote, purchaseLevels } from './purchases'
+import { basketButton } from './basket-ui'
+import { coin, plan, line, target, pickTarget } from './buy-ui'
+import { forestKeys, toolOffer } from './florist-tools'
+import goldenDew from './art/golden-dew.svg?inline'
 
 export const svg = (body: string) => `<svg viewBox="0 0 48 48" aria-hidden="true">${body}</svg>`
 export const icons = {
@@ -14,9 +19,7 @@ export const icons = {
   improve: svg(
     '<rect x="7" y="17" width="34" height="26" fill="#ffcb7b" rx="4"/><path d="M18 42V31Q24 23 30 31V42" fill="#b07546"/><path d="M4 17L10 6H38L44 17V21Q39 29 34 21Q29 29 24 21Q19 29 14 21Q9 29 4 21" fill="#ff805c"/><path d="M17 6H24V21Q19 29 14 21V17M31 6H38L44 17V21Q39 29 34 21V17" fill="#fff2c9"/>',
   ),
-  dew: svg(
-    '<path fill="#efa01c" d="M24 2C19 11 8 21 8 30a16 16 0 0 0 32 0C40 21 29 11 24 2"/><path fill="#ffce36" d="M24 2C19 11 9 19 9 28a15 15 0 0 0 30 0C39 19 29 11 24 2"/><ellipse fill="#ffffcd" cx="19" cy="24" rx="4" ry="7" transform="rotate(26 19 24)"/>',
-  ),
+  dew: svg(`<image href="${goldenDew}" width="48" height="48"/>`),
   speed: svg(
     '<g fill="#fff5ce" transform="rotate(15 24 24)"><circle cx="8" cy="20" r="5"/><circle cx="18" cy="10" r="5"/><circle cx="31" cy="10" r="5"/><circle cx="41" cy="20" r="5"/><path d="M10 35Q24 6 38 35Q41 46 24 41Q7 46 10 35"/></g>',
   ),
@@ -32,27 +35,34 @@ export const icons = {
 }
 export const blooms = [
   svg(
-    '<g fill="#fffcf2" stroke="#e2bb8b" stroke-width="1">' +
-      [0, 60, 120]
-        .map((a) => `<ellipse cx="24" cy="24" rx="8" ry="22" transform="rotate(${a} 24 24)"/>`)
-        .join('') +
-      '</g><circle cx="24" cy="24" r="10" fill="#ffb624"/>',
+    Array.from(
+      { length: 6 },
+      (_, i) =>
+        `<g transform="rotate(${i * 60} 24 24)"><ellipse cx="24" cy="13" rx="8" ry="11" fill="#ffe5bf" stroke="#e6ac70"/>
+      <ellipse cx="24" cy="11.5" rx="7.5" ry="9.5" fill="#fffdf3"/></g>`,
+    ).join('') +
+      '<circle cx="24" cy="25" r="10" fill="#ec8618"/><circle cx="24" cy="23" r="9.2" fill="#ffc125"/><ellipse cx="22" cy="19" rx="4" ry="2.4" fill="#fff4a8"/>',
   ),
   svg(
-    '<path fill="#5daa57" d="M24 46Q7 46 4 32Q19 31 22 40V26H26V40Q34 31 44 32Q43 44 24 46"/><ellipse cx="24" cy="17" rx="11" ry="15" fill="#e74a35"/><path fill="#ff7754" d="M7 6Q10 2 24 19Q38 2 41 6Q46 31 24 33Q2 31 7 6"/>',
+    '<path fill="#5daa57" d="M24 46Q7 46 4 32Q19 31 22 40V26H26V40Q34 31 44 32Q43 44 24 46"/><ellipse cx="24" cy="17" rx="11" ry="15" fill="#e74a35"/><path fill="#fc5635" d="M7 6Q10 2 24 19Q38 2 41 6Q46 31 24 33Q2 31 7 6"/><path d="M7 6Q13 2 24 19L32 29Q10 37 7 6" fill="#ff8961"/><path d="M11 11Q12 17 15 19" fill="none" stroke="#ffcb9c" stroke-width="3" stroke-linecap="round"/>',
   ),
   svg(
     '<path d="M8 21 24 46 39 20M24 45V9" stroke="#64a357" stroke-width="4" fill="none"/>' +
       [-32, 0, 32]
         .map(
           (a) =>
-            `<g transform="rotate(${a} 24 42)"><ellipse cx="24" cy="17" rx="7" ry="14" fill="#9962cc"/><ellipse cx="24" cy="10" rx="5" ry="8" fill="#ca96ff"/></g>`,
+            `<g transform="rotate(${a} 24 42)"><ellipse cx="24" cy="17" rx="7" ry="14" fill="#9962cc"/><ellipse cx="24" cy="10" rx="5" ry="8" fill="#ca96ff"/><ellipse cx="23" cy="6" rx="2.6" ry="2.3" fill="#f3deff"/></g>`,
         )
         .join(''),
   ),
 ]
+const localBlooms = new Map(shops.map((s) => [s, s.flowers.map(flowerIcon)]))
+export const artFor = (outlet?: Outlet) => (outlet ? localBlooms.get(outlet.spec)! : blooms)
+export const flowerFor = (i: number, outlet?: Outlet) =>
+  outlet ? localName(outlet.spec.flowers[i].name) : flowerName(i)
+
 const lake = document.getElementById('postcard')!.innerHTML
-export const coin = '<i class="coin"></i>'
+export { coin }
 const perks = ['speed', 'hire', 'auto'] as const
 const titles = {
   improve: () => tr('Улучшения', 'Upgrades'),
@@ -79,7 +89,7 @@ const info: Record<Perk, () => [string, string]> = {
   ],
   hire: () => [
     tr('Нанять Бусю', 'Hire Busya'),
-    tr('Помощь с доставкой и автополив в заказах', 'Helps deliver flowers and unlocks auto-watering'),
+    tr('Быстрее вяжет букеты, помогает со сбором и поливом', 'Faster wrapping, harvesting and auto-watering'),
   ],
   auto: () => [tr('Автопосев', 'Auto-Plant'), tr('Сразу сажает после сбора', 'Replants after each harvest')],
 }
@@ -116,20 +126,22 @@ function purchase(game: Game, key: number | Perk, selected: number, bulk: boolea
         key === 'hire'
           ? game.beds[1].level
             ? tr(
-                `Когда скопится урожай или после ${balance.hireAfterSales} продаж`,
-                `When flowers pile up or after ${balance.hireAfterSales} sales`,
+                `Когда скопится урожай или после ${balance.hireAfterSales} сборов`,
+                `When flowers pile up or after ${balance.hireAfterSales} harvests`,
               )
             : tr('После открытия тюльпанов', 'Unlock tulips first')
           : tr('Нужны Буся и лаванда', 'Needs Busya and lavender')
     }
   }
   const enabled = game.coins >= cost
+  const tool = forestKeys.findIndex((k) => k === key)
+  const toolLine = tool >= 0 ? '<small class="tool-desc">' + toolOffer(game, tool) + '</small>' : ''
   const label = done ? '✓' : isFinite(cost) ? coin + cost : tr('Позже', 'Later')
   return line(
     game,
     key,
     `<button id="${id}" data-price="${cost}" class="row ${done ? 'done' : ''} ${key === selected ? 'spot' : ''}" ${enabled ? '' : 'disabled'}>
-    <i class="icon kind-${key}">${icon}</i><span>${title}<small>${desc}</small></span><b class="buy">${label}</b></button>`,
+    <i class="icon kind-${key}">${icon}</i><span>${title}<small>${desc}</small>${toolLine}</span><b class="buy">${label}</b></button>`,
   )
 }
 function recipe(game: Game, id: number, compact = false) {
@@ -156,8 +168,8 @@ function orders(game: Game) {
     total = balance.orders.length
   const help = cards
     ? tr(
-        'Продавайте нужные цветы. Заказ можно сменить без потери прогресса.',
-        'Sell the flowers on the list. Switch orders anytime and keep your progress.',
+        'Соседи доплачивают за нужные цветы в проданных букетах. Просьбу можно сменить.',
+        'Earn extra for these flowers in sold bouquets. Switch requests anytime.',
       )
     : count === total
       ? tr('Все заказы доставлены. Спасибо от соседей!', 'All orders delivered. Your neighbors say thanks!')
@@ -191,7 +203,7 @@ function orders(game: Game) {
     <span class="meter"><i style="width:${(100 * count) / (next?.orders ?? total)}%"></i></span>
   </div>`
 }
-function overview(game: Game, visited: boolean) {
+function overview(game: Game, visited: boolean, opened: boolean) {
   const next = balance.rankSteps[game.rank]
   const progress = game.complete
     ? tr('У вас все улучшения первой лавки.', 'You have every Forest Shop upgrade.')
@@ -199,10 +211,10 @@ function overview(game: Game, visited: boolean) {
         `Следом — ${rankName(game.rank).toLowerCase()}. Куплено улучшений ${game.upgrades} из ${next}.`,
         `${rankName(game.rank)} next. Upgrades bought · ${game.upgrades} of ${next}.`,
       )
-  const invite = !game.auto
+  const invite = !opened
     ? tr(
-        'Наймите Бусю, откройте лаванду и купите автопосев для приглашения в следующую лавку.',
-        'Hire Busya, unlock lavender and buy Auto-Plant to open the way to the lake.',
+        `Завершите ${balance.campaign.introLevels} уровня в лесу. Для каждого достаточно выдать все букеты.`,
+        `Finish ${balance.campaign.introLevels} forest levels by serving all the bouquets.`,
       )
     : visited
       ? tr(
@@ -216,12 +228,12 @@ function overview(game: Game, visited: boolean) {
   return `<div class="level">${stars(game.rank)}
     <strong>${game.complete ? tr('Лавка расцвела!', 'Your shop is in bloom!') : tr('Уровень ', 'Level ') + game.rank + ' · ' + rankName(game.rank - 1)}</strong>
     <p>${progress}</p></div>
-    <div class="numbers"><span>${tr('Продаж', 'Sales')}<b>${game.sales}</b></span><span>${tr('Выручка', 'Earnings')}<b>${coin} ${game.earned}</b></span><span>${tr('Заказы', 'Orders')}<b>${game.ordersDone.length}/${balance.orders.length}</b></span></div>
-    <p>${tr(`Одна капля росы за каждые ${balance.dew.every} продаж. Выберите каплю и полейте цветок, чтобы удвоить выручку и вклад в заказ.`, `Earn a drop of dew every ${balance.dew.every} sales. Tap the drop, then a flower to double its price and count it twice toward your order.`)}</p>
-    <div class="invite">${game.auto ? lake : ''}<strong>${game.auto ? tr('Озёрный причал', 'Lakeside Pier') : tr('Путь к озеру', 'The Path to the Lake')}</strong>
+    <div class="numbers"><span>${tr('Сборов', 'Harvests')}<b>${game.crops}</b></span><span>${tr('Выручка', 'Earnings')}<b>${coin} ${game.earned}</b></span><span>${tr('Заказы', 'Orders')}<b>${game.ordersDone.length}/${balance.orders.length}</b></span></div>
+    <p>${tr(`Одна капля росы за каждые ${balance.dew.every} сборов. Выберите каплю и полейте цветок, чтобы удвоить урожай, если в корзине есть место.`, `Earn a drop of dew every ${balance.dew.every} harvests. Tap the drop, then a flower to double the harvest if there is room in your basket.`)}</p>
+    <div class="invite">${opened ? lake : ''}<strong>${opened ? tr('Озёрный причал', 'Lakeside Pier') : tr('Путь к озеру', 'The Path to the Lake')}</strong>
     <p>${invite}</p>
-    ${game.auto ? `<button id="sail" class="continue">${tr('К озеру', 'To the lake')} →</button>` : ''}</div>
-    <button class="continue" id="continue">${game.complete ? tr('Остаться в саду', 'Stay in the garden') : tr('К улучшениям', 'View upgrades')}</button>`
+    ${opened ? `<button id="sail" class="continue">${tr('К озеру', 'To the lake')} →</button>` : ''}</div>
+    <button class="continue" id="continue">${game.complete ? tr('Продолжить', 'Continue') : tr('К улучшениям', 'View upgrades')}</button>`
 }
 
 export function controls(
@@ -229,6 +241,7 @@ export function controls(
   refresh: () => void,
   celebrate: (i: number, bought?: boolean) => void,
   visited: boolean,
+  opened: () => boolean,
   travel: () => void,
 ) {
   const panel = get('panel'),
@@ -244,6 +257,7 @@ export function controls(
     lastDew = game.dew,
     offered = isFinite(game.cost('hire'))
   let panelSignature = ''
+  let mapTrigger: HTMLElement | null = null
   let bulk = false
   let ready = false
   const items = [...game.beds.map((_, i) => i), ...perks]
@@ -253,6 +267,10 @@ export function controls(
     until = game.time + 3.3
   }
   function show(next: Page | null, index = -1) {
+    if (next && !page) {
+      const active = document.activeElement
+      mapTrigger = active instanceof HTMLElement && active.closest('#preparation.forest') ? active : null
+    }
     if (next !== 'improve') bulk = false
     page = next
     selected = index
@@ -266,20 +284,29 @@ export function controls(
     panelSignature = ''
     update()
     contents.scrollTop = 0
+    if (mapTrigger) {
+      if (next) get('close').focus({ preventScroll: true })
+      else {
+        mapTrigger.focus({ preventScroll: true })
+        mapTrigger = null
+      }
+    }
     if (index >= 0) get('upgrade-' + index).scrollIntoView({ block: 'nearest' })
   }
   function update() {
     if (game.time > until) toast.hidden = true
     const state = [
       game.coins,
-      game.sales,
+      game.crops,
       game.dew,
       game.order,
       game.backlog,
+      opened(),
       game.goal,
       bulk,
       game.dewMode,
       game.upgrades,
+      game.capacity,
       page,
       watering,
     ].join()
@@ -299,9 +326,9 @@ export function controls(
     } else if (!offered && isFinite(game.cost('hire'))) {
       offered = true
       notify(tr('В улучшениях можно нанять Бусю', 'Hire Busya in Upgrades'))
-    } else if (game.dew > lastDew && game.sales === balance.dew.every) {
+    } else if (game.dew > lastDew && game.crops === balance.dew.every) {
       notify(
-        icons.dew + tr(' Нажмите на каплю, чтобы удвоить доход', ' Tap the drop to double your earnings'),
+        icons.dew + tr(' Нажмите на каплю, чтобы удвоить урожай', ' Tap the drop to double your harvest'),
       )
     }
     lastDew = game.dew
@@ -311,17 +338,15 @@ export function controls(
     ready = canBuyGoal
     const next = balance.rankSteps[game.rank]
     get('rank').innerHTML =
-      `${stars(game.rank)}<small>${game.auto ? tr('К озеру →', 'To the lake →') : `${tr('Лавка', 'Shop')} · ${game.upgrades}/${next}`}</small>`
-    dew.hidden = game.sales < balance.dew.every
+      `<strong>${tr('Лесная лавка', 'Forest Shop')}</strong><small>${opened() ? tr('К озеру →', 'To the lake →') : `${tr('Улучшения', 'Upgrades')} · ${game.upgrades}/${next ?? game.upgrades}`}</small>`
+    dew.hidden = game.crops < balance.dew.every
     dew.setAttribute('aria-pressed', String(watering))
     dew.innerHTML = icons.dew + `<span>${game.dew}<small>×${balance.dew.multiplier}</small></span>`
-    dew.title = tr(
-      'Золотая роса · двойной доход и вклад в заказ',
-      'Golden Dew · double the price and order progress',
-    )
+    dew.title = tr('Золотая роса · двойной урожай', 'Golden Dew · double the harvest')
+    dew.setAttribute('aria-label', dew.title + ' · ' + game.dew)
     const id = game.order
     const available = game.availableOrders.length > 0
-    const title = id === null ? tr('Заказы', 'Orders') : orderName(id)
+    const title = id === null ? tr('Соседи', 'Neighbors') : orderName(id)
     const hint =
       id !== null
         ? recipe(game, id, true)
@@ -336,9 +361,11 @@ export function controls(
       `<i class="icon mail">${icons.orders}</i><span><strong>${title}</strong><small>${hint}</small></span>`
     get('orders').classList.toggle('ready', id === null && available)
     const costs = [...game.beds.map((_, i) => game.cost(i)), ...perks.map((p) => game.cost(p))]
+    const basket = basketOffer(game)
+    if (basket) costs.push(basket.cost)
     const count = costs.filter((c) => c <= game.coins).length
     get('improve').innerHTML =
-      `<i class="icon">${icons.improve}</i><span>${titles.improve()}<small>${target(game) || (game.complete ? tr('Все куплены', 'All bought') : isFinite(game.cost('hire')) ? `${tr('Буся', 'Busya')} · ${coin} ${balance.hireCost}` : `${tr('от', 'from')} ${coin} ${Math.min(...costs)}`)}</small></span>${count ? `<b class="badge">${count}</b>` : ''}`
+      `<i class="icon">${icons.improve}</i><span>${titles.improve()}<small>${target(game) || (game.complete && !basket ? tr('Все куплены', 'All bought') : isFinite(game.cost('hire')) ? `${tr('Буся', 'Busya')} · ${coin} ${balance.hireCost}` : `${tr('от', 'from')} ${coin} ${Math.min(...costs)}`)}</small></span>${count ? `<b class="badge">${count}</b>` : ''}`
     get('improve').classList.toggle('ready', game.goal === null ? !!count : canBuyGoal)
     for (const id of Object.keys(titles)) get(id).setAttribute('aria-expanded', String(page === id))
     if (page) {
@@ -352,8 +379,9 @@ export function controls(
         page === 'orders'
           ? orders(game)
           : page === 'rank'
-            ? overview(game, visited)
-            : `<p>${game.complete ? tr('Все улучшения куплены', 'All upgrades purchased') : tr(`Уровень лавки ${game.rank} · до нового уровня ещё ${next - game.upgrades}`, `Shop level ${game.rank} · ${next - game.upgrades} more to level up`)}</p>` +
+            ? overview(game, visited, opened())
+            : `<p>${game.complete ? tr('Лавка достигла высшего уровня', 'Shop at maximum level') : tr(`Уровень лавки ${game.rank} · до нового уровня ещё ${next - game.upgrades}`, `Shop level ${game.rank} · ${next - game.upgrades} more to level up`)}</p>` +
+              basketButton(game) +
               plan(game, items, bulk) +
               items.map((k) => purchase(game, k, selected, bulk)).join('')
       contents.scrollTop = scroll
@@ -372,7 +400,7 @@ export function controls(
               'Буся в команде · настройте полив в заказах',
               'Busya joined · set up watering in Orders',
             ),
-            auto: tr('Автопосев включён · получено приглашение', 'Auto-Plant is on · lake trip unlocked'),
+            auto: tr('Автопосев включён', 'Auto-Plant is on'),
             speed: tr('Медвежонок ходит быстрее', 'Little Bear walks faster'),
           }[key]
     notify(
@@ -389,6 +417,10 @@ export function controls(
     if (!button || button.disabled) return
     const id = button.id
     signature = ''
+    if (id === 'upgrade-basket') {
+      if (expandBasket(game, Number(button.dataset.price))) refresh()
+      return
+    }
     if (id === 'max' || id === 'one') {
       bulk = id === 'max'
       update()
@@ -419,15 +451,12 @@ export function controls(
     show(null)
     if (!game.dew)
       notify(
-        tr('До новой капли · продаж осталось ', 'Sales until the next drop · ') +
-          (balance.dew.every - (game.sales % balance.dew.every)),
+        tr('До новой капли · сборов осталось ', 'Harvests until the next drop · ') +
+          (balance.dew.every - (game.crops % balance.dew.every)),
       )
     else if (!active) {
       watering = true
-      notify(
-        tr('Выберите грядку · доход и вклад в заказ ×', 'Pick a bed · price and order progress ×') +
-          balance.dew.multiplier,
-      )
+      notify(tr('Выберите грядку · урожай ×', 'Pick a bed · harvest ×') + balance.dew.multiplier)
     } else toast.hidden = true
     refresh()
   }
