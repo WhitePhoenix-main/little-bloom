@@ -1,0 +1,403 @@
+#loading {
+  /* Image dimensions, framing and the rabbit's nose in the original illustration. */
+  --art-width: 1672;
+  --art-height: 941;
+  --focus-x: 96%;
+  --focus-y: 36%;
+  --bear-x: 0;
+  --bear-y: 0;
+  --bear-width: 760;
+  --nose-x: 1445;
+  --nose-y: 576;
+  --face-size: 180;
+  --daisy: scale(calc(100 / 103), calc(100 / 84)) translate(-905px, -557px);
+  position: fixed;
+  z-index: 99;
+  inset: 0;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  background: linear-gradient(#62caff, #bff1ff 42%, #ebae62 85%);
+}
+/* The offline picture can arrive before the controls, the web picture after them. */
+#loading:not(:has(.loading-meter)) .loading-scene,
+.loading-scene:not(.has-art) {
+  visibility: hidden;
+}
+.loading-scene {
+  position: absolute;
+  width: max(100%, calc(100vh * var(--art-width) / var(--art-height)));
+  height: max(100%, calc(100vw * var(--art-height) / var(--art-width)));
+  left: var(--focus-x);
+  top: var(--focus-y);
+  transform: translate(calc(-1 * var(--focus-x)), calc(-1 * var(--focus-y))) scale(var(--overscan, 1.02));
+}
+#loading picture img {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.loading-bunny {
+  position: absolute;
+  left: calc(100% * var(--nose-x) / var(--art-width));
+  top: calc(100% * var(--nose-y) / var(--art-height));
+  width: calc(100% * var(--face-size) / var(--art-width));
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+.loading-rock,
+.loading-bouquet,
+.loading-rabbit {
+  position: absolute;
+  inset: 0;
+}
+.loading-scene canvas {
+  position: absolute;
+  pointer-events: none;
+}
+.loading-bear,
+.loading-shade {
+  position: absolute;
+  left: calc(100% * var(--bear-x) / var(--art-width));
+  top: calc(100% * var(--bear-y) / var(--art-height));
+  width: calc(100% * var(--bear-width) / var(--art-width));
+  pointer-events: none;
+}
+.loading-shade {
+  mix-blend-mode: multiply;
+}
+.loading-bear-blink,
+.loading-bunny-blink {
+  display: none;
+}
+.loading-scene::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: max(25%, 125px);
+  background: linear-gradient(transparent, #51200c70);
+}
+.loading-meter {
+  position: absolute;
+  left: 50%;
+  bottom: max(7.6%, calc(env(safe-area-inset-bottom) + 2em));
+  transform: translateX(-50%);
+  width: min(61.75%, 110vh);
+  height: 1.46em;
+  font:
+    900 clamp(14px, min(2.04vw, 3vh), 32px)/1 Nunito,
+    Arial,
+    sans-serif;
+}
+.loading-status {
+  position: absolute;
+  inset: -2.25em 0 -1.58em;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #fff;
+  text-align: center;
+  line-height: 1.15;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.15em #60270f;
+  text-shadow: 0 0.1em 0 #60270f, 0 0.14em 0.22em #3d180abb;
+}
+.loading-title {
+  font-size: 1.54em;
+  -webkit-text-stroke-width: 0.14em;
+}
+.loading-step {
+  color: #fff6cf;
+}
+.loading-bar {
+  --growth: 0;
+  --bloom: 0;
+  position: relative;
+  height: 100%;
+}
+.loading-track {
+  box-sizing: border-box;
+  height: 100%;
+  /* The last percent should meet the side of the pot, not vanish behind it. */
+  padding-right: 1.2em;
+  border: 0.16em solid #fff9dd;
+  border-left-width: 0.22em;
+  border-radius: 2em;
+  overflow: hidden;
+  background: linear-gradient(#889284, #a6b6a9 20%, #cbd6c7 70%, #b4beaf);
+  box-shadow:
+    0 0.06em 0 0.05em #e99537,
+    0 0.11em 0.14em 0.07em #59220b99;
+}
+.loading-fill {
+  position: relative;
+  overflow: hidden;
+  width: var(--loaded);
+  height: 100%;
+  background:
+    linear-gradient(to left, #fffeca 0.06em, #ecff6599 0.3em, transparent 1.6em),
+    linear-gradient(#f4ff99, #c0f34b 10%, #99e32a 24%, #6bd317 47%, #45bd12 55%, #3cb50c 76%, #208c08);
+}
+.loading-fill::before,
+.loading-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.loading-fill::before {
+  left: -2.4em;
+  background: linear-gradient(118deg, transparent 30%, #fffba930 31% 55%, transparent 56%) 0 0 / 2.4em 100%;
+}
+.loading-fill::after {
+  background: linear-gradient(113deg, transparent 38%, #ffffcf88 49%, #ffffff26 50%, #ffffff77 53%, transparent 58%);
+}
+.loading-bar::after {
+  content: attr(aria-valuenow) '%';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: white;
+  font-size: 0.92em;
+  transform: scaleX(1.18);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.13em #344717;
+  text-shadow: 0 0.07em 0.12em #25400dbf;
+}
+.loading-plant {
+  --stem: var(--growth);
+  position: absolute;
+  bottom: -1.08em;
+  right: -1.48em;
+  height: 7.3em;
+  pointer-events: none;
+  filter: drop-shadow(0 0.08em 0.08em #5524089c);
+}
+/* All plant parts pivot around the point where the stem meets the soil. */
+.loading-stem {
+  transform: scaleY(var(--stem));
+}
+.loading-texture {
+  width: calc(var(--art-width) * 1px);
+  height: calc(var(--art-height) * 1px);
+  transform: var(--daisy);
+}
+.loading-flower {
+  transform: translate(3px, calc(-65px * var(--stem))) scale(calc(var(--bloom) * (2 - var(--bloom))));
+}
+.loading-petals use {
+  transform: rotate(calc(var(--angle) * (var(--bloom) - 1)));
+}
+.loading-centre {
+  transform: scale(var(--bloom));
+}
+.loading-pollen {
+  transform: translateY(calc(55px - 55px * var(--stem)));
+  filter: drop-shadow(0 0 3px #ffd342);
+}
+@media (max-aspect-ratio: 3/2) {
+  .shade-back {
+    transform: translateX(-15px);
+  }
+  .shade-bow {
+    transform: translate(-31px, -20px);
+  }
+  #loading {
+    --art-width: 1374;
+    --art-height: 1145;
+    /* The tip of the rabbit's ear reaches the edge of this illustration. */
+    --focus-x: 100%;
+    --overscan: 1;
+    --focus-y: 34%;
+    --bear-x: -61;
+    --bear-width: 829;
+    --nose-x: 1230;
+    --nose-y: 718;
+    --face-size: 143;
+    --daisy: scale(calc(100 / 92), calc(100 / 70)) translate(-775px, -765px);
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  #loading {
+    --focus-y: 50%;
+  }
+}
+@media (max-aspect-ratio: 19/20) {
+  .shade-cheek {
+    transform: translate(-14px, 12px);
+  }
+  .shade-back {
+    transform: translate(25px, 42px) scaleX(.79);
+  }
+  .shade-bow {
+    transform: translate(-47px, 11px);
+  }
+  #loading {
+    --art-width: 941;
+    --art-height: 1672;
+    --overscan: 1.02;
+    --focus-x: 80%;
+    --focus-y: 41%;
+    --bear-x: -95;
+    --bear-y: 407;
+    --bear-width: 675;
+    --nose-x: 778;
+    --nose-y: 659;
+    --face-size: 117;
+    --daisy: scale(calc(100 / 79), calc(100 / 63)) translate(-617px, -1086px);
+  }
+  .loading-meter {
+    width: 77%;
+    font-size: clamp(14px, 3.8vw, 26px);
+  }
+  .loading-plant {
+    --stem: calc(1.23 * var(--growth));
+    height: 8.15em;
+    bottom: -1.34em;
+    right: -1.72em;
+  }
+  .loading-track {
+    padding-right: 1.4em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The shoulders lead. The wrists follow on a smaller arc around the
+     base of the paper, with a longer return to the relaxed pose. */
+  .loading-rock:has(canvas),
+  .loading-bouquet:has(canvas) {
+    /* Ease out of the painted pose before starting the repeating arc. */
+    --entry: calc(var(--bear-rock) * .28);
+    --rock: bear-lean-in var(--entry) ease-in-out var(--lag),
+      bear-rock var(--bear-rock) cubic-bezier(.4, 0, .54, 1) calc(var(--entry) + var(--lag)) infinite;
+  }
+  .loading-rock:has(canvas) {
+    --lag: 0ms;
+    --lean: var(--rock-angle);
+    animation: var(--rock), bear-breathe var(--bear-breath) ease-in-out infinite;
+  }
+  .loading-bouquet:has(canvas) {
+    --lag: var(--bouquet-lag);
+    --lean: var(--bouquet-angle);
+    animation: var(--rock);
+  }
+  @keyframes bear-lean-in {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(var(--lean)); }
+  }
+  @keyframes bear-rock {
+    0%, 100% { transform: rotate(var(--lean)); }
+    56% { transform: rotate(calc(-.84 * var(--lean))); }
+  }
+  @keyframes bear-breathe {
+    0%, 100% { translate: 0 0; }
+    38% { translate: 0 calc(-100% * var(--breath-height) / var(--art-height)); }
+  }
+  .loading-rock:has(canvas) .loading-bear-blink {
+    display: block;
+    --cycle: var(--bear-blink);
+    --delay: var(--bear-delay);
+  }
+  .loading-rabbit:has(canvas) {
+    animation: bunny-lean var(--bunny-rock) ease-in-out infinite;
+  }
+  @keyframes bunny-lean {
+    0%, 100% { transform: rotate(0deg); }
+    28% { transform: rotate(calc(-1 * var(--bunny-angle))); }
+    75% { transform: rotate(calc(.72 * var(--bunny-angle))); }
+  }
+  /* Two solo gestures, then a smaller shared perk. Let the ear settle
+     more slowly than it rises, with a quiet interval between gestures. */
+  .loading-ear {
+    animation: bunny-listen-second var(--bunny-ear) cubic-bezier(.38, 0, .48, 1) infinite;
+  }
+  .loading-ear.ear-lead {
+    animation-name: bunny-listen-first;
+  }
+  @keyframes bunny-listen-first {
+    0%, 2%, 23%, 58%, 84%, 100% { transform: rotate(0deg); }
+    11% { transform: rotate(calc(-1 * var(--ear-angle))); }
+    68% { transform: rotate(calc(-.53 * var(--ear-angle))); }
+  }
+  @keyframes bunny-listen-second {
+    0%, 26%, 46%, 54%, 78%, 100% { transform: rotate(0deg); }
+    34% { transform: rotate(calc(-.76 * var(--ear-angle))); }
+    63% { transform: rotate(calc(-.72 * var(--ear-angle))); }
+  }
+  .loading-rabbit:has(canvas) .loading-bunny-blink {
+    display: inline;
+    --cycle: var(--bunny-blink);
+    --delay: var(--bunny-delay);
+  }
+  .loading-lids {
+    opacity: 0;
+    animation: lid-arc var(--cycle) ease-in-out var(--delay) infinite backwards;
+  }
+  .loading-lids path {
+    d: var(--open);
+    animation: loading-blink var(--cycle) cubic-bezier(.34,.08,.54,.99) var(--delay) infinite backwards;
+  }
+  @keyframes lid-arc {
+    0%, 18%, 100% { opacity: 0; }
+    2.4%, 14.5% { opacity: 1; }
+  }
+  @keyframes loading-blink {
+    0%, 18%, 100% { d: var(--open); }
+    6.2%, 8.6% { d: var(--shut); }
+  }
+  .loading-bunny-mouth {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: bunny-gasp var(--sway-time) ease-in-out infinite alternate;
+  }
+  @keyframes bunny-gasp {
+    from { transform: scale(0.91, 0.83); }
+    to { transform: scale(1.05); }
+  }
+  .loading-fill::before {
+    animation: loading-flow calc(var(--glint-time) / 2) linear infinite;
+  }
+  .loading-fill::after {
+    animation: loading-glint var(--glint-time) ease-in-out infinite;
+  }
+  .loading-sway {
+    animation: sprout-rock var(--sway-time) ease-in-out infinite alternate;
+  }
+  .loading-pollen use {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: loading-spark var(--glint-time) ease-in-out infinite;
+  }
+  .loading-pollen use:last-child {
+    animation-delay: calc(var(--glint-time) / -2);
+  }
+  @keyframes loading-flow {
+    to { transform: translateX(2.4em); }
+  }
+  @keyframes loading-glint {
+    from { transform: translateX(-65%); }
+    to { transform: translateX(65%); }
+  }
+  @keyframes sprout-rock {
+    from { transform: rotate(-4deg); }
+    to { transform: rotate(4deg); }
+  }
+  @keyframes loading-spark {
+    from { transform: translateY(8px) scale(0); }
+    45% { transform: scale(1); }
+    to { transform: translateY(-14px) scale(0); }
+  }
+}
+#loading [role='alert'] {
+  position: absolute;
+  inset: auto 5% 10%;
+  margin: auto;
+  max-width: 28em;
+  padding: 1em;
+  background: #fff6db;
+  color: #693426;
+  border-radius: 1em;
+  text-align: center;
+}

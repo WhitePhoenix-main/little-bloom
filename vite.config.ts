@@ -1,7 +1,63 @@
 import { defineConfig } from 'vite'
+import { readFileSync } from 'node:fs'
+import balance from './BALANCE.json' with { type: 'json' }
 
 export default defineConfig({
   base: './',
+  // The splash needs its styles and initial value even before the game module arrives.
+  plugins: [
+    {
+      name: 'loading-screen',
+      transformIndexHtml: {
+        order: 'pre',
+        handler(html) {
+          const { loading } = balance
+          const times = {
+            'sway-time': loading.swayMs,
+            'glint-time': loading.glintMs,
+            'frame-limit': loading.maxFrameMs,
+            'bear-blink': loading.bearBlinkMs,
+            'bear-delay': loading.bearBlinkDelayMs,
+            'bear-rock': loading.bearRockMs,
+            'bear-breath': loading.bearBreathMs,
+            'bouquet-lag': loading.bouquetLagMs,
+            'flower-lag': loading.flowerLagMs,
+            'ribbon-wave': loading.ribbonWaveMs,
+            'ribbon-lag': loading.ribbonLagMs,
+            'bunny-blink': loading.bunnyBlinkMs,
+            'bunny-delay': loading.bunnyBlinkDelayMs,
+            'bunny-rock': loading.bunnyRockMs,
+            'bunny-ear': loading.bunnyEarMs,
+            'drift-time': loading.driftMs,
+          }
+          return html
+            .replace(/\/\* (loading(?:-drift)?\.css|loading-motion\.js) \*\//g, (_, file) =>
+              readFileSync(new URL('./src/' + file, import.meta.url), 'utf8'),
+            )
+            .replace(/<!-- (loading-[a-z]+\.svg) -->/g, (_, file) =>
+              readFileSync(new URL('./src/art/' + file, import.meta.url), 'utf8'),
+            )
+            .replaceAll('__LOADING_START__', String(loading.start))
+            .replace(
+              '__LOADING_TIMES__',
+              [
+                `--rock-angle: ${loading.bearRockDeg}deg`,
+                `--breath-height: ${loading.bearBreathPx}`,
+                `--bouquet-angle: ${loading.bouquetRockDeg}deg`,
+                `--tulip-sway: ${loading.tulipSwayDeg}deg`,
+                `--lavender-sway: ${loading.lavenderSwayDeg}deg`,
+                `--daisy-sway: ${loading.daisySwayDeg}deg`,
+                `--ribbon-lift: ${loading.ribbonLiftPx}`,
+                `--ribbon-swing: ${loading.ribbonSwingPx}`,
+                `--bunny-angle: ${loading.bunnyRockDeg}deg`,
+                `--ear-angle: ${loading.bunnyEarDeg}deg`,
+                ...Object.entries(times).map(([key, ms]) => `--${key}: ${ms}ms`),
+              ].join('; '),
+            )
+        },
+      },
+    },
+  ],
   // Keep the default development origin stable for local saves.
   server: { host: '127.0.0.1', port: 5174 },
   build: {

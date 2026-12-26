@@ -1,0 +1,133 @@
+{
+  "sdk": "Local test doubles only. No live ads or external traffic.",
+  "archives": [
+    {
+      "target": "yandex",
+      "bytes": 8117451,
+      "sha256": "3ffae085cf31248a0409b7660a5ea91249581aabd7c3aff639701f579c26f389"
+    },
+    {
+      "target": "poki",
+      "bytes": 8117500,
+      "sha256": "24083a82cf19080169a577e78752c4580394a9fbf68c6c04d98c7ac35d8da576"
+    },
+    {
+      "target": "crazygames-basic",
+      "bytes": 8117511,
+      "sha256": "67c8f8d08bbdf62c659dc6772e7ae17ab0c05e6306672e092cde7aad4c99eb29"
+    },
+    {
+      "target": "crazygames",
+      "bytes": 8117503,
+      "sha256": "fd07a3c1f59e6efcaeaf7333efefea4cdc91b54f1c3f9555e3585459dc18e476"
+    }
+  ],
+  "scenarios": [
+    {
+      "target": "yandex",
+      "mode": "mock",
+      "locale": "en-US",
+      "expected": "ru",
+      "ads": true,
+      "sdkRequests": 1,
+      "passed": true,
+      "startup": [
+        "init",
+        "ready",
+        "start"
+      ],
+      "sdkPause": true
+    },
+    {
+      "target": "yandex",
+      "mode": "no-sdk",
+      "locale": "en-US",
+      "expected": "en",
+      "ads": false,
+      "sdkRequests": 1,
+      "passed": true,
+      "startup": []
+    },
+    {
+      "target": "poki",
+      "mode": "mock",
+      "locale": "ru-RU",
+      "expected": "ru",
+      "ads": true,
+      "sdkRequests": 1,
+      "passed": true,
+      "startup": [
+        "init",
+        "ready"
+      ]
+    },
+    {
+      "target": "poki",
+      "mode": "no-sdk",
+      "locale": "ru-RU",
+      "expected": "ru",
+      "ads": false,
+      "sdkRequests": 1,
+      "passed": true,
+      "startup": []
+    },
+    {
+      "target": "crazygames-basic",
+      "mode": "mock",
+      "locale": "en-US",
+      "expected": "en",
+      "ads": false,
+      "sdkRequests": 1,
+      "passed": true,
+      "startup": [
+        "init",
+        "loading",
+        "ready",
+        "start"
+      ]
+    },
+    {
+      "target": "crazygames",
+      "mode": "mock",
+      "locale": "en-US",
+      "expected": "en",
+      "ads": true,
+      "sdkRequests": 1,
+      "passed": true,
+      "startup": [
+        "init",
+        "loading",
+        "ready",
+        "start"
+      ]
+    },
+    {
+      "target": "crazygames",
+      "mode": "no-sdk",
+      "locale": "en-US",
+      "expected": "en",
+      "ads": false,
+      "sdkRequests": 1,
+      "passed": true,
+      "startup": []
+    },
+    {
+      "target": "crazygames",
+      "mode": "no-storage",
+      "locale": "en-US",
+      "expected": "en",
+      "ads": true,
+      "sdkRequests": 1,
+      "passed": true,
+      "startup": [
+        "init",
+        "loading",
+        "ready"
+      ],
+      "storageWarning": true
+    }
+  ],
+  "errors": [],
+  "browser": "159.0.8154.113",
+  "passed": true
+}

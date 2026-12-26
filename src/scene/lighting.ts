@@ -317,6 +317,13 @@ export function studio(canvas: HTMLCanvasElement) {
       adaptiveScale,
     }
   }
+  // Start shader compilation together so the loading animation can keep painting.
+  function prepare() {
+    renderer.setRenderTarget(target)
+    const world = renderer.compileAsync(scene, camera)
+    renderer.setRenderTarget(null)
+    return Promise.all([world, renderer.compileAsync(post, flat)])
+  }
   function draw(overIllustration = false) {
     if (mode === 'auto' && mobile) adapt()
     updateVisibleRoots()
@@ -331,5 +338,5 @@ export function studio(canvas: HTMLCanvasElement) {
     const { geometries, textures } = renderer.info.memory
     return { geometries, textures, programs: renderer.info.programs?.length ?? 0 }
   }
-  return { scene, resize, draw, setQuality, stats, resources, updateVisibleRoots }
+  return { scene, resize, prepare, draw, setQuality, stats, resources, updateVisibleRoots }
 }

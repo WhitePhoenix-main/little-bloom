@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="loading-bear" viewBox="0 0 760 550" aria-hidden="true">
+  <defs>
+    <filter id="bear-eye-edge"><feGaussianBlur stdDeviation="3.1"/></filter>
+    <mask id="bear-eyes" maskUnits="userSpaceOnUse" x="320" y="185" width="350" height="230">
+      <path fill="white" filter="url(#bear-eye-edge)"
+        d="M363 391C329 367 334 318 353 287C380 252 424 258 455 284C474 307 482 347 472 368Q447 390 363 391Z
+           M574 314C551 291 541 238 565 213C592 187 630 209 645 248Q660 282 650 303L629 315Q601 310 574 314Z"/>
+    </mask>
+    <radialGradient id="bear-near-lid" cx=".61" cy=".56" r=".64">
+      <stop stop-color="#de7027"/><stop offset=".66" stop-color="#cf5c1a"/>
+      <stop offset="1" stop-color="#b64717"/>
+    </radialGradient>
+    <radialGradient id="bear-far-lid" cx=".78" cy=".32" r=".76">
+      <stop stop-color="#e57c32"/><stop offset=".62" stop-color="#d86821"/>
+      <stop offset="1" stop-color="#bc4f17"/>
+    </radialGradient>
+    <linearGradient id="bear-cheek" x2=".2" y2="1">
+      <stop stop-color="#bf4d1a"/><stop offset=".68" stop-color="#e6742d"/>
+      <stop offset="1" stop-color="#d46022"/>
+    </linearGradient>
+    <linearGradient id="bear-chin" gradientUnits="userSpaceOnUse" x1="520" y1="428" x2="592" y2="527">
+      <stop stop-color="#ffcf96"/><stop offset=".45" stop-color="#f9bf7f"/>
+      <stop offset=".77" stop-color="#eba967"/><stop offset="1" stop-color="#d98d49"/>
+    </linearGradient>
+    <linearGradient id="bear-lip-light">
+      <stop stop-color="#ffdea9" stop-opacity="0"/><stop offset=".38" stop-color="#ffdea9"/>
+      <stop offset=".72" stop-color="#ffe4b3"/><stop offset="1" stop-color="#ffcf93" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="bear-tongue" cx=".49" cy=".58" r=".57">
+      <stop stop-color="#ff8980"/><stop offset=".6" stop-color="#eb554e"/>
+      <stop offset="1" stop-color="#bc312e"/>
+    </radialGradient>
+    <filter id="bear-lip-edge"><feGaussianBlur stdDeviation=".65"/></filter>
+    <filter id="bear-chin-edge"><feGaussianBlur stdDeviation="5"/></filter>
+    <mask id="bear-muzzle" maskUnits="userSpaceOnUse" x="462" y="387" width="202" height="152">
+      <path filter="url(#bear-chin-edge)" fill="white"
+        d="M481 403L636 395C633 429 648 500 608 515C549 540 500 475 481 403Z"/>
+    </mask>
+    <path id="bear-smile" d="M490 412C523 454 561 478 597 461C619 451 626 422 637 404"/>
+  </defs>
+  <!-- Each lid bends around the iris. The lashes follow the upper curve. -->
+  <g class="loading-bear-blink loading-lids" mask="url(#bear-eyes)">
+    <path fill="url(#bear-cheek)"
+      style="--open:path('M320 402L350 390C380 383 439 376 471 363L488 370V418H320Z');
+             --shut:path('M320 377L358 359C386 330 427 320 457 336L488 347V418H320Z')"/>
+    <path fill="url(#bear-near-lid)"
+      style="--open:path('M320 390L351 365C335 267 432 245 465 340L488 354V197H320Z');
+             --shut:path('M320 387L358 364C386 335 427 325 457 341L488 355V197H320Z')"/>
+    <path class="loading-lashes" fill="#4a1b0c"
+      style="--open:path('M351 365C326 252 437 242 465 340C432 245 335 267 351 365Z');
+             --shut:path('M358 364C377 324 435 315 457 341C427 325 386 335 358 364Z')"/>
+    <path fill="url(#bear-cheek)"
+      style="--open:path('M533 323L558 319C584 306 620 309 650 302L672 319V345H533Z');
+             --shut:path('M533 310L565 293C586 263 618 255 641 268L672 281V345H533Z')"/>
+    <path fill="url(#bear-far-lid)"
+      style="--open:path('M533 306L560 282C543 224 605 196 645 268L672 286V150H533Z');
+             --shut:path('M533 316L565 297C586 267 618 259 641 272L672 289V150H533Z')"/>
+    <path class="loading-lashes" fill="#4a1b0c"
+      style="--open:path('M560 282C538 207 614 178 645 268C605 196 543 224 560 282Z');
+             --shut:path('M565 297C581 259 617 247 641 272C618 259 586 267 565 297Z')"/>
+  </g>
+  <!-- Keep the dimples, upper lip and teeth from the illustration. The
+       raised lower lip stays with the head, also with motion disabled. -->
+  <g class="loading-bear-smile" mask="url(#bear-muzzle)">
+    <path fill="url(#bear-tongue)" filter="url(#bear-lip-edge)"
+      d="M535 458Q552 443 568 450C581 441 601 442 610 454L586 481L545 473Z"/>
+    <path fill="#8f231d" opacity=".32" d="M564 449Q572 450 577 456Q574 451 568 449Z"/>
+    <ellipse cx="573" cy="462" rx="8" ry="3" fill="#ffb99f" opacity=".5" filter="url(#bear-eye-edge)"/>
+    <path fill="url(#bear-chin)" d="M490 412C523 454 561 478 597 461C619 451 626 422 637 404L659 526H468Z"/>
+    <use href="#bear-smile" transform="translate(0 4)" fill="none" stroke="url(#bear-lip-light)"
+      stroke-width="7" filter="url(#bear-eye-edge)"/>
+    <use href="#bear-smile" fill="none" stroke="#782215" stroke-width="2.2"
+      filter="url(#bear-lip-edge)"/>
+  </g>
+</svg>

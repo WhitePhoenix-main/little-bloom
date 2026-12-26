@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="loading-drift" aria-hidden="true">
+  <defs>
+    <linearGradient id="drift-coral" x1=".58" y1="0" x2=".35" y2="1">
+      <stop stop-color="#ffab87"/>
+      <stop offset=".25" stop-color="#ff5c51"/>
+      <stop offset=".56" stop-color="#f84b43"/>
+      <stop offset=".86" stop-color="#ff8864"/>
+      <stop offset="1" stop-color="#ffc579"/>
+    </linearGradient>
+    <linearGradient id="drift-fold" x2=".35" y2="1">
+      <stop stop-color="#fffdec"/>
+      <stop offset=".45" stop-color="#ffd8b5"/>
+      <stop offset="1" stop-color="#ff8973"/>
+    </linearGradient>
+    <symbol id="drift-tulip" viewBox="0 0 100 60">
+      <path d="M3 34C17 16 32 19 48 11Q69 -2 96 20C99 24 93 23 90 26C65 53 24 62 3 36Z"
+        fill="url(#drift-coral)" stroke="#ffe0a6" stroke-width="1.5"/>
+      <path d="M3 34Q14 20 34 17L51 10C37 31 22 43 3 34Z" fill="url(#drift-fold)"/>
+      <path d="M4 35C25 41 37 26 48 13Q32 43 4 35M32 18C54 6 65 -1 94 18Q67 0 46 14Z"
+        fill="#fffadc"/>
+      <path d="M20 46Q56 51 84 26Q55 55 20 46" fill="#ffa68c" opacity=".75"/>
+    </symbol>
+  </defs>
+  <g class="drift-sky"><use href="#drift-tulip" x="-.5em" y="-.3em" width="1em" height=".6em"/></g>
+  <g class="drift-hills"><use href="#drift-tulip" x="-.5em" y="-.3em" width="1em" height=".6em"/></g>
+  <g class="drift-arch"><use href="#drift-tulip" x="-.5em" y="-.3em" width="1em" height=".6em"/></g>
+  <g class="drift-shelf"><use href="#drift-tulip" x="-.5em" y="-.3em" width="1em" height=".6em"/></g>
+  <g class="drift-counter"><use href="#drift-tulip" x="-.5em" y="-.3em" width="1em" height=".6em"/></g>
+</svg>

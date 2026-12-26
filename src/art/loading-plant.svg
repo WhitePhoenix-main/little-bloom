@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="loading-plant" viewBox="-60 -140 120 208" aria-hidden="true">
+  <defs>
+    <linearGradient id="shoot-green">
+      <stop stop-color="#508015"/><stop offset=".3" stop-color="#b2d62c"/>
+      <stop offset=".65" stop-color="#85b617"/><stop offset="1" stop-color="#396c0d"/>
+    </linearGradient>
+    <!-- The lower daisy in the selected bouquet, mapped to a radius of 100 units. -->
+    <g id="bouquet-daisy"><image class="loading-texture" preserveAspectRatio="none"/></g>
+    <clipPath id="petal-north">
+      <path d="M-12-17C-22-70-19-98 5-98C32-98 32-56 14-17Z"/>
+    </clipPath>
+    <clipPath id="petal-ne">
+      <path d="M8-18C33-59 64-75 77-41C81-26 52-14 19-4Z"/>
+    </clipPath>
+    <clipPath id="petal-east">
+      <path d="M19 0C62-10 89-3 89 24C89 42 57 32 16 15Z"/>
+    </clipPath>
+    <clipPath id="petal-se">
+      <path d="M17 7C51 19 70 66 55 73C38 81 18 42 6 19Z"/>
+    </clipPath>
+    <clipPath id="petal-south">
+      <path d="M-3 15C28 19 54 90 28 93C6 98-16 49-3 15Z"/>
+    </clipPath>
+    <clipPath id="petal-sw">
+      <path d="M-19 4C-58 20-82 61-53 72Q-20 87-3 20Z"/>
+    </clipPath>
+    <clipPath id="petal-west">
+      <path d="M-15-13C-55-45-94-29-97-6C-98 12-61 16-14 9Z"/>
+    </clipPath>
+    <clipPath id="petal-nw">
+      <path d="M-10-17C-16-67-40-91-64-76C-84-55-49-33-20-7Z"/>
+    </clipPath>
+    <clipPath id="daisy-centre"><ellipse rx="28" ry="27"/></clipPath>
+    <path id="sprout-spark" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#fffdd5"/>
+  </defs>
+  <image class="loading-pot" href="./src/art/garden.webp?inline" x="-46" y="-39" width="91" height="92"/>
+  <g transform="translate(0 -10)">
+    <g class="loading-sway">
+      <path class="loading-stem" d="M-3 1Q-10-32 0-65H7Q-4-33 3 1Z"
+        fill="url(#shoot-green)" stroke="#407911" stroke-width="1.2"/>
+      <g class="loading-flower">
+        <g transform="scale(.41 .33)">
+          <g class="loading-petals">
+            <use href="#bouquet-daisy" clip-path="url(#petal-se)" style="--angle: 131deg"/>
+            <use href="#bouquet-daisy" clip-path="url(#petal-nw)" style="--angle: -44deg"/>
+            <use href="#bouquet-daisy" clip-path="url(#petal-ne)" style="--angle: 50deg"/>
+            <use href="#bouquet-daisy" clip-path="url(#petal-north)" style="--angle: 5deg"/>
+            <use href="#bouquet-daisy" clip-path="url(#petal-east)" style="--angle: 100deg"/>
+            <use href="#bouquet-daisy" clip-path="url(#petal-west)" style="--angle: -85deg"/>
+            <use href="#bouquet-daisy" clip-path="url(#petal-sw)" style="--angle: -141deg"/>
+            <use href="#bouquet-daisy" clip-path="url(#petal-south)" style="--angle: 164deg"/>
+          </g>
+          <use class="loading-centre" href="#bouquet-daisy" clip-path="url(#daisy-centre)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g class="loading-pollen">
+    <use href="#sprout-spark" x="-46" y="-89"/>
+    <use href="#sprout-spark" x="46" y="-52"/>
+  </g>
+</svg>

@@ -7,7 +7,7 @@ const dir = 'dist/pages/'
 const index = await readFile(dir + 'index.html', 'utf8')
 const base = new URL('https://example.org/little-bloom/')
 const assets = new Set()
-for (const [, path] of index.matchAll(/\b(?:src|href)="([^"#]+)"/g)) {
+for (const [, path] of index.matchAll(/\b(?:src|srcset|href)="([^"#]+)"/g)) {
   if (path.startsWith('data:image/')) continue
   const url = new URL(path, base)
   assert.ok(url.href.startsWith(base.href + 'assets/'), 'Invalid Pages URL: ' + path)

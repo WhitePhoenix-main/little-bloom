@@ -1,0 +1,118 @@
+.loading-drift {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-size: clamp(24px, 6.6vmin, 100px);
+  pointer-events: none;
+}
+/* The air current moves each petal; a shorter, independent turn shows its fold. */
+.loading-drift > g {
+  --flight: calc(var(--drift-time) * var(--pace));
+  opacity: 0;
+  animation: drift-across var(--flight) linear calc(var(--flight) * var(--phase)) infinite;
+}
+.loading-drift use {
+  animation: drift-turn calc(var(--flight) * .54) ease-in-out calc(var(--flight) * var(--phase)) infinite;
+}
+.drift-hills use, .drift-shelf use {
+  animation-direction: reverse;
+  animation-duration: calc(var(--flight) * .75);
+}
+.drift-sky {
+  --from: 102vw -5vh;
+  --to: 55vw 25vh;
+  --pace: 1;
+  --phase: -.46;
+}
+.drift-hills {
+  --from: 106vw 13vh;
+  --to: 70vw 36vh;
+  --pace: 1.16;
+  --phase: -.36;
+  font-size: 70%;
+}
+.drift-arch {
+  --from: 78vw -6vh;
+  --to: 35vw 8vh;
+  --pace: .85;
+  --phase: -.24;
+  font-size: 78%;
+}
+.drift-shelf {
+  --from: 8vw -6vh;
+  --to: -4vw 61vh;
+  --pace: 1.22;
+  --phase: -.28;
+  font-size: 86%;
+}
+.drift-counter {
+  --from: 27vw 64vh;
+  --to: -7vw 89vh;
+  --pace: .81;
+  --phase: -.27;
+  font-size: 126%;
+}
+.loading-loose {
+  --flight: calc(var(--drift-time) * var(--pace));
+  animation: drift-across var(--flight) linear calc(var(--flight) * var(--phase)) infinite,
+    loose-turn calc(var(--flight) * .56) ease-in-out calc(var(--flight) * var(--phase)) infinite;
+}
+.loose-sky {
+  --from: 29vw -15vh;
+  --to: -9vw 10vh;
+  --pace: 1.03;
+  --phase: -.55;
+}
+.loose-ribbon {
+  --from: 16vw -19vh;
+  --to: -21vw 17vh;
+  --pace: 1.22;
+  --phase: -.33;
+}
+.loose-counter {
+  /* Keep the lowest flight above the title even when the picture is cropped. */
+  --lane: calc(var(--focus-y) + 18vh);
+  --from: 7vw 0vh;
+  --to: -17vw 10vh;
+  --pace: .96;
+  --phase: -.29;
+}
+.loose-leaf {
+  --from: 22vw -17vh;
+  --to: -12vw 5vh;
+  --pace: 1.38;
+  --phase: -.68;
+}
+@keyframes loose-turn {
+  0%, 100% { transform: translate(-1vmin, .9vmin) rotate(-17deg) scaleY(.88); }
+  28% { transform: translate(.35vmin, -.85vmin) rotate(16deg) scaleY(.49); }
+  60% { transform: translate(.9vmin, .75vmin) rotate(31deg) scaleY(.99); }
+  83% { transform: translate(-.5vmin, 1.4vmin) rotate(-4deg) scaleY(.66); }
+}
+@media (max-aspect-ratio: 6/5) {
+  .loose-counter { --lane: calc(var(--focus-y) + 10vh); }
+}
+@media (max-aspect-ratio: 19/20) {
+  .drift-sky { --to: 44vw 19vh; }
+  .drift-hills { --from: 107vw 7vh; --to: 58vw 25vh; }
+  .drift-counter { --from: 28vw 68vh; }
+  .loose-sky { --from: 2vw -19vh; --to: -12vw 10vh; }
+  .loose-ribbon { --from: 19vw -14vh; --to: -21vw 14vh; }
+  .loose-counter { --from: 14vw 0vh; --to: -21vw 10vh; }
+  .loose-leaf { --from: -18vw -30vh; --to: -15vw 6vh; --phase: -.4; }
+}
+@keyframes drift-across {
+  from { translate: var(--from); opacity: 0; }
+  14%, 80% { opacity: 1; }
+  to { translate: var(--to); opacity: 0; }
+}
+@keyframes drift-turn {
+  0%, 100% { transform: translate(-1.6vmin, 2vmin) rotate(-32deg) scaleY(.93); }
+  27% { transform: translate(.6vmin, -1.5vmin) rotate(9deg) scaleY(.44); }
+  51% { transform: translate(1.7vmin, -2vmin) rotate(36deg) scaleY(.9); }
+  78% { transform: translate(.1vmin, .7vmin) rotate(-3deg) scaleY(.59); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-drift, .loading-scene canvas { display: none; }
+}

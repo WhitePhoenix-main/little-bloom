@@ -34,21 +34,29 @@ import { growBed } from './scene/beds'
 import { createStall } from './scene/stall'
 import { garden } from './scene/garden'
 import { meadow } from './scene/meadow'
+import { loadingScreen } from './loading'
 
+const preview = new URLSearchParams(location.search)
+const qa = import.meta.env.DEV && preview.has('qa')
+const loading = loadingScreen(qa)
 const portal = platform()
 const audio = soundscape()
+loading.progress('module')
 await portal.initialized
 const prefs = preferences(portal.language())
+document.documentElement.lang = language()
+loading.language()
 audio.set(prefs.music, prefs.effects)
-const canvas = document.querySelector('canvas')!
-const loading = document.getElementById('loading')!
+const canvas = document.querySelector<HTMLCanvasElement>('main > canvas')!
 const stage = (() => {
   try {
     return studio(canvas)
   } catch (e) {
-    loading.innerText = tr(
-      'Для игры нужен WebGL 2. Проверьте аппаратное ускорение браузера.',
-      'WebGL 2 is required. Check hardware acceleration in your browser.',
+    loading.error(
+      tr(
+        'Для игры нужен WebGL 2. Проверьте аппаратное ускорение браузера.',
+        'WebGL 2 is required. Check hardware acceleration in your browser.',
+      ),
     )
     throw e
   }
@@ -57,6 +65,7 @@ stage.setQuality(prefs.quality)
 let frame = framing(innerWidth, innerHeight)
 let layout = arrange(frame.portrait)
 const session = openProfile(layout)
+loading.progress('profile')
 let profile = session.profile
 let game = profile.game
 const world = new Group()
@@ -65,7 +74,6 @@ const actors = new Group()
 world.add(actors)
 const main = document.querySelector('main')!
 const cameraButton = get('camera')
-const preview = new URLSearchParams(location.search)
 let inGarden = import.meta.env.DEV && preview.get('preview') === 'forest' && preview.get('view') === 'garden'
 let atCounter = false
 const stock = gardenUI(cameraButton, (i) => plant(i))
@@ -91,6 +99,7 @@ const plots = game.beds.map((_, i) => growBed(i))
 actors.add(bear.root, ...plots.map((b) => b.root))
 let updateActors = batch(world, true)
 stage.scene.add(world)
+loading.progress('models')
 
 const money = document.querySelector<HTMLElement>('#money')!
 let ui: ReturnType<typeof controls>
@@ -742,8 +751,8 @@ const settings = options(
   notify,
 )
 function syncPause() {
-  const blocked = portal.paused()
-  document.querySelector('main')!.inert = blocked
+  const blocked = !loading.screen.hidden || portal.paused()
+  main.inert = blocked
   game.paused =
     savePaused ||
     document.hidden ||
@@ -760,7 +769,7 @@ function syncPause() {
   portal.gameplay(!game.paused)
 }
 function handleInput() {
-  if (portal.paused()) return
+  if (!loading.screen.hidden || portal.paused()) return
   portal.input()
   audio.unlock()
 }
@@ -778,9 +787,13 @@ window.addEventListener(
 window.addEventListener('contextmenu', (e) => e.preventDefault())
 game.paused = document.hidden
 enter()
-// Compile the shared garden and counter shaders once during startup.
-// The storefront itself never needs a continuous WebGL render loop.
-if (!atCounter && !inGarden) stage.draw()
+// The illustrated map covers the canvas. Warm its shaders without drawing a hidden garden.
+if (!atCounter && !inGarden) {
+  if (qa || document.hidden) stage.draw()
+  else await stage.prepare()
+}
+loading.progress('frame')
+await loading.finish()
 saves = saveMenu(
   session.journal,
   () => profile,
@@ -797,9 +810,8 @@ saves = saveMenu(
     syncPause()
   },
 )
-loading.hidden = true
 portal.ready(syncPause)
-if (import.meta.env.DEV && new URLSearchParams(location.search).has('qa')) {
+if (qa) {
   Object.assign(window, {
     qa: {
       graphics: stage,

@@ -10,70 +10,63 @@
     <title>Little Bloom · Цветочная лавка</title>
     <link rel="icon" type="image/svg+xml" href="./bloom.svg" />
     <!-- Paint before the game module and its fonts arrive. -->
-    <style>
-      #loading:not([hidden]) {
-        position: fixed;
-        z-index: 99;
-        inset: 0;
-        display: grid;
-        place-content: center;
-        justify-items: center;
-        gap: 1.5vmin;
-        padding: 1em;
-        color: #693426;
-        text-align: center;
-        font:
-          900 clamp(16px, 3vmin, 26px)/1.2 Nunito,
-          sans-serif;
-        background:
-          radial-gradient(ellipse 75% 34% at 92% 116%, #47af62 97%, transparent 98%),
-          radial-gradient(ellipse 80% 37% at 9% 111%, #93da52 97%, transparent 98%),
-          radial-gradient(ellipse 100% 44% at 100% 109%, #c4ee73 97%, transparent 98%),
-          linear-gradient(#58ccfc, #a5edff 58%, #fff5c3);
-      }
-      #loading svg {
-        width: min(29vmin, 195px);
-        filter: drop-shadow(0 0.18em 0.1em #40899d45);
-      }
-      #loading span {
-        font-size: min(10vmin, 90px);
-        letter-spacing: -0.06em;
-        color: #fff7bc;
-        transform: rotate(-4deg);
-        paint-order: stroke fill;
-        -webkit-text-stroke: 0.13em #70332b;
-        text-shadow: 0 0.11em #ab5224;
-      }
-      #loading b {
-        font-weight: inherit;
-        color: #ff91a9;
-      }
-      #loading i {
-        width: 0.68em;
-        height: 0.68em;
-        margin-top: 0.75em;
-        border-radius: 50%;
-        background: #fff;
-        box-shadow:
-          -1.14em 0 #fff,
-          1.14em 0 #fff;
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        #loading svg {
-          animation: bloom-loading 1.1s ease-in-out infinite alternate;
-        }
-        @keyframes bloom-loading {
-          from {
-            transform: rotate(-9deg);
-          }
-          to {
-            transform: rotate(9deg) translateY(-4%);
-          }
-        }
-      }
-    </style>
+    <style>/* loading.css *//* loading-drift.css */</style>
   </head>
   <body>
+    <div id="loading" style="__LOADING_TIMES__">
+      <div class="loading-scene">
+        <picture>
+          <source media="(max-aspect-ratio: 19/20)" srcset="./src/art/loading-tall.webp" />
+          <source media="(max-aspect-ratio: 3/2)" srcset="./src/art/loading-square.webp" />
+          <img src="./src/art/loading-wide.webp" alt="" fetchpriority="high" />
+        </picture>
+        <div class="loading-scenery" aria-hidden="true"></div>
+        <div class="loading-rock" aria-hidden="true">
+          <!-- loading-shade.svg -->
+          <!-- loading-bear.svg -->
+        </div>
+        <div class="loading-bouquet" aria-hidden="true"></div>
+        <div class="loading-rabbit" aria-hidden="true">
+          <!-- loading-bunny.svg -->
+        </div>
+        <div class="loading-wind" aria-hidden="true"></div>
+      </div>
+      <!-- loading-drift.svg -->
+      <div class="loading-meter">
+        <div class="loading-status" role="status" aria-atomic="true">
+          <div class="loading-title">Загрузка</div>
+          <div class="loading-step">Запускаем игру</div>
+        </div>
+        <div
+          class="loading-bar"
+          role="progressbar"
+          aria-label="Загрузка"
+          aria-valuenow="__LOADING_START__"
+          style="--loaded: __LOADING_START__%"
+        >
+          <div class="loading-track"><div class="loading-fill"></div></div>
+          <!-- loading-plant.svg -->
+        </div>
+      </div>
+    </div>
+    <script>
+      /* loading-motion.js */
+      // Respect the saved language while the game module and portal SDK are still downloading.
+      {
+        const root = document.documentElement
+        let lang = root.dataset.portal ? navigator.language : root.lang
+        try {
+          const saved = JSON.parse(localStorage.getItem('little-bloom:settings'))?.language
+          if (saved === 'en' || saved === 'ru') lang = saved
+        } catch { /* Storage is optional. */ }
+        if (!lang.toLowerCase().startsWith('ru')) {
+          root.lang = 'en'
+          document.querySelector('.loading-title').textContent = 'Loading'
+          document.querySelector('.loading-step').textContent = 'Starting the game'
+          document.querySelector('.loading-bar').setAttribute('aria-label', 'Loading')
+        }
+      }
+    </script>
     <template id="postcard">
       <svg class="lake" viewBox="0 0 320 66" aria-hidden="true">
         <rect width="320" height="66" fill="#ffe5ae" />
@@ -107,7 +100,7 @@
         <path fill="#fffaf0" d="M146 24v19h-12Zm2 5v14h9Z" />
       </svg>
     </template>
-    <main>
+    <main inert>
       <canvas aria-label="Цветочная лавка. Выращивайте цветы в саду и продавайте букеты у прилавка."></canvas>
       <div id="plots"></div>
       <div id="worktop">
@@ -217,32 +210,6 @@
           </p>
         </div>
       </dialog>
-      <div id="loading" role="status">
-        <svg viewBox="0 0 160 148" aria-hidden="true">
-          <path fill="#298a53" d="M75 132Q8 149 3 82Q66 79 75 132M81 133Q92 81 157 85Q150 145 81 133" />
-          <path fill="#a5da38" d="M73 130Q23 127 4 82Q55 78 73 130M88 128Q112 79 157 85Q134 123 88 128" />
-          <g fill="#fffdf3" stroke="#ffd484" stroke-width="2">
-            <ellipse id="loading-petal" cx="80" cy="33" rx="26" ry="29" />
-            <use href="#loading-petal" transform="rotate(60 80 70)" />
-            <use href="#loading-petal" transform="rotate(120 80 70)" />
-            <use href="#loading-petal" transform="rotate(180 80 70)" />
-            <use href="#loading-petal" transform="rotate(240 80 70)" />
-            <use href="#loading-petal" transform="rotate(300 80 70)" />
-          </g>
-          <circle cx="80" cy="73" r="31" fill="#ef8c20" />
-          <circle cx="80" cy="69" r="30" fill="#ffcc28" />
-          <ellipse cx="70" cy="49" rx="7" ry="4" fill="#fff39d" />
-          <path
-            d="M67 66v3m26-3v3M74 78q6 7 12 0"
-            fill="none"
-            stroke="#873a21"
-            stroke-width="5"
-            stroke-linecap="round"
-          />
-        </svg>
-        <span>Little <b>Bloom</b></span
-        ><i aria-hidden="true"></i>
-      </div>
     </main>
     <script type="module" src="./src/main.ts"></script>
   </body>

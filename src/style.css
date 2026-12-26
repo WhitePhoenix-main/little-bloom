@@ -23,7 +23,7 @@ body {
   overflow: hidden;
 }
 main,
-canvas {
+main > canvas {
   position: fixed;
   inset: 0;
   width: 100%;

@@ -17,6 +17,8 @@ try {
     reducedMotion: 'no-preference',
   })
   await page.goto(pathToFileURL('dist/Little-Bloom.html').href)
+  await page.locator('#loading').waitFor({ state: 'hidden' })
+  await page.locator('main:not([inert])').waitFor()
   await page.waitForSelector('#preparation.forest')
   await page.evaluate(() => document.fonts.ready)
   await page.locator('.forest-picture').evaluate((img) => img.decode())

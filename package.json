@@ -10,6 +10,8 @@
     "qa:preparation": "node tests/preparation.mjs",
     "qa:basket": "node tests/basket.mjs",
     "qa:home": "node tests/home.mjs",
+    "qa:loading": "node tests/loading.mjs",
+    "record:loading": "node tests/loading-video.mjs",
     "qa:forest": "node tests/forest.mjs",
     "qa:level": "node tests/level-dialog.mjs",
     "record:forest": "node tests/forest-video.mjs",

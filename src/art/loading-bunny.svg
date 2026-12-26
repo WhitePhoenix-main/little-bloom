@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="loading-bunny" viewBox="-90 -90 180 180" aria-hidden="true">
+  <defs>
+    <radialGradient id="bunny-fur">
+      <stop stop-color="#ffe8c7"/>
+      <stop offset=".74" stop-color="#ffe4bd"/>
+      <stop offset="1" stop-color="#ffdfb4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bunny-mouth" cx=".49" cy=".87" r=".83">
+      <stop stop-color="#ca4835"/><stop offset=".55" stop-color="#96221c"/>
+      <stop offset="1" stop-color="#561709"/>
+    </radialGradient>
+    <radialGradient id="bunny-cheek" cx=".35" cy=".2" r=".78">
+      <stop stop-color="#fff5df"/><stop offset=".78" stop-color="#ffebce"/>
+      <stop offset="1" stop-color="#f2bc86"/>
+    </radialGradient>
+    <filter id="bunny-eye-edge"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <mask id="bunny-eyes" maskUnits="userSpaceOnUse" x="-46" y="-49" width="130" height="77">
+      <path fill="white" filter="url(#bunny-eye-edge)"
+        d="M-41-6C-36-35-14-48-3-37Q4-24-9-1Z M25 10C25-19 52-34 70-22Q86-9 70 21Z"/>
+    </mask>
+    <linearGradient id="bunny-lid" x2=".19" y2="1">
+      <stop stop-color="#ffedc9"/><stop offset=".78" stop-color="#ffdfb6"/>
+      <stop offset="1" stop-color="#e5a56e"/>
+    </linearGradient>
+  </defs>
+  <!-- The nose is the origin in each composition. -->
+  <g class="loading-bunny-blink loading-lids" mask="url(#bunny-eyes)">
+    <path fill="#ffdfbd"
+      style="--open:path('M-47 1Q-22 5 5 6V12H-47ZM19 19Q54 26 86 27V33H19Z');
+             --shut:path('M-47 -16Q-22 -26 5 -11V12H-47ZM19 3Q54 -11 86 10V33H19Z')"/>
+    <path fill="url(#bunny-lid)"
+      style="--open:path('M-47 -9L-38 -14Q-18 -47 -3 -20L5 -9V-54H-47ZM19 7L28 -1Q55 -32 77 5L86 13V-48H19Z');
+             --shut:path('M-47 -11L-36 -16Q-22 -21 -9 -15L5 -6V-54H-47ZM19 7L31 1Q49 -5 70 7L86 16V-48H19Z')"/>
+    <path class="loading-lashes" fill="#5c2a15"
+      style="--open:path('M-38 -14Q-18 -55 -3 -20Q-18 -47 -38 -14ZM28 -1Q55 -45 77 5Q55 -32 28 -1Z');
+             --shut:path('M-36 -16Q-24 -30 -9 -15Q-22 -21 -36 -16ZM31 1Q50 -16 70 7Q49 -5 31 1Z')"/>
+  </g>
+  <ellipse cx="-1" cy="27" rx="35" ry="25" fill="url(#bunny-fur)"/>
+  <g class="loading-bunny-mouth">
+    <ellipse cx="-3" cy="30" rx="11" ry="13" fill="#fff5d6" opacity=".8"/>
+    <ellipse cx="-3" cy="28" rx="10" ry="12.5" fill="url(#bunny-mouth)" stroke="#d4814c" stroke-width=".8"/>
+    <path d="M-11 34Q-3 27 5 34C2 42-8 43-11 34Z" fill="#f97363"/>
+  </g>
+  <g transform="rotate(10) translate(-1 4)" fill="url(#bunny-cheek)" stroke="#d68046" stroke-opacity=".14">
+    <path d="M0 4Q-4 0-15 0C-33 10-10 23 0 11Z"/>
+    <path d="M0 4Q7-1 18 0C34 11 8 23 0 11Z"/>
+  </g>
+  <path d="M-1 5Q-4 9-3 14" fill="none" stroke="#ad5135" stroke-width="1.5" opacity=".66"/>
+</svg>

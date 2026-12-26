@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="loading-shade" viewBox="0 0 760 1090" aria-hidden="true">
+  <defs>
+    <radialGradient id="apron-shadow">
+      <stop stop-color="#aa7056" stop-opacity=".93"/>
+      <stop offset=".51" stop-color="#bb885f" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#b7754c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-shade" x="-40%" y="-30%" width="180%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <g stroke-linecap="round" fill="none" filter="url(#soft-shade)">
+    <path class="shade-cheek" d="M185 359C180 434 165 471 202 526Q240 582 334 595"
+      stroke="#aa7363" stroke-width="28" opacity=".78"/>
+    <path class="shade-back" d="M263 748C178 806 117 935 115 1020"
+      stroke="#9e6750" stroke-width="28" opacity=".85"/>
+    <path class="shade-bow" d="M190 680Q227 565 296 639M222 728Q137 707 101 769"
+      stroke="#97c9b0" stroke-width="27" opacity=".88"/>
+    <path d="M307 717Q294 645 348 589" stroke="#90b48b" stroke-width="21" opacity=".8"/>
+  </g>
+  <ellipse cx="287" cy="599" rx="97" ry="66" fill="url(#apron-shadow)"/>
+</svg>

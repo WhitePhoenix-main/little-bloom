@@ -8,7 +8,8 @@ import { arrangeOrder, tieOrder } from './assemble.mjs'
 import balance from '../BALANCE.json' with { type: 'json' }
 
 const root = 'http://127.0.0.1:8137/index.html'
-const out = 'qa/counter/portals'
+const startupOnly = process.argv.includes('--loading')
+const out = startupOnly ? 'qa/loading/portals' : 'qa/counter/portals'
 const sdkURLs = {
   yandex: new URL('/sdk.js', root).href,
   poki: 'https://game-cdn.poki.com/scripts/v2/poki-sdk.js',
@@ -325,6 +326,8 @@ async function check(browser, target, html, mode) {
           ],
     )
     log.startup = initial
+    assert.equal(await page.locator('#loading [role=progressbar]').getAttribute('aria-valuenow'), '100')
+    assert.equal(await page.locator('main').evaluate((main) => main.inert), false)
     if (!noStorage) await pressHud(page, '#wallet')
     await page.locator('#vault[open]').waitFor()
     if (noStorage) {
@@ -350,6 +353,11 @@ async function check(browser, target, html, mode) {
         window.probe.events.settings({ muteAudio: true })
         window.probe.events.settings({ muteAudio: false })
       })
+    }
+    if (startupOnly) {
+      log.passed = true
+      console.log(target, mode, 'startup OK')
+      return
     }
     log.offerChecks = []
     const minimum = balance.sunshine.offerAfterSales
