@@ -1,13 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="loading-plant" viewBox="-60 -140 120 208" aria-hidden="true">
   <defs>
     <linearGradient id="shoot-green">
-      <stop stop-color="#508015"/><stop offset=".3" stop-color="#b2d62c"/>
-      <stop offset=".65" stop-color="#85b617"/><stop offset="1" stop-color="#396c0d"/>
+      <stop stop-color="#62830a"/><stop offset=".3" stop-color="#bbd938"/>
+      <stop offset=".58" stop-color="#96bb12"/><stop offset="1" stop-color="#437209"/>
     </linearGradient>
+    <linearGradient id="shoot-shadow" x2="0" y2="1">
+      <stop stop-color="#476405" stop-opacity=".85"/><stop offset=".18" stop-color="#688c05" stop-opacity="0"/>
+      <stop offset=".69" stop-color="#557307" stop-opacity="0"/><stop offset="1" stop-color="#416405"/>
+    </linearGradient>
+    <radialGradient id="bud-green" cx=".35" cy=".19" r=".85">
+      <stop stop-color="#e4ed64"/><stop offset=".54" stop-color="#99bb13"/><stop offset="1" stop-color="#487208"/>
+    </radialGradient>
+    <path id="shoot" d="M-4 5C-4-17-10-37-2.8-65Q0-69 2.8-65C-4-36 3-17 3 5Z"/>
     <!-- The lower daisy in the selected bouquet, mapped to a radius of 100 units. -->
     <g id="bouquet-daisy"><image class="loading-texture" preserveAspectRatio="none"/></g>
+    <!-- A single yellow disc. No part of it travels with the growing petals. -->
+    <clipPath id="petal-rim">
+      <path clip-rule="evenodd" d="M-100-100H100V100H-100Z M24 0A24 23 0 1 1-24 0A24 23 0 1 1 24 0"/>
+    </clipPath>
+    <g id="white-petal" clip-path="url(#petal-rim)"><use href="#bouquet-daisy"/></g>
     <clipPath id="petal-north">
-      <path d="M-12-17C-22-70-19-98 5-98C32-98 32-56 14-17Z"/>
+      <path d="M-12-17C-19-70-18-97 5-97C32-97 32-56 14-17Z"/>
     </clipPath>
     <clipPath id="petal-ne">
       <path d="M8-18C33-59 64-75 77-41C81-26 52-14 19-4Z"/>
@@ -19,10 +32,10 @@
       <path d="M17 7C51 19 70 66 55 73C38 81 18 42 6 19Z"/>
     </clipPath>
     <clipPath id="petal-south">
-      <path d="M-3 15C28 19 54 90 28 93C6 98-16 49-3 15Z"/>
+      <path d="M-3 15C27 19 48 89 24 92C6 96-16 49-3 15Z"/>
     </clipPath>
     <clipPath id="petal-sw">
-      <path d="M-19 4C-58 20-82 61-53 72Q-20 87-3 20Z"/>
+      <path d="M-19 4C-58 20-81 59-53 69Q-20 84-3 20Z"/>
     </clipPath>
     <clipPath id="petal-west">
       <path d="M-15-13C-55-45-94-29-97-6C-98 12-61 16-14 9Z"/>
@@ -30,31 +43,42 @@
     <clipPath id="petal-nw">
       <path d="M-10-17C-16-67-40-91-64-76C-84-55-49-33-20-7Z"/>
     </clipPath>
-    <clipPath id="daisy-centre"><ellipse rx="28" ry="27"/></clipPath>
+    <clipPath id="daisy-centre">
+      <path d="M-27-4C-27-19-15-27-2-27C14-27 28-13 28 3C28 20 17 26 6 26C-11 26-27 12-27-4Z"/>
+    </clipPath>
     <path id="sprout-spark" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#fffdd5"/>
   </defs>
-  <image class="loading-pot" href="./src/art/garden.webp?inline" x="-46" y="-39" width="91" height="92"/>
   <g transform="translate(0 -10)">
     <g class="loading-sway">
-      <path class="loading-stem" d="M-3 1Q-10-32 0-65H7Q-4-33 3 1Z"
-        fill="url(#shoot-green)" stroke="#407911" stroke-width="1.2"/>
-      <g class="loading-flower">
-        <g transform="scale(.41 .33)">
-          <g class="loading-petals">
-            <use href="#bouquet-daisy" clip-path="url(#petal-se)" style="--angle: 131deg"/>
-            <use href="#bouquet-daisy" clip-path="url(#petal-nw)" style="--angle: -44deg"/>
-            <use href="#bouquet-daisy" clip-path="url(#petal-ne)" style="--angle: 50deg"/>
-            <use href="#bouquet-daisy" clip-path="url(#petal-north)" style="--angle: 5deg"/>
-            <use href="#bouquet-daisy" clip-path="url(#petal-east)" style="--angle: 100deg"/>
-            <use href="#bouquet-daisy" clip-path="url(#petal-west)" style="--angle: -85deg"/>
-            <use href="#bouquet-daisy" clip-path="url(#petal-sw)" style="--angle: -141deg"/>
-            <use href="#bouquet-daisy" clip-path="url(#petal-south)" style="--angle: 164deg"/>
-          </g>
-          <use class="loading-centre" href="#bouquet-daisy" clip-path="url(#daisy-centre)"/>
+      <g class="loading-stem">
+        <use href="#shoot" fill="url(#shoot-green)" stroke="#547512" stroke-width=".75"/>
+        <use href="#shoot" fill="url(#shoot-shadow)"/>
+      </g>
+      <g class="loading-tip">
+        <g class="loading-bud">
+          <path d="M-2.7 2C-9-5-4-11 0-12C5-11 8-4 2.7 2Z" fill="url(#bud-green)"/>
         </g>
+        <g class="loading-calyx">
+          <path d="M0 5C-5 4-8 0-8-7Q-6-4-2-3L0-6L2-3Q6-4 8-7C8 0 5 4 0 5Z" fill="url(#bud-green)"/>
+          <path d="M-6-3Q-4 0 0 2Q-4 2-6-3Z" fill="#d7ec4a"/>
+        </g>
+        <!-- Each petal starts just inside the rim of the yellow centre. -->
+        <g class="loading-petals loading-flower">
+          <use href="#white-petal" clip-path="url(#petal-north)" style="--i:0;transform-origin:1px -21px"/>
+          <use href="#white-petal" clip-path="url(#petal-ne)" style="--i:1;transform-origin:17px -12px"/>
+          <use href="#white-petal" clip-path="url(#petal-east)" style="--i:2;transform-origin:21px 5px"/>
+          <use href="#white-petal" clip-path="url(#petal-se)" style="--i:3;transform-origin:13px 16px"/>
+          <use href="#white-petal" clip-path="url(#petal-south)" style="--i:4;transform-origin:4px 21px"/>
+          <use href="#white-petal" clip-path="url(#petal-sw)" style="--i:5;transform-origin:-13px 15px"/>
+          <use href="#white-petal" clip-path="url(#petal-west)" style="--i:6;transform-origin:-21px -2px"/>
+          <use href="#white-petal" clip-path="url(#petal-nw)" style="--i:7;transform-origin:-13px -16px"/>
+        </g>
+        <use class="loading-centre" href="#bouquet-daisy" clip-path="url(#daisy-centre)"/>
       </g>
     </g>
   </g>
+  <!-- The painted leaves and soil hide the root throughout the sway. -->
+  <image class="loading-pot" href="./src/art/garden.webp?inline" x="-46" y="-39" width="91" height="92"/>
   <g class="loading-pollen">
     <use href="#sprout-spark" x="-46" y="-89"/>
     <use href="#sprout-spark" x="46" y="-52"/>

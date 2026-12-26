@@ -16,7 +16,8 @@ export function loadingScreen(instant: boolean) {
   picture.addEventListener('load', useBouquet)
   useBouquet()
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
-  const { start, module, profile, bloomStart, fillMs, maxFrameMs, holdMs, fadeMs } = balance.loading
+  const { start, module, profile, bloomStart, petalsOpen, fillMs, maxFrameMs, holdMs, fadeMs } =
+    balance.loading
   let value = start
   let target = start
   let elapsed = 0
@@ -32,9 +33,13 @@ export function loadingScreen(instant: boolean) {
     // Keep sub-percent motion in the artwork. Only the displayed number is rounded.
     const growth = (percent - start) / (100 - start)
     const bloom = Math.max(0, (percent - bloomStart) / (100 - bloomStart))
+    // The meter slows down near 100%. Compensate so the last petal takes
+    // about as long as the first, without a timer running ahead of the bar.
+    const opening = 1 - Math.sqrt(Math.min(1, (100 - percent) / (100 - petalsOpen)))
     bar.style.setProperty('--loaded', percent + '%')
     bar.style.setProperty('--growth', String(growth))
     bar.style.setProperty('--bloom', String(bloom))
+    bar.style.setProperty('--open', String(opening))
     if (Math.floor(value) !== Math.floor(percent))
       bar.setAttribute('aria-valuenow', String(Math.floor(percent)))
     value = percent

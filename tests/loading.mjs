@@ -128,6 +128,17 @@ function checkEarMotion(traces, name) {
   )
 }
 
+// Measure each petal in its own coordinates, independent of the growing, swaying stem.
+function petalReader(bar) {
+  const petals = [...bar.querySelectorAll('.loading-petals use')]
+  return () =>
+    petals.map((petal) => {
+      // The typed value is retained even after reduced motion hides the loading screen.
+      const { a, b } = petal.computedStyleMap().get('transform').toMatrix()
+      return Math.hypot(a, b)
+    })
+}
+
 const dir = 'qa/loading/'
 await mkdir(dir, { recursive: true })
 const server = await createServer({
@@ -167,7 +178,7 @@ try {
   const pot = plant.locator('image.loading-pot')
   const rabbit = loading.locator('.loading-scene .loading-rabbit')
   const smile = loading.locator('.loading-rock .loading-bear-smile')
-  const mouth = rabbit.locator('svg.loading-bunny:has(.loading-bunny-blink) .loading-bunny-mouth')
+  const faceArt = rabbit.locator('svg.loading-bunny:has(.loading-bunny-blink)')
   const track = bar.locator('.loading-track')
   const status = loading.locator('.loading-status[role=status]')
   const title = status.locator('.loading-title')
@@ -175,7 +186,7 @@ try {
   await bar.waitFor()
   assert.equal(await title.innerText(), 'Загрузка')
   assert.ok(await smile.isHidden(), 'The smile must wait for the bear illustration')
-  assert.ok(await mouth.isHidden(), 'The rabbit expression must wait for the illustration')
+  assert.ok(await faceArt.isHidden(), 'The rabbit face must wait for the illustration')
   artReady.resolve()
   assert.equal(await title.evaluate((el) => el.getAnimations({ subtree: true }).length), 0)
   await loading.locator('.loading-rock canvas').waitFor()
@@ -215,7 +226,17 @@ try {
   }
   assert.equal(await plant.locator('.loading-stem').count(), 1)
   assert.equal(await plant.locator('.loading-flower').count(), 1)
-  assert.equal(await plant.locator('.loading-petals use').count(), 8)
+  const clockwise = ['north', 'ne', 'east', 'se', 'south', 'sw', 'west', 'nw']
+  assert.deepEqual(
+    await plant
+      .locator('.loading-petals use')
+      .evaluateAll((els) => els.map((el) => el.getAttribute('clip-path'))),
+    clockwise.map((side) => 'url(#petal-' + side + ')'),
+  )
+  assert.equal(await plant.locator('.loading-tip .loading-calyx').count(), 1)
+  assert.equal(await plant.locator('.loading-tip .loading-centre').count(), 1)
+  // The original leaves and soil conceal the root throughout the sway.
+  assert.equal(await plant.locator('g:has(.loading-stem) ~ .loading-pot').count(), 1)
   const icon = await pot.getAttribute('href')
   if (icon.startsWith('data:')) {
     const garden = await readFile(new URL('../src/art/garden.webp', import.meta.url), 'base64')
@@ -346,7 +367,8 @@ try {
     checkEarMotion(earAngles, name)
     assert.equal(await loading.locator('.loading-surprise').count(), 0, name)
     assert.equal(await loading.getByRole('img', { name: 'Little Bloom' }).count(), 0, name)
-    for (const part of [mouth, status, title, step, bar, plant, pot]) {
+    assert.equal(await rabbit.locator('.loading-bunny-mouth, #bunny-cheek').count(), 0, name)
+    for (const part of [faceArt, status, title, step, bar, plant, pot]) {
       const box = await part.boundingBox()
       assert.ok(box?.width && box.height, name)
       assert.ok(box.x >= 0 && box.y >= 0 && box.x + box.width <= width && box.y + box.height <= height, name)
@@ -387,19 +409,29 @@ try {
   }
 
   // Sample rendered frames, including changes smaller than one percentage point.
-  const progress = await bar.evaluateHandle((el) => {
+  function sampleGrowth(el, readPetals) {
     const screen = el.closest('#loading')
+    const stalk = el.querySelector('.loading-stem')
+    const tip = el.querySelector('.loading-tip')
+    const centre = el.querySelector('.loading-centre')
     const result = { frames: [], readyVisible: false }
     function sample() {
       if (screen.hidden) return
       const style = getComputedStyle(el)
       const loaded = parseFloat(style.getPropertyValue('--loaded'))
       if (result.frames.at(-1)?.loaded !== loaded) {
+        const stemEnd = new DOMPoint(0, -65).matrixTransform(stalk.getScreenCTM())
+        const budBase = new DOMPoint().matrixTransform(tip.getScreenCTM())
+        const disc = centre.getScreenCTM()
         result.frames.push({
           loaded,
           percent: Number(el.ariaValueNow),
           growth: parseFloat(style.getPropertyValue('--growth')),
           bloom: parseFloat(style.getPropertyValue('--bloom')),
+          open: parseFloat(style.getPropertyValue('--open')),
+          petals: readPetals(),
+          gap: Math.hypot(stemEnd.x - budBase.x, stemEnd.y - budBase.y),
+          disc: Math.hypot(disc.a, disc.b),
         })
       }
       if (loaded === 100) {
@@ -418,7 +450,8 @@ try {
     }
     sample()
     return result
-  })
+  }
+  const progress = await bar.evaluateHandle(sampleGrowth, await bar.evaluateHandle(petalReader))
   start.resolve()
   await loading.waitFor({ state: 'hidden' })
   assert.equal(await loading.locator('canvas').count(), 0, 'Release the temporary splash layers')
@@ -452,12 +485,28 @@ try {
     if (i) assert.ok(frame.loaded > frames[i - 1].loaded)
     assert.equal(frame.percent, Math.floor(frame.loaded))
     if (frame.loaded <= steps.bloomStart) assert.equal(frame.bloom, 0)
-    for (const name of ['growth', 'bloom']) {
+    if (frame.loaded <= steps.petalsOpen) assert.equal(frame.open, 0)
+    assert.ok(frame.gap < 0.1, 'Bud separated from stem at ' + frame.loaded)
+    assert.equal(frame.disc > 0, frame.bloom > 0, 'Centre must emerge before the first petal')
+    for (const [j, size] of frame.petals.entries()) {
+      const previous = frames[i - 1]?.petals[j] ?? 0
+      assert.ok(size >= previous - 1e-5 && size <= 1.00001, clockwise[j] + ' reversed or overshot')
+      if (j && size > 0) assert.ok(frame.petals[j - 1] >= 0.99999, 'Petals overlap at ' + frame.loaded)
+      if (!frame.open) assert.equal(size, 0)
+      if (frame.loaded === 100) assert.ok(size >= 0.99999)
+    }
+    for (const name of ['growth', 'bloom', 'open']) {
       assert.ok(frame[name] >= (frames[i - 1]?.[name] ?? 0) && frame[name] <= 1, name)
       assert.equal(frame[name] === 1, frame.loaded === 100, name + ' at ' + frame.loaded)
     }
   }
-  for (const name of ['growth', 'bloom']) {
+  for (const [j, side] of clockwise.entries()) {
+    assert.ok(
+      frames.some((f) => f.petals[j] > 0 && f.petals[j] < 1),
+      side + ' opened in a single frame',
+    )
+  }
+  for (const name of ['growth', 'bloom', 'open']) {
     assert.equal(frames[0][name], 0)
     assert.ok(
       frames.some((frame) => frame[name] > 0 && frame[name] < 1),
@@ -489,6 +538,11 @@ try {
   assert.equal(await loading.locator('.loading-scene canvas:visible').count(), 0)
   await smile.waitFor({ state: 'visible' })
   assert.ok(await loading.locator('.loading-bear-blink').isHidden())
+  const reducedPetals = await bar.evaluateHandle(petalReader)
+  assert.deepEqual(
+    await reducedPetals.evaluate((read) => read()),
+    clockwise.map(() => 0),
+  )
   // With reduced motion several real milestones can arrive in one JavaScript turn.
   const milestones = await bar.evaluateHandle((el) => {
     const values = []
@@ -504,6 +558,10 @@ try {
   await loading.waitFor({ state: 'hidden' })
   const stages = [steps.start, steps.module, steps.profile, steps.models, steps.frame, 100]
   assert.deepEqual(await milestones.evaluate((read) => read()), stages)
+  assert.deepEqual(
+    await reducedPetals.evaluate((read) => read()),
+    clockwise.map(() => 1),
+  )
   assert.equal(await loading.locator('.loading-bar').getAttribute('aria-label'), 'Loading')
   assert.equal(await title.textContent(), 'Ready!')
   assert.equal(await step.textContent(), '')

@@ -114,6 +114,7 @@
 .loading-bar {
   --growth: 0;
   --bloom: 0;
+  --open: 0;
   position: relative;
   height: 100%;
 }
@@ -169,6 +170,9 @@
 }
 .loading-plant {
   --stem: var(--growth);
+  --closed: calc(1 - var(--bloom));
+  --size: calc(1 - var(--closed) * var(--closed) * var(--closed) * var(--closed));
+  --sprout: min(1, calc(3 * var(--growth)));
   position: absolute;
   bottom: -1.08em;
   right: -1.48em;
@@ -180,19 +184,28 @@
 .loading-stem {
   transform: scaleY(var(--stem));
 }
+.loading-tip {
+  transform: translateY(calc(-65px * var(--stem)));
+}
+.loading-bud {
+  transform: scale(calc(var(--sprout) * max(0, .94 - 1.65 * var(--bloom))));
+}
+.loading-calyx {
+  transform: translateY(calc(5px * var(--size))) scale(calc(var(--sprout) * (1 - var(--open))));
+}
 .loading-texture {
   width: calc(var(--art-width) * 1px);
   height: calc(var(--art-height) * 1px);
   transform: var(--daisy);
 }
-.loading-flower {
-  transform: translate(3px, calc(-65px * var(--stem))) scale(calc(var(--bloom) * (2 - var(--bloom))));
-}
-.loading-petals use {
-  transform: rotate(calc(var(--angle) * (var(--bloom) - 1)));
-}
+.loading-flower,
 .loading-centre {
-  transform: scale(var(--bloom));
+  transform: translateY(calc(-6px * (1 - var(--size)))) scale(calc(.41 * var(--size)), calc(.33 * var(--size)));
+}
+/* A clockwise sweep, with a soft start and finish for each petal. */
+.loading-petals use {
+  --t: clamp(0, var(--open) * 8 - var(--i), 1);
+  transform: scale(calc(var(--t) * var(--t) * (3 - 2 * var(--t))));
 }
 .loading-pollen {
   transform: translateY(calc(55px - 55px * var(--stem)));
@@ -346,15 +359,6 @@
   @keyframes loading-blink {
     0%, 18%, 100% { d: var(--open); }
     6.2%, 8.6% { d: var(--shut); }
-  }
-  .loading-bunny-mouth {
-    transform-box: fill-box;
-    transform-origin: center top;
-    animation: bunny-gasp var(--sway-time) ease-in-out infinite alternate;
-  }
-  @keyframes bunny-gasp {
-    from { transform: scale(0.91, 0.83); }
-    to { transform: scale(1.05); }
   }
   .loading-fill::before {
     animation: loading-flow calc(var(--glint-time) / 2) linear infinite;

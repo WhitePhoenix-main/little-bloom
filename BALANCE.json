@@ -43,7 +43,8 @@
     "bunnyEarMs": 7900,
     "bunnyEarDeg": 7.5,
     "driftMs": 5900,
-    "bloomStart": 32
+    "bloomStart": 23,
+    "petalsOpen": 36
   },
   "welcome": {
     "gift": { "coins": 5, "daisies": 1, "dew": 1, "sun": 1 },
