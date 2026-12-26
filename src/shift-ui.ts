@@ -6,6 +6,9 @@ import { trays } from './trays'
 import { bouquetArt, bowName, paperName } from './bouquet-art'
 import { dayText, levelCount, localName, shopCount, shopName } from './campaign'
 import { tr, bouquetName, language } from './i18n'
+import { combine, gate } from './forest'
+import { hintText, levelName, partPlan } from './forest-text'
+import { resultDetail } from './forest-ui'
 import { charmValue, type Ticket, type Delivery } from './shifts'
 import { charms } from './florist-tools'
 import { toolArt } from './tool-art'
@@ -21,6 +24,7 @@ const grade = (earned: boolean[]) =>
   `<span class="medals">${earned.map((lit) => `<i class="${lit ? 'lit' : ''}">${icons.star}</i>`).join('')}</span>`
 
 function titleFor(p: Profile, t: Ticket, kind: number) {
+  if (p.shift.part?.host === 'bear' && p.shift.goal === 1) return tr('Марта', 'Marta')
   if (t.recipe === null)
     return [tr('Зайка', 'Bunny'), tr('Енот', 'Raccoon'), tr('Мишка', 'Bear'), tr('Лея', 'Lea')][kind]
   const { outlet } = p.shift
@@ -287,6 +291,7 @@ export function shiftUI(
   go: (index: number) => void,
   openMap: () => void,
   openBook: (section: 'tasks' | 'album' | 'sun') => void,
+  cancelForest: () => void,
   counter: { queue: CounterQueue; readonly view: CounterFrame },
 ) {
   const { queue } = counter
@@ -374,7 +379,7 @@ export function shiftUI(
     }
     if (!hint && guide.parentElement) guide.remove()
     else if (hint && hint !== guide.parentElement) hint.append(guide)
-    const combo = shift.done ? 0 : shift.combo
+    const combo = shift.done || (shift.story && s.day < gate('mix')) ? 0 : shift.combo
     if (combo) status.style.setProperty('--time', String(s.comboLeft / rules.comboSeconds))
     const next =
       game instanceof Lake ? -1 : game.beds.findIndex((b, i) => !b.level && game.coins >= game.cost(i))
@@ -388,13 +393,15 @@ export function shiftUI(
       s.served,
       shift.combo,
       s.revenue,
+      s.run?.phase,
+      s.run?.part,
       next,
       upgrade,
       shift.done && p.sunshine,
     ].join()
     if (previous === key && owner === p) return
     if (shift.done && (!completed || active !== shift || owner !== p))
-      result.classList.toggle('compact', active !== shift || owner !== p)
+      result.classList.toggle('compact', !s.chapter && (active !== shift || owner !== p))
     if (active !== shift) {
       get('bench').style.setProperty(
         '--awning',
@@ -407,15 +414,13 @@ export function shiftUI(
     previous = key
     const length = levelCount(p.location)
     const label = dayText(s.day + 1, length)
-    const earned = [
-      shift.done,
-      s.fast >= Math.ceil(shift.goal * rules.starTippedRatio),
-      s.best >= rules.starCombo,
-    ]
+    const earned = s.chapter
+      ? [1, 2, 3].map((n) => n <= shift.rating)
+      : [shift.done, s.fast >= Math.ceil(shift.goal * rules.starTippedRatio), s.best >= rules.starCombo]
     status.innerHTML = `<span class="level-badge"><small>${s.day < length ? tr('Ур.', 'Lv.') : tr('См.', 'Sh.')}</small>${s.day < length ? s.day + 1 : s.day + 1 - length}</span>
       <span class="progress-score">${grade(earned)}
         <span class="day-track"><i style="width:${(100 * s.served) / shift.goal}%"></i><b>${s.served}/${shift.goal}</b></span>
-        <span class="streak-track" aria-hidden="true">
+        <span class="streak-track" aria-hidden="true" ${shift.story && s.day < gate('mix') ? 'hidden' : ''}>
           <i style="width:${(100 * Math.min(combo, rules.maxCombo)) / rules.maxCombo}%"></i>
           <span id="combo" ${combo ? '' : 'hidden'}>×${combo}</span>
         </span>
@@ -446,11 +451,14 @@ export function shiftUI(
         : upgrade
           ? `<button id="get-gear">${tr('Оснащение', 'Equipment')} →</button>`
           : ''
-    const nextLabel = milestone
-      ? final
-        ? tr('Итоги', 'Results')
-        : shopName(p.location + 1)
-      : dayText(s.day + 2, length)
+    const nextLabel =
+      s.run && !milestone
+        ? tr('К карте', 'Map')
+        : milestone
+          ? final
+            ? tr('Итоги', 'Results')
+            : shopName(p.location + 1)
+          : dayText(s.day + 2, length)
     const outcome = milestone
       ? final
         ? tr('Фестиваль пройден!', 'Festival complete!')
@@ -459,17 +467,20 @@ export function shiftUI(
         ? tr('Смена завершена!', 'Shift complete!')
         : tr('Уровень пройден!', 'Level complete!')
     const rewards = p.milestones().filter((a) => a.ready && !a.collected).length
+    const stats = s.run ? combine(s.run.rounds) : null
+    const served = shift.story ? shift.goalFor(s.day) : s.served
     summary.innerHTML = `<div class="victory">
       <strong>${outcome}</strong>
       <button id="collapse" aria-label="${tr('Свернуть', 'Collapse')}">×</button></div>
-      <button class="prize" aria-label="${tr('Результат', 'Result')}">${grade(earned.map((_, i) => i < shift.rating))}
-      <span>${label} · +${s.revenue}${coin}</span></button>
-      <div class="tally"><span>${tr('Букеты', 'Bouquets')} <b>${s.served}/${shift.goal}</b></span>
-      <span>${tr('С чаевыми', 'With tips')} <b>${s.fast}/${shift.goal}</b></span>
-      <span>${tr('Серия', 'Combo')} <b>×${s.best}</b></span></div>
+      <button class="prize" aria-label="${tr('Результат', 'Result')}">${s.chapter && !s.run ? '' : grade(earned.map((_, i) => i < shift.rating))}
+      <span>${label} · +${s.revenue + shift.rareRevenue}${coin}</span></button>
+      <div class="tally"><span>${tr('Букеты', 'Bouquets')} <b>${served}/${served}</b></span>
+      <span>${tr('С чаевыми', 'With tips')} <b>${stats?.quick ?? s.fast}/${served}</b></span>
+      <span>${tr('Серия', 'Combo')} <b>×${stats?.combo ?? s.best}</b></span></div>
+      ${resultDetail(p)}
       <div class="result-loot"><span>${tr('Премия', 'Bonus')} +${shift.bonus}${coin}</span>
       ${rewards ? `<button id="result-tasks">${cup}${tr('Задания', 'Tasks')}<b>${rewards}</b></button>` : `<span>${star} ${s.stars}</span>`}</div>
-      ${milestone && !final ? `<div class="discovery">${tr('Открыта новая лавка!', 'New shop unlocked!')}</div>` : ''}
+      ${milestone && !final && (!s.run || s.run.result?.first) ? `<div class="discovery">${tr('Открыта новая лавка!', 'New shop unlocked!')}</div>` : ''}
       <div class="next-actions">${extra}<button id="next-shift">${nextLabel} →</button></div>`
     get('collapse').onclick = () => result.classList.add('compact')
     if (rewards)
@@ -524,21 +535,37 @@ export function shiftUI(
     const links = shortcuts.map(({ id, label }) => `<button id="${id}">${label}</button>`).join('')
     info.innerHTML = `<div class="heading"><h2 id="shift-heading">${dayText(s.day + 1, length)} · ${s.served}/${shift.goal}</h2><button id="hide-shift" aria-label="${tr('Закрыть', 'Close')}">×</button></div>
     <div class="shift-goals">
-    ${[
-      [s.served, shift.goal, tr('Выдать букеты', 'Serve bouquets')],
-      [s.fast, fast, tr('С чаевыми', 'With tips')],
-      [
-        s.best,
-        rules.starCombo,
-        tr(`Серия · интервал до ${rules.comboSeconds} с`, `Streak · within ${rules.comboSeconds}s`),
-      ],
-    ]
-      .map(
-        ([n, goal, title]) => `<div>${grade([n >= goal])}${title}<b>${Math.min(+n, +goal)}/${goal}</b></div>`,
-      )
-      .join('')}
+    ${
+      shift.story
+        ? '<strong>' +
+          levelName(shift.story) +
+          '</strong><p>' +
+          hintText(shift.story) +
+          '</p>' +
+          partPlan(shift) +
+          '<p>' +
+          tr('За текущую часть при успехе ', 'Pending until this part ends ') +
+          shift.pending +
+          coin +
+          '</p>'
+        : [
+            [s.served, shift.goal, tr('Выдать букеты', 'Serve bouquets')],
+            [s.fast, fast, tr('С чаевыми', 'With tips')],
+            [
+              s.best,
+              rules.starCombo,
+              tr(`Серия · интервал до ${rules.comboSeconds} с`, `Streak · within ${rules.comboSeconds}s`),
+            ],
+          ]
+            .map(
+              ([n, goal, title]) =>
+                `<div>${grade([n >= goal])}${title}<b>${Math.min(+n, +goal)}/${goal}</b></div>`,
+            )
+            .join('')
+    }
     </div>
-    <button id="level-map" title="${route}">${atCounter ? tr('Карта', 'Map') + ' · ' + progress : progress + ' · ' + route} →</button>
+    ${shift.attempting && !shift.visit ? '<button class="quit-attempt">' + tr('Прервать попытку', 'Abandon attempt') + '</button>' : ''}
+    <button id="level-map"  title="${route}">${atCounter ? tr('Карта', 'Map') + ' · ' + progress : progress + ' · ' + route} →</button>
     ${links ? `<div class="shift-links shift-account">${links}</div>` : ''}
     <div class="shift-links">
       <button id="shift-tasks">${cup}${tr('Задания', 'Tasks')}</button>
@@ -581,6 +608,11 @@ export function shiftUI(
       pause()
       openMap()
     }
+    info.querySelector('.quit-attempt')?.addEventListener('click', () => {
+      info.close()
+      pause()
+      cancelForest()
+    })
     info.showModal()
     pause()
   }

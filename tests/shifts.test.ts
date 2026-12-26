@@ -1,10 +1,14 @@
+import { legacyLevelCount as levelCount } from './legacy-profile'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { Outlet } from '../src/campaign'
+import { shops } from '../src/catalogue'
+import { place, tie, wrap } from '../src/free-trays'
 import { decode, encode } from '../src/journal'
 import { arrange } from '../src/layout'
-import { Profile } from '../src/profile'
+import { LegacyProfile as Profile } from './legacy-profile'
 import { basketOffer, expandBasket } from '../src/purchases'
-import { packed, type Ticket } from '../src/shifts'
+import { packed, Shift, type Ticket } from '../src/shifts'
 import { balance } from '../src/sim'
 import { orderTask, stationTask } from '../src/service'
 
@@ -503,13 +507,25 @@ test('a different pier recipe uses the same stock without counting a ticket or s
   reload(p)
 })
 
-test('the pier menu advances open tickets and a garden regular permanently improves tips', () => {
+test('a newly sown bed starts at zero even with a fractional growth duration', () => {
+  const game = new Outlet(layout, shops[0])
+  game.coins = game.earned = shops[0].equipment[0].cost
+  game.tick(27)
+  assert.ok(game.equip(0))
+  game.tick(balance.idle.sowSeconds, new Shift(game))
+  assert.equal(game.beds[1].phase, 'growing')
+  assert.equal(game.beds[1].progress, 0)
+  new Outlet(layout, shops[0]).load(game.snapshot(), game.installed)
+})
+
+test('the pier menu advances open tickets and completing the next shop’s first level improves tips', () => {
   const p = pier()
   const lake = p.lake!
   const shift = p.shift
   assert.ok(lake.improve('basket'))
   assert.equal(p.tipBoost, 0)
-  for (let i = 0; i < 20 && lake.stars < balance.trails.pierStars; i++) {
+  const orders = rules.sizes.slice(0, levelCount(1)).reduce((total, n) => total + n, 0)
+  for (let i = 0; i < orders; i++) {
     if (shift.done) assert.ok(shift.next(lake))
     const ticket = shift.state.tickets[0]
     const id = ticket.recipe!
@@ -526,18 +542,23 @@ test('the pier menu advances open tickets and a garden regular permanently impro
     shift.refill(lake)
     assert.ok(shift.state.tickets.every((t) => lake.offers.some((o) => o.id === t.recipe)))
   }
-  assert.ok(p.garden())
-  const before = p.snapshot().shifts
-  const trail = p.trail!
-  for (const index of [0, 1]) {
-    trail.select(index)
-    for (const tile of trail.level.solution.slice(1)) trail.move(tile)
-    assert.ok(trail.won)
-    assert.equal(p.tipBoost, rules.chapterTip)
+  assert.ok(p.go(2, layout, true) && p.shift.start(p.game))
+  const garden = p.shift
+  for (let i = 0; i < garden.goal; i++) {
+    assert.equal(p.tipBoost, 0)
+    const ticket = garden.state.tickets[0]
+    const tray = garden.state.trays[0]
+    p.tendGardens(120, true)
+    ticket.need.forEach((count, bed) => {
+      for (let n = 0; n < count; n++) assert.ok(place(p, tray, bed))
+    })
+    assert.ok(wrap(p, tray, ticket.design.paper))
+    garden.advance(p.game, garden.wrapTime(p.game), [])
+    assert.ok(tie(p, tray, ticket.design.ribbon))
+    assert.ok(garden.give(p.game, tray, ticket, p.tipBoost))
   }
-  p.tick(60)
-  assert.deepEqual(p.snapshot().shifts, before)
-  assert.ok(p.garden() && p.travel(layout))
+  assert.equal(p.tipBoost, rules.chapterTip)
+  assert.ok(p.go(0, layout))
   const copy = reload(p)
   const waiting = copy.shift.state.tickets[0]
   copy.tick(rules.fastWrapSeconds)

@@ -19,6 +19,11 @@ export function empty(level: number): Bed {
 // Optional orders can be put on hold. Each sale advances only the chosen order.
 export abstract class Shop {
   abstract get time(): number
+  // Attached only to the forest. Legacy receipts and other tills keep their original price table.
+  forestPolicy?: { allowed: (id: string) => boolean; pins: () => boolean; material: (id: string) => boolean }
+  allows(id: string) {
+    return this.forestPolicy?.allowed(id) ?? true
+  }
   paused = false
   goal: Item | null = null
   coins = 0
@@ -92,6 +97,8 @@ export abstract class Shop {
     return balance.beds[i]?.prices[this.beds[i].level - 1] ?? 0
   }
   cost(item: number | Perk) {
+    if (!this.allows(typeof item === 'number' ? 'bed' + item + '_' + (this.beds[item]?.level + 1) : item))
+      return Infinity
     if (typeof item === 'number') {
       const bed = this.beds[item]
       if (!bed || (item > 0 && !this.beds[item - 1].level)) return Infinity

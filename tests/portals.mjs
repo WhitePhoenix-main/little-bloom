@@ -126,35 +126,50 @@ async function trigger(page, ...actions) {
     for (const action of actions) window.probe.ads.at(-1)[action]()
   }, actions)
 }
-// Break the first streak in ad scenarios. Three stars would give a free charge instead.
+// The counter limits each frame during arrivals and departures.
+// Wait for the combo to expire on the game clock.
 async function expireStreak(page) {
   await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000))
   try {
-    for (let t = 0; t <= balance.shifts.comboSeconds; t += 0.25) await page.clock.fastForward(250)
+    const limit = Math.ceil(balance.shifts.comboSeconds * balance.counter.guests.walk.minMotionFps) + 2
+    for (let frame = 0; frame < limit && (await page.isVisible('#combo')); frame++)
+      await page.clock.fastForward(250)
     assert.ok(await page.isHidden('#combo'))
   } finally {
     await page.clock.resume()
   }
 }
-async function sellDaisy(page, served, freeStar) {
+const firstLevel = balance.shifts.sizes[0]
+async function sellBouquet(page, served, freeStar) {
   const click = (id) => page.locator(id).click()
   if (served === 1) {
     await click('.bloom-step.today')
     await click('#florist-book [data-action=play]')
-    await click('#pot-0')
-    await page.locator('#pot-0[data-action=select]').waitFor()
-  } else if (served === 2 && !freeStar) await expireStreak(page)
-  const slot = (served - 1) % balance.shifts.tickets
-  await arrangeOrder(page, click, slot, [0])
+    if (await page.isVisible('#pot-0[data-action=plant]')) await click('#pot-0')
+  } else if (served === balance.shifts.starCombo && !freeStar) await expireStreak(page)
+  // The ticket list shrinks and reorders after each sale. Match an arrived
+  // order by stem count, then read the paper and ribbon from its actual card.
+  const count = balance.shifts.recipes[0][served - 1][0]
+  const ticket = page
+    .locator(`#tickets .ticket[data-action=choose]:not(.approaching)[aria-label*="× ${count} ·"]`)
+    .first()
+  await ticket.waitFor()
+  const slot = Number((await ticket.getAttribute('id')).slice('ticket-'.length))
+  await page.waitForFunction(
+    (count) => Number(document.querySelector('#pot-0[data-action=select] .quantity')?.textContent) >= count,
+    count,
+  )
+  await arrangeOrder(page, click, slot, Array(count).fill(0))
   await page.locator('#ticket-' + slot + '[data-action=tie]').waitFor()
   await tieOrder(page, click, slot)
   await click('#ticket-' + slot + '[data-action=give]')
-  assert.equal(await page.textContent('#shift .day-track b'), served + '/' + balance.shifts.sizes[0])
+  assert.equal(await page.textContent('#shift .day-track b'), served + '/' + firstLevel)
   if (served === 1) {
     assert.equal(Number(await page.textContent('#money')), balance.beds[0].prices[0] + balance.shifts.tip)
     assert.ok(await page.isVisible('#combo'))
   }
-  if (served === balance.shifts.sizes[0]) await click('#collapse')
+  if (served === firstLevel) await click('#collapse')
+  return count
 }
 async function starWithoutAds(page, log) {
   assert.equal(await page.locator('.prize .lit').count(), balance.shifts.starsPerSunshine)
@@ -337,6 +352,7 @@ async function check(browser, target, html, mode) {
         await page.keyboard.press('Escape')
       }
       await welcome.waitFor({ state: 'hidden' })
+      await page.locator('main:not([inert])').waitFor()
       if (!missing) await activity(page, true)
       log.afterWelcome = await calls(page)
       assert.deepEqual(log.afterWelcome, missing ? [] : [...initial, 'start'])
@@ -389,19 +405,24 @@ async function check(browser, target, html, mode) {
     log.offerChecks = []
     const minimum = balance.sunshine.offerAfterSales
     const freeStar = target === 'crazygames-basic'
-    for (let sales = 0; sales <= minimum; sales++) {
-      if (sales > 0) await sellDaisy(page, sales, freeStar)
+    let stems = 0
+    for (let sales = 0; sales <= firstLevel; sales++) {
+      if (sales > 0) stems += await sellBouquet(page, sales, freeStar)
       await page.locator('#settings').click()
       if (!missing) await activity(page, false)
       const offered = await page.locator('#reward').count()
       assert.equal(
         offered,
-        Number((ads || freeStar) && sales >= minimum),
+        Number((ads && stems >= minimum) || (freeStar && sales === firstLevel)),
         'reward visibility at ' + sales + ' sales',
       )
-      if (!noStorage) assert.equal((await journal(page)).snapshot.forest.bouquetStems, sales)
-      log.offerChecks.push({ sales, offered: !!offered })
-      if (sales < minimum) {
+      if (!noStorage) {
+        const { snapshot } = await journal(page)
+        assert.equal(snapshot.forest.bouquetStems, stems)
+        assert.equal(snapshot.shifts.forest.served, sales)
+      }
+      log.offerChecks.push({ sales, stems, offered: !!offered })
+      if (sales < firstLevel) {
         await page.locator('#resume').click()
         if (!missing) await activity(page, true)
       }

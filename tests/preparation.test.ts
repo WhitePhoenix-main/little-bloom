@@ -1,10 +1,11 @@
+import { legacyLevelCount as levelCount } from './legacy-profile'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { levelCount, shopCount } from '../src/campaign'
+import { shopCount } from '../src/campaign'
 import { claimIdle } from '../src/idle'
 import { decode, encode, Journal, slots } from '../src/journal'
 import { arrange } from '../src/layout'
-import { Profile } from '../src/profile'
+import { LegacyProfile as Profile } from './legacy-profile'
 import { balance } from '../src/shop'
 
 const layout = arrange(false)

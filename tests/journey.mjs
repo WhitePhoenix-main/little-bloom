@@ -1,5 +1,5 @@
 import { arrangeOrder, tieOrder } from './assemble.mjs'
-import { pressHud } from './hud.mjs'
+import { deferGift, pressHud } from './hud.mjs'
 import { serveUntil } from './serve-until.mjs'
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
@@ -256,6 +256,7 @@ async function portable(buffer, expected) {
   noteErrors(page)
   try {
     await page.goto(pathToFileURL('dist/Little-Bloom.html').href)
+    await deferGift(page)
     await page.locator('#wallet').click()
     await setFile(page, buffer)
     await page.locator('#confirm-load').click()

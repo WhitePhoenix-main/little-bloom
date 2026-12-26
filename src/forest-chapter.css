@@ -1,0 +1,369 @@
+.forest-pages,
+#chapter-hud button {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45em;
+  font-size: clamp(12px, 2.1vmin, 19px);
+  font-weight: 900;
+  color: #6b391c;
+  background: linear-gradient(#fffee5, #ffdb8d);
+  border: 2px solid #fff4bb;
+  border-radius: 2em;
+  box-shadow:
+    0 2px #ad581c,
+    0 4px 8px #50230052;
+  z-index: 3;
+}
+.forest-pages {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 2.5dvh;
+  padding: 0.13em;
+  white-space: nowrap;
+}
+.forest-pages button {
+  display: grid;
+  place-items: center;
+  width: 1.55em;
+  height: 1.55em;
+  line-height: 1;
+  font-size: 1.6em;
+  background: linear-gradient(#5ad8be, #00947c);
+  border-radius: 50%;
+  color: white;
+  text-shadow: 0 1px #385732;
+}
+.forest-pages button:disabled {
+  opacity: 0.42;
+}
+.forest-pages[data-phase]:not([data-phase=''])::before {
+  content: attr(data-phase);
+  position: absolute;
+  bottom: 115%;
+  color: white;
+  background: #60361ce6;
+  border-radius: 2em;
+  padding: 0.35em 0.8em;
+}
+.gold-laurel {
+  display: none;
+}
+#preparation.wreath .gold-laurel {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  top: 8%;
+  left: 32.7%;
+  width: 14.5%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px #773c1a8c);
+}
+.road-badge {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 99%;
+  color: white;
+  font-style: normal;
+  font-weight: 1000;
+  font-size: 1em;
+  line-height: 1.4em;
+  background: linear-gradient(#ff9b37, #ef4c27);
+  border-radius: 50%;
+  border: 2px solid #fff0a5;
+  width: 1.5em;
+  height: 1.5em;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 3px #8f4f1d88;
+}
+.road-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.road-badge.boss {
+  border-radius: 50% 50% 15% 15%;
+  background: #ffe5ee;
+  outline: 3px dotted #f2727a;
+}
+#preparation.forest .bloom-node .forest-wings {
+  width: min(121%, 16.6vw);
+}
+#supply .supply-item:disabled {
+  cursor: default;
+}
+.bloom-node.today .road-badge {
+  left: 0;
+  bottom: 65%;
+  z-index: 1;
+}
+#preparation.forest .forest-objectives {
+  display: block;
+  text-align: center;
+  line-height: 1.28;
+}
+#preparation .forest-objectives span {
+  display: inline-block;
+}
+.forest-objectives b,
+.shift-goals .part-label {
+  display: block;
+  color: #a54b1a;
+}
+#preparation .forest-objectives .part-total {
+  display: block;
+}
+#preparation .forest-objectives .part-label {
+  margin-bottom: 0.22em;
+}
+#preparation .forest-objectives .phase-target {
+  display: block;
+  color: #8e431d;
+}
+#preparation .forest-objectives .phase-target:first-child {
+  margin: 0;
+}
+.forest .forest-objectives span {
+  display: inline-block;
+  margin: 0.15em 0.42em;
+}
+.forest-goals {
+  display: grid;
+  width: fit-content;
+  gap: 0.16em;
+  margin: 0.48em auto 0;
+  max-width: 90%;
+  color: #65381d;
+  font-size: 0.73em;
+  font-weight: 800;
+}
+.forest-goals > div {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 0.6em;
+}
+.forest-goals b {
+  width: 3.35em;
+  flex-shrink: 0;
+  text-align: right;
+  color: #f69d14;
+  -webkit-text-stroke: 0.04em #b66216;
+}
+#chapter-hud button {
+  padding: 0.32em 0.85em;
+  min-height: 2em;
+  font-size: clamp(11px, 1.66vmin, 17px);
+}
+#part-progress {
+  left: calc(var(--board-edge) + var(--board-disc) + 1.4vw);
+  top: calc(var(--board-top) + var(--board-h) * 0.48);
+  transform: translateY(-50%);
+  max-width: calc((100vw - var(--board-w)) / 2 - var(--board-edge) - var(--board-disc) - 2.4vw);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+#rare-request {
+  right: calc(var(--board-edge) + var(--board-disc) + 1.4vw);
+  top: 1.35dvh;
+}
+#rare-request img,
+#rare-request svg {
+  width: 2.5em;
+  height: 2.5em;
+  object-fit: contain;
+}
+#hybrid-garden {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20dvh;
+}
+#forest-card {
+  color: #62351c;
+  width: min(94vw, 27em);
+  max-height: 92dvh;
+  overflow: auto;
+  touch-action: pan-y;
+  font-size: clamp(14px, 2.3vmin, 20px);
+  padding: 1em;
+  border-radius: 1.6em;
+  background: linear-gradient(#fffbed, #ffefc7);
+  border: 5px solid #ffa93f;
+  box-shadow:
+    inset 0 0 0 3px #fff9d8,
+    0 5px #b05424,
+    0 12px 35px #43141470;
+  text-align: center;
+}
+#forest-card::backdrop {
+  background: #21102594;
+}
+#forest-card h2 {
+  color: #9e3b26;
+  font-size: 1.42em;
+  margin: 0.3em auto;
+}
+#forest-card p {
+  margin: 0.65em 0;
+  line-height: 1.25;
+}
+#forest-card button,
+#shift-info .quit-attempt {
+  padding: 0.6em 0.9em;
+  border-radius: 1em;
+  background: linear-gradient(#ffdf87, #ffbd54);
+  margin: 0.35em 0.12em;
+  box-shadow: 0 3px #c07028;
+  font-weight: 900;
+}
+#forest-card button.primary {
+  background: linear-gradient(#86d94d, #41af49);
+  color: white;
+  text-shadow: 0 2px #277640;
+  box-shadow: 0 3px #357737;
+}
+#forest-card button.decline,
+#shift-info .quit-attempt {
+  color: white;
+  background: linear-gradient(#ff8867, #ea5447);
+  box-shadow: 0 3px #b73324;
+}
+.rare-face {
+  width: 5.5em;
+  height: 5.5em;
+  object-fit: contain;
+}
+.rare-sample,
+.rare-plots,
+.seed-row {
+  display: flex;
+  gap: 0.45em;
+  justify-content: center;
+  align-items: center;
+}
+.rare-sample {
+  background: #ffdf9a;
+  border-radius: 1em;
+  margin: 0.6em auto;
+  padding: 0.4em;
+}
+.rare-sample svg {
+  width: 4em;
+}
+.rare-plots button,
+.rare-plots span {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.82em;
+  overflow-wrap: anywhere;
+}
+.rare-plots .picked {
+  outline: 3px solid #26b898;
+  border-radius: 1em;
+}
+.rare-plots svg,
+.seed-row svg {
+  display: block;
+  width: 3em;
+  height: 3em;
+  flex-shrink: 0;
+  margin: auto;
+}
+.seed-row {
+  border-top: 1px solid #edc58b;
+  padding: 0.34em;
+  text-align: left;
+}
+.seed-row div {
+  flex: 1;
+}
+.seed-row small {
+  display: block;
+}
+.seed-row button {
+  font-size: 0.84em;
+}
+.forest-receipt {
+  font-size: 0.86em;
+  margin: 0.42em 0;
+}
+.forest-receipt strong {
+  display: block;
+  color: #1b734f;
+  margin-top: 0.4em;
+}
+.compact .forest-receipt,
+main:has(#panel:not([hidden])) :is(#chapter-hud, .forest-pages) {
+  display: none;
+}
+#supply .supply-item:disabled {
+  opacity: 0.34;
+  filter: saturate(0.3);
+}
+#supply .supply-item:disabled::before {
+  content: '×';
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  font-size: 16px;
+  background: #ffecc7;
+  border-radius: 50%;
+  width: 1.4em;
+}
+@media (max-aspect-ratio: 11/10) {
+  .forest-pages {
+    bottom: 14dvh;
+    font-size: clamp(13px, 3.55vw, 18px);
+  }
+  .forest .bloom-journey {
+    width: min(41%, 74vw);
+  }
+  #part-progress {
+    top: 29.9dvh;
+    left: 2vw;
+    max-width: 68vw;
+  }
+  #chapter-hud #rare-request {
+    right: 1vw;
+    top: 29.9dvh;
+    transform: translateY(-50%);
+    padding: 0.12em 0.3em;
+  }
+  #rare-request img,
+  #rare-request svg {
+    width: 1.8em;
+    height: 1.8em;
+  }
+  .forest-goals {
+    font-size: 1em;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .forest-pages {
+    font-size: 11px;
+    bottom: 1.5dvh;
+  }
+  .forest-pages[data-phase]:not([data-phase=''])::before {
+    bottom: 3%;
+    left: 105%;
+    transform: translateY(-125%);
+  }
+  #florist-book[open][data-section='level']:has(.forest-goals) {
+    font-size: min(3vw, 3.32dvh);
+  }
+  .shift-result:has(.forest-receipt) {
+    font-size: 0.85em;
+  }
+  #chapter-hud #part-progress {
+    font-size: 10px;
+    padding: 0.18em 0.55em;
+  }
+  #chapter-hud #rare-request {
+    right: 9vw;
+    padding: 0.12em 0.45em;
+  }
+}

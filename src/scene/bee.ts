@@ -9,8 +9,7 @@ import {
 } from 'three'
 import { balance, type Bee } from '../sim'
 import { daisy, makeFlower, smooth } from './flowers'
-import { ball, group, mat, part, shade } from './primitives'
-import { pins } from '../pins'
+import { ball, group, part, shade } from './primitives'
 
 const honey = 0xffc047,
   cocoa = 0x73432d,
@@ -41,36 +40,8 @@ function face(head: Group) {
   )
   const pin = group(head, -0.342, 0.29, 0.164)
   pin.rotation.set(-0.51, -0.51, 0.1)
-  const original = daisy(pin, 0.327)
-  const jewel = group(pin)
-  const petals = Array.from({ length: Math.max(...pins.map((p) => p.rays)) }, () =>
-    ball(jewel, 0xffffff, 0, 0, 0, 0.055, 0.085, 0.04),
-  )
-  const centre = ball(jewel, 0xffffff, 0, 0, 0.036, 0.072, 0.072, 0.052)
-  const goldEdge = ball(jewel, 0xffbb1d, 0, 0, -0.01, 0.176, 0.176, 0.04)
-  const leaves = sides.map((s) => ball(jewel, 0x68bf69, 0.14 * s, -0.09, -0.024, 0.044, 0.096, 0.03))
-  function decorate(index: number, gold: boolean) {
-    const seed = pins[index]
-    original.visible = !seed
-    jewel.visible = !!seed
-    if (!seed) return
-    centre.material = mat(seed.centre)
-    goldEdge.visible = gold
-    leaves.forEach((leaf, j) => {
-      leaf.rotation.z = sides[j] * 0.85
-      leaf.material = mat(gold ? 0xffd442 : 0x68bf69)
-    })
-    petals.forEach((petal, j) => {
-      const angle = (Math.PI * 2 * j) / seed.rays
-      petal.visible = j < seed.rays
-      petal.material = mat(seed.petals)
-      petal.scale.x = 0.36 / seed.rays
-      petal.position.set(-Math.sin(angle) * 0.103, Math.cos(angle) * 0.103, 0.016)
-      petal.rotation.z = angle
-    })
-  }
-  decorate(-1, false)
-  const sidesOfFace = sides.map((s) => {
+  daisy(pin, 0.327)
+  return sides.map((s) => {
     ball(muzzle, ink, s * 0.069, 0.004, 0.064, 0.013, 0.013, 0.013)
     const antenna = group(head, s * 0.151, 0.385, -0.042)
     stroke(
@@ -92,7 +63,6 @@ function face(head: Group) {
     cheek.rotation.set(0.19, s * 0.547, 0)
     return { eye, antenna }
   })
-  return { sidesOfFace, decorate }
 }
 
 function coat(body: Group) {
@@ -130,7 +100,7 @@ export function bee() {
   const body = group(facing)
   const { knot, feet } = coat(body)
   const head = group(body, 0, 0.187, 0.014)
-  const { sidesOfFace: features, decorate } = face(head)
+  const features = face(head)
   const membrane = new MeshStandardMaterial({
     color: 0xd9fbff,
     roughness: 0.43,
@@ -227,5 +197,5 @@ export function bee() {
       f.visible = a.flower === i
     })
   }
-  return { root, pose, decorate }
+  return { root, pose }
 }

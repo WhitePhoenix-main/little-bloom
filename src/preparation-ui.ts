@@ -1,3 +1,5 @@
+import { forestLevels } from './forest'
+import { levelName, partName, partPlan, portraits } from './forest-text'
 import { basketButton } from './basket-ui'
 import { dayText, levelCount, shopName } from './campaign'
 import { sprout } from './garden-ui'
@@ -26,25 +28,36 @@ const branch = `<svg viewBox="0 0 86 74" aria-hidden="true">
   </g><circle cx="57" cy="43" r="11" fill="#f38a20"/><circle cx="57" cy="40" r="10" fill="#ffc92d"/>
   <ellipse cx="54" cy="36" rx="4" ry="2.8" fill="#fff59d"/></svg>`
 
-function trail(p: Profile) {
+const pageSize = balance.forestMap.pageSize
+const lastPage = Math.ceil(forestLevels.length / pageSize) - 1
+function trail(p: Profile, page: number) {
   const count = levelCount(p.location)
   const day = p.shift.state.day
-  const length = count + Number(day >= count)
+  const length = p.location === 0 ? pageSize : count + Number(day >= count)
   return Array.from({ length }, (_, i) => {
-    const level = i === count ? day : i
-    const done = level < day
-    const locked = level > day
+    const level = p.location === 0 ? page * pageSize + i : i === count ? day : i
+    const reached = p.shift.state.chapter ? p.shift.completed : day
+    const done = level < reached
+    const locked = level > reached
     const state = done ? 'won' : locked ? 'later' : 'today'
     const status = done ? tr('Пройдено', 'Complete') : locked ? tr('Закрыто', 'Locked') : tr('Цели', 'Goals')
     const forest = p.location === 0
     const position = forest ? forestPosition(i, length) : ''
-    const stars = done && forest ? p.shift.levelStars(i) : undefined
+    const stars = done && forest ? p.shift.levelStars(level) : undefined
     const result = stars ? ' · ' + tr('Звёзды', 'Stars') + ' ' + stars + '/3' : ''
     const marker = forest ? forestKey : '<i></i>'
+    const story = forest && forestLevels[level]
+    const host = story ? story.phases[0].host : undefined
+    const badge =
+      !story || story.type === 'regular'
+        ? ''
+        : story.type === 'challenge'
+          ? '<i class="road-badge">ϟ</i>'
+          : '<i class="road-badge ' + story.type + '"><img alt="" src="' + portraits[host!] + '"></i>'
     const reward = forest ? forestMedals(stars) : '<b>✓</b>'
-    return `<span class="bloom-node ${state}" ${position}><button data-stage="${level}" class="bloom-step ${state}" aria-haspopup="dialog"
-      aria-label="${dayText(level + 1, count)} · ${status}${result}" aria-pressed="${level === day}">
-      ${i === count ? '∞' : i + 1}${state === 'today' ? marker : ''}</button>${done ? reward : locked && !forest ? padlock : ''}</span>`
+    return `<span class="bloom-node ${state}" ${position}>${badge}<button data-stage="${level}" class="bloom-step ${state}" aria-haspopup="dialog"
+      aria-label="${dayText(level + 1, count)} · ${story ? levelName(story) + ' · ' : ''}${status}${result}" aria-pressed="${level === day}">
+      ${level >= count ? '∞' : level + 1}${state === 'today' ? marker : ''}</button>${done ? reward : locked && !forest ? padlock : ''}</span>`
   }).join('')
 }
 
@@ -58,6 +71,7 @@ export function preparationUI(garden: () => void, start: () => void, refresh: ()
     <button id="forest-pier" hidden aria-haspopup="dialog"><span></span></button>
     <div class="bloom-journey"><div class="bloom-road"></div></div>
   </div>
+  <div class="forest-pages" hidden><button id="forest-prev">‹</button><span></span><button id="forest-next">›</button></div>
   <div class="forest-dock" hidden>
     <button id="forest-stock-open" aria-haspopup="dialog">${forestIcons.basket}<span></span><b></b></button>
   </div>
@@ -95,7 +109,19 @@ export function preparationUI(garden: () => void, start: () => void, refresh: ()
   const goals = get('plan-goals')
   const summary = get('forest-stock-open')
   const sign = get('forest-pier')
-  const centerMap = forestPan(panel, find('.bloom-world'), sign)
+  let page = 0,
+    focus = -1
+  const pages = find('.forest-pages')
+  function turn(delta: number) {
+    const target = Math.min(lastPage, Math.max(0, page + delta))
+    if (target === page || shop !== 0) return
+    page = target
+    last = ''
+    refresh()
+  }
+  get('forest-prev').onclick = () => turn(-1)
+  get('forest-next').onclick = () => turn(1)
+  const centerMap = forestPan(panel, find('.bloom-world'), sign, turn)
   sign.onclick = () => get('open-map').click()
   summary.onclick = () => supplies.showModal()
   get('forest-close').onclick = () => supplies.close()
@@ -107,7 +133,7 @@ export function preparationUI(garden: () => void, start: () => void, refresh: ()
   function showShop(forest: boolean, art: string[]) {
     supplies.close()
     panel.classList.toggle('forest', forest)
-    dock.hidden = !forest
+    pages.hidden = dock.hidden = !forest
     sign.hidden = true
     find('.bloom-shop').innerHTML = forest ? forestScene : storefront(art)
     if (forest) {
@@ -159,6 +185,9 @@ export function preparationUI(garden: () => void, start: () => void, refresh: ()
       language(),
       p.location,
       shift.state.day,
+      shift.state.run?.part,
+      shift.completed,
+      page,
       game.capacity,
       game.coins,
       p.forest.order,
@@ -178,12 +207,30 @@ export function preparationUI(garden: () => void, start: () => void, refresh: ()
       shop = p.location
       showShop(shop === 0, art)
     }
-    const route = [language(), p.location, shift.state.day].join()
+    if (shop === 0 && (focus !== shift.state.day || lastGame !== game)) {
+      focus = shift.state.day
+      page = Math.min(lastPage, Math.floor(focus / pageSize))
+    }
+    const route = [language(), p.location, shift.state.day, page, shift.completed].join()
     if (world !== route || lastGame !== game) {
       world = route
-      find('.bloom-journey').innerHTML = (shop ? '<div class="bloom-road"></div>' : forestRoute) + trail(p)
+      find('.bloom-journey').innerHTML =
+        (shop ? '<div class="bloom-road"></div>' : forestRoute) + trail(p, page)
+      if (!shop) {
+        const prev = get('forest-prev') as HTMLButtonElement,
+          next = get('forest-next') as HTMLButtonElement
+        prev.disabled = !page
+        next.disabled = page === lastPage
+        prev.setAttribute('aria-label', tr('Назад по тропе', 'Previous path'))
+        next.setAttribute('aria-label', tr('Дальше по тропе', 'Next path'))
+        const start = page * pageSize + 1
+        find('.forest-pages span').textContent =
+          start + '–' + (start + pageSize - 1) + ' / ' + forestLevels.length
+        panel.classList.toggle('wreath', !!shift.state.chapter?.wreath)
+      }
       centerMap()
     }
+    ;(get('start-shift') as HTMLButtonElement).disabled = false
     const ready = rows.every((row) => row.have >= row.need)
     const need = Math.max(...rows.map((row) => row.need))
     panel.style.setProperty('--shop-color', shift.outlet?.spec.color ?? (lake ? '#2fc7ba' : '#ff805b'))
@@ -201,7 +248,28 @@ export function preparationUI(garden: () => void, start: () => void, refresh: ()
       .join('')
     goals.title = tr('Как получить три звезды', 'How to earn three stars')
     if (shop === 0) {
-      find('.forest-objectives').innerHTML = objectives
+      find('.forest-objectives').innerHTML = shift.story
+        ? partPlan(shift)
+        : shift.state.chapter
+          ? ''
+          : objectives
+      if (shift.story) get('plan-title').textContent = shift.story.id + ' · ' + levelName(shift.story)
+      const bridal = !!shift.part?.required.maxActiveSec && !ready
+      const play = get('start-shift') as HTMLButtonElement
+      play.disabled = bridal
+      play.setAttribute(
+        'aria-label',
+        bridal ? tr('Ждём цветы', 'Waiting for flowers') : get('plan-title').textContent,
+      )
+      const step =
+        shift.part && shift.story!.phases.length > 1
+          ? partName(shift.part)
+          : shift.state.chapter && !shift.story
+            ? tr('Свободная смена', 'Free shift')
+            : shift.state.day < shift.completed
+              ? tr('Повтор', 'Replay') + ' · ' + (shift.state.day + 1)
+              : ''
+      pages.dataset.phase = step + (bridal ? tr(' · ждём цветы', ' · waiting for flowers') : '')
       find('#forest-pier span').textContent = tr('Причал', 'Pier')
       sign.title = shopName(1) + ' · ' + tr('Карта лавок', 'Shop map')
       goals.setAttribute('aria-label', shopName(0) + ' · ' + goals.title)
@@ -232,7 +300,7 @@ export function preparationUI(garden: () => void, start: () => void, refresh: ()
       tr('Цветы', 'Flowers'),
       tr('Нужно', 'Need'),
       tr('Есть', 'Have'),
-      tr('Запасти', 'To stock'),
+      shift.story ? tr('Донести', 'To bring') : tr('Запасти', 'To stock'),
     ]
     find('.plan-list').innerHTML =
       `<div class="plan-labels" role="row">${columns.map((c) => '<span role="columnheader">' + c + '</span>').join('')}</div>` +
@@ -240,13 +308,16 @@ export function preparationUI(garden: () => void, start: () => void, refresh: ()
         .map(({ i, need, have, missing, later }) => {
           const name = flowerFor(i, shift.outlet)
           const fill = Math.min(1, have / need)
-          const rest = later
-            ? `<small>${missing ? '+' + later + tr(' за смену', ' later') : tr('нет места', 'no room')}</small>`
-            : ''
+          const rest =
+            shift.story && later
+              ? '<small>' + later + tr(' за смену', ' later') + '</small>'
+              : later
+                ? `<small>${missing ? '+' + later + tr(' за смену', ' later') : tr('нет места', 'no room')}</small>`
+                : ''
           return `<div role="row" class="plan-row${missing || later ? '' : ' stocked'}" data-flower="${i}">
           <div role="rowheader" class="plan-flower">${art[i]}<span>${name}<i><b style="width:${100 * fill}%"></b></i></span></div>
           <b role="cell" class="plan-need">${need}</b><b role="cell" class="plan-have">${have}</b>
-          <div role="cell"><strong class="plan-missing">${missing || later || '✓'}</strong>${rest}</div></div>`
+          <div role="cell"><strong class="plan-missing">${(shift.story ? missing + later : missing || later) || '✓'}</strong>${rest}</div></div>`
         })
         .join('')
     const storage = find('.plan-storage')
@@ -270,6 +341,7 @@ export function preparationUI(garden: () => void, start: () => void, refresh: ()
     find('#start-shift span').textContent =
       shop === 0 ? get('plan-title').textContent : tr('Начать смену', 'Start shift')
     get('start-shift').title = tr('Начать смену', 'Start shift')
+    if (shop !== 0) get('start-shift').removeAttribute('aria-label')
     get('plan-reserve').hidden = !lake?.levels.retail
     get('plan-reserve').textContent = tr('Выбрать букет в резерв', 'Set priority bouquet') + ' ›'
   }

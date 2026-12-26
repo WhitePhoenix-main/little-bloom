@@ -36,7 +36,12 @@ const glints = [
 
 // Both paintings use the same 16:9 play area. The portrait one extends
 // above and below it so the bear, lantern and interactive path stay aligned.
-export const forestScene = `<picture aria-hidden="true">
+const laurel = Array.from(
+  { length: 26 },
+  (_, i) =>
+    `<g transform="rotate(${i * 13 - 162.5} 50 50)"><path d="M50 95Q30 99 37 83Q47 82 50 95" fill="#ffcd27" stroke="#ad5a1b" stroke-width="1"/><path d="M48 93L39 85" stroke="#fff4af" stroke-width="2"/></g>`,
+).join('')
+export const forestScene = `<svg class="gold-laurel" viewBox="0 0 100 100" aria-hidden="true">${laurel}<path d="M50 93Q29 75 29 94Q29 107 50 96Q70 108 70 94Q70 75 50 93" fill="#e94a29" stroke="#ab3725" stroke-width="2"/><circle cx="50" cy="94" r="5" fill="#ffe146"/></svg><picture aria-hidden="true">
   <source media="(max-aspect-ratio: 3/2)" srcset="${tall}">
   <img draggable="false" alt="" class="forest-picture" src="${wide}">
 </picture>
@@ -45,10 +50,16 @@ export const forestScene = `<picture aria-hidden="true">
 
 // Drag the illustrated layer, leaving the shortcut buttons and the HUD fixed.
 // Capture only after a real drag so a tap on a level still reaches that button.
-export function forestPan(panel: HTMLElement, world: HTMLElement, sign: HTMLElement) {
+export function forestPan(
+  panel: HTMLElement,
+  world: HTMLElement,
+  sign: HTMLElement,
+  turn: (delta: number) => void,
+) {
   let x = 0
   let pointer: number | null = null
-  let start = 0
+  let start = 0,
+    onPath = false
   let origin = 0
   let limit = 0
   let edge = 0
@@ -71,7 +82,9 @@ export function forestPan(panel: HTMLElement, world: HTMLElement, sign: HTMLElem
   window.addEventListener('resize', center)
   panel.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0 || !panel.classList.contains('forest')) return
-    if ((e.target as Element).closest('.home-shortcuts, .forest-dock, .forest-sides, dialog')) return
+    if ((e.target as Element).closest('.home-shortcuts, .forest-dock, .forest-sides, .forest-pages, dialog'))
+      return
+    onPath = !!(e.target as Element).closest('.bloom-journey')
     start = e.clientX
     origin = x
     pointer = e.pointerId
@@ -96,6 +109,14 @@ export function forestPan(panel: HTMLElement, world: HTMLElement, sign: HTMLElem
   )
   const end = (e: PointerEvent) => {
     if (e.pointerId !== pointer) return
+    if (
+      e.type === 'pointerup' &&
+      Math.abs(e.clientX - start) >= balance.forestMap.swipePx &&
+      (onPath || !limit)
+    ) {
+      const delta = e.clientX < start ? 1 : -1
+      turn(delta)
+    }
     pointer = null
     panel.classList.remove('dragging')
   }

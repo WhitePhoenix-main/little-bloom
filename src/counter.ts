@@ -78,7 +78,7 @@ export class CounterQueue {
       shift.approach(ticket, stop)
       // Out-of-order sales can leave the next recipe's usual guest in
       // another seat. Preserve that guest and pick an unoccupied portrait.
-      const preferred = guestKind(day, ticket)
+      const preferred = shift.part?.host === 'bear' && shift.goal === 1 ? 2 : guestKind(day, ticket)
       const kind =
         Array.from({ length: 4 }, (_, i) => (preferred + i) % 4).find(
           (kind) => !staying.some((v) => v.kind === kind),

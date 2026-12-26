@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { arrange } from '../src/layout'
-import { Profile } from '../src/profile'
+import { LegacyProfile as Profile } from './legacy-profile'
 import { Lake } from '../src/lake'
 import { balance } from '../src/sim'
 import { pin, purchaseLevels, quote, validGoal } from '../src/purchases'

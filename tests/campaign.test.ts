@@ -6,6 +6,7 @@ import { claimIdle } from '../src/idle'
 import { decode, encode, Journal, slots } from '../src/journal'
 import { arrange } from '../src/layout'
 import { Profile } from '../src/profile'
+import { playForest } from './play-forest'
 import { packed } from '../src/shifts'
 import { balance } from '../src/sim'
 
@@ -24,6 +25,7 @@ function reload(p: Profile, layout = tall) {
 // The pier can do its harvesting without us.
 function playLevel(p: Profile, late = false) {
   const { shift, game } = p
+  if (!p.location) return playForest(p)
   if (shift.done) assert.ok(shift.next(game))
   shift.refill(game)
   const { state, outlet } = shift
@@ -78,7 +80,7 @@ function reach(index: number) {
   return p
 }
 
-test('a fresh player can open the entire route without purchases, tips, lives or boosting', () => {
+test('a fresh player can open the entire route without purchases, lives or boosting', () => {
   let p = new Profile(wide)
   assert.ok(!p.go(-1, wide) && !p.go(1.5, wide))
   let total = 0
@@ -94,9 +96,13 @@ test('a fresh player can open the entire route without purchases, tips, lives or
       total++
       assert.equal(p.completed, total)
       assert.equal(p.cleared(i), n + 1)
-      assert.equal(p.stars(i), n + 1)
+      if (i) assert.equal(p.stars(i), n + 1)
+      else assert.ok(p.stars(i) >= n + 1)
       assert.equal(p.tipBoost, Math.max(i - 1, 0) * rules.chapterTip)
-      assert.equal(p.sunshine, Math.floor(total / rules.starsPerSunshine))
+      assert.equal(
+        p.sunshine,
+        p.forest.rank - 1 + Math.floor((total - p.cleared(0) + p.stars(0)) / rules.starsPerSunshine),
+      )
       p = reload(p, total % 2 ? tall : wide)
     }
     assert.equal(p.go(i + 1, wide), i + 1 < shopCount)
@@ -104,8 +110,10 @@ test('a fresh player can open the entire route without purchases, tips, lives or
   assert.ok(!p.unlocked(shopCount))
   assert.equal(p.forest.auto, false)
   assert.equal(p.lake!.improvements, 0)
-  assert.equal(total, 2 * balance.campaign.introLevels + shops.reduce((sum, s) => sum + s.levels.length, 0))
-  assert.ok(!p.trail)
+  assert.equal(
+    total,
+    levelCount(0) + balance.campaign.introLevels + shops.reduce((sum, s) => sum + s.levels.length, 0),
+  )
   playLevel(p)
   assert.equal(p.cleared(p.location), levelCount(p.location))
   assert.equal(p.tipBoost, shops.length * rules.chapterTip)
@@ -211,47 +219,33 @@ test('invalid active shops, skipped levels, contradictory menus and unpaid equip
   invalid((s) => (s.campaign!.outlets[0]!.shift.tickets[0].recipe = null))
   invalid((s) => s.campaign!.outlets[0]!.shift.day++)
   const file = JSON.parse(encode(saved))
-  assert.equal(file.version, 14)
+  assert.equal(file.version, 16)
   assert.throws(() => decode(JSON.stringify({ ...file, version: 8 }), () => null), /Invalid header/)
   assert.throws(() => decode(JSON.stringify({ ...file, snapshot: {} }), () => null), /Invalid header/)
 })
 
-test('a legacy garden save resumes at its stall and retains its earned benefit', () => {
-  const old = new Profile(wide)
-  const forest = old.forest
-  for (let i = 0; i < 1200 && !forest.auto; i++) {
-    forest.beds.forEach((bed, n) => (bed.level ? forest.plant(n) : forest.upgrade(n)))
-    forest.buy('hire')
-    forest.buy('auto')
-    forest.tick(1)
-  }
-  assert.ok(old.travel(wide))
-  const lake = old.lake!
-  for (let i = 0; i < 20 && lake.stars < balance.trails.pierStars; i++) {
-    lake.tick(45)
-    if (!lake.levels.basket) lake.improve('basket')
-    if (!lake.levels.wrap) lake.improve('wrap')
-    lake.send(0)
-  }
-  assert.ok(old.garden())
-  const trail = old.trail!
-  for (const tile of trail.level.solution.slice(1)) trail.move(tile)
-  assert.ok(trail.won)
-  assert.equal(JSON.parse(encode(old.snapshot())).version, 2)
-  const p = reload(old)
-  p.resumeCampaign(tall)
-  assert.equal(p.location, 2)
-  assert.ok(!p.trail!.active && p.trail!.won)
-  assert.equal(p.cleared(1), 0)
-  assert.equal(p.tipBoost, rules.chapterTip)
-  assert.ok(p.shift.preparing && p.shift.start(p.game))
+test('only completed shop levels unlock the next counter and permanently improve tips', () => {
+  let p = reach(2)
+  assert.equal(p.tipBoost, 0)
+  assert.equal(p.cleared(2), 0)
+  assert.ok(!p.unlocked(3))
   playLevel(p)
   assert.equal(p.tipBoost, rules.chapterTip)
-  assert.equal(p.forest.earned, old.forest.earned)
-  assert.equal(p.lake!.earned, lake.earned)
-  assert.equal(p.lake!.sent, lake.sent)
-  assert.equal(JSON.parse(encode(p.snapshot())).version, 14)
-  reload(p)
+  assert.ok(!p.unlocked(3))
+  assert.ok(p.go(0, wide))
+  p = reload(p)
+  assert.ok(p.shift.next(p.game))
+  assert.equal(p.shift.tip(p.tipBoost), rules.tip + rules.chapterTip)
+  assert.ok(p.go(2, tall))
+  for (let day = 1; day < levelCount(2); day++) playLevel(p)
+  assert.equal(p.tipBoost, rules.chapterTip)
+  assert.ok(p.go(3, tall, true))
+  assert.ok(p.shift.preparing)
+  p = reload(p)
+  assert.ok(p.shift.start(p.game))
+  playLevel(p)
+  assert.equal(p.tipBoost, 2 * rules.chapterTip)
+  assert.equal(reload(p).tipBoost, 2 * rules.chapterTip)
 })
 
 test('after closing the game each automated outlet receives its own flowers once', () => {

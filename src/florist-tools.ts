@@ -91,7 +91,13 @@ export function shopCharms(index: number) {
 export function purchased(game: Game, i: number) {
   if (game instanceof Outlet) return !!game.installed[i]
   if (game instanceof Lake) return game.levels[branches[i]] > 0
-  return i === 0 ? game.beds[1].level > 0 : i === 1 ? game.speed : i === 2 ? game.hired : i === 3 && game.auto
+  return i === 0
+    ? (game.forestPolicy?.pins() ?? game.beds[1].level > 0)
+    : i === 1
+      ? game.speed
+      : i === 2
+        ? game.hired
+        : i === 3 && game.auto
 }
 export function ownedTool(game: Game, i: number): Tool | undefined {
   if (!Number.isInteger(i) || i < 0 || !purchased(game, i)) return
@@ -112,7 +118,8 @@ export function selectedTool(game: Game, pick: ToolPick): ToolAction | undefined
   if (typeof pick === 'number') {
     const tool = ownedTool(game, pick)
     if (tool && !isCharm(tool.action)) return tool.action
-  } else if (charmStation(game)?.choices.includes(pick)) return pick
+  } else if (charmStation(game)?.choices.includes(pick) && (game.forestPolicy?.material(pick) ?? true))
+    return pick
 }
 export function shelfSize(game: Game) {
   return toolList(game).reduce(

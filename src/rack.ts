@@ -182,6 +182,7 @@ export function rack(
         requested.delete(t)
     }
     for (const { item, button } of buttons) {
+      button.disabled = !shift.allowedMaterial(item.color)
       const name = caption(item)
       if (button.title !== name) {
         button.title = name
@@ -198,7 +199,7 @@ export function rack(
       get('pot-' + i).classList.toggle('cut-target', held === 'scissors' && shift.canCut(game, i)),
     )
     fittings.forEach((render, slot) => render(slot))
-    const station = charmStation(game)
+    const station = shift.allowedMaterial('leaf') ? charmStation(game) : undefined
     if (pins.hidden !== !station) pins.hidden = !station
     if (station) {
       const title = tr('Украшения · выберите по образцу', 'Decorations · match the sample')

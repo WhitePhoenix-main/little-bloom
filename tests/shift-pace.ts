@@ -1,89 +1,104 @@
-import assert from 'node:assert/strict'
+import { levelCount, shopCount } from '../src/campaign'
+import { CounterQueue } from '../src/counter'
+import { Lake } from '../src/lake'
 import { arrange } from '../src/layout'
 import { Profile } from '../src/profile'
-import { Lake } from '../src/lake'
-import { shopCount, levelCount } from '../src/campaign'
-import { packed } from '../src/shifts'
+import { playForest } from './play-forest'
+import { serveStep } from './serve-step'
 
-// A single action at each decision point. No sunshine, videos or offline payouts.
-const layout = arrange(false)
-function play(seconds: number, cut: boolean, sow = true) {
+function buy({ game, shift, location }: Profile) {
+  const { outlet } = shift
+  if (outlet) return outlet.spec.equipment.some((_, i) => outlet.equip(i))
+  if (game instanceof Lake) return game.improve('basket') || game.improve('wrap')
+  return location === 0 && !game.beds[1].level && game.upgrade(1)
+}
+
+// No welcome gift, sunshine, videos or offline harvests. Let the garden grow
+// between actions, with small ticks so the start of a tip window isn't rounded
+// to the next decision. Trips and opening the next shift also cost one action.
+function play(seconds: number, { cut = false, sow = true, purchases = true } = {}) {
+  const layout = arrange(false)
   let profile = new Profile(layout)
   profile.shift.prepare()
+  const queue = new CounterQueue()
   const result = {
     secondsPerAction: seconds,
     sow,
     cut,
+    purchases,
+    firstBouquet: 0,
     firstLevel: 0,
     pier: 0,
     garden: 0,
     festival: 0,
     finish: 0,
+    levels: 0,
+    bouquets: 0,
     stars: 0,
-    purchases: 0,
+    equipment: 0,
   }
+  const frames = Math.round(seconds * 60)
   let elapsed = 0
-  while (elapsed < 14400) {
-    const { game, shift, location } = profile
+  const step = () => {
+    for (let frame = 0; frame < frames; frame++) profile.tick(seconds / frames, !profile.shift.preparing)
     elapsed += seconds
-    profile.tick(seconds)
-    if (profile.cleared(location) === levelCount(location)) {
-      result.stars += profile.stars(location)
-      if (location === shopCount - 1) {
-        result.finish = elapsed
-        break
-      }
-      assert.ok(profile.go(location + 1, layout, true))
-      if (profile.location === 1) result.pier = elapsed
-      if (profile.location === 2) result.garden = elapsed
-      if (profile.location === shopCount - 1) result.festival = elapsed
-      continue
-    }
-    if (shift.preparing) {
-      assert.ok(shift.start(game))
-      continue
-    }
-    const outlet = shift.outlet
-    if (outlet && outlet.spec.equipment.some((_, i) => outlet.equip(i))) {
-      result.purchases++
-      continue
-    }
-    if (location === 0 && !game.beds[1].level && game.upgrade(1)) continue
-    if (game instanceof Lake && (game.improve('basket') || game.improve('wrap'))) {
-      shift.refill(game)
-      continue
-    }
-    if (
-      cut &&
-      shift.state.tickets.some((t) =>
-        t.need.some((n, i) => n > t.packed[i] + shift.available(game, i) && shift.cut(game, i)),
-      )
-    )
-      continue
-    if (shift.done) {
-      profile = Profile.restore(profile.snapshot(), layout)
-      assert.ok(profile.shift.next(profile.game, true))
-      continue
-    }
-    const ready = shift.state.tickets.find((t) => packed(t) && !t.wrapping)
-    if (ready) {
-      if (ready.arrangement?.finish === 'paper') {
-        assert.ok(shift.tie(game, ready, ready.design.ribbon))
-        continue
-      }
-      if (ready.design.charm && !ready.arrangement?.charm) {
-        assert.ok(shift.useTool(game, ready, ready.design.charm))
-        continue
-      }
-      assert.ok(shift.serve(game, ready, profile.tipBoost))
-      if (!result.firstLevel && shift.done) result.firstLevel = elapsed
-    } else if (!shift.state.tickets.some((t) => shift.pack(game, t)) && sow && !(game instanceof Lake)) {
-      const needs = shift.state.tickets.flatMap((t) => t.need.map((n, i) => (n > t.packed[i] ? i : -1)))
-      if (!needs.some((i) => i >= 0 && game.plant(i))) game.beds.some((_, i) => game.plant(i))
-    }
   }
-  assert.ok(result.finish > result.festival && result.festival > result.garden && result.garden > result.pier)
-  Profile.restore(profile.snapshot(), layout)
+  for (let shop = 0; shop < shopCount; shop++) {
+    for (let day = 0; day < levelCount(shop); day++) {
+      if (shop || day) {
+        step()
+        const opened = day ? profile.shift.next(profile.game, true) : profile.go(shop, layout, true)
+        if (!opened) throw Error('Cannot open shop ' + shop + ', day ' + day)
+      }
+      const { shift, game } = profile
+      queue.sync(profile, true)
+      step()
+      if (!shop) {
+        const t = game.time
+        playForest(profile, seconds, true, undefined, () => {
+          result.firstBouquet ||= elapsed + game.time - t
+        })
+        result.bouquets += shift.goalFor(day)
+        elapsed += game.time - t
+        result.firstLevel ||= elapsed
+        result.levels++
+        result.stars += shift.rating
+        profile = Profile.restore(profile.snapshot(), layout)
+        continue
+      }
+      if (!shift.start(game)) throw Error('Cannot start shift')
+      queue.sync(profile, false)
+      const before = result.bouquets
+      for (let n = 0; n < 1800 && !shift.done; n++) {
+        step()
+        if (purchases && buy(profile)) {
+          if (shift.outlet) result.equipment++
+        } else if (serveStep(profile, { sow, cut }) === 'sold') {
+          result.bouquets++
+          result.firstBouquet ||= elapsed
+        }
+        shift.refill(game)
+        queue.sync(profile, false)
+      }
+      if (!shift.done || result.bouquets - before !== shift.goal || profile.cleared(shop) !== day + 1)
+        throw Error('Stalled or incomplete shift at shop ' + shop + ', day ' + day)
+      result.levels++
+      result.firstLevel ||= elapsed
+      result.stars += shift.rating
+      // Checkpoint every level, including the last handoff before a new shop.
+      try {
+        profile = Profile.restore(profile.snapshot(), layout)
+      } catch (cause) {
+        throw Error(`Failed to restore shop ${shop + 1}, level ${day + 1} at ${game.time}s`, { cause })
+      }
+      if (!profile.shift.done || profile.completed !== result.levels) throw Error('Lost progress on reload')
+    }
+    if (shop === 0) result.pier = elapsed
+    if (shop === 1) result.garden = elapsed
+    if (shop === shopCount - 2) result.festival = elapsed
+  }
+  result.finish = elapsed
   return result
 }
-console.table([play(0.5, true), play(1, true), play(2, false), play(5, false), play(1, false, false)])
+
+console.table([play(0.5, { cut: true }), play(0.75, { sow: false, purchases: false })])

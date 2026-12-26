@@ -2,7 +2,7 @@
 export const slots = ['little-bloom:save:a', 'little-bloom:save:b'] as const
 export const fileLimit = 256 * 1024
 // Upgrade only when the profile uses features an older game cannot read.
-const latestVersion = 15
+const latestVersion = 16
 type Store = Pick<Storage, 'getItem' | 'setItem'>
 type RecordPair = [string | null, string | null]
 type Status = 'ok' | 'recovered' | 'corrupt' | 'newer' | 'unavailable' | 'conflict' | 'temporary'
@@ -15,6 +15,7 @@ function checksum(text: string) {
 }
 export function encode(snapshot: unknown, revision = 1, savedAt = Date.now()) {
   type ShiftFields = {
+    chapter?: unknown
     preparing?: true
     forestTier?: number
     trays?: { packed: number[] }[]
@@ -34,12 +35,6 @@ export function encode(snapshot: unknown, revision = 1, savedAt = Date.now()) {
       extra?: { manifest?: number[]; levels?: { basket?: number }; discarded?: number }
     }
     campaign?: { outlets?: ({ game?: GardenFields; shift?: ShiftFields } | null)[] }
-    festival?: unknown
-    park?: unknown
-    craft?: unknown
-    mail?: unknown
-    stream?: unknown
-    nursery?: unknown
   } | null
   const garden =
     data?.forest?.harvests ||
@@ -69,30 +64,14 @@ export function encode(snapshot: unknown, revision = 1, savedAt = Date.now()) {
     usesTrays(data?.shifts?.forest) ||
     usesTrays(data?.shifts?.lake) ||
     data?.campaign?.outlets?.some((o) => usesTrays(o?.shift))
-  const previous = data?.awards?.length
-    ? 13
-    : expanded
-      ? 12
-      : planned
-        ? 11
-        : garden
-          ? 10
-          : data?.campaign
-            ? 9
-            : data?.festival
-              ? 8
-              : data?.park
-                ? 7
-                : data?.craft
-                  ? 6
-                  : data?.mail
-                    ? 5
-                    : data?.stream
-                      ? 4
-                      : data?.nursery
-                        ? 3
-                        : 2
-  const version = data?.welcomeSun !== undefined ? latestVersion : independent ? 14 : previous
+  let version = data?.campaign ? 9 : 2
+  if (data?.shifts?.forest?.chapter) version = latestVersion
+  else if (data?.welcomeSun !== undefined) version = 15
+  else if (independent) version = 14
+  else if (data?.awards?.length) version = 13
+  else if (expanded) version = 12
+  else if (planned) version = 11
+  else if (garden) version = 10
   const body = { version, revision, savedAt, snapshot }
   return JSON.stringify({ ...body, checksum: checksum(JSON.stringify(body)) })
 }
@@ -109,23 +88,16 @@ export function decode<T>(text: string, restore: (data: unknown) => T) {
   if (oversized(text)) throw Error('Oversized save')
   const { version: v, revision, savedAt, snapshot, checksum: sum } = JSON.parse(text)
   if (Number.isSafeInteger(v) && v > latestVersion) throw new FutureVersion()
+  const usesWelcomeGift = v === 15
   if (
+    // Only the original two shops (1–2) and the campaign (9+) are supported.
     !Number.isSafeInteger(v) ||
     v < 1 ||
-    (v >= 15) !== (snapshot?.welcomeSun !== undefined) ||
+    (v > 2 && v < 9) ||
+    (v < 16 && usesWelcomeGift !== (snapshot?.welcomeSun !== undefined)) ||
+    (v === 16) !== !!snapshot?.shifts?.forest?.chapter ||
     (v >= 10 && !snapshot?.forest) ||
     (v < 10 && (v === 9) !== !!snapshot?.campaign) ||
-    (v < 9 &&
-      ((v >= 3 && !snapshot?.nursery) ||
-        (v >= 4 && !snapshot?.stream) ||
-        (v >= 5 && !snapshot?.mail) ||
-        (v >= 6 && !snapshot?.craft) ||
-        (v === 8 && !snapshot?.festival) ||
-        (v < 8 && snapshot?.festival) ||
-        (v >= 7 && !snapshot?.park) ||
-        (v < 7 && snapshot?.park) ||
-        (v < 6 && snapshot?.craft) ||
-        (v < 5 && snapshot?.mail))) ||
     !Number.isSafeInteger(revision) ||
     revision < 1 ||
     !Number.isSafeInteger(savedAt) ||

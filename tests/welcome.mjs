@@ -6,7 +6,17 @@ import balance from '../BALANCE.json' with { type: 'json' }
 
 // Track the entrance separately from the local movement of the face and paws.
 function watchFriends(dialog) {
-  const report = { moved: {}, sides: [], glances: {}, order: [], holds: [], neckTravel: 0, blinked: false, frames: 0, invalid: '' }
+  const report = {
+    moved: {},
+    sides: [],
+    glances: {},
+    order: [],
+    holds: [],
+    neckTravel: 0,
+    blinked: false,
+    frames: 0,
+    invalid: '',
+  }
   const tracks = []
   for (const pair of dialog.querySelectorAll('.welcome-friends')) {
     const join = pair.getAnimations().find((a) => a.animationName === 'welcome-join')
@@ -78,8 +88,11 @@ function watchFriends(dialog) {
 }
 
 async function checkFriends(probe, animated) {
-  await probe.evaluate((report) => { report.done = true })
-  const { moved, sides, glances, order, holds, neckTravel, blinked, frames, invalid } = await probe.jsonValue()
+  await probe.evaluate((report) => {
+    report.done = true
+  })
+  const { moved, sides, glances, order, holds, neckTravel, blinked, frames, invalid } =
+    await probe.jsonValue()
   await probe.dispose()
   assert.equal(invalid, '', 'invalid pose')
   assert.ok(frames > 1, 'sampled multiple frames')
@@ -108,7 +121,8 @@ function rememberPortraits(dialog) {
     return bytes
   }
   const portraits = new Map()
-  for (const actor of dialog.querySelectorAll('[data-friend]')) portraits.set(actor.dataset.friend, read(actor))
+  for (const actor of dialog.querySelectorAll('[data-friend]'))
+    portraits.set(actor.dataset.friend, read(actor))
   if (new Set(portraits.values()).size !== 4) throw Error('Expected four distinct welcome portraits')
   return () =>
     Array.from(document.querySelectorAll('main.counter .counter-guest'), (actor) => {
@@ -167,20 +181,25 @@ try {
     await page.setViewportSize({ width, height })
     await page.locator('.forest-picture').evaluate((img) => img.decode())
     // Let ResizeObserver update the aim, including when continuous animation is off.
-    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    )
     // Sample all eight directions in a pause between glances.
     await page.waitForFunction(() => {
       const dialog = document.querySelector('#welcome')
       const box = dialog.querySelector('#welcome-claim').getBoundingClientRect()
       const sockets = [...dialog.querySelectorAll('[data-socket]')]
-      return sockets.length === 8 && sockets.every((socket) => {
-        const eye = socket.querySelector('[data-lash]').getScreenCTM()
-        const pupil = socket.querySelector('[data-pupil]').getScreenCTM()
-        if (Math.hypot(pupil.e - eye.e, pupil.f - eye.f) < 7 * Math.hypot(eye.a, eye.b)) return false
-        const angle = Math.atan2(pupil.f - eye.f, pupil.e - eye.e)
-        const target = Math.atan2(box.top + box.height / 2 - eye.f, box.left + box.width / 2 - eye.e)
-        return Math.cos(angle - target) > 0.99
-      })
+      return (
+        sockets.length === 8 &&
+        sockets.every((socket) => {
+          const eye = socket.querySelector('[data-lash]').getScreenCTM()
+          const pupil = socket.querySelector('[data-pupil]').getScreenCTM()
+          if (Math.hypot(pupil.e - eye.e, pupil.f - eye.f) < 7 * Math.hypot(eye.a, eye.b)) return false
+          const angle = Math.atan2(pupil.f - eye.f, pupil.e - eye.e)
+          const target = Math.atan2(box.top + box.height / 2 - eye.f, box.left + box.width / 2 - eye.e)
+          return Math.cos(angle - target) > 0.99
+        })
+      )
     })
     const fit = await welcome.evaluate((dialog) => {
       const rect = (selector) => dialog.querySelector(selector).getBoundingClientRect()
@@ -225,8 +244,11 @@ try {
   async function watchOpening(probe) {
     try {
       await page.waitForFunction(
-        (p) => p.invalid || (p.blinked && Object.values(p.moved).every(Boolean) &&
-          Object.values(p.glances).every((g) => g === 'returned')),
+        (p) =>
+          p.invalid ||
+          (p.blinked &&
+            Object.values(p.moved).every(Boolean) &&
+            Object.values(p.glances).every((g) => g === 'returned')),
         probe,
         { timeout: 35000 },
       )
@@ -304,6 +326,17 @@ try {
   await page.keyboard.press('Enter')
   await map.waitFor()
   assert.deepEqual(await state(), gift)
+  // The opening level has one seat. Reach the first four-seat shift before
+  // comparing all four welcome portraits with their counter counterparts.
+  await page.evaluate(async () => {
+    const { playForest } = await import('/tests/play-forest.ts')
+    const { profile, advance } = window.qa
+    while (profile.shift.part.seats < 4) {
+      playForest(profile)
+      if (!profile.shift.next(profile.game, true)) throw Error('Missing four-seat shift')
+    }
+    advance(0)
+  })
   await page.locator('#start-shift').tap()
   await page.locator('main.counter .counter-guest').nth(3).waitFor({ state: 'attached' })
   assert.deepEqual(await compare.evaluate((check) => check()), ['0', '1', '2', '3'])

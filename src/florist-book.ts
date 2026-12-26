@@ -3,6 +3,8 @@ import { flowerIcon, shops } from './catalogue'
 import { charmStation, charms, shopCharms } from './florist-tools'
 import { album, cup, equipment, padlock, star, sun } from './home-icons'
 import { flowerName, tr } from './i18n'
+import { albumRare } from './forest-ui'
+import { gate } from './forest'
 import { levelDialog } from './level-dialog'
 import type { Milestone, Profile } from './profile'
 import { balance } from './shop'
@@ -64,15 +66,22 @@ function collection(p: Profile, index: number) {
   const seals = choices.map((key) => ({
     icon: toolArt(key),
     label: localName(charms[key]),
-    visible: owned,
+    visible:
+      owned &&
+      (index !== 0 ||
+        !p.shifts.forest.state.chapter ||
+        p.cleared(0) >= gate(key === 'leaf' ? 'leaf' : 'set') ||
+        p.shifts.forest.state.chapter.legacyDecor),
   }))
   const unlock =
     index === 0 ? tr('Тюльпаны', 'Tulips') : index === 1 ? tr('Урожай', 'Harvest') : localName(tool.name)
   const hint = !open
     ? tr('Завершите предыдущую лавку', 'Finish the previous shop')
-    : owned
-      ? tr('Украшения доступны за прилавком', 'These charms are ready at the counter')
-      : tr('Откройте украшения в улучшениях', 'Unlock charms in Upgrades') + ' · ' + unlock
+    : index === 0 && !owned && p.shifts.forest.state.chapter
+      ? tr('Броши появятся после уровня ', 'Brooches open after level ') + gate('leaf')
+      : owned
+        ? tr('Украшения доступны за прилавком', 'These charms are ready at the counter')
+        : tr('Откройте украшения в улучшениях', 'Unlock charms in Upgrades') + ' · ' + unlock
   function detail(flower: boolean, i: number, visible: boolean) {
     if (!open) return hint
     if (!flower)
@@ -82,6 +91,11 @@ function collection(p: Profile, index: number) {
             `Match the order · +${balance.counter.charmCoins} per bouquet`,
           )
         : hint
+    if (!visible && index === 0 && p.shifts.forest.state.chapter)
+      return (
+        tr('Откроется после уровня ', 'Opens after level ') +
+        balance.campaign.forest.flowers[i].availableAfterClear
+      )
     if (!visible) return tr('Откройте грядку в улучшениях', 'Unlock the bed in Upgrades')
     const seconds = game?.growSeconds(i) ?? spec?.flowers[i].seconds ?? balance.beds[i].seconds
     const time = String(+seconds.toFixed(2)).replace('.', tr(',', '.'))
@@ -109,6 +123,7 @@ function collection(p: Profile, index: number) {
     <button id="album-next" data-page="${index + 1}" aria-label="${tr('Следующая лавка', 'Next shop')}" ${index === shopCount - 1 ? 'disabled' : ''}>›</button></div>
     ${stamps(tr('Цветы', 'Flowers'), flowers, true)}
     ${stamps(tr('Украшения', 'Charms'), seals, false)}
+    ${index === 0 && p.shifts.forest.state.chapter ? albumRare(p.shifts.forest.state.chapter) : ''}
     <p id="album-hint" aria-live="polite">${hint}</p>
     <button class="book-ok" data-action="${here ? 'shop' : open ? 'visit' : 'map'}">${here ? tr('Улучшения', 'Upgrades') : open ? tr('В лавку', 'Visit shop') : tr('Карта лавок', 'Shop map')} ›</button>
   </div>`
@@ -221,6 +236,21 @@ export function floristBook(
     if (book === 'sun' || book === 'album' || book === 'tasks') {
       if (page === 'level') fromLevel = book
       return render(book)
+    }
+    if (action === 'resume-route') {
+      const { shift } = current()
+      if (shift.selectForest(shift.completed)) {
+        close()
+        refresh()
+      }
+      return
+    }
+    if (action === 'replay') {
+      const { shift } = current()
+      if (!shift.selectForest(index)) return
+      refresh()
+      render('level', index)
+      return
     }
     if (action === 'current') return render('level')
     if (action === 'tasks') return render('tasks')

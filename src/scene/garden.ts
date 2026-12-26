@@ -15,7 +15,7 @@ import {
   Vector3,
 } from 'three'
 import { ball, box, group, part, random, shade, texture, wood } from './primitives'
-import { beam, hoop, cream, pine, gold, tuft } from './craft-street-parts'
+import { beam, hoop, cream, pine, gold, tuft } from './shop-parts'
 import { shopIndex, shopTheme } from './theme'
 
 type Point = [number, number]

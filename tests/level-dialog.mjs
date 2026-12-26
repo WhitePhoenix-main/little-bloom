@@ -58,15 +58,22 @@ try {
     }, day)
     assert.ok(preparing)
     assert.ok(await page.isVisible('#book-title'))
+    const story =
+      (await page.evaluate((day) => window.qa.profile.location === 0, day)) &&
+      balance.campaign.forest.levels[day]
     const stats = await book.locator('.level-stat b:visible').allInnerTexts()
     assert.deepEqual(
       stats.map((s) => Number(s.match(/\d+/)?.[0])),
-      [goal, Math.ceil(goal * balance.shifts.starTippedRatio), balance.shifts.starCombo, bonus],
+      story
+        ? [goal, story.phases[0].tipSec, story.pressure, bonus]
+        : [goal, Math.ceil(goal * balance.shifts.starTippedRatio), balance.shifts.starCombo, bonus],
     )
     const current = day === today
     assert.equal(await book.locator('[data-action=play]').isVisible(), current)
     assert.equal(await book.locator('[data-action=shop]').isVisible(), current)
-    assert.equal(await book.locator('[data-action=current]').isVisible(), !current)
+    const replay = !!story && day < today
+    assert.equal(await book.locator('[data-action=current]').isVisible(), !current && !replay)
+    assert.equal(await book.locator('[data-action=replay]').isVisible(), replay)
     assert.equal(await book.locator('.level-tool:visible').count(), current ? 5 : 0)
     assert.equal(await book.locator('.level-result .earned:visible').count(), stars)
   }
@@ -197,7 +204,8 @@ try {
   await tap('.bloom-step.won[data-stage="0"]')
   await checkLevel(0)
   await shot('cleared')
-  await action('current')
+  await tap('#book-close')
+  await tap('.bloom-step.today')
   await checkLevel(1)
   await shot('available')
   const before = await charges()
@@ -228,11 +236,11 @@ try {
   await shot('sunshine')
   await checkPause()
 
-  const levels = balance.campaign.introLevels
+  const levels = balance.campaign.forest.levels.length
   for (let day = 1; day < levels; day++) {
     await play()
     await finish(day === levels - 1)
-    await tap('.bloom-step.today')
+    await tap(day === levels - 1 ? '#plan-goals' : '.bloom-step.today')
     await checkLevel(day + 1)
   }
   assert.match(await page.innerText('#book-title'), /Смена\s*1/i)

@@ -6,6 +6,7 @@ import { tr } from './i18n'
 import { shopName, levelCount, shopCount, Outlet } from './campaign'
 import { Lake } from './lake'
 import { branches } from './florist-tools'
+import { place, wrap, tie, useTool } from './free-trays'
 import './save.css'
 
 // A development-only visit for reviewing the new location without opening or
@@ -21,31 +22,44 @@ const savePrefix = demo + (equipped ? ':tools' : '') + ':'
 function firstCrossing(layout: Layout) {
   const profile = new Profile(layout)
   const g = profile.forest
-  for (let second = 0; second < 1800 && !g.auto; second++) {
-    g.beds.forEach((_, i) => g.plant(i))
-    if (g.order === null && g.availableOrders.length) g.accept(g.availableOrders[0])
-    for (const key of [0, 1, 'speed', 'hire', 2, 'auto'] as const) {
-      if (typeof key === 'number') {
-        if (g.beds[key].level < (key === 0 ? 2 : 1)) g.upgrade(key)
-      } else g.buy(key)
-    }
-    g.tick(1)
-  }
+  if (!destination && !equipped) return profile
   // Build real, restorable saves for deeper previews by filling regular orders.
-  while (profile.location < destination) {
+  while (profile.location < destination || (equipped && !destination && !profile.unlocked(1))) {
     const { game, shift } = profile
-    for (let second = 0; second < 1800 && !profile.unlocked(profile.location + 1); second++) {
-      if (shift.done) shift.next(game)
+    for (let second = 0; second < 9000 && !profile.unlocked(profile.location + 1); second++) {
+      if (shift.visit) {
+        shift.visit.open = true
+        shift.decide(game, false)
+        continue
+      }
+      if (shift.blocked) throw Error('Preview missed a target')
+      if (shift.done) shift.next(game, true)
+      if (shift.preparing) {
+        for (let i = 0; i < 120 && shift.preparation(game).some((row) => row.missing); i++)
+          profile.tick(1, false)
+        shift.start(game)
+      }
       game.beds.forEach((_, i) => game.plant(i))
       profile.tick(1)
-      for (const ticket of [...shift.state.tickets]) {
-        shift.pack(game, ticket)
-        if (ticket.design.charm && !ticket.wrapping && ticket.arrangement?.finish === 'paper') {
-          shift.tie(game, ticket, ticket.design.ribbon)
-          shift.useTool(game, ticket, ticket.design.charm)
-        }
-        shift.serve(game, ticket, profile.tipBoost)
-      }
+      const [ticket] = shift.state.tickets
+      if (!ticket || ticket.need.some((n, i) => n > shift.available(game, i))) continue
+      const [tray] = shift.state.trays
+      ticket.need.forEach((n, i) => {
+        for (let stem = 0; stem < n; stem++) place(profile, tray, i)
+      })
+      wrap(profile, tray, ticket.design.paper)
+      profile.tick(tray.wrapping)
+      tie(profile, tray, ticket.design.ribbon)
+      if (ticket.design.charm) useTool(profile, tray, ticket.design.charm)
+      if (!shift.give(game, tray, ticket, profile.tipBoost)) throw Error('Preview handoff failed')
+    }
+    if (!destination) {
+      if (!profile.unlocked(1)) throw Error('Forest preview blocked')
+      profile.shift.next(g, true)
+      g.buy('speed')
+      g.buy('hire')
+      g.buy('auto')
+      break
     }
     if (!profile.go(profile.location + 1, layout, profile.location + 1 === destination))
       throw Error('Preview blocked')
@@ -92,7 +106,6 @@ export function openProfile(layout: Layout) {
   )
   const loaded = journal.load((value) => Profile.restore(value, layout))
   const profile = loaded ?? (preview && demo !== 'welcome' ? firstCrossing(layout) : new Profile(layout))
-  profile.resumeCampaign(layout)
   profile.shift.prepare()
   return { journal, profile }
 }
@@ -350,7 +363,6 @@ export function saveMenu(
       if (file.size > fileLimit) throw Error('Oversized save')
       const entry = decode(await file.text(), (data) => Profile.restore(data, layout()))
       if (!dialog.open || journal.status === 'conflict') return
-      entry.value.resumeCampaign(layout())
       pending = entry.value
       temporary = journal.status === 'unavailable' || journal.status === 'temporary'
       display()

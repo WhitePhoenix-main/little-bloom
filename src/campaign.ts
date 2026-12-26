@@ -11,7 +11,8 @@ export function shopName(i: number) {
   return localName(shops[i - 2].name)
 }
 export function levelCount(i: number) {
-  return i < 2 ? balance.campaign.introLevels : shops[i - 2].levels.length
+  if (i === 0) return balance.campaign.forest.levels.length
+  return i === 1 ? balance.campaign.introLevels : shops[i - 2].levels.length
 }
 export function dayText(n: number, count: number) {
   return n <= count ? tr('Уровень ', 'Level ') + n : tr('Смена ', 'Shift ') + (n - count)

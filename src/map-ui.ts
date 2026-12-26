@@ -80,7 +80,10 @@ function stop(p: Profile, i: number) {
     const state = level < cleared ? 'cleared' : level === cleared ? 'current' : 'locked'
     return `<i class="${state}">${level < cleared ? '✓' : level + 1}</i>`
   }).join('')
-  const progress = `<span class="map-progress" role="img" aria-label="${tr('Уровни', 'Levels')} ${cleared}/${n}">${steps}</span>`
+  const progress =
+    i === 0
+      ? '<span class="map-progress">' + tr('Лес ', 'Forest ') + cleared + '/' + n + '</span>'
+      : `<span class="map-progress" role="img" aria-label="${tr('Уровни', 'Levels')} ${cleared}/${n}">${steps}</span>`
   const action = done ? tr('В лавку', 'Visit') : here ? tr('Продолжить', 'Resume') : tr('Играть', 'Play')
   return `<div class="map-stop">
     ${

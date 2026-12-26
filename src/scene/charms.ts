@@ -1,6 +1,6 @@
 import type { Group } from 'three'
 import { ball, group, rod } from './primitives'
-import { beam, hoop, cream, walnut, gold, coral, pine, teal, tau } from './craft-street-parts'
+import { beam, hoop, cream, walnut, gold, coral, pine, teal, tau } from './shop-parts'
 
 // Small reliefs on the ivory medallion. The local z axis points out of the sleeve.
 const pink = 0xff427e,

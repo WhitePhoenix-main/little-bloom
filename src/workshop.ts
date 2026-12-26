@@ -156,7 +156,7 @@ function improvements(game: Lake, shift: Shift, bulk: boolean) {
         )
       })
       .join('') +
-    `<p class="note">${tr('Розничные цены указаны по порядку грядок — ромашки, тюльпаны и лаванда.', 'Retail prices follow the order of the beds — daisies, tulips and lavender.')}</p>`
+    `<p class="note">${tr('«Урожай» даёт больше стеблей за сбор и открывает резерв букета.', 'Harvest adds stems to each pick and unlocks bouquet reservations.')}</p>`
   )
 }
 function overview(game: Lake) {

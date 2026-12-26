@@ -7,6 +7,21 @@ export default defineConfig({
   // The splash needs its styles and initial value even before the game module arrives.
   plugins: [
     {
+      name: 'forest-client-data',
+      enforce: 'pre',
+      apply: 'build',
+      transform(code, id) {
+        if (!id.endsWith('/BALANCE.json')) return
+        const data = JSON.parse(code)
+        for (const level of data.campaign.forest.levels) {
+          delete level.focus
+          delete level.tactic
+          delete level.acceptance
+        }
+        return JSON.stringify(data)
+      },
+    },
+    {
       name: 'loading-screen',
       transformIndexHtml: {
         order: 'pre',

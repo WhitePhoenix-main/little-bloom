@@ -60,7 +60,19 @@ function inspect() {
 // Game time is stepped via the same loop that drives the 3D scene.
 function play() {
   const { profile, advance } = window.qa
-  for (let n = 0; n < 500 && !profile.shift.done; n++) {
+  for (let n = 0; n < 1200 && !profile.shift.done; n++) {
+    const shift = profile.shift
+    if (shift.visit) {
+      if (!shift.visit.open) document.getElementById('rare-request').click()
+      document.querySelector('[data-forest="decline"]').click()
+      continue
+    }
+    if (shift.blocked) throw Error('Missed a mandatory goal on ' + (shift.state.day + 1))
+    if (shift.preparing) {
+      advance(40)
+      document.getElementById('start-shift').click()
+      continue
+    }
     const button = (selector) => document.querySelector(selector + ':not([hidden],.approaching):enabled')
     const order = button('#ticket-0')
     if (order) {
@@ -122,7 +134,7 @@ try {
   assert.ok(await page.isVisible('#pad-1.locked .tray-lock'))
   await check('start')
   await tap('#pot-1')
-  assert.ok(await page.isVisible('#upgrade-1'))
+  assert.match(await page.innerText('#panel'), /между попытками/i)
   await tap('#close')
   assert.ok(await page.isVisible('#pot-0 .tap-guide'))
   await tap('#pot-0[data-action=plant]')
@@ -130,38 +142,29 @@ try {
   await step(balance.beds[0].seconds + 0.05)
   await tap('#pot-0[data-action=cut]')
   await step(balance.counter.stagger)
-  assert.equal(await page.locator('.ticket:visible').count(), balance.shifts.tickets)
+  assert.equal(
+    await page.locator('.ticket:visible').count(),
+    balance.campaign.forest.levels[0].phases[0].seats,
+  )
   await check('full-counter')
   await arrangeOrder(page, tap, 0)
   await step(balance.shifts.wrapSeconds + 0.05)
   await tieOrder(page, tap, 0)
   assert.ok(await page.isVisible('#ticket-0 .tap-guide'))
-  await tap('#ticket-1')
+  await tap('#pad-0')
   assert.equal(await page.evaluate(() => window.qa.profile.shift.state.served), 0)
   assert.equal(await page.getAttribute('#ticket-0', 'data-action'), 'give')
   await tap('#ticket-0[data-action=give]')
   assert.ok(await page.isHidden('.tap-guide'))
-  await arrangeOrder(page, tap, 1)
-  await step(balance.shifts.wrapSeconds + 0.05)
-  await tieOrder(page, tap, 1)
-  await tap('#ticket-1[data-action=give]')
-  await step(0.65)
-  await check('combo')
-  await arrangeOrder(page, tap, 1)
-  await step(balance.shifts.wrapSeconds + 0.05)
-  await tieOrder(page, tap, 1)
-  await tap('#ticket-1[data-action=give]')
-  await tap('#pot-0[data-action=select]')
-  await tap('#pad-0[data-action=place]')
-  for (let n = 0; n < 60 && (await page.getAttribute('#pot-0', 'data-action')) !== 'select'; n++) {
-    if (await page.isVisible('#pot-0[data-action=cut]')) await tap('#pot-0')
-    else await step(0.25)
+  await step(balance.counter.turnaround + balance.counter.walkIn + 0.1)
+  for (let i = 1; i < 3; i++) {
+    await arrangeOrder(page, tap, 0)
+    await step(balance.shifts.wrapSeconds + 0.1)
+    await tieOrder(page, tap, 0)
+    await tap('#ticket-0[data-action=give]')
+    await step(balance.counter.turnaround + balance.counter.walkIn + 0.1)
   }
-  await arrangeOrder(page, tap, 0)
-  await step(balance.shifts.wrapSeconds + 0.1)
-  await tieOrder(page, tap, 0)
-  await tap('#ticket-0[data-action=give]')
-  await step(1)
+  if (await page.isVisible('[data-forest=decline]')) await tap('[data-forest=decline]')
   await check('victory')
   assert.equal(await page.locator('.prize .lit').count(), 3)
   await tap('#collapse')
@@ -170,14 +173,14 @@ try {
   await tap('#shift')
   await shot('goals')
   await tap('#level-map')
-  assert.equal(await page.locator('[aria-current] .map-progress .cleared').count(), 1)
+  assert.match(await page.innerText('[aria-current] .map-progress'), /1\/25/)
   assert.ok(await page.evaluate(() => window.qa.game.paused))
   await shot('map')
   await tap('[aria-current]')
   await ready()
   await page.emulateMedia({ reducedMotion: 'reduce' })
   const levels = [
-    balance.campaign.introLevels,
+    balance.campaign.forest.levels.length,
     balance.campaign.introLevels,
     ...balance.campaign.shops.map((s) => s.levels.length),
   ]
@@ -247,7 +250,8 @@ try {
   await shot('complete')
   assert.ok(await page.isVisible('#shop-map'))
   assert.equal(
-    await page.locator('.map-progress .cleared').count(),
+    (await page.locator('.map-progress .cleared').count()) +
+      (await page.evaluate(() => window.qa.profile.cleared(0))),
     levels.reduce((a, b) => a + b),
   )
   assert.deepEqual(errors, [])

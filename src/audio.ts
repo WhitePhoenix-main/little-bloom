@@ -41,58 +41,8 @@ const lake: Bar[] = [
   [41, 55, 60, 0, 0, 0, 0, 0, 0],
 ]
 
-const garden: Bar[] = [
-  [50, 57, 65, 77, 81, 0, 0, 74, 0],
-  [46, 53, 62, 0, 77, 79, 81, 0, 0],
-  [41, 53, 60, 84, 0, 81, 77, 0, 0],
-  [48, 55, 64, 0, 0, 76, 79, 0, 0],
-  [50, 57, 65, 81, 0, 0, 84, 86, 0],
-  [43, 50, 58, 0, 82, 0, 79, 0, 0],
-  [46, 53, 62, 77, 0, 74, 0, 0, 0],
-  [48, 55, 64, 0, 76, 0, 72, 0, 0],
-  [41, 53, 60, 0, 77, 0, 79, 81, 0],
-  [45, 52, 60, 0, 0, 84, 83, 0, 81],
-  [46, 53, 62, 82, 0, 0, 77, 0, 74],
-  [43, 50, 58, 79, 0, 0, 0, 0, 0],
-  [48, 55, 64, 0, 72, 76, 0, 79, 0],
-  [45, 52, 60, 81, 0, 0, 76, 0, 0],
-  [50, 57, 65, 0, 74, 77, 0, 0, 0],
-  [50, 57, 64, 0, 0, 0, 0, 0, 0],
-]
 const hz = (note: number) => 440 * 2 ** ((note - 69) / 12)
-// Three festival arrangements, written in six-pulse bars like the shop themes.
-const scores: Bar[][] = [
-  [
-    [48, 55, 64, 76, 79, 81, 79, 76, 72],
-    [53, 60, 69, 77, 0, 81, 84, 81, 77],
-    [50, 57, 65, 74, 77, 81, 84, 0, 81],
-    [55, 62, 71, 79, 0, 77, 74, 0, 0],
-    [48, 55, 64, 72, 76, 79, 84, 0, 83],
-    [45, 52, 60, 81, 76, 72, 76, 0, 81],
-    [55, 62, 65, 79, 77, 74, 71, 74, 77],
-    [48, 55, 67, 76, 0, 72, 0, 0, 0],
-  ],
-  [
-    [50, 57, 65, 69, 0, 72, 77, 0, 0],
-    [46, 53, 62, 74, 0, 0, 72, 0, 70],
-    [53, 60, 65, 69, 0, 72, 76, 0, 77],
-    [48, 55, 64, 79, 0, 76, 72, 0, 0],
-    [43, 50, 58, 70, 0, 74, 77, 0, 81],
-    [45, 52, 61, 79, 0, 76, 73, 0, 69],
-    [46, 53, 62, 70, 0, 72, 74, 0, 77],
-    [50, 57, 65, 74, 0, 0, 0, 0, 0],
-  ],
-  [
-    [51, 58, 67, 79, 0, 75, 82, 0, 79],
-    [48, 55, 63, 84, 0, 82, 79, 0, 75],
-    [44, 51, 60, 80, 0, 75, 72, 0, 75],
-    [46, 53, 62, 74, 0, 77, 82, 0, 0],
-    [43, 50, 58, 79, 82, 86, 82, 0, 79],
-    [48, 55, 63, 84, 0, 82, 79, 0, 75],
-    [46, 53, 65, 77, 0, 80, 82, 77, 74],
-    [51, 58, 67, 75, 0, 0, 0, 0, 0],
-  ],
-]
+
 function instrument(ctx: AudioContext) {
   const wave = (...partials: number[]) =>
     ctx.createPeriodicWave(new Float32Array(partials.length), Float32Array.from(partials))
@@ -154,24 +104,15 @@ function instrument(ctx: AudioContext) {
   let step = 0,
     next = 0,
     atLake = false,
-    flying = false,
-    playing = false,
-    festival = -1
+    playing = false
   let timer: number | undefined
   // The audio clock schedules attacks. A late browser timer skips the gap
   // instead of playing a backlog of notes after the game resumes.
   function schedule() {
     window.clearTimeout(timer)
     if (!playing || ctx.state !== 'running') return
-    const beat =
-      festival >= 0
-        ? [0.28, 0.395, 0.335][festival % 3] * (festival >= 3 ? 0.85 : 1)
-        : flying
-          ? 0.425
-          : atLake
-            ? 0.395
-            : 0.345
-    const bars = festival >= 0 ? scores[festival % 3] : flying ? garden : atLake ? lake : forest
+    const beat = atLake ? 0.395 : 0.345
+    const bars = atLake ? lake : forest
     const now = ctx.currentTime
     if (next < now) next = now + 0.04
     while (next < now + 0.48) {
@@ -180,11 +121,8 @@ function instrument(ctx: AudioContext) {
       const slot = step % 6
       const reprise = Math.floor(index / bars.length) % 2 === 1
       const t = next
-      if (festival >= 3 && slot % 3 === 0) tone(music, t, bar[2] + 12, beat * 2.7, 0.014, lute)
       if (slot === 0) tone(music, t, bar[0], beat * 5, 0.044, flute, 0, 0.045)
-      if (flying) {
-        if (slot === 1 || slot === 4) tone(music, t, bar[slot === 1 ? 1 : 2], beat * 3, 0.021, bell)
-      } else if (atLake && slot > 0) {
+      if (atLake && slot > 0) {
         const note = [0, bar[1], bar[2], bar[1] + 12, bar[2], bar[1]][slot]
         tone(music, t, note, beat * 3, slot === 3 ? 0.021 : 0.015, lute)
       } else if (!atLake && (slot === 2 || slot === 4)) {
@@ -261,13 +199,11 @@ function instrument(ctx: AudioContext) {
     }
   }
   let suspendTimer: number | undefined
-  function update(melody: boolean, fx: boolean, shore: boolean, trail: boolean, score = -1) {
+  function update(melody: boolean, fx: boolean, shore: boolean) {
     window.clearTimeout(suspendTimer)
-    if (melody !== playing || shore !== atLake || trail !== flying || score !== festival) {
+    if (melody !== playing || shore !== atLake) {
       silence(music)
-      if (shore !== atLake || trail !== flying || score !== festival) step = 0
-      festival = score
-      flying = trail
+      if (shore !== atLake) step = 0
       atLake = shore
       playing = melody
       next = ctx.currentTime + 0.06
@@ -290,9 +226,7 @@ export function soundscape() {
     effects = true,
     muted = false,
     shore = false,
-    trail = false,
-    interacted = false,
-    score = -1
+    interacted = false
   let player: ReturnType<typeof instrument> | undefined
   function sync() {
     if (!interacted || typeof window === 'undefined') return
@@ -311,7 +245,7 @@ export function soundscape() {
         return
       }
     }
-    player?.update(music && !muted, effects && !muted, shore, trail, score)
+    player?.update(music && !muted, effects && !muted, shore)
   }
   return {
     unlock() {
@@ -328,14 +262,8 @@ export function soundscape() {
       muted = value
       sync()
     },
-    festival(n: number) {
-      if (score === n) return
-      score = n
-      sync()
-    },
-    lake(value: boolean, gardenActive = false) {
-      if (value === shore && gardenActive === trail) return
-      trail = gardenActive
+    lake(value: boolean) {
+      if (value === shore) return
       shore = value
       sync()
     },

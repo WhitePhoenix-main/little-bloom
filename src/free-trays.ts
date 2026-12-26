@@ -123,7 +123,7 @@ export function previewTicket(tray: Tray, candidates: Ticket[]) {
 }
 
 function active({ game, shift }: Profile, tray: Tray) {
-  return !game.paused && !shift.done && !shift.preparing && shift.state.trays.includes(tray)
+  return !game.paused && !shift.blocked && !shift.done && !shift.preparing && shift.state.trays.includes(tray)
 }
 const stock = ({ game, shift }: Profile) => (game instanceof Lake ? game.stock : shift.state.stock)
 export function canPlace(p: Profile, tray: Tray, i: number): boolean {
@@ -131,6 +131,7 @@ export function canPlace(p: Profile, tray: Tray, i: number): boolean {
     active(p, tray) &&
     Number.isInteger(i) &&
     !!p.game.beds[i]?.level &&
+    p.shift.allowedFlower(i) &&
     (!tray.arrangement || tray.arrangement.finish === 'loose') &&
     tray.packed[i] < p.game.capacity &&
     p.shift.available(p.game, i) > 0
@@ -138,6 +139,8 @@ export function canPlace(p: Profile, tray: Tray, i: number): boolean {
 }
 export function place(p: Profile, tray: Tray, i: number): boolean {
   if (!canPlace(p, tray, i)) return false
+  if (p.shift.story && !p.shift.state.tickets.some((t) => compatible(tray, t) && t.need[i] > tray.packed[i]))
+    return p.shift.mistake(p.game)
   tray.arrangement ??= { order: [], finish: 'loose' }
   tray.arrangement.order.push(i)
   tray.need[i] = ++tray.packed[i]
@@ -175,6 +178,9 @@ export function discard(p: Profile, tray: Tray): boolean {
 export function wrap(p: Profile, tray: Tray, paper: Paper): boolean {
   const a = tray.arrangement
   if (!active(p, tray) || !a || a.finish !== 'loose' || !paperColors.includes(paper)) return false
+  if (!p.shift.allowedMaterial(paper)) return false
+  if (p.shift.story && !p.shift.state.tickets.some((t) => exact(tray, t) && t.design.paper === paper))
+    return p.shift.mistake(p.game)
   a.paper = tray.design.paper = paper
   a.finish = 'paper'
   tray.wrapping = a.sprigs ? 0 : p.shift.wrapTime(p.game)
@@ -183,6 +189,9 @@ export function wrap(p: Profile, tray: Tray, paper: Paper): boolean {
 export function tie(p: Profile, tray: Tray, ribbon: Ribbon): boolean {
   const a = tray.arrangement
   if (!active(p, tray) || !a || a.finish !== 'paper' || tray.wrapping > 0 || !isRibbon(ribbon)) return false
+  if (!p.shift.allowedMaterial(ribbon)) return false
+  if (p.shift.story && !p.shift.state.tickets.some((t) => compatible(tray, t) && t.design.ribbon === ribbon))
+    return p.shift.mistake(p.game)
   a.finish = tray.design.ribbon = ribbon
   return true
 }
@@ -269,6 +278,13 @@ export function useTool(p: Profile, tray: Tray, pick: ToolPick): boolean {
       tray.wrapping = 0
       return tie(p, tray, plan.ticket!.design.ribbon)
     default:
+      if (
+        shift.story &&
+        !shift.state.tickets.some(
+          (t) => compatible(tray, t) && (!t.design.charm || t.design.charm === plan.action),
+        )
+      )
+        return shift.mistake(game)
       tray.arrangement!.charm = plan.action
       return true
   }

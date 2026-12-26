@@ -171,7 +171,13 @@ export function trays(
                 ? previewFor(tray)
                 : current().shift.state.tickets.find((t) => card(t) === el)
             if (t && arrived(t) && matches(tray, t)) run({ kind: 'give', ticket: t, tray })
-            else mismatch(t)
+            else {
+              if (t && arrived(t) && tied(tray)) {
+                current().shift.mistake(current().game)
+                change()
+              }
+              mismatch(t)
+            }
           },
         }
       }),
@@ -237,7 +243,9 @@ export function trays(
     const index = indexOf(tray)
     if (!action || index < 0 || p.game.paused || worktop.hidden) return
     const before = tray.packed.slice()
+    const errors = p.shift.state.run?.errors
     if (!useTool(p, tray, pick)) {
+      if (errors !== p.shift.state.run?.errors) return wrong()
       if (!isCharm(action)) return notify(toolHint(action))
       return notify(
         tray.arrangement?.charm
@@ -263,8 +271,10 @@ export function trays(
     const p = current()
     const index = indexOf(tray)
     if (index < 0 || p.game.paused || worktop.hidden) return
+    const errors = p.shift.state.run?.errors
     const ok = item.phase === 'fold' ? wrap(p, tray, item.color) : tie(p, tray, item.color)
     if (!ok) {
+      if (errors !== p.shift.state.run?.errors) return wrong()
       if (tray.wrapping) return notify(tr('Дождитесь упаковки', 'Wait for the paper to fold'))
       if (tied(tray)) return notify(tr('Букет уже готов', 'The bouquet is ready'))
       if (tray.arrangement?.paper) return notify(tr('Выберите бант', 'Pick a bow'))
@@ -275,10 +285,17 @@ export function trays(
     changed(index)
   }
 
+  function wrong() {
+    selectSupply()
+    change()
+    notify(tr('Промах. Сверьте букет с образцом', 'Mistake. Check the sample bouquet'))
+  }
   function add(tray: Tray, i: number) {
     const p = current()
     const index = indexOf(tray)
+    const errors = p.shift.state.run?.errors
     if (index < 0 || !place(p, tray, i)) {
+      if (errors !== p.shift.state.run?.errors) return wrong()
       notify(tr('На этот поднос больше нельзя добавить цветы', 'No more flowers can be added to this tray'))
       return
     }
@@ -342,7 +359,11 @@ export function trays(
     if (!('ticket' in task) || !arrived(task.ticket)) return
     const t = task.ticket
     const { tray } = request(t)
-    if (!tray && current().shift.state.trays.some(tied)) return mismatch(t)
+    if (!tray && current().shift.state.trays.some(tied)) {
+      current().shift.mistake(current().game)
+      change()
+      return mismatch(t)
+    }
     if (task.kind === 'tie' || task.kind === 'fold') {
       const item: Supply =
         task.kind === 'fold'

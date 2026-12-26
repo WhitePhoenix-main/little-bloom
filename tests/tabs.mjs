@@ -1,6 +1,7 @@
 import { createServer } from 'vite'
 import { spawn } from 'node:child_process'
-import { mkdir, mkdtemp, writeFile, rm } from 'node:fs/promises'
+import { mkdtemp, rm } from 'node:fs/promises'
+import balance from '../BALANCE.json' with { type: 'json' }
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import assert from 'node:assert/strict'
@@ -12,7 +13,7 @@ const test = `<!doctype html>
 <script>
 window.onerror=(msg)=>fetch('/trace?'+encodeURIComponent(msg))
 document.querySelector('iframe').onload=async function(){
-  const {game,advance}=this.contentWindow.qa
+  const {game,profile,advance}=this.contentWindow.qa
   const states=[]
   game.plant(0)
   for(let i=0;i<60 && game.bear.phase!=='give';++i) advance(.2)
@@ -25,16 +26,16 @@ document.querySelector('iframe').onload=async function(){
     if(page.hidden){
       advance(10)
     }else{
-      const elapsed=game.time-before, frozenCoins=game.coins
+      const elapsed=game.time-before, frozenCoins=game.coins, frozenStock=profile.shift.state.stock[0]
       advance(4)
-      fetch('/tab-result',{method:'POST',body:JSON.stringify({states,phase,elapsed,frozenCoins,coins:game.coins})})
+      const stock=profile.shift.state.stock[0]
+      fetch('/tab-result',{method:'POST',body:JSON.stringify({states,phase,elapsed,frozenCoins,frozenStock,stock,coins:game.coins})})
     }
   })
   fetch('/trace?'+phase+'-'+page.visibilityState)
   window.open('/cover','_blank')
 }
 </script>`
-await mkdir('qa/stage11/forest', { recursive: true })
 const { promise, resolve, reject } = Promise.withResolvers()
 const server = await createServer({
   server: { host: '127.0.0.1', port: 0, open: false },
@@ -96,9 +97,10 @@ try {
     phase: 'give',
     elapsed: 0,
     frozenCoins: 0,
-    coins: 5,
+    frozenStock: balance.shifts.stemsAtHarvest,
+    stock: balance.shifts.stemsAtHarvest,
+    coins: 0,
   })
-  await writeFile('qa/stage11/forest/tabs.json', JSON.stringify(result, null, 2) + '\n')
 } finally {
   clearTimeout(timeout)
   child.kill()

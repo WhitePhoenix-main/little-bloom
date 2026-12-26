@@ -72,7 +72,7 @@ try {
     })
     assert.equal(missing, null)
   }
-  assert.equal(await page.innerText('.plan-need'), '5')
+  assert.equal(await page.innerText('.plan-need'), '3')
   await page.locator('#welcome-claim').click()
   await welcome.waitFor({ state: 'hidden' })
   await checkGift()
@@ -169,14 +169,13 @@ try {
   const first = page.locator('#ticket-0')
   await first.locator('.sample .bouquet-art').waitFor({ state: 'visible' })
   await page.waitForFunction(
-    () => document.querySelectorAll('.ticket:not(.approaching):not([hidden])').length === 4,
+    () => document.querySelectorAll('.ticket:not(.approaching):not([hidden])').length === 1,
   )
   assert.ok(await page.isVisible('#pad-1.locked'))
   await page.locator('#pot-0[data-action=select]').click()
   await page.locator('#pad-0[data-action=place]').click()
-  await page.locator('#rack-sky').dragTo(page.locator('#pad-0'))
-  await page.locator('#rack-gold').dragTo(page.locator('#pad-0[data-action=tie]'))
-  assert.ok(await page.isVisible('#pad-0.unmatched'))
+  assert.ok(await page.isDisabled('#rack-sky'))
+  assert.ok(await page.isDisabled('#rack-gold'))
   await first.click()
   assert.equal(await page.textContent('#money'), String(gift.coins))
   await page.locator('#discard-0').click()
@@ -198,6 +197,16 @@ try {
   })
   assert.ok(sameDrawing, 'offline tray and order use the same embedded artwork')
   await page.locator('#ticket-0[data-action=give]').click()
+  assert.equal(await page.textContent('#money'), String(gift.coins))
+  for (let i = 1; i < 3; i++) {
+    await page.locator('#ticket-0:visible').waitFor()
+    await page.locator('#pot-0[data-action=select]').click()
+    await page.locator('#pad-0[data-action=place]').click()
+    await page.locator('#rack-peach').dragTo(page.locator('#pad-0'))
+    await page.locator('#rack-mint').dragTo(page.locator('#pad-0[data-action=tie]'))
+    await page.locator('#ticket-0[data-action=give]').click()
+  }
+  if (await page.isVisible('[data-forest=decline]')) await page.locator('[data-forest=decline]').click()
   await page.waitForFunction(
     (minimum) => Number(document.querySelector('#money').textContent) >= minimum,
     gift.coins + balance.beds[0].prices[0],

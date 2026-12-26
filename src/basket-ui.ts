@@ -26,18 +26,27 @@ const basket = `<svg viewBox="0 0 64 60" aria-hidden="true">
 
 export function basketButton(game: Game, plan?: { need: number; ready: boolean }) {
   const offer = basketOffer(game)
-  const price = !offer ? tr('Макс.', 'Max') : offer.cost ? coin + offer.cost : tr('Бесплатно', 'Free')
+  const locked = game.forestPolicy && !offer && game.basketLevel < game.basketUpgrades.length
+  const price = locked
+    ? tr('Позже', 'Later')
+    : !offer
+      ? tr('Макс.', 'Max')
+      : offer.cost
+        ? coin + offer.cost
+        : tr('Бесплатно', 'Free')
   const label = tr('Корзина', 'Basket') + ' · ' + game.capacity + (offer ? ' → ' + offer.capacity : '')
   const details = plan?.ready
     ? tr('Все цветы собраны!', 'All flowers ready!')
     : plan && plan.need > game.capacity
       ? tr(`На смену нужно ${plan.need} на сорт`, `Need ${plan.need} per variety`)
       : tr('Стеблей каждого сорта', 'Stems per variety')
-  const action = !offer
-    ? tr('Максимум', 'Maximum')
-    : offer.cost > game.coins
-      ? tr(`Не хватает монет · ${offer.cost - game.coins}`, `Coins needed · ${offer.cost - game.coins}`)
-      : tr('Увеличить корзину', 'Expand basket')
+  const action = locked
+    ? tr('Откроется позже', 'Opens later')
+    : !offer
+      ? tr('Максимум', 'Maximum')
+      : offer.cost > game.coins
+        ? tr(`Не хватает монет · ${offer.cost - game.coins}`, `Coins needed · ${offer.cost - game.coins}`)
+        : tr('Увеличить корзину', 'Expand basket')
   const cost = offer?.cost ? tr(`Монеты · ${offer.cost}`, `${offer.cost} coins`) : price
   return `<button id="${plan ? 'plan' : 'upgrade'}-basket" class="${plan ? 'plan-basket' : 'row basket-row'}${!offer ? ' done' : ''}${plan?.ready ? ' stocked' : ''}"
     title="${action}" aria-label="${label} · ${details} · ${action} · ${cost}"

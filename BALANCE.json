@@ -78,9 +78,1186 @@
     "gleamMs": 2500,
     "collectMs": 490
   },
-  "forestMap": { "dragThresholdPx": 7 },
+  "forestMap": { "dragThresholdPx": 7, "pageSize": 5, "swipePx": 45 },
   "campaign": {
     "introLevels": 3,
+    "forest": {
+      "schemaVersion": 1,
+      "campaignVersion": 2,
+      "id": "forest",
+      "title": "Лесная лавка",
+      "index": 0,
+      "rules": {
+        "comboSec": 12,
+        "quickTip": 2,
+        "comboTipCap": 5,
+        "wrapSec": 1.5,
+        "fastWrapSec": 0.85,
+        "walkSec": 0.94,
+        "staggerSec": 1.1,
+        "turnaroundSec": 1.34,
+        "tieSec": 0.36,
+        "charmCoins": 3,
+        "extraStarCoins": 5,
+        "baseCapacity": 6,
+        "baseAutoHarvest": 3,
+        "baseHandHarvest": 4,
+        "repeatClearBonus": 0,
+        "specialCooldownSec": 35,
+        "specialRollStepSec": 1,
+        "bonusAllStars": {"id": "forestGoldWreath", "stars": 75},
+        "commitMode": "phaseCheckpoint",
+        "comboAcrossPhases": false
+      },
+      "flowers": [
+        {"id": "daisy", "basePrice": 5, "growSec": 3, "availableAfterClear": 0},
+        {"id": "tulip", "basePrice": 10, "growSec": 5, "availableAfterClear": 2},
+        {"id": "lavender", "basePrice": 19, "growSec": 7, "availableAfterClear": 10}
+      ],
+      "unlocks": [
+        {"afterClear": 0, "id": "daisy", "name": "Ромашка, мятная лента и персиковая бумага"},
+        {"afterClear": 1, "id": "pair", "name": "Два места, голубая бумага и ягодная лента"},
+        {"afterClear": 2, "id": "tulip", "name": "Грядка тюльпанов I за счёт лавки"},
+        {"afterClear": 3, "id": "mix", "name": "Смешанные букеты и видимая серия"},
+        {"afterClear": 5, "id": "garden", "name": "Сад, кисточка, Коралловая звезда, грядка гибридов № 1"},
+        {"afterClear": 5, "id": "violet", "name": "Сиреневая бумага и золотая лента"},
+        {"afterClear": 6, "id": "triple", "name": "Три стебля в букете"},
+        {"afterClear": 7, "id": "leaf", "name": "Брошь «Листок»"},
+        {"afterClear": 8, "id": "set", "name": "Жёлудь, грибок и третье место у стойки"},
+        {"afterClear": 10, "id": "lavender", "name": "Грядка лаванды I за счёт лавки"},
+        {"afterClear": 10, "id": "moon", "name": "Лунный колокольчик, если Лея ещё не подарила его, и грядка гибридов № 2"},
+        {"afterClear": 15, "id": "twilight", "name": "Рецепт Звезды сумерек"},
+        {"afterClear": 16, "id": "crowd", "name": "Четвёртое место у стойки"},
+        {"afterClear": 18, "id": "four", "name": "Четыре стебля в букете"},
+        {"afterClear": 20, "id": "thirdPlot", "name": "Грядка гибридов № 3"},
+        {"afterClear": 23, "id": "bridal", "name": "Пять стеблей в букете"},
+        {"afterClear": 25, "id": "pier", "name": "Озёрный причал, грядка гибридов № 4, свободные смены"}
+      ],
+      "upgrades": [
+        {
+          "afterClear": 1,
+          "id": "tray2",
+          "name": "Второй поднос",
+          "cost": 25,
+          "effect": "Пока складывается бумага, можно собрать второй букет."
+        },
+        {
+          "afterClear": 2,
+          "id": "bed0_2",
+          "name": "Ромашки II",
+          "cost": 15,
+          "effect": "Цена стебля с 5 до 8 монет.",
+          "prerequisite": "bed0_1"
+        },
+        {
+          "afterClear": 4,
+          "id": "basket1",
+          "name": "Корзина I",
+          "cost": 25,
+          "effect": "Вместимость одного сорта растёт с 6 до 9."
+        },
+        {
+          "afterClear": 4,
+          "id": "bed1_2",
+          "name": "Тюльпаны II",
+          "cost": 65,
+          "effect": "Цена стебля с 10 до 15 монет.",
+          "prerequisite": "bed1_1"
+        },
+        {
+          "afterClear": 5,
+          "id": "speed",
+          "name": "Быстрые лапки",
+          "cost": 80,
+          "effect": "Мишка движется в 1,55 раза быстрее. «Пучок» кладёт нужные стебли одного сорта."
+        },
+        {
+          "afterClear": 7,
+          "id": "bed0_3",
+          "name": "Ромашки III",
+          "cost": 240,
+          "effect": "Цена стебля с 8 до 14 монет.",
+          "prerequisite": "bed0_2"
+        },
+        {
+          "afterClear": 9,
+          "id": "hire",
+          "name": "Буся",
+          "cost": 145,
+          "effect": "Помощница в саду. Упаковка за 0,85 с. Крючок сразу завязывает нужную ленту.",
+          "prerequisite": "Есть тюльпаны и выполнено хотя бы одно условие — 13 сборов и продаж в сумме или флаг очереди backlog."
+        },
+        {
+          "afterClear": 11,
+          "id": "basket2",
+          "name": "Корзина II",
+          "cost": 45,
+          "effect": "Вместимость одного сорта растёт с 9 до 12.",
+          "prerequisite": "basket1"
+        },
+        {
+          "afterClear": 11,
+          "id": "bed1_3",
+          "name": "Тюльпаны III",
+          "cost": 450,
+          "effect": "Цена стебля с 15 до 23 монет.",
+          "prerequisite": "bed1_2"
+        },
+        {
+          "afterClear": 12,
+          "id": "bed2_2",
+          "name": "Лаванда II",
+          "cost": 160,
+          "effect": "Цена стебля с 19 до 26 монет.",
+          "prerequisite": "bed2_1"
+        },
+        {
+          "afterClear": 13,
+          "id": "bed0_4",
+          "name": "Ромашки IV",
+          "cost": 800,
+          "effect": "Цена стебля с 14 до 23 монет.",
+          "prerequisite": "bed0_3"
+        },
+        {
+          "afterClear": 15,
+          "id": "auto",
+          "name": "Автопосев",
+          "cost": 525,
+          "effect": "Новая посадка сразу после срезки. «Зелень» до выбора бумаги убирает время складывания.",
+          "prerequisite": "Буся и три открытые грядки базовых цветов."
+        },
+        {
+          "afterClear": 16,
+          "id": "basket3",
+          "name": "Корзина III",
+          "cost": 65,
+          "effect": "Вместимость одного сорта растёт с 12 до 14.",
+          "prerequisite": "basket2"
+        },
+        {
+          "afterClear": 16,
+          "id": "bed2_3",
+          "name": "Лаванда III",
+          "cost": 640,
+          "effect": "Цена стебля с 26 до 36 монет.",
+          "prerequisite": "bed2_2"
+        },
+        {
+          "afterClear": 17,
+          "id": "bed1_4",
+          "name": "Тюльпаны IV",
+          "cost": 1050,
+          "effect": "Цена стебля с 23 до 35 монет.",
+          "prerequisite": "bed1_3"
+        },
+        {
+          "afterClear": 20,
+          "id": "bed2_4",
+          "name": "Лаванда IV",
+          "cost": 1300,
+          "effect": "Цена стебля с 36 до 49 монет.",
+          "prerequisite": "bed2_3"
+        },
+        {
+          "afterClear": 21,
+          "id": "bed0_5",
+          "name": "Ромашки V",
+          "cost": 1375,
+          "effect": "Цена стебля с 23 до 38 монет.",
+          "prerequisite": "bed0_4"
+        },
+        {
+          "afterClear": 22,
+          "id": "bed1_5",
+          "name": "Тюльпаны V",
+          "cost": 1625,
+          "effect": "Цена стебля с 35 до 54 монет.",
+          "prerequisite": "bed1_4"
+        },
+        {
+          "afterClear": 23,
+          "id": "bed2_5",
+          "name": "Лаванда V",
+          "cost": 1950,
+          "effect": "Цена стебля с 49 до 69 монет.",
+          "prerequisite": "bed2_4"
+        }
+      ],
+      "hybrids": [
+        {
+          "id": "coral",
+          "name": "Коралловая звезда",
+          "afterClear": 5,
+          "cross": ["daisy", "tulip"],
+          "growthClears": 1,
+          "price": 45,
+          "paper": "peach",
+          "ribbon": "gold"
+        },
+        {
+          "id": "moon",
+          "name": "Лунный колокольчик",
+          "afterClear": 10,
+          "earlyUnlock": "firstCoralSale",
+          "growthClears": 2,
+          "price": 80,
+          "paper": "lilac",
+          "ribbon": "mint"
+        },
+        {
+          "id": "twilight",
+          "name": "Звезда сумерек",
+          "afterClear": 15,
+          "cross": ["coral", "moon"],
+          "growthClears": 3,
+          "price": 140,
+          "paper": "sky",
+          "ribbon": "gold"
+        }
+      ],
+      "levels": [
+        {
+          "id": 1,
+          "key": "forest-01",
+          "name": "Букет для Зайки",
+          "type": "regular",
+          "pressure": 1,
+          "firstClearBonus": 15,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 1,
+              "tipSec": 28,
+              "required": {},
+              "orders": [
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "mint"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 1},
+          "star3": {"minQuick": 2},
+          "focus": "Зайка просит ромашку в персиковой бумаге с мятной лентой. Первый букет игрок собирает по подсказкам, третий уже самостоятельно.",
+          "tactic": "Подсветить ящик, поднос, бумагу, ленту и Зайку по очереди. Второй заказ повторяет образец без стрелок. Третий игрок выполняет сам.",
+          "hint": "Положи ромашку на поднос. Добавь бумагу и ленту, затем отдай букет.",
+          "acceptance": "Пропустить подарок на входе. Мишка пополняет запас. Пауза подсказки не тратит время. После трёх выдач хватает на второй поднос.",
+          "firstClearMessage": "В мастерской доступен второй поднос.",
+          "special": {"probabilityPerSec": 0.003, "limit": 1, "weights": {"coral": 100}}
+        },
+        {
+          "id": 2,
+          "key": "forest-02",
+          "name": "Две ленты",
+          "type": "regular",
+          "pressure": 1,
+          "firstClearBonus": 20,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 2,
+              "tipSec": 26,
+              "required": {},
+              "orders": [
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [1, 0, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [2, 0, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [1, 0, 0], "paper": "sky", "ribbon": "berry"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 2},
+          "star3": {"maxErrors": 0},
+          "focus": "За стойкой впервые двое. Появляются голубая бумага и ягодная лента. В третьем заказе две ромашки.",
+          "tactic": "Показать цифру на облачке и возврат последнего стебля. С двумя подносами предложить начать второй букет, пока складывается первая обёртка.",
+          "hint": "Цифра рядом с ромашкой показывает, сколько стеблей ещё нужно.",
+          "acceptance": "Проверить смену с одним и двумя подносами. Возврат стебля восстанавливает запас ровно на единицу.",
+          "firstClearMessage": "Тюльпаны открыты. Мишка посадит первую луковицу.",
+          "special": {"probabilityPerSec": 0.003, "limit": 1, "weights": {"coral": 100}}
+        },
+        {
+          "id": 3,
+          "key": "forest-03",
+          "name": "Первые тюльпаны",
+          "type": "regular",
+          "pressure": 1,
+          "firstClearBonus": 20,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 2,
+              "tipSec": 26,
+              "required": {},
+              "orders": [
+                {"need": [0, 1, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [1, 0, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [0, 1, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [1, 0, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [0, 1, 0], "paper": "peach", "ribbon": "mint"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 3},
+          "star3": {"maxErrors": 0},
+          "focus": "Первый новый сорт. Три отдельных заказа на тюльпаны чередуются с двумя ромашками. В каждом букете один сорт.",
+          "tactic": "Показать сравнение двух ящиков и кнопку ручной срезки. Остановить обучение, пока первый тюльпан недоступен. Клумба открывается бесплатно.",
+          "hint": "Тюльпан растёт дольше. Можно срезать созревшие цветы ножницами.",
+          "acceptance": "Потратить весь свободный баланс до старта. Клумба тюльпанов доступна, а заказ без запаса дожидается урожая.",
+          "firstClearMessage": "В следующей смене можно смешивать сорта.",
+          "special": {"probabilityPerSec": 0.003, "limit": 1, "weights": {"coral": 100}}
+        },
+        {
+          "id": 4,
+          "key": "forest-04",
+          "name": "Первый дуэт",
+          "type": "regular",
+          "pressure": 2,
+          "firstClearBonus": 25,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 2,
+              "tipSec": 23,
+              "required": {},
+              "orders": [
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [1, 0, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [0, 2, 0], "paper": "peach", "ribbon": "berry"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "mint"},
+                {"need": [0, 1, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [2, 0, 0], "paper": "sky", "ribbon": "berry"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 3},
+          "star3": {"minCombo": 3},
+          "focus": "В одном букете впервые встречаются два сорта. Бумага и лента теперь выбираются независимо. Появляется счётчик серии.",
+          "tactic": "В первом заказе игрок сам выбирает, с какого цветка начать. Для тренировки дать два визуально близких заказа и разные сочетания упаковки.",
+          "hint": "Сверь оба значка. Когда цветов достаточно, откроется бумага.",
+          "acceptance": "Собрать один букет с тюльпана, другой с ромашки. У обоих последовательность стеблей свободная, а бумага до полного состава не принимается.",
+          "firstClearMessage": "Можно расширить корзину до 9 стеблей каждого сорта.",
+          "special": {"probabilityPerSec": 0.003, "limit": 1, "weights": {"coral": 100}}
+        },
+        {
+          "id": 5,
+          "key": "forest-05",
+          "name": "Утренний звон",
+          "type": "challenge",
+          "pressure": 3,
+          "firstClearBonus": 45,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 2,
+              "tipSec": 19,
+              "required": {"minQuick": 3},
+              "orders": [
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [0, 1, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "berry"},
+                {"need": [2, 0, 0], "paper": "sky", "ribbon": "mint"},
+                {"need": [0, 1, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [0, 2, 0], "paper": "peach", "ribbon": "berry"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 5},
+          "star3": {"minCombo": 4},
+          "focus": "Первое испытание на скорость. Для прохода нужны три быстрые выдачи из семи. Очередь начинается с двух коротких заказов.",
+          "tactic": "На табличке вывести количество быстрых выдач. Когда окно чаевых закончилось, гость остаётся. Следующий заказ даёт новую попытку.",
+          "hint": "Собери три букета, пока у гостей зелёная полоска.",
+          "acceptance": "Две быстрые выдачи из семи дают повтор. Три открывают сад один раз. Проверить, что отказ особому гостю не обнуляет серию.",
+          "firstClearMessage": "В саду доступна кисточка. В мастерской открыты «Быстрые лапки».",
+          "special": {"probabilityPerSec": 0.003, "limit": 1, "weights": {"coral": 100}}
+        },
+        {
+          "id": 6,
+          "key": "forest-06",
+          "name": "Краски заката",
+          "type": "regular",
+          "pressure": 2,
+          "firstClearBonus": 30,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 2,
+              "tipSec": 26,
+              "required": {},
+              "orders": [
+                {"need": [0, 1, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [1, 0, 0], "paper": "lilac", "ribbon": "gold"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [0, 1, 0], "paper": "lilac", "ribbon": "mint"},
+                {"need": [2, 0, 0], "paper": "sky", "ribbon": "gold"},
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "berry"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 3},
+          "star3": {"maxErrors": 0},
+          "focus": "Передышка после испытания. Появляется сиреневая бумага и золотая лента. До старта можно скрестить ромашку с тюльпаном.",
+          "tactic": "Новая пара впервые встречается во втором заказе. Показать её крупным рисунком. Если игрок посетил сад, после победы там расцветёт первый гибрид.",
+          "hint": "Сиреневая бумага и золотая лента лежат в разных рядах.",
+          "acceptance": "Пройти без визита в сад. Повторить с посаженной Коралловой звездой. Очередь и награды за звёзды должны совпасть.",
+          "firstClearMessage": "Все три цвета бумаги и три ленты доступны.",
+          "special": {"probabilityPerSec": 0.012, "limit": 1, "weights": {"coral": 75, "moon": 25}}
+        },
+        {
+          "id": 7,
+          "key": "forest-07",
+          "name": "Полная охапка",
+          "type": "regular",
+          "pressure": 2,
+          "firstClearBonus": 35,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 2,
+              "tipSec": 23,
+              "required": {},
+              "orders": [
+                {"need": [2, 1, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [0, 1, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [1, 2, 0], "paper": "lilac", "ribbon": "gold"},
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "berry"},
+                {"need": [3, 0, 0], "paper": "lilac", "ribbon": "mint"},
+                {"need": [0, 2, 0], "paper": "sky", "ribbon": "gold"},
+                {"need": [1, 1, 0], "paper": "lilac", "ribbon": "berry"},
+                {"need": [1, 0, 0], "paper": "sky", "ribbon": "mint"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 4},
+          "star3": {"minCombo": 4},
+          "focus": "Первые охапки из трёх стеблей. Все девять пар бумаги и лент входят в ассортимент. Повторы одного сорта встречаются группами.",
+          "tactic": "Показать, как удержать палец и положить второй стебель. При купленных «Быстрых лапках» предложить «Пучок». Без покупки все стебли кладутся вручную.",
+          "hint": "Держи палец на подносе для повтора. «Пучок» кладёт один сорт сразу.",
+          "acceptance": "Инструмент не расходует лишние стебли и не превращает ромашку в тюльпан. Вручную достижим тот же состав.",
+          "firstClearMessage": "Открыт лоток лесных брошей.",
+          "special": {"probabilityPerSec": 0.012, "limit": 1, "weights": {"coral": 75, "moon": 25}}
+        },
+        {
+          "id": 8,
+          "key": "forest-08",
+          "name": "Лист в подарок",
+          "type": "regular",
+          "pressure": 2,
+          "firstClearBonus": 35,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 2,
+              "tipSec": 24,
+              "required": {},
+              "orders": [
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "berry", "charm": "leaf"},
+                {"need": [0, 1, 0], "paper": "sky", "ribbon": "gold"},
+                {"need": [1, 1, 0], "paper": "lilac", "ribbon": "berry", "charm": "leaf"},
+                {"need": [2, 1, 0], "paper": "sky", "ribbon": "mint"},
+                {"need": [0, 1, 0], "paper": "lilac", "ribbon": "mint", "charm": "leaf"},
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "gold"},
+                {"need": [2, 0, 0], "paper": "lilac", "ribbon": "gold"},
+                {"need": [0, 2, 0], "paper": "sky", "ribbon": "berry", "charm": "leaf"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 4},
+          "star3": {"maxErrors": 0},
+          "focus": "Первое украшение — листок. В четырёх заказах брошь обязательна. Остальные можно выдать без неё.",
+          "tactic": "Закрепить листок после выбора бумаги. Разрешить прикрепить его до или после ленты. У гостя без символа броши нет обязательного украшения.",
+          "hint": "Золотая рамка у листка загорится после выбора бумаги.",
+          "acceptance": "Проверить обе последовательности. Без обязательного листка выдача невозможна. За один украшенный букет начисляются только три дополнительные монеты.",
+          "firstClearMessage": "Енот принёс броши в виде желудя и грибка.",
+          "special": {"probabilityPerSec": 0.012, "limit": 1, "weights": {"coral": 75, "moon": 25}}
+        },
+        {
+          "id": 9,
+          "key": "forest-09",
+          "name": "Три соседа",
+          "type": "regular",
+          "pressure": 3,
+          "firstClearBonus": 40,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 3,
+              "tipSec": 24,
+              "required": {},
+              "orders": [
+                {"need": [0, 1, 0], "paper": "lilac", "ribbon": "gold", "charm": "acorn"},
+                {"need": [1, 0, 0], "paper": "lilac", "ribbon": "berry", "charm": "leaf"},
+                {"need": [1, 1, 0], "paper": "lilac", "ribbon": "mint", "charm": "mushroom"},
+                {"need": [2, 1, 0], "paper": "peach", "ribbon": "gold"},
+                {"need": [0, 2, 0], "paper": "sky", "ribbon": "berry", "charm": "acorn"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "mint"},
+                {"need": [1, 2, 0], "paper": "sky", "ribbon": "gold", "charm": "leaf"},
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [0, 1, 0], "paper": "peach", "ribbon": "berry", "charm": "mushroom"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 5},
+          "star3": {"minCombo": 4},
+          "focus": "Одновременно ждут трое. Появляются жёлудь и грибок. Начальные букеты требуют разных брошей.",
+          "tactic": "Сначала показать весь ряд из трёх заказов. Подсветить нужную брошь по касанию облачка. После выдачи остальные гости сохраняют места.",
+          "hint": "Сначала проверь значок броши. Быстрый заказ можно отдать первым.",
+          "acceptance": "Отдать третий букет раньше первого. Проверить неизменность двух оставшихся заказов, их мест и таймеров.",
+          "firstClearMessage": "Открыт наём Буси. Для покупки проверь условия в мастерской.",
+          "special": {"probabilityPerSec": 0.012, "limit": 1, "weights": {"coral": 75, "moon": 25}}
+        },
+        {
+          "id": 10,
+          "key": "forest-10",
+          "name": "Чаепитие Зайки",
+          "type": "miniBoss",
+          "pressure": 4,
+          "firstClearBonus": 75,
+          "phases": [
+            {
+              "name": "Стол у яблони",
+              "seats": 2,
+              "tipSec": 20,
+              "required": {"minQuick": 3},
+              "orders": [
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [0, 1, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "mint", "charm": "leaf"},
+                {"need": [0, 1, 0], "paper": "sky", "ribbon": "berry", "charm": "acorn"},
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "mint"}
+              ],
+              "host": "bunny"
+            },
+            {
+              "name": "Подарки гостям",
+              "seats": 3,
+              "tipSec": 23,
+              "required": {"minCombo": 3},
+              "orders": [
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "mint", "charm": "leaf"},
+                {"need": [0, 2, 0], "paper": "sky", "ribbon": "berry", "charm": "acorn"},
+                {"need": [2, 0, 0], "paper": "lilac", "ribbon": "gold", "charm": "mushroom"},
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "berry", "charm": "leaf"},
+                {"need": [1, 2, 0], "paper": "lilac", "ribbon": "mint", "charm": "acorn"}
+              ],
+              "host": "bunny"
+            }
+          ],
+          "star2": {"minQuick": 7},
+          "star3": {"maxErrors": 1, "maxActiveSec": 56},
+          "focus": "Первый мини-босс. Зайка накрывает стол у яблони, потом вручает гостям пять разных подарков. У каждой части своя цель.",
+          "tactic": "Показать поднос с чашками, затем пять подарочных мест. Между частями остановить время, сохранить готовую часть и разрешить подготовку.",
+          "hint": "Сначала три быстрые выдачи. Затем собери серию из трёх подарков.",
+          "acceptance": "Провалить вторую часть и повторить с заказа № 6. Серия первой части не переносится. Деньги за первые пять букетов не дублируются.",
+          "firstClearMessage": "Открыты лаванда и второй участок в саду. Лея дарит Лунный колокольчик, если его ещё нет.",
+          "special": {"probabilityPerSec": 0.012, "limit": 1, "weights": {"coral": 75, "moon": 25}}
+        },
+        {
+          "id": 11,
+          "key": "forest-11",
+          "name": "Запах лаванды",
+          "type": "regular",
+          "pressure": 2,
+          "firstClearBonus": 45,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 2,
+              "tipSec": 27,
+              "required": {},
+              "orders": [
+                {"need": [0, 0, 1], "paper": "peach", "ribbon": "mint"},
+                {"need": [1, 0, 0], "paper": "lilac", "ribbon": "gold"},
+                {"need": [0, 1, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [0, 0, 1], "paper": "lilac", "ribbon": "mint"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "gold"},
+                {"need": [0, 1, 0], "paper": "peach", "ribbon": "berry"},
+                {"need": [0, 0, 1], "paper": "peach", "ribbon": "mint"},
+                {"need": [1, 0, 0], "paper": "lilac", "ribbon": "gold"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 4},
+          "star3": {"minCombo": 3},
+          "focus": "После мини-босса возвращаемся к двум гостям. Появляется лаванда. В трёх раздельных заказах на неё пока по одному стеблю, брошей нет.",
+          "tactic": "У третьего ящика показать время выращивания. Урожай мишки из трёх стеблей покрывает все заказы на лаванду.",
+          "hint": "Лаванда растёт семь секунд. Загляни в запасы перед сменой.",
+          "acceptance": "Закончить без брошек и помощников. План подготовки правильно показывает три стебля лаванды, даже если на первой грядке улучшен доход.",
+          "firstClearMessage": "Можно расширить корзину до 12 стеблей на сорт.",
+          "special": {"probabilityPerSec": 0.014, "limit": 1, "weights": {"coral": 50, "moon": 40, "twilight": 10}}
+        },
+        {
+          "id": 12,
+          "key": "forest-12",
+          "name": "Сиреневые пары",
+          "type": "regular",
+          "pressure": 2,
+          "firstClearBonus": 45,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 3,
+              "tipSec": 26,
+              "required": {},
+              "orders": [
+                {"need": [1, 0, 1], "paper": "peach", "ribbon": "mint"},
+                {"need": [0, 1, 1], "paper": "sky", "ribbon": "berry"},
+                {"need": [1, 1, 0], "paper": "lilac", "ribbon": "gold"},
+                {"need": [1, 0, 1], "paper": "peach", "ribbon": "berry", "charm": "leaf"},
+                {"need": [0, 1, 1], "paper": "lilac", "ribbon": "mint", "charm": "acorn"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "gold"},
+                {"need": [0, 0, 1], "paper": "lilac", "ribbon": "berry", "charm": "mushroom"},
+                {"need": [1, 0, 0], "paper": "sky", "ribbon": "mint"},
+                {"need": [0, 1, 0], "paper": "peach", "ribbon": "gold"},
+                {"need": [1, 0, 1], "paper": "peach", "ribbon": "mint"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 6},
+          "star3": {"maxErrors": 1},
+          "focus": "Три пары из разных сортов. Для лаванды впервые нужно выбрать правильного спутника. Первая тройка знакомит со всеми сочетаниями.",
+          "tactic": "Дать по одному примеру каждой пары без украшений, затем вернуть броши. Напомнить, как отменить последний стебель до обёртки.",
+          "hint": "В двух первых букетах есть лаванда. Проверь, где нужна ромашка.",
+          "acceptance": "После первой тройки в запасе списано по два стебля каждого сорта. Отмена до упаковки возвращает нужный сорт.",
+          "firstClearMessage": "Можно улучшить доход с грядки лаванды.",
+          "special": {"probabilityPerSec": 0.014, "limit": 1, "weights": {"coral": 50, "moon": 40, "twilight": 10}}
+        },
+        {
+          "id": 13,
+          "key": "forest-13",
+          "name": "Три краски",
+          "type": "regular",
+          "pressure": 3,
+          "firstClearBonus": 50,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 3,
+              "tipSec": 25,
+              "required": {},
+              "orders": [
+                {"need": [1, 1, 1], "paper": "peach", "ribbon": "berry"},
+                {"need": [0, 1, 0], "paper": "sky", "ribbon": "gold", "charm": "leaf"},
+                {"need": [1, 0, 1], "paper": "lilac", "ribbon": "berry"},
+                {"need": [1, 1, 1], "paper": "sky", "ribbon": "mint", "charm": "acorn"},
+                {"need": [0, 0, 1], "paper": "lilac", "ribbon": "mint"},
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "gold", "charm": "mushroom"},
+                {"need": [1, 1, 1], "paper": "lilac", "ribbon": "gold"},
+                {"need": [0, 1, 1], "paper": "sky", "ribbon": "berry"},
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "mint", "charm": "leaf"},
+                {"need": [1, 1, 1], "paper": "peach", "ribbon": "berry"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 6},
+          "star3": {"minCombo": 5},
+          "focus": "Первый трёхцветный букет. Четыре раза в смене нужен один стебель каждого сорта. Короткие заказы между ними помогают сохранить серию.",
+          "tactic": "У первого заказа показывать остаток отдельно для каждого сорта. Затем снять подсветку. Между длинными букетами можно отдавать готовые короткие.",
+          "hint": "Собери по одному стеблю из каждого ящика. Начать можно с любого.",
+          "acceptance": "Все шесть перестановок трёх стеблей дают один результат. Неверный четвёртый стебель не добавляется.",
+          "firstClearMessage": "Открыто следующее улучшение выручки за ромашки.",
+          "special": {"probabilityPerSec": 0.014, "limit": 1, "weights": {"coral": 50, "moon": 40, "twilight": 10}}
+        },
+        {
+          "id": 14,
+          "key": "forest-14",
+          "name": "Гости из рощи",
+          "type": "regular",
+          "pressure": 3,
+          "firstClearBonus": 55,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 3,
+              "tipSec": 23,
+              "required": {},
+              "orders": [
+                {"need": [0, 0, 2], "paper": "lilac", "ribbon": "gold"},
+                {"need": [0, 1, 0], "paper": "lilac", "ribbon": "berry", "charm": "mushroom"},
+                {"need": [1, 1, 0], "paper": "lilac", "ribbon": "mint", "charm": "leaf"},
+                {"need": [1, 0, 1], "paper": "peach", "ribbon": "gold"},
+                {"need": [1, 1, 1], "paper": "sky", "ribbon": "berry", "charm": "acorn"},
+                {"need": [0, 2, 0], "paper": "sky", "ribbon": "mint"},
+                {"need": [0, 0, 2], "paper": "sky", "ribbon": "gold", "charm": "mushroom"},
+                {"need": [2, 1, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [0, 1, 1], "paper": "peach", "ribbon": "berry", "charm": "acorn"},
+                {"need": [1, 1, 1], "paper": "lilac", "ribbon": "gold"},
+                {"need": [0, 0, 1], "paper": "lilac", "ribbon": "berry", "charm": "leaf"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 7},
+          "star3": {"maxActiveSec": 64},
+          "focus": "Два стебля лаванды впервые нужны одному гостю. В заказах девять стеблей лаванды при базовой вместимости шесть. Для третьей звезды важен общий темп.",
+          "tactic": "Показать до старта, сколько стеблей запасено и сколько понадобится донести. Во время упаковки можно переключиться на другой заказ или срезать созревшую лаванду.",
+          "hint": "Сравни запас лаванды с заказами. При необходимости собери ещё.",
+          "acceptance": "Проверить с базовой корзиной и с расширенной. Таймер останавливается при полной нехватке материалов. Ровно 64 секунды дают право на третью звезду.",
+          "firstClearMessage": "Открыто испытание на точность.",
+          "special": {"probabilityPerSec": 0.014, "limit": 1, "weights": {"coral": 50, "moon": 40, "twilight": 10}}
+        },
+        {
+          "id": 15,
+          "key": "forest-15",
+          "name": "Конкурс флористов",
+          "type": "challenge",
+          "pressure": 4,
+          "firstClearBonus": 85,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 3,
+              "tipSec": 23,
+              "required": {"maxErrors": 2},
+              "orders": [
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "mint", "charm": "leaf"},
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "berry", "charm": "acorn"},
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "gold", "charm": "mushroom"},
+                {"need": [0, 1, 1], "paper": "sky", "ribbon": "berry", "charm": "acorn"},
+                {"need": [1, 0, 1], "paper": "sky", "ribbon": "mint", "charm": "leaf"},
+                {"need": [1, 1, 1], "paper": "lilac", "ribbon": "gold", "charm": "mushroom"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "berry", "charm": "mushroom"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "mint", "charm": "acorn"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "gold", "charm": "leaf"},
+                {"need": [1, 0, 1], "paper": "lilac", "ribbon": "mint", "charm": "mushroom"},
+                {"need": [0, 1, 1], "paper": "lilac", "ribbon": "berry", "charm": "leaf"},
+                {"need": [1, 1, 1], "paper": "lilac", "ribbon": "gold", "charm": "acorn"}
+              ]
+            }
+          ],
+          "star2": {"maxErrors": 1},
+          "star3": {"maxErrors": 0, "minQuick": 8},
+          "focus": "Испытание на точность. У первых трёх гостей одинаковые цветы и бумага, но разные ленты и броши. Каждому букету нужна брошь.",
+          "tactic": "Показать счётчик промахов и один раз объяснить безопасную отмену. В середине смены повторить похожую тройку на голубой бумаге.",
+          "hint": "Сравни банты и броши. Можно ошибиться два раза.",
+          "acceptance": "Два промаха допускаются, третий даёт повтор. Отмена, просмотр состава и отпускание пальца за пределами подноса не считаются промахами.",
+          "firstClearMessage": "Открыты автопосев с инструментом «Зелень» и рецепт Звезды сумерек.",
+          "special": {"probabilityPerSec": 0.014, "limit": 1, "weights": {"coral": 50, "moon": 40, "twilight": 10}}
+        },
+        {
+          "id": 16,
+          "key": "forest-16",
+          "name": "Зелёный штрих",
+          "type": "regular",
+          "pressure": 2,
+          "firstClearBonus": 60,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 2,
+              "tipSec": 25,
+              "required": {},
+              "orders": [
+                {"need": [1, 0, 1], "paper": "peach", "ribbon": "mint"},
+                {"need": [0, 1, 0], "paper": "lilac", "ribbon": "gold"},
+                {"need": [1, 1, 1], "paper": "sky", "ribbon": "berry", "charm": "leaf"},
+                {"need": [0, 2, 0], "paper": "lilac", "ribbon": "mint"},
+                {"need": [1, 0, 0], "paper": "sky", "ribbon": "gold"},
+                {"need": [0, 1, 1], "paper": "peach", "ribbon": "berry", "charm": "mushroom"},
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [0, 0, 1], "paper": "lilac", "ribbon": "gold"},
+                {"need": [1, 1, 1], "paper": "sky", "ribbon": "berry", "charm": "acorn"},
+                {"need": [1, 0, 0], "paper": "lilac", "ribbon": "mint"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 6},
+          "star3": {"minCombo": 4},
+          "focus": "Передышка и показ нового инструмента. После покупки автопосева игрок может положить зелень перед бумагой и убрать ожидание упаковки.",
+          "tactic": "В первых двух заказах сравнить обычную сборку и «Зелень». Если покупки нет, показать стандартную смену. Подсказка появляется только у владельца.",
+          "hint": "Сверь бумагу с заказом. Если есть зелень, добавь её до обёртки.",
+          "acceptance": "С зеленью бумага складывается без ожидания, но сохраняет нужный цвет. Без покупки все десять заказов доступны вручную.",
+          "firstClearMessage": "Можно расширить корзину до 14 стеблей на сорт.",
+          "special": {"probabilityPerSec": 0.016, "limit": 2, "weights": {"coral": 35, "moon": 40, "twilight": 25}}
+        },
+        {
+          "id": 17,
+          "key": "forest-17",
+          "name": "Четыре окна",
+          "type": "regular",
+          "pressure": 3,
+          "firstClearBonus": 60,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 4,
+              "tipSec": 28,
+              "required": {},
+              "orders": [
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "berry"},
+                {"need": [0, 1, 0], "paper": "sky", "ribbon": "gold"},
+                {"need": [0, 0, 1], "paper": "lilac", "ribbon": "berry"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "mint", "charm": "leaf"},
+                {"need": [2, 1, 0], "paper": "lilac", "ribbon": "mint", "charm": "acorn"},
+                {"need": [1, 0, 1], "paper": "peach", "ribbon": "gold"},
+                {"need": [0, 1, 0], "paper": "lilac", "ribbon": "gold", "charm": "mushroom"},
+                {"need": [1, 1, 1], "paper": "sky", "ribbon": "berry"},
+                {"need": [0, 1, 1], "paper": "peach", "ribbon": "mint", "charm": "leaf"},
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "berry"},
+                {"need": [0, 0, 1], "paper": "sky", "ribbon": "gold", "charm": "acorn"},
+                {"need": [1, 1, 0], "paper": "lilac", "ribbon": "berry"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 7},
+          "star3": {"minCombo": 5},
+          "focus": "Впервые видны четыре гостя. Первые три заказа простые. Дополнительное время на чаевые даёт освоиться с четвёртым местом.",
+          "tactic": "Открывать места от центра к краям. Следующий гость занимает освободившееся место. Подсветка заказа связывает поднос с подходящими покупателями.",
+          "hint": "Сравни зелёные полоски. Сначала помоги тому, у кого осталось меньше времени.",
+          "acceptance": "На узком экране доступны все четыре облачка и обе полки. Особый гость не закрывает четвёртое место.",
+          "firstClearMessage": "Доступно новое улучшение тюльпанов.",
+          "special": {"probabilityPerSec": 0.016, "limit": 2, "weights": {"coral": 35, "moon": 40, "twilight": 25}}
+        },
+        {
+          "id": 18,
+          "key": "forest-18",
+          "name": "Три курьера",
+          "type": "regular",
+          "pressure": 3,
+          "firstClearBonus": 65,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 3,
+              "tipSec": 21,
+              "required": {},
+              "orders": [
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [0, 1, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [0, 0, 1], "paper": "peach", "ribbon": "mint"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [1, 0, 1], "paper": "peach", "ribbon": "mint"},
+                {"need": [0, 1, 1], "paper": "sky", "ribbon": "berry"},
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "mint", "charm": "leaf"},
+                {"need": [0, 1, 0], "paper": "sky", "ribbon": "berry", "charm": "acorn"},
+                {"need": [0, 0, 1], "paper": "peach", "ribbon": "mint", "charm": "mushroom"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [1, 0, 1], "paper": "peach", "ribbon": "mint"},
+                {"need": [0, 1, 1], "paper": "sky", "ribbon": "berry"},
+                {"need": [1, 1, 1], "paper": "peach", "ribbon": "mint"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 8},
+          "star3": {"maxActiveSec": 68},
+          "focus": "Смена на скорость. Два раза повторяется ритм из трёх одиночных и трёх парных заказов. В конце ждёт трёхцветный букет.",
+          "tactic": "Сохранить знакомую расцветку. Показать отдельный секундомер третьей звезды. После 68 секунд остаются доступны первая и вторая звёзды.",
+          "hint": "Поймай ритм из трёх коротких заказов и трёх пар.",
+          "acceptance": "На отметке 68 секунд третья звезда ещё доступна. Когда время истекло, выдать оставшиеся букеты и получить первые две звезды при восьми быстрых выдачах.",
+          "firstClearMessage": "Открыты букеты из четырёх стеблей.",
+          "special": {"probabilityPerSec": 0.016, "limit": 2, "weights": {"coral": 35, "moon": 40, "twilight": 25}}
+        },
+        {
+          "id": 19,
+          "key": "forest-19",
+          "name": "Пышные букеты",
+          "type": "regular",
+          "pressure": 4,
+          "firstClearBonus": 70,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 4,
+              "tipSec": 27,
+              "required": {},
+              "orders": [
+                {"need": [2, 1, 1], "paper": "peach", "ribbon": "mint", "charm": "leaf"},
+                {"need": [0, 1, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [1, 0, 1], "paper": "lilac", "ribbon": "gold", "charm": "acorn"},
+                {"need": [0, 2, 1], "paper": "peach", "ribbon": "berry"},
+                {"need": [1, 1, 1], "paper": "lilac", "ribbon": "mint", "charm": "mushroom"},
+                {"need": [0, 0, 2], "paper": "sky", "ribbon": "gold"},
+                {"need": [1, 2, 1], "paper": "lilac", "ribbon": "berry"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "mint", "charm": "acorn"},
+                {"need": [0, 1, 2], "paper": "peach", "ribbon": "gold"},
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "mint", "charm": "leaf"},
+                {"need": [1, 1, 2], "paper": "sky", "ribbon": "berry"},
+                {"need": [0, 1, 1], "paper": "lilac", "ribbon": "gold", "charm": "mushroom"},
+                {"need": [1, 1, 1], "paper": "peach", "ribbon": "berry"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 8},
+          "star3": {"minCombo": 5, "maxErrors": 1},
+          "focus": "Три разных букета из четырёх стеблей. Меняется сорт, который нужно положить дважды. Короткие одиночные заказы помогают разгрузить прилавок.",
+          "tactic": "Выделить повторяющийся сорт на первой карточке. Напомнить, что «Пучок» добавляет стебли одного сорта. Для ручной сборки показать оставшееся количество.",
+          "hint": "Проверь, какой цветок на этот раз нужен дважды.",
+          "acceptance": "Заказы 1, 7 и 11 принимают только точное количество выбранного сорта. Избыток не списывается. Просмотр подсказки не ломает серию.",
+          "firstClearMessage": "Енот приглашает на лесную ярмарку.",
+          "special": {"probabilityPerSec": 0.016, "limit": 2, "weights": {"coral": 35, "moon": 40, "twilight": 25}}
+        },
+        {
+          "id": 20,
+          "key": "forest-20",
+          "name": "Ярмарка Енота",
+          "type": "miniBoss",
+          "pressure": 5,
+          "firstClearBonus": 110,
+          "phases": [
+            {
+              "name": "Открытие рядов",
+              "seats": 3,
+              "tipSec": 21,
+              "required": {"minCombo": 4},
+              "orders": [
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "berry"},
+                {"need": [0, 1, 0], "paper": "sky", "ribbon": "gold"},
+                {"need": [1, 1, 0], "paper": "lilac", "ribbon": "berry", "charm": "leaf"},
+                {"need": [0, 0, 1], "paper": "sky", "ribbon": "mint"},
+                {"need": [1, 0, 1], "paper": "lilac", "ribbon": "mint"},
+                {"need": [0, 1, 0], "paper": "peach", "ribbon": "gold", "charm": "acorn"},
+                {"need": [0, 1, 1], "paper": "lilac", "ribbon": "gold"}
+              ],
+              "host": "raccoon"
+            },
+            {
+              "name": "Призовая витрина",
+              "seats": 4,
+              "tipSec": 28,
+              "required": {"minQuick": 4, "maxErrors": 2},
+              "orders": [
+                {"need": [1, 1, 0], "paper": "lilac", "ribbon": "gold", "charm": "leaf"},
+                {"need": [1, 0, 1], "paper": "lilac", "ribbon": "berry", "charm": "mushroom"},
+                {"need": [0, 1, 1], "paper": "lilac", "ribbon": "mint", "charm": "acorn"},
+                {"need": [1, 1, 1], "paper": "peach", "ribbon": "gold", "charm": "leaf"},
+                {"need": [2, 1, 1], "paper": "sky", "ribbon": "berry", "charm": "acorn"},
+                {"need": [0, 1, 0], "paper": "sky", "ribbon": "mint", "charm": "mushroom"},
+                {"need": [0, 2, 1], "paper": "sky", "ribbon": "gold", "charm": "leaf"},
+                {"need": [1, 1, 1], "paper": "peach", "ribbon": "mint", "charm": "acorn"}
+              ],
+              "host": "raccoon"
+            }
+          ],
+          "star2": {"minQuick": 10},
+          "star3": {"maxActiveSec": 86, "maxErrors": 1},
+          "focus": "Второй мини-босс. На первом прилавке Еноту нужна серия из четырёх выдач. На втором каждый покупатель просит украшение.",
+          "tactic": "Убрать счётчик первой серии после смены ряда. Показать новые цели до появления четырёх гостей. В витрине отмечать принятые букеты.",
+          "hint": "Собери серию из четырёх. На витрине проверь каждую брошь.",
+          "acceptance": "Первая серия не переносится. Во второй части надо выдать быстро минимум четыре букета и допустить максимум два промаха. Откат затрагивает восемь заказов.",
+          "firstClearMessage": "Открыт третий участок для гибридов. В альбоме появляется приглашение на свадьбу.",
+          "special": {"probabilityPerSec": 0.016, "limit": 2, "weights": {"coral": 35, "moon": 40, "twilight": 25}}
+        },
+        {
+          "id": 21,
+          "key": "forest-21",
+          "name": "Проба у арки",
+          "type": "regular",
+          "pressure": 3,
+          "firstClearBonus": 75,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 3,
+              "tipSec": 25,
+              "required": {},
+              "orders": [
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "mint"},
+                {"need": [0, 1, 0], "paper": "lilac", "ribbon": "gold"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "berry"},
+                {"need": [1, 0, 1], "paper": "lilac", "ribbon": "mint", "charm": "leaf"},
+                {"need": [0, 2, 0], "paper": "sky", "ribbon": "gold"},
+                {"need": [0, 0, 2], "paper": "peach", "ribbon": "berry", "charm": "acorn"},
+                {"need": [1, 1, 1], "paper": "peach", "ribbon": "mint"},
+                {"need": [2, 1, 1], "paper": "lilac", "ribbon": "gold"},
+                {"need": [0, 1, 1], "paper": "sky", "ribbon": "berry", "charm": "mushroom"},
+                {"need": [1, 1, 0], "paper": "lilac", "ribbon": "mint"},
+                {"need": [1, 1, 1], "paper": "sky", "ribbon": "gold", "charm": "leaf"},
+                {"need": [2, 0, 0], "paper": "peach", "ribbon": "berry"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 7},
+          "star3": {"maxErrors": 0},
+          "focus": "Репетиция свадьбы. Поток снижается до трёх гостей. Заказы на арку и столы заранее знакомят с цветами будущего праздника.",
+          "tactic": "Разложить две разные упаковки одного состава. Показать безопасный просмотр готового образца. Для третьей звезды важна точность.",
+          "hint": "Посмотри образец до выдачи. За просмотр ошибки не будет.",
+          "acceptance": "Вернуть незавёрнутый стебель, сверить образец и закончить без ошибок. Смена остаётся проходимой без инструментов.",
+          "firstClearMessage": "Открыт последний ранг ромашек.",
+          "special": {"probabilityPerSec": 0.016, "limit": 2, "weights": {"coral": 35, "moon": 40, "twilight": 25}}
+        },
+        {
+          "id": 22,
+          "key": "forest-22",
+          "name": "Парные подарки",
+          "type": "regular",
+          "pressure": 4,
+          "firstClearBonus": 80,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 4,
+              "tipSec": 26,
+              "required": {},
+              "orders": [
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "mint", "charm": "leaf"},
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "berry", "charm": "acorn"},
+                {"need": [0, 1, 1], "paper": "sky", "ribbon": "mint", "charm": "mushroom"},
+                {"need": [0, 1, 1], "paper": "sky", "ribbon": "berry", "charm": "leaf"},
+                {"need": [1, 0, 1], "paper": "lilac", "ribbon": "gold", "charm": "acorn"},
+                {"need": [1, 0, 1], "paper": "lilac", "ribbon": "berry", "charm": "mushroom"},
+                {"need": [1, 1, 1], "paper": "lilac", "ribbon": "gold", "charm": "leaf"},
+                {"need": [1, 1, 1], "paper": "lilac", "ribbon": "mint", "charm": "acorn"},
+                {"need": [0, 2, 0], "paper": "peach", "ribbon": "berry", "charm": "mushroom"},
+                {"need": [0, 2, 0], "paper": "sky", "ribbon": "berry", "charm": "acorn"},
+                {"need": [0, 0, 2], "paper": "peach", "ribbon": "gold", "charm": "leaf"},
+                {"need": [0, 0, 2], "paper": "sky", "ribbon": "gold", "charm": "mushroom"},
+                {"need": [2, 1, 1], "paper": "peach", "ribbon": "mint", "charm": "leaf"},
+                {"need": [2, 1, 1], "paper": "peach", "ribbon": "berry", "charm": "acorn"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 8},
+          "star3": {"minQuick": 14, "maxErrors": 1},
+          "focus": "Семь пар похожих букетов. У каждой пары совпадает состав, а оформление различается. У всех гостей есть запрос на брошь.",
+          "tactic": "Подготовить цветы на двух подносах, если куплен второй. Перед бумагой проверить знак броши. С одним подносом выполнить пару последовательно.",
+          "hint": "У пары одинаковые цветы. Ленты и броши посмотри отдельно.",
+          "acceptance": "Проверить семь пар. Одинаковая основа не привязывает заготовку к конкретному гостю до выбора отличающейся детали.",
+          "firstClearMessage": "Открыт последний ранг тюльпанов.",
+          "special": {"probabilityPerSec": 0.016, "limit": 2, "weights": {"coral": 35, "moon": 40, "twilight": 25}}
+        },
+        {
+          "id": 23,
+          "key": "forest-23",
+          "name": "Летний ливень",
+          "type": "regular",
+          "pressure": 4,
+          "firstClearBonus": 85,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 4,
+              "tipSec": 23,
+              "required": {},
+              "orders": [
+                {"need": [0, 1, 0], "paper": "peach", "ribbon": "berry"},
+                {"need": [1, 0, 0], "paper": "sky", "ribbon": "gold"},
+                {"need": [0, 0, 1], "paper": "lilac", "ribbon": "berry"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "mint", "charm": "leaf"},
+                {"need": [0, 2, 0], "paper": "lilac", "ribbon": "mint", "charm": "acorn"},
+                {"need": [1, 0, 1], "paper": "peach", "ribbon": "gold"},
+                {"need": [0, 1, 1], "paper": "lilac", "ribbon": "gold", "charm": "mushroom"},
+                {"need": [1, 1, 1], "paper": "sky", "ribbon": "berry"},
+                {"need": [0, 1, 0], "paper": "peach", "ribbon": "mint", "charm": "leaf"},
+                {"need": [2, 1, 1], "paper": "peach", "ribbon": "berry"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "gold", "charm": "acorn"},
+                {"need": [0, 0, 1], "paper": "lilac", "ribbon": "berry"},
+                {"need": [1, 1, 2], "paper": "sky", "ribbon": "mint", "charm": "mushroom"},
+                {"need": [1, 1, 1], "paper": "lilac", "ribbon": "mint"},
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "gold", "charm": "acorn"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 10},
+          "star3": {"minCombo": 6, "maxActiveSec": 100},
+          "focus": "Длинная смена с короткими заказами между сложными. Для третьей звезды нужны и темп, и серия. Дождь остаётся сюжетной деталью.",
+          "tactic": "Дать игроку самому решить, когда отдать короткий букет. В интерфейсе видны лучшая серия и остаток времени до цели.",
+          "hint": "Оставь простой букет для продолжения серии.",
+          "acceptance": "Серия из шести при 101 секунде не даёт третью звезду. Сто секунд и серия из шести при десяти быстрых выдачах дают три звезды.",
+          "firstClearMessage": "Открыт последний ранг лаванды.",
+          "special": {"probabilityPerSec": 0.016, "limit": 2, "weights": {"coral": 35, "moon": 40, "twilight": 25}}
+        },
+        {
+          "id": 24,
+          "key": "forest-24",
+          "name": "Репетиция свадьбы",
+          "type": "regular",
+          "pressure": 5,
+          "firstClearBonus": 95,
+          "phases": [
+            {
+              "name": "Смена",
+              "seats": 4,
+              "tipSec": 25,
+              "required": {},
+              "orders": [
+                {"need": [1, 1, 0], "paper": "lilac", "ribbon": "gold", "charm": "leaf"},
+                {"need": [0, 1, 1], "paper": "lilac", "ribbon": "berry", "charm": "acorn"},
+                {"need": [1, 0, 1], "paper": "lilac", "ribbon": "mint", "charm": "mushroom"},
+                {"need": [1, 1, 1], "paper": "peach", "ribbon": "gold"},
+                {"need": [2, 1, 1], "paper": "sky", "ribbon": "berry", "charm": "leaf"},
+                {"need": [1, 2, 1], "paper": "sky", "ribbon": "mint", "charm": "acorn"},
+                {"need": [0, 0, 2], "paper": "sky", "ribbon": "gold"},
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "mint", "charm": "mushroom"},
+                {"need": [1, 1, 2], "paper": "peach", "ribbon": "berry", "charm": "leaf"},
+                {"need": [1, 1, 1], "paper": "lilac", "ribbon": "gold"},
+                {"need": [0, 2, 0], "paper": "lilac", "ribbon": "berry", "charm": "acorn"},
+                {"need": [1, 0, 1], "paper": "lilac", "ribbon": "mint", "charm": "mushroom"},
+                {"need": [1, 1, 1], "paper": "peach", "ribbon": "gold", "charm": "leaf"},
+                {"need": [1, 0, 0], "paper": "sky", "ribbon": "berry", "charm": "acorn"},
+                {"need": [0, 1, 1], "paper": "sky", "ribbon": "mint", "charm": "mushroom"},
+                {"need": [2, 2, 1], "paper": "lilac", "ribbon": "gold", "charm": "leaf"}
+              ]
+            }
+          ],
+          "star2": {"minQuick": 10, "maxErrors": 3},
+          "star3": {"minCombo": 8, "maxErrors": 1},
+          "focus": "Все приёмы главы в одной смене. Последняя карточка совпадает с будущим свадебным букетом. Впервые нужно собрать пять стеблей.",
+          "tactic": "Показать схему два плюс два плюс один. Бумага сиреневая, лента золотая, брошь в виде листка. Для образца ещё нет жёсткого лимита времени.",
+          "hint": "Запомни букет невесты. Две ромашки, два тюльпана и лаванда.",
+          "acceptance": "Последний рецепт совпадает по составу и оформлению с финальным. Четыре ошибки оставляют одну звезду. Закрытая лавка на причале пока недоступна.",
+          "firstClearMessage": "Марта приглашает оформить лесную свадьбу.",
+          "special": {"probabilityPerSec": 0.016, "limit": 2, "weights": {"coral": 35, "moon": 40, "twilight": 25}}
+        },
+        {
+          "id": 25,
+          "key": "forest-25",
+          "name": "Лесная свадьба",
+          "type": "boss",
+          "pressure": 5,
+          "firstClearBonus": 150,
+          "phases": [
+            {
+              "name": "Букеты гостей",
+              "seats": 4,
+              "tipSec": 23,
+              "required": {"minQuick": 4},
+              "orders": [
+                {"need": [1, 0, 0], "paper": "peach", "ribbon": "berry"},
+                {"need": [0, 1, 0], "paper": "sky", "ribbon": "gold"},
+                {"need": [0, 0, 1], "paper": "lilac", "ribbon": "berry"},
+                {"need": [1, 1, 0], "paper": "sky", "ribbon": "mint", "charm": "leaf"},
+                {"need": [1, 0, 1], "paper": "lilac", "ribbon": "mint", "charm": "acorn"},
+                {"need": [0, 1, 1], "paper": "peach", "ribbon": "gold", "charm": "mushroom"},
+                {"need": [1, 1, 1], "paper": "lilac", "ribbon": "gold"}
+              ],
+              "host": "bear"
+            },
+            {
+              "name": "Цветочная арка",
+              "seats": 3,
+              "tipSec": 24,
+              "required": {"minCombo": 4},
+              "orders": [
+                {"need": [1, 1, 0], "paper": "peach", "ribbon": "mint", "charm": "leaf"},
+                {"need": [0, 1, 1], "paper": "sky", "ribbon": "berry", "charm": "acorn"},
+                {"need": [1, 1, 1], "paper": "lilac", "ribbon": "gold", "charm": "mushroom"},
+                {"need": [2, 1, 1], "paper": "peach", "ribbon": "berry", "charm": "leaf"},
+                {"need": [1, 2, 1], "paper": "lilac", "ribbon": "mint", "charm": "acorn"},
+                {"need": [1, 1, 2], "paper": "sky", "ribbon": "gold", "charm": "mushroom"},
+                {"need": [1, 1, 1], "paper": "lilac", "ribbon": "berry", "charm": "leaf"}
+              ],
+              "host": "bear"
+            },
+            {
+              "name": "Букет невесты",
+              "seats": 1,
+              "tipSec": 14,
+              "required": {"maxActiveSec": 18, "maxErrors": 1},
+              "orders": [{"need": [2, 2, 1], "paper": "lilac", "ribbon": "gold", "charm": "leaf"}],
+              "host": "bear"
+            }
+          ],
+          "star2": {"minQuick": 11},
+          "star3": {"minCombo": 5, "maxErrors": 1},
+          "focus": "Финал главы. Медведица Марта принимает букеты гостей, украшает арку и ждёт особый букет невесты. Последний заказ целиком знаком по репетиции.",
+          "tactic": "После арки показать образец и кнопку «Начать». Подготовить два стебля ромашки, два тюльпана и лаванду. В финале оставить Марту одну у прилавка.",
+          "hint": "Собери букет невесты за 18 секунд. Можно ошибиться один раз.",
+          "acceptance": "При выдаче через 18 001 мс повторить только букет невесты. При выдаче через 18 000 мс засчитать победу. Новое сохранение открывает причал и четвёртый участок ровно один раз.",
+          "firstClearMessage": "Открыт Озёрный причал с резервом цветов под заказы. В лесу доступен четвёртый участок для гибридов.",
+          "special": {"probabilityPerSec": 0.016, "limit": 2, "weights": {"coral": 35, "moon": 40, "twilight": 25}}
+        }
+      ]
+    },
     "shops": [
       {
         "name": ["Сад опыления", "Pollinator Garden"],
@@ -719,146 +1896,7 @@
     "decor": { "goal": 2, "sun": 1 },
     "stars": { "goal": 25, "sun": 2 },
     "shops": { "goal": 5, "sun": 2 },
-    "finale": { "goal": 36, "sun": 3 }
-  },
-  "festival": {
-    "requiredSeasons": 4,
-    "sunshinePerShow": 1,
-    "medals": 12,
-    "arrangement": [6, 3, 3],
-    "history": 64,
-    "regattaSteps": [2, 4, 6],
-    "ballSteps": [2, 4, 6],
-    "supplies": [8, 13, 1],
-    "props": [
-      [[[3, 3, 2], [9, 9, 8]], [[15, 14, 15], [11, 12, 11]], [[19, 2, 3], [17, 17, 9, 18]]],
-      [[[3, 2, 2], [9, 9, 9]], [[15, 15, 15], [11, 11, 12, 12]], [[19, 15], [17, 18, 15, 9]]],
-      [[[3, 3, 3], [8, 9, 9, 8]], [[14, 14, 15], [11, 12, 11, 11]], [[19, 14, 6], [17, 17, 18, 14]]]
-    ]
-  },
-  "festivalGrow": {
-    "streams": [2, 3],
-    "traits": [1, 1, 2, 2, 2, 3, 3, 3, 3],
-    "supports": [2, 3, 3, 4, 4, 4, 5, 5, 6],
-    "deep": [0, 1, 2, 2, 3, 4, 4, 5, 6],
-    "rainEvery": 2,
-    "dewEvery": 2,
-    "knownBonus": 1,
-    "allowance": [2, 1, 1, 1, 1, 1, 0, 0, 0],
-    "history": 104
-  },
-  "festivalVoyage": {
-    "fare": 1,
-    "surcharge": 1,
-    "wait": 1,
-    "gardenBonus": 1,
-    "shopsPerBonus": 3,
-    "freeWaitPerIsland": 1,
-    "allowance": [2, 2, 2, 1, 1, 1, 0, 0, 0],
-    "history": 48
-  },
-  "park": {
-    "requiredStories": 1,
-    "seasonSize": 4,
-    "choices": 2,
-    "sunshinePerSeason": 1,
-    "cost": [0, 1, 2, 3, 3, 4, 2, 5, 3, 5, 4],
-    "unlocks": [0, 0, 0, 0, 0, 1, 5, 4, 3, 6, 2],
-    "teaRadius": 2,
-    "hiveFlowers": 2,
-    "plazaSides": 3,
-    "laneLength": 4,
-    "history": 32,
-    "archiveLimit": 128,
-    "budgets": [
-      [18, 22], [31, 26], [31, 34], [36, 41],
-      [30, 30], [29, 36], [34, 30], [41, 50],
-      [36, 42], [42, 52], [34, 38], [47, 49],
-      [38, 31], [42, 62], [49, 49], [53, 59]
-    ],
-    "previewSeconds": 0.62,
-    "walkSpeed": 1.18
-  },
-  "craft": {
-    "requiredChapters": 1,
-    "sunshinePerStory": 1,
-    "unlocks": [0, 3, 12, 18, 24, 30],
-    "storySize": 6,
-    "history": 160,
-    "batchLimit": 3,
-    "batchUnlock": 6,
-    "goods": [0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 5],
-    "signature": [[3, 2], [6, 4], [8, 9], [11, 12], [14, 15], [17, 19]],
-    "boosts": [[], [0, 1], [4, 5], [7, 8], [10, 12], [13, 14], [16, 17]],
-    "extra": 1,
-    "slack": [2, 2, 1, 1, 1, 1, 0],
-    "signExtras": [[31, 9], [32, 9, 8], [41, 12, 12]],
-    "screenPrices": [0, 4],
-    "shipments": [[], [0], [1], [4]],
-    "recipes": [
-      [0, 3], [1, 3], [2, 1, 0, 0, 1], [3, 1, 0, 1, 1],
-      [4, 2, 0, 0], [5, 1, 0, 1, 1], [6, 2, 4, 0],
-      [7, 2, 1, 1], [8, 2, 7, 4], [9, 1, 7, 8, 4],
-      [10, 2], [11, 1, 10, 4, 0], [12, 2, 10, 4, 4],
-      [13, 2, 1], [14, 1, 13, 5], [15, 1, 13, 10, 8],
-      [16, 3], [17, 1, 16, 4, 6], [18, 1, 16, 16, 7, 8], [19, 1, 18, 9, 15],
-      [3, 2, 2, 1], [6, 3, 4, 4, 1], [9, 2, 7, 7, 4, 4, 4], [11, 2, 10, 10, 12],
-      [15, 2, 13, 13, 12, 7], [18, 1, 16, 7, 12]
-    ],
-    "techniques": [2, 9, 15, 21, 27, 33],
-    "orders": [
-      [0, 3, 2], [1, 3, 0, 1], [1, 2, 3, 2], [2, 6, 4], [1, 5, 6, 6, 2], [2, 4, 5, 6, 6],
-      [1, 3, 4, 5, 2], [2, 5, 3], [1, 6, 5, 5, 3], [2, 2, 6, 6, 6, 5], [1, 3, 6, 6, 6, 6, 6, 4], [2, 2, 5, 5, 6, 6, 6, 6],
-      [3, 8, 7, 7, 5], [2, 6, 7, 3], [1, 7, 8, 9, 6, 6], [3, 9, 5, 8, 2], [2, 5, 9, 9, 8, 8, 7], [3, 2, 9, 9, 8, 3, 6],
-      [4, 12, 10, 10, 11, 2], [2, 5, 8, 8, 6], [3, 9, 11, 10, 7, 5], [4, 3, 11, 11, 12, 6], [1, 6, 12, 12, 11, 11, 9, 8], [4, 9, 11, 11, 12, 12, 5, 2],
-      [5, 3, 13, 13, 14, 8], [1, 11, 5, 6, 7], [4, 12, 14, 15, 9, 9], [5, 8, 14, 14, 6, 6, 3], [2, 5, 15, 15, 14, 12, 9], [3, 11, 14, 15, 15, 9, 2],
-      [6, 17, 16, 17, 18, 3], [4, 15, 11, 8], [2, 6, 17, 12, 5, 5], [6, 18, 17, 8, 11, 6, 6], [5, 14, 18, 15, 15, 9, 6], [3, 12, 17, 18, 9, 3],
-      [1, 11, 18, 12, 12, 15, 14, 2], [2, 5, 17, 17, 18, 11, 9], [3, 8, 19, 17, 6, 6, 14],
-      [4, 12, 15, 15, 18, 17, 3, 3], [5, 14, 19, 14, 11, 12, 6], [6, 17, 15, 15, 18, 9, 14, 11]
-    ]
-  },
-  "mail": {
-    "requiredChapters": 1,
-    "chapterSize": 6,
-    "choices": 2,
-    "sunshinePerChapter": 1,
-    "weights": [1, 1, 2, 2],
-    "fragile": [1, 2],
-    "bearBonus": 1,
-    "heavyAbove": 2,
-    "heavyFee": 1,
-    "pilotFee": 1,
-    "waitCost": 1,
-    "draftSize": 24,
-    "history": 48
-  },
-  "stream": {
-    "requiredStories": 1,
-    "chapterSize": 5,
-    "choices": 2,
-    "sunshinePerChapter": 1,
-    "gateLimit": 3,
-    "rain": 2,
-    "heat": -1,
-    "hintCandidates": 90000
-  },
-  "nursery": {
-    "requiredBlooms": 1,
-    "gardenSamples": [0, 3, 5, 2, 16, 22],
-    "starterSamples": [10, 13, 23],
-    "tasksPerStory": 5,
-    "storyChoices": 2,
-    "recipesPerVariety": 2,
-    "storiesPerSunshine": 2,
-    "hintSearchStates": 2400
-  },
-  "trails": {
-    "pierStars": 2,
-    "chapterSize": 12,
-    "choices": 4,
-    "toBloom": 9,
-    "goldStars": 30,
-    "sunshinePerBloom": 1
+    "finale": { "goal": 58, "sun": 3 }
   },
   "gifts": [
     { "orders": 5, "name": "Вертушка" },

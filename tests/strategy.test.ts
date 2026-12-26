@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { arrange } from '../src/layout'
-import { Profile } from '../src/profile'
+import { LegacyProfile as Profile } from './legacy-profile'
 import { balance } from '../src/sim'
 
 // Exercise the archived standalone shop for old-save compatibility.

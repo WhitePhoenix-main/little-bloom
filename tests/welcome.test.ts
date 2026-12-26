@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { levelCount } from '../src/campaign'
+import { legacyLevelCount as levelCount, LegacyProfile } from './legacy-profile'
 import { place, undo } from '../src/free-trays'
 import { decode, encode } from '../src/journal'
 import { arrange } from '../src/layout'
@@ -14,14 +14,14 @@ const restore = (data: unknown) => Profile.restore(data, arrange(true))
 function reopen(profile: Profile, version: number) {
   const file = encode(profile.snapshot())
   assert.equal(JSON.parse(file).version, version)
-  const copy = decode(file, restore).value
+  const copy = decode(file, version === 16 ? restore : (data) => LegacyProfile.restore(data, layout)).value
   assert.deepEqual(copy.snapshot(), profile.snapshot())
   return copy
 }
 
 test('the welcome gift can be collected once while paused and does not start the shift or sunshine', () => {
   const p = new Profile(layout)
-  assert.ok(!p.claimWelcome())
+  assert.ok(p.shift.preparing)
   assert.ok(p.shift.prepare())
   const before = p.snapshot()
   p.game.paused = true
@@ -41,10 +41,10 @@ test('the welcome gift can be collected once while paused and does not start the
   assert.equal(p.game.crops, 0)
   assert.equal(p.shift.servedTotal, 0)
 
-  const copy = reopen(p, 15)
+  const copy = reopen(p, 16)
   assert.ok(!copy.claimWelcome())
   assert.ok(copy.reward())
-  const used = reopen(copy, 15)
+  const used = reopen(copy, 16)
   assert.equal(used.sunLeft, balance.sunshine.seconds)
   assert.equal(used.sunshine, gift.sun - 1)
   assert.ok(!used.claimWelcome())
@@ -59,20 +59,20 @@ test('a full dew supply and space reserved for undo reduce the gift before colle
   const [tray] = shift.state.trays
   tray.packed[0] = tray.need[0] = 1
   tray.arrangement = { order: [0], finish: 'loose' }
-  const copy = reopen(p, 14)
+  const copy = reopen(p, 16)
   assert.deepEqual(copy.welcomeGift, { ...gift, daisies: 0, dew: 0 })
   assert.ok(copy.claimWelcome())
   assert.equal(copy.game.dew, balance.dew.capacity)
   assert.equal(copy.game.coins, gift.coins)
   assert.equal(copy.sunshine, gift.sun)
-  const next = reopen(copy, 15)
+  const next = reopen(copy, 16)
   assert.ok(next.shift.start(next.game))
   assert.ok(undo(next, next.shift.state.trays[0]))
   assert.equal(next.shift.state.stock[0], game.capacity)
 })
 
 test('unclaimed older profiles keep their format and can collect on the next forest map only', () => {
-  const first = new Profile(layout)
+  const first = new LegacyProfile(layout)
   first.shift.prepare()
   const p = reopen(first, 11)
   const { shift, game } = p
@@ -108,7 +108,7 @@ test('a gifted daisy can be used and put back without harvesting', () => {
   p.shift.prepare()
   assert.ok(p.claimWelcome() && p.shift.start(p.game))
   assert.ok(place(p, p.shift.state.trays[0], 0))
-  const copy = reopen(p, 15)
+  const copy = reopen(p, 16)
   assert.ok(undo(copy, copy.shift.state.trays[0]))
   assert.equal(copy.shift.state.stock[0], gift.daisies)
   assert.equal(copy.game.crops, 0)

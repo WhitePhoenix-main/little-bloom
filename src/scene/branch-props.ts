@@ -15,7 +15,7 @@ import {
   coral,
   teal,
   tau,
-} from './craft-street-parts'
+} from './shop-parts'
 import type { Profile } from '../profile'
 import type { CounterFrame } from '../counter'
 import { charmSet, purchased, type Charm, type BouquetTrim } from '../florist-tools'

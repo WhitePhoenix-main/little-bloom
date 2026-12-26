@@ -5,6 +5,13 @@ const shiftActions = {
   '#dew': '#shift-forest',
 }
 
+// On a fresh offline launch, defer the gift so the imported campaign owns the balance.
+export async function deferGift(page) {
+  await page.locator('#welcome[open]').waitFor()
+  await page.keyboard.press('Escape')
+  await page.locator('main:not([inert])').waitFor()
+}
+
 // Use the visible controls in each scene. Forest dew still waters the beds.
 export async function pressHud(page, selector, method = 'click', options) {
   const press = (target) => page.locator(target)[method](options)

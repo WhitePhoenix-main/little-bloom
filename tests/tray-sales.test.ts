@@ -1,10 +1,11 @@
+import { legacyLevelCount as levelCount } from './legacy-profile'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { levelCount, shopCount } from '../src/campaign'
+import { shopCount } from '../src/campaign'
 import { discard, emptyTray, place, tie, undo, wrap, type Tray } from '../src/free-trays'
 import { decode, encode } from '../src/journal'
 import { arrange } from '../src/layout'
-import { Profile } from '../src/profile'
+import { LegacyProfile as Profile } from './legacy-profile'
 import type { Ticket } from '../src/shifts'
 import { balance } from '../src/sim'
 

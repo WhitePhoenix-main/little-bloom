@@ -195,7 +195,7 @@ class Motion {
   }
 }
 
-const hz = 120
+export const hz = 120
 
 export class Game extends Shop {
   private garden?: Shift
@@ -350,7 +350,8 @@ export class Game extends Shop {
         bed.remaining = 0
         bed.phase = 'ready'
       }
-      bed.progress = 1 - bed.remaining / this.growSeconds(i)
+      // Subtracting the clock from a rounded deadline can add a fraction of a tick at sowing.
+      bed.progress = Math.max(0, 1 - bed.remaining / this.growSeconds(i))
     }
   }
 

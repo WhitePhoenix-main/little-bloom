@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { Profile } from '../src/profile'
+import { LegacyProfile as Profile } from './legacy-profile'
 import { arrange } from '../src/layout'
 import { Lake } from '../src/lake'
 import { balance } from '../src/shop'

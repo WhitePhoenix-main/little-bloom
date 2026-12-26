@@ -6,7 +6,8 @@ export type Item = number | Perk | Branch
 
 // Always quote one step. The preparation board and the garden share this purchase.
 export function basketOffer(game: Game): { capacity: number; cost: number } | undefined {
-  if (!(game instanceof Lake)) return game.basketUpgrades[game.basketLevel]
+  if (!(game instanceof Lake))
+    return game.allows('basket' + (game.basketLevel + 1)) ? game.basketUpgrades[game.basketLevel] : undefined
   const capacity = balance.lake.capacity[game.levels.basket + 1]
   if (capacity !== undefined) return { capacity, cost: game.upgradeCost('basket') }
 }
@@ -36,6 +37,8 @@ export function quote(game: Game, key: Item, bulk = false) {
     if (typeof key === 'number') {
       level = game.beds[key].level
       levels = balance.beds[key].costs.slice(level)
+      const limit = levels.findIndex((_, j) => !game.allows('bed' + key + '_' + (level + j + 1)))
+      if (limit >= 0) levels = levels.slice(0, limit)
     } else levels = [game.cost(key)]
   }
   let cost = levels[0] ?? Infinity,
@@ -43,7 +46,7 @@ export function quote(game: Game, key: Item, bulk = false) {
   while (bulk && count < levels.length && cost + levels[count] <= game.coins) cost += levels[count++]
   return { count, cost, next: level + count }
 }
-export function validGoal(game: Game | null, key: unknown): key is Item | null {
+export function validGoal(game: Game | null, key: unknown, restore = false): key is Item | null {
   if (key === null) return true
   if (
     !game ||
@@ -58,6 +61,15 @@ export function validGoal(game: Game | null, key: unknown): key is Item | null {
     )
   )
     return false
+  if (restore && game.forestPolicy) {
+    const policy = game.forestPolicy
+    try {
+      game.forestPolicy = undefined
+      return isFinite(quote(game, key).cost)
+    } finally {
+      game.forestPolicy = policy
+    }
+  }
   return isFinite(quote(game, key).cost)
 }
 export function pin(game: Game, key: Item) {

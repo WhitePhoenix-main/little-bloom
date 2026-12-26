@@ -1,4 +1,24 @@
 import { balance, type Game, type GameEvent } from './sim'
+import {
+  activeVisit,
+  chapter,
+  flowerOpen,
+  forestLevels,
+  gate,
+  growPlots,
+  harvestRare,
+  materialOpen,
+  newAttempt,
+  newBook,
+  plantRare,
+  resolveVisit,
+  rollVisits,
+  sum,
+  unlockBeds,
+  type Attempt,
+  type Book,
+} from './forest'
+import { closePart, currentRound, retryPart, validateForest } from './forest-engine'
 import { Lake } from './lake'
 import type { Outlet } from './campaign'
 import { shops } from './catalogue'
@@ -34,6 +54,7 @@ type Arrangement = BouquetTrim & {
 }
 
 export type Ticket = {
+  key?: string
   design: Design & Pick<BouquetTrim, 'charm'>
   arrangement?: Arrangement
   need: number[]
@@ -64,7 +85,9 @@ const fresh = () => ({
   tickets: [] as Ticket[],
   trays: [emptyTray()],
 })
-type State = ReturnType<typeof fresh> & {
+export type State = ReturnType<typeof fresh> & {
+  chapter?: Book
+  run?: Attempt
   shortIntro?: true
   // Only for saves with two unfinished orders from the former per-guest trays.
   pendingTray?: Tray
@@ -118,7 +141,112 @@ function looseOrder(t: Ticket) {
 // The shops keep their work in progress when the player travels.
 // A pier ticket earmarks stems in the existing basket until Lake.send writes the receipt.
 export class Shift {
-  constructor(readonly outlet?: Outlet) {}
+  constructor(
+    readonly outlet?: Outlet,
+    readonly location = outlet ? shops.indexOf(outlet.spec) + 2 : -1,
+  ) {}
+  legacyTransition?: 'old' | 'pier'
+  get story() {
+    return this.state.chapter ? forestLevels[this.state.day] : undefined
+  }
+  get part() {
+    return this.story?.phases[this.state.run?.part ?? 0]
+  }
+  get visit() {
+    return activeVisit(this.state.run)
+  }
+  get blocked() {
+    const r = this.state.run
+    return !!this.visit?.open || r?.phase === 'decision' || r?.phase === 'retry'
+  }
+  get attempting() {
+    return !!this.state.run && this.state.run.phase !== 'won'
+  }
+  get rareRevenue() {
+    return this.state.run?.visits.reduce((n, v) => n + (v.decision === 'sold' ? v.price : 0), 0) ?? 0
+  }
+  get pending() {
+    const r = this.state.run
+    return r?.checkpoint ? this.state.revenue : 0
+  }
+  get round() {
+    return currentRound(this.state)
+  }
+  allowedMaterial(id: string) {
+    return !this.story || materialOpen(this.state.day, id)
+  }
+  allowedFlower(i: number) {
+    return !this.story || flowerOpen(this.state.day, i)
+  }
+  bindForest(game: Game) {
+    game.forestPolicy = {
+      allowed: (id) =>
+        !this.attempting && chapter.upgrades.some((u) => u.id === id && this.completed >= u.afterClear),
+      pins: () => this.completed >= gate('leaf') || !!this.state.chapter?.legacyDecor,
+      material: (id) => this.allowedMaterial(id),
+    }
+  }
+  migrateForest(game: Game, pier: boolean) {
+    const s = this.state
+    if (this.location !== 0 || s.chapter || s.tickets.length || (s.served && !this.done)) return false
+    const book = newBook()
+    book.bouquets = this.servedTotal
+    book.legacyPier = pier || this.completed >= balance.campaign.introLevels
+    book.legacyDecor = !!game.beds[1].level
+    book.inherited = Math.min(this.completed, balance.campaign.introLevels)
+    book.best = s.forestStars?.slice() ?? Array(book.inherited).fill(null)
+    book.legacyStars = s.stars
+    s.chapter = book
+    this.bindForest(game)
+    unlockBeds(game, book)
+    this.resetForest(book.best.length)
+    return true
+  }
+  private resetForest(day: number) {
+    const { chapter, stock, cut, trays, stars, pendingTray, nextCharm } = this.state
+    this.state = { ...fresh(), day, chapter, stock, cut, trays, stars, preparing: true }
+    if (pendingTray) this.state.pendingTray = pendingTray
+    if (nextCharm !== undefined) this.state.nextCharm = nextCharm
+  }
+  selectForest(day: number) {
+    const b = this.state.chapter
+    if (!b || !this.preparing || this.attempting || !Number.isInteger(day) || day < 0 || day > b.best.length)
+      return false
+    this.resetForest(day === forestLevels.length ? day + b.free : day)
+    return true
+  }
+  plantHybrid(slot: number, kind: number, replace = false) {
+    const b = this.state.chapter
+    return !!b && !this.attempting && plantRare(b, this.state.stock, slot, kind, replace)
+  }
+  cutHybrid(slot: number) {
+    const b = this.state.chapter
+    return !!b && !this.attempting && harvestRare(b, slot)
+  }
+  decide(game: Game, sell: boolean) {
+    const { chapter: b, run: r } = this.state
+    if (!b || !r || !resolveVisit(game, b, r, sell)) return false
+    if (r.phase === 'decision') closePart(this, game)
+    return true
+  }
+  mistake(game: Game) {
+    const r = this.state.run
+    if (!game.paused && r?.phase === 'playing' && !this.blocked) {
+      if (++r.errors > (this.part!.required.maxErrors ?? Infinity)) closePart(this, game)
+    }
+    return false
+  }
+  retry(game: Game) {
+    if (game.paused || this.state.run?.phase !== 'retry') return false
+    retryPart(this.state, game)
+    return true
+  }
+  abandon(game: Game) {
+    if (game.paused || !this.attempting || this.visit) return false
+    if (this.state.run!.checkpoint) retryPart(this.state, game)
+    this.resetForest(this.completed + this.state.chapter!.free)
+    return true
+  }
 
   // Travel is a presentation delay. A restored order is already at the counter.
   private arrivals = new WeakMap<Ticket, number>()
@@ -143,6 +271,7 @@ export class Shift {
     if (
       game.paused ||
       (this.outlet && this.outlet !== game) ||
+      !game.allows('tray2') ||
       this.state.trays.length !== 1 ||
       game.coins < price
     )
@@ -192,12 +321,16 @@ export class Shift {
     return this.bonusFor(this.state.day)
   }
   bonusFor(day: number) {
+    if (this.state.chapter)
+      return day < this.completed ? chapter.rules.repeatClearBonus : (forestLevels[day]?.firstClearBonus ?? 0)
     return this.level(day)?.bonus ?? at(rules.bonus, day)
   }
   get goal() {
-    return this.goalFor(this.state.day)
+    return this.part?.orders.length ?? this.goalFor(this.state.day)
   }
   goalFor(day: number, shortIntro = !!this.state.shortIntro) {
+    if (this.state.chapter && forestLevels[day])
+      return sum(forestLevels[day].phases.map((p) => p.orders.length))
     if (day === 0 && shortIntro) return legacyIntro
     return this.level(day)?.orders.length ?? at(rules.sizes, day)
   }
@@ -210,21 +343,22 @@ export class Shift {
           (day && shortIntro ? rules.sizes[0] - legacyIntro : 0)
   }
   get servedTotal() {
-    return this.priorGuests(this.state.day) + this.state.served
+    return this.state.chapter?.bouquets ?? this.priorGuests(this.state.day) + this.state.served
   }
   get patience() {
-    return this.level()?.tipSeconds ?? at(rules.tipSeconds, this.state.day)
+    return this.part?.tipSec ?? this.level()?.tipSeconds ?? at(rules.tipSeconds, this.state.day)
   }
   get done() {
-    return this.state.served === this.goal
+    return this.story ? this.state.run?.phase === 'won' : this.state.served === this.goal
   }
   get completed() {
-    return this.state.day + Number(this.done)
+    return this.state.chapter?.best.length ?? this.state.day + Number(this.done)
   }
   get preparing() {
     return this.state.preparing === true
   }
   prepare() {
+    if (this.state.run && this.state.run.phase !== 'waiting') return false
     if (this.state.served || this.state.tickets.length || this.state.forestTier !== undefined) return false
     this.state.preparing = true
     return true
@@ -233,6 +367,7 @@ export class Shift {
     return this.state.forestTier ?? game.beds.filter((bed) => bed.level).length - 1
   }
   private recipeFor(game: Game, guest: number) {
+    if (this.part) return { recipe: null, need: this.part.orders[guest].need }
     if (this.outlet) {
       const recipe = this.level()!.orders[guest]
       return { recipe, need: this.outlet.spec.recipes[recipe].need }
@@ -261,20 +396,40 @@ export class Shift {
   }
   start(game: Game) {
     if (game.paused || !this.preparing) return false
+    const s = this.state
+    if (s.chapter && this.story) {
+      if (this.part!.required.maxActiveSec !== undefined && this.preparation(game).some((row) => row.missing))
+        return false
+      const r = (s.run ??= newAttempt(s.chapter, this.story, game))
+      if (r.phase !== 'waiting') return false
+      r.phase = 'playing'
+      r.checkpoint = structuredClone({
+        id: r.id,
+        part: r.part,
+        game: game.snapshot(),
+        stock: s.stock,
+        cut: s.cut,
+        trays: s.trays,
+        ...(s.pendingTray ? { pendingTray: s.pendingTray } : {}),
+        rareCoins: s.chapter.rareCoins,
+      })
+    }
     if (game instanceof Lake) game.manifest = game.planOrders(this.goal)
-    else if (!this.outlet) this.state.forestTier = this.tier(game)
+    else if (!this.outlet && !this.story) this.state.forestTier = this.tier(game)
     delete this.state.preparing
     this.refill(game)
     return true
   }
   get rating() {
     const s = this.state
+    if (s.chapter) return s.run?.result?.stars ?? 0
     return 1 + Number(s.fast >= this.goal * rules.starTippedRatio) + Number(s.best >= rules.starCombo)
   }
   levelStars(index: number): number | undefined {
-    return this.state.forestStars?.[index] ?? undefined
+    return this.state.chapter?.best[index] ?? this.state.forestStars?.[index] ?? undefined
   }
   get bonus() {
+    if (this.state.chapter) return this.state.run?.result?.bonus ?? 0
     return this.baseBonus + (this.rating - 1) * rules.extraStarCoins
   }
   get combo() {
@@ -332,7 +487,7 @@ export class Shift {
     return this.available(game, i) - before
   }
   canPack(game: Game, ticket: Ticket) {
-    if (ticket.arrangement || !this.arrived(game, ticket) || packed(ticket)) return false
+    if (this.story || ticket.arrangement || !this.arrived(game, ticket) || packed(ticket)) return false
     // At the pier all reservations share a hard capacity.
     if (game instanceof Lake) return ticket.need.every((n, i) => n <= this.available(game, i))
     return ticket.need.some((n, i) => n > ticket.packed[i] && this.available(game, i) > 0)
@@ -355,11 +510,15 @@ export class Shift {
 
   private design(game: Game, day: number, guest: number): Ticket['design'] {
     const shop = this.outlet ? shops.indexOf(this.outlet.spec) + 2 : Number(game instanceof Lake)
+    if (this.part) {
+      const { paper, ribbon, charm } = this.part.orders[guest]
+      return { paper, ribbon, ...(charm ? { charm } : {}) }
+    }
     return orderDesign(shop, day, guest)
   }
 
   refill(game: Game) {
-    if (this.preparing) return
+    if (this.preparing || this.blocked || (this.story && this.state.run?.phase !== 'playing')) return
     const s = this.state
     const offers = game instanceof Lake ? game.offers.filter((o) => Math.max(...o.need) <= game.capacity) : []
     if (game instanceof Lake) {
@@ -372,7 +531,10 @@ export class Shift {
           t.wrapping = 0
         }
     }
-    while (s.tickets.length < rules.tickets && s.served + s.tickets.length < this.goal) {
+    while (
+      s.tickets.length < (this.part?.seats ?? rules.tickets) &&
+      s.served + s.tickets.length < this.goal
+    ) {
       const guest = s.served + s.tickets.length
       let recipe: number | null = null
       let need: number[]
@@ -406,7 +568,7 @@ export class Shift {
       // Start counting only when a new guest can request the local accessory.
       // Buying equipment never changes orders already on the counter.
       const design = this.design(game, s.day, guest)
-      const tool = charmStation(game)
+      const tool = this.story ? undefined : charmStation(game)
       if (tool) {
         if (s.untilCharm) s.untilCharm--
         else {
@@ -417,6 +579,7 @@ export class Shift {
         }
       }
       s.tickets.push({
+        ...(s.run ? { key: s.run.part + '-' + guest } : {}),
         guest,
         recipe,
         need,
@@ -427,7 +590,7 @@ export class Shift {
       })
     }
     for (const t of s.tickets) {
-      if (t.patience !== null) continue
+      if (t.patience !== null || (this.story && !this.arrived(game, t))) continue
       // Stems committed to a compatible bouquet can satisfy this guest's order.
       const enough = (packed: number[]) => t.need.every((n, i) => n <= packed[i] + this.available(game, i))
       if (
@@ -440,14 +603,52 @@ export class Shift {
 
   advance(game: Game, seconds: number, events: GameEvent[], serving = true) {
     const s = this.state
-    if (serving) s.comboLeft = Math.max(0, s.comboLeft - seconds)
+    if (this.blocked) return
+    if (this.story && s.run?.phase === 'playing' && serving) {
+      const r = s.run
+      // A harvest is delivered at the end of the simulation step. Never
+      // charge the guest for the preceding period with no usable stems.
+      const delivered = zeros()
+      for (const e of events) if (e.type === 'pick') delivered[e.bed] += e.stems ?? 0
+      const playable = s.tickets.filter(
+        (t) =>
+          this.arrived(game, t) &&
+          (t.wrapping > 0 ||
+            packed(t) ||
+            t.need.some((n, i) => n > t.packed[i] && this.available(game, i) > delivered[i]) ||
+            s.trays.some(
+              (tray) =>
+                tray.arrangement &&
+                compatible(tray, t) &&
+                (tray.wrapping > 0 || t.need.every((n, i) => tray.packed[i] === n)),
+            )),
+      )
+      const first = Math.min(...playable.map((t) => this.arrivals.get(t) ?? -Infinity))
+      const dt = Math.max(0, Math.min(seconds, game.time - first))
+      if (playable.length) {
+        const ms = r.fraction + dt * 1000
+        const elapsed = Math.floor(ms + 1e-7)
+        r.fraction = ms - elapsed
+        r.ms += elapsed
+        r.elapsed += elapsed
+        rollVisits(s.chapter!, r, this.story)
+        if (r.ms > (this.part!.required.maxActiveSec ?? Infinity) * 1000) {
+          closePart(this, game)
+          return
+        }
+        seconds = elapsed / 1000
+      } else serving = false
+    }
+    const remaining = (v: number, dt: number) =>
+      Math.max(0, this.story ? Math.round(v * 1000 - dt * 1000) / 1000 : v - dt)
+    if (serving) s.comboLeft = remaining(s.comboLeft, seconds)
     for (const tray of s.trays) tray.wrapping = Math.max(0, tray.wrapping - seconds)
     if (s.pendingTray) s.pendingTray.wrapping = Math.max(0, s.pendingTray.wrapping - seconds)
     for (const t of s.tickets) {
       if (serving && t.patience !== null) {
         const arrival = this.arrivals.get(t)
         const spent = arrival === undefined ? seconds : Math.max(0, Math.min(seconds, game.time - arrival))
-        t.patience = Math.max(0, t.patience - spent)
+        t.patience = remaining(t.patience, spent)
         if (arrival !== undefined && game.time >= arrival) this.arrivals.delete(t)
       }
       t.wrapping = Math.max(0, t.wrapping - seconds)
@@ -461,11 +662,11 @@ export class Shift {
         )
       s.cut[e.bed] = false
     }
-    if (events.length || (!s.tickets.length && !this.done)) this.refill(game)
+    if (this.story || events.length || (!s.tickets.length && !this.done)) this.refill(game)
   }
 
   private atTray(game: Game, t: Ticket) {
-    return !game.paused && this.state.tickets.includes(t) && this.arrived(game, t)
+    return !game.paused && !this.blocked && this.state.tickets.includes(t) && this.arrived(game, t)
   }
 
   canPlace(game: Game, t: Ticket, i: number) {
@@ -500,7 +701,7 @@ export class Shift {
   }
 
   place(game: Game, t: Ticket, i: number) {
-    if (!this.atTray(game, t) || !this.canPlace(game, t, i)) return false
+    if (this.story || !this.atTray(game, t) || !this.canPlace(game, t, i)) return false
     if (!t.arrangement) {
       const order = looseOrder(t)
       t.arrangement = { order, finish: 'loose' }
@@ -655,7 +856,7 @@ export class Shift {
   }
 
   serve(game: Game, ticket: Ticket, support: number): Delivery | null {
-    if (game.paused || !this.state.tickets.includes(ticket) || !readyToGive(ticket)) return null
+    if (this.story || !this.atTray(game, ticket) || !readyToGive(ticket)) return null
     const sale = game instanceof Lake ? game.send(ticket.recipe!) : game.sellBouquet(ticket.need)
     if (!sale) return null
     return this.finish(game, ticket, sale, support)
@@ -663,8 +864,16 @@ export class Shift {
 
   give(game: Game, tray: Tray, ticket: Ticket, support: number): Delivery | null {
     const slot = this.state.trays.indexOf(tray)
-    if (slot < 0 || !this.atTray(game, ticket) || !matches(tray, ticket)) return null
-    const sale = game instanceof Lake ? game.sendBouquet(ticket.recipe!) : game.sellBouquet(ticket.need)
+    if (slot < 0 || !this.atTray(game, ticket)) return null
+    if (!matches(tray, ticket)) {
+      if (tray.arrangement && isRibbon(tray.arrangement.finish)) this.mistake(game)
+      return null
+    }
+    const sale = this.story
+      ? this.price(game, ticket)
+      : game instanceof Lake
+        ? game.sendBouquet(ticket.recipe!)
+        : game.sellBouquet(ticket.need)
     if (!sale) return null
     ticket.packed = tray.packed
     ticket.arrangement = tray.arrangement
@@ -718,8 +927,33 @@ export class Shift {
     s.comboLeft = quick ? rules.comboSeconds : 0
     s.fast += Number(quick)
     s.served++
+    if (s.run) {
+      const pin = charmValue(ticket)
+      s.run.receipts.push({ guest: ticket.guest, tip: tip - pin, pin })
+      s.revenue += sale + tip
+      this.receipts.add(ticket)
+      s.tickets.splice(s.tickets.indexOf(ticket), 1)
+      if (s.served === this.goal) closePart(this, game)
+      else this.refill(game)
+      const bonus = s.run?.result?.bonus ?? 0
+      return {
+        design: {
+          ...ticket.design,
+          ...(ticket.arrangement?.charm ? { charm: ticket.arrangement.charm } : {}),
+        },
+        need: ticket.need,
+        amount: sale + tip + bonus,
+        tip,
+        bonus,
+      }
+    }
+    if (s.chapter) s.chapter.bouquets++
     const bonus = this.done ? this.bonus : 0
     if (this.done) {
+      if (s.chapter) {
+        s.chapter.free++
+        growPlots(s.chapter)
+      }
       s.stars += this.rating
       if (!this.outlet && !(game instanceof Lake) && s.day < balance.campaign.introLevels) {
         s.forestStars ??= Array(s.day).fill(null)
@@ -748,6 +982,11 @@ export class Shift {
 
   next(game: Game, prepare = false) {
     if (!this.done || game.paused) return false
+    if (this.location === 0 && (this.state.chapter || this.legacyTransition)) {
+      if (!this.state.chapter) this.migrateForest(game, this.legacyTransition === 'pier')
+      else this.resetForest(this.completed + this.state.chapter.free)
+      return prepare || this.start(game)
+    }
     const { day, stars, stock, cut, nextCharm, forestStars, trays, pendingTray, shortIntro } = this.state
     this.state = { ...fresh(), day: day + 1, stars, stock, cut, trays }
     if (shortIntro) this.state.shortIntro = true
@@ -761,6 +1000,13 @@ export class Shift {
 
   restore(game: Game, s: State) {
     valid(!!s && count(s.day))
+    if (s.chapter !== undefined || s.run !== undefined) {
+      valid(this.location === 0 && !!s.chapter)
+      this.state = structuredClone(s)
+      this.bindForest(game)
+      validateForest(this, game)
+      if (this.story) return
+    }
     valid(s.shortIntro === undefined || (s.shortIntro === true && !this.outlet))
     const legacy = s.trays === undefined
     const shortIntro =
@@ -772,13 +1018,17 @@ export class Shift {
     const goal = this.goalFor(s.day, shortIntro)
     const completed = s.day + Number(s.served === goal)
     valid(
-      this.priorGuests(s.day, shortIntro) + s.served <=
-        (game instanceof Lake ? game.sent : game.bouquetStems),
+      !!s.chapter ||
+        this.priorGuests(s.day, shortIntro) + s.served <=
+          (game instanceof Lake ? game.sent : game.bouquetStems),
     )
     valid(
       count(s.served, goal) && count(s.fast, s.served) && count(s.best, s.fast) && count(s.streak, s.best),
     )
-    valid(count(s.revenue, game.earned) && count(s.stars, completed * 3) && s.stars >= completed)
+    valid(
+      count(s.revenue, game.earned) &&
+        (!!s.chapter || (count(s.stars, completed * 3) && s.stars >= completed)),
+    )
     valid(timer(s.comboLeft, rules.comboSeconds))
     const row = (a: number[]) => Array.isArray(a) && a.length === game.beds.length
     valid(
@@ -901,7 +1151,7 @@ export class Shift {
       )
     }
     this.state = s
-    this.restoreForestStars(game)
+    if (!s.chapter) this.restoreForestStars(game)
     if (game instanceof Lake)
       valid(game.stock.every((n, i) => n <= this.basketLimit(game, i) && this.available(game, i) >= 0))
     else valid(s.stock.every((n, i) => n <= this.basketLimit(game, i)))
@@ -941,8 +1191,8 @@ export class Shift {
 }
 
 export class Shifts {
-  forest = new Shift()
-  lake = new Shift()
+  forest = new Shift(undefined, 0)
+  lake = new Shift(undefined, 1)
   get completed() {
     return this.forest.completed + this.lake.completed
   }

@@ -38,7 +38,7 @@ try {
   await page.waitForSelector('#preparation.forest')
   await page.evaluate(() => document.fonts.ready)
   const steps = page.locator('.bloom-step')
-  assert.equal(await steps.count(), balance.campaign.introLevels)
+  assert.equal(await steps.count(), balance.forestMap.pageSize)
   const bearAnimations = () =>
     page.locator('.forest-host').evaluate((el) =>
       el
@@ -284,10 +284,11 @@ try {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   assert.deepEqual(await bearAnimations(), [])
 
-  for (let i = 0; i < balance.campaign.introLevels; i++) {
+  const levels = balance.campaign.forest.levels.length
+  for (let i = 0; i < levels; i++) {
     await tap('#start-shift')
     await page.evaluate(finishLocation, true)
-    await tap(i === balance.campaign.introLevels - 1 ? '#free-shift' : '#next-shift')
+    await tap(i === levels - 1 ? '#free-shift' : '#next-shift')
     await tick()
     const earned = await page.evaluate((i) => window.qa.profile.shift.levelStars(i), i)
     assert.equal(await page.locator('.forest-prize').count(), 0, 'reduced motion')
@@ -296,7 +297,8 @@ try {
       await page.innerText('#forest-stars b'),
       String(await page.evaluate(() => window.qa.profile.stars(0))),
     )
-    const stop = page.locator('.bloom-node.won').nth(i)
+    if ((i + 1) % balance.forestMap.pageSize === 0 && i !== levels - 1) await tap('#forest-prev')
+    const stop = page.locator('.bloom-node.won').nth(i % balance.forestMap.pageSize)
     assert.equal(await stop.locator('.forest-rating img').count(), earned)
     assert.equal(await stop.locator('.forest-wings').count(), Number(earned === 3))
     if (i === 0) {
@@ -327,6 +329,11 @@ try {
       await shot('sun-tiny')
       await resize(1280, 720)
       await tap('#forest-stock-open')
+      assert.ok(await page.isDisabled('#plan-basket'))
+      await tap('#forest-close')
+    }
+    if (i === 3) {
+      await tap('#forest-stock-open')
       assert.ok(await page.isEnabled('#plan-basket'))
       await tap('#plan-basket')
       assert.equal(
@@ -336,8 +343,8 @@ try {
       await tap('#forest-close')
     }
   }
-  assert.equal(await page.locator('.bloom-step.won').count(), balance.campaign.introLevels)
-  assert.match(await page.innerText('.bloom-step.today'), /∞/)
+  assert.equal(await page.locator('.bloom-step.won').count(), balance.forestMap.pageSize)
+  assert.match(await page.textContent('#plan-title'), /Смена 1/)
   await shot('free')
   const stars = await page.locator('.forest-rating img').count()
   await resize(568, 320)
@@ -355,7 +362,7 @@ try {
   await page.reload()
   await page.waitForSelector('#preparation.forest')
   assert.equal(await page.locator('.forest-rating img').count(), stars)
-  assert.equal(await page.locator('.bloom-step.won').count(), balance.campaign.introLevels)
+  assert.equal(await page.locator('.bloom-step.won').count(), balance.forestMap.pageSize)
   await resize(390, 844)
   await tap('#settings')
   await tap('#en')
@@ -371,14 +378,14 @@ try {
   assert.equal(await page.innerText('#forest-flowers span'), 'Album')
   assert.equal(await page.innerText('#forest-workshop span'), 'Upgrades')
   assert.ok(await page.isVisible('.forest-host'))
-  await tap('.bloom-step.today')
+  await tap('#plan-goals')
   assert.ok(await page.isVisible('#florist-book'))
   await tap('#book-close')
   // The badge belongs to the neighbor orders, independent of shift tickets.
   await tap('#forest-workshop')
   await tap('#upgrade-1')
   await tick()
-  await checkAlbum('2/3')
+  await checkAlbum('3/3')
   assert.ok(await page.isVisible('#forest-orders b'))
   await tap('#forest-orders')
   await page.locator('#contents .request').first().tap()

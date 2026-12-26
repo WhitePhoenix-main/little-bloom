@@ -1,17 +1,7 @@
 import { Game, balance, type Layout } from './sim'
+import { newBook, sum } from './forest'
 import { Lake } from './lake'
 import { validGoal } from './purchases'
-import { Trails, rules } from './trails'
-import { Nursery, greenhouse } from './nursery'
-import { Terraces, streamRules } from './stream'
-import { IslandPost } from './mail'
-import { mailRules } from './mail-rules'
-import { CraftStreet } from './craft'
-import { craftRules } from './craft-rules'
-import { SeasonPark } from './park'
-import { parkRules } from './park-levels'
-import { Festival } from './festival'
-import { festivalRules } from './festival-acts'
 import { Shift, Shifts, trayCost, trayStems } from './shifts'
 import { Outlet, levelCount, shopCount } from './campaign'
 import { shops } from './catalogue'
@@ -35,7 +25,13 @@ export class Profile {
   // Absence means unclaimed, including in saves from before the welcome gift.
   private welcomeSun?: number
   get welcomeGift() {
-    if (this.welcomeSun !== undefined || this.location !== 0 || !this.shift.preparing) return null
+    if (
+      this.shift.attempting ||
+      this.welcomeSun !== undefined ||
+      this.location !== 0 ||
+      !this.shift.preparing
+    )
+      return null
     const { gift } = balance.welcome
     const room = this.shift.basketLimit(this.forest, 0) - this.shift.state.stock[0]
     return {
@@ -66,11 +62,15 @@ export class Profile {
       stats.basket += game instanceof Lake ? game.levels.basket : game.basketLevel
       stats.tools += toolList(game).filter((_, k) => purchased(game, k)).length
       stats.decor += Number(!!charmStation(game))
-      stats.shops += Number(this.cleared(i) === levelCount(i))
+      stats.shops += Number(this.cleared(i) === levelCount(i) || (i === 0 && this.inheritedShop))
     }
     stats.finale = stats.levels
     return awards.map((id) => {
-      const { goal, sun } = balance.milestones[id]
+      const { goal: target, sun } = balance.milestones[id]
+      const goal =
+        id === 'finale' && !this.shifts.forest.state.chapter
+          ? target - levelCount(0) + balance.campaign.introLevels
+          : target
       const value = stats[id]
       return { id, goal, sun, value, ready: value >= goal, collected: this.collectedAwards.has(id) }
     })
@@ -80,6 +80,10 @@ export class Profile {
     if (!item?.ready || item.collected) return false
     this.collectedAwards.add(item.id)
     return true
+  }
+  private get inheritedShop() {
+    const s = this.shifts.forest
+    return (s.state.chapter?.inherited ?? s.completed) >= balance.campaign.introLevels
   }
   get location() {
     return this.selected === null ? Number(this.active === 'lake') : 2 + this.selected
@@ -94,7 +98,10 @@ export class Profile {
     return this.shifts.completed + this.outlets.reduce((sum, s) => sum + (s?.completed ?? 0), 0)
   }
   cleared(i: number) {
-    return Math.min(this.shiftAt(i)?.completed ?? 0, levelCount(i))
+    return Math.min(
+      this.shiftAt(i)?.completed ?? 0,
+      i === 0 && !this.shifts.forest.state.chapter ? balance.campaign.introLevels : levelCount(i),
+    )
   }
   stars(i: number) {
     return this.shiftAt(i)?.state.stars ?? 0
@@ -103,21 +110,15 @@ export class Profile {
     if (!Number.isInteger(i) || i < 0 || i >= shopCount) return false
     return (
       i === 0 ||
-      (i === 1 ? !!this.lake : this.visits[i - 2] !== undefined) ||
+      (i === 1 &&
+        (!!this.lake ||
+          this.shifts.forest.state.chapter?.legacyPier ||
+          (!this.shifts.forest.state.chapter && this.inheritedShop))) ||
       this.cleared(i - 1) === levelCount(i - 1)
     )
   }
-  // Old saves may have stopped mid-puzzle. Keep the original data and rewards,
-  // but resume at that location's counter. Run on both app load and file import.
-  resumeCampaign(layout: Layout) {
-    if (!this.trail?.active) return
-    const path = [this.trail, this.nursery, this.stream, this.mail, this.craft, this.park, this.festival]
-    const destination = path.filter((area) => area?.active).length + 1
-    this.visit(-1)
-    this.go(destination, layout, true)
-  }
   go(i: number, layout: Layout, prepare = false) {
-    if (this.game.paused || this.trail?.active || !this.unlocked(i) || i === this.location) return false
+    if (this.game.paused || !this.unlocked(i) || i === this.location) return false
     return this.enter(i, layout, prepare)
   }
   private enter(i: number, layout: Layout, prepare = false) {
@@ -140,31 +141,11 @@ export class Profile {
     this.game.setLayout(layout)
     return true
   }
-  get visits() {
-    return [
-      this.trail?.cleared,
-      this.nursery?.solved,
-      this.stream?.solved,
-      this.mail?.solved,
-      this.craft?.solved,
-      this.park?.solved,
-      this.festival?.performed,
-    ]
-  }
   get tipBoost() {
-    return (
-      this.visits.filter((wins, i) => wins || this.outlets[i]?.completed).length * balance.shifts.chapterTip
-    )
+    return this.outlets.filter((shift) => shift?.completed).length * balance.shifts.chapterTip
   }
   readonly forest: Game
   lake: Lake | null = null
-  trail: Trails | null = null
-  nursery: Nursery | null = null
-  stream: Terraces | null = null
-  mail: IslandPost | null = null
-  craft: CraftStreet | null = null
-  park: SeasonPark | null = null
-  festival: Festival | null = null
   active: 'forest' | 'lake' = 'forest'
   sunLeft = 0
   claimed = 0
@@ -182,7 +163,7 @@ export class Profile {
   tendGardens(seconds: number, includeCurrent = false) {
     let total = 0
     for (const { game, shift } of this.gardens()) {
-      if ((!includeCurrent && game === this.game) || game.paused) continue
+      if ((!includeCurrent && game === this.game) || game.paused || shift.blocked) continue
       let left = seconds
       while (left > 0 && game.beds.some((_, i) => shift.hasRoom(game, i))) {
         const dt = Math.min(left, balance.idle.supplyStepSeconds)
@@ -206,35 +187,6 @@ export class Profile {
     }
     this.shift.refill(this.game)
   }
-  // Only previously visited places can be reached directly from the shift board.
-  visit(index: number) {
-    if (this.selected !== null || this.game.paused || this.active !== 'lake' || !Number.isInteger(index))
-      return false
-    const path = [
-      this.garden,
-      this.glasshouse,
-      this.terraces,
-      this.islands,
-      this.street,
-      this.seasons,
-      this.celebrate,
-    ]
-    if (index === -1 && this.trail?.active) {
-      for (const area of [
-        this.festival,
-        this.park,
-        this.craft,
-        this.mail,
-        this.stream,
-        this.nursery,
-        this.trail,
-      ])
-        if (area) area.active = false
-      return true
-    }
-    if (this.trail?.active || this.visits[index] === undefined) return false
-    return path.slice(0, index + 1).every((open) => open.call(this))
-  }
   get sunshine() {
     const shopRewards = this.forest.rank - 1 + ((this.lake?.stars ?? 1) - 1)
     const totalStars = this.outlets.reduce(
@@ -242,46 +194,31 @@ export class Profile {
       this.shifts.forest.state.stars + this.shifts.lake.state.stars,
     )
     const shifts = Math.floor(totalStars / balance.shifts.starsPerSunshine)
-    const gardenRewards = (this.trail?.blooms ?? 0) * rules.sunshinePerBloom
-    const orders = Math.floor((this.nursery?.completed ?? 0) / greenhouse.storiesPerSunshine)
-    const stream = (this.stream?.completed ?? 0) * streamRules.sunshinePerChapter
-    const mail = (this.mail?.completed ?? 0) * mailRules.sunshinePerChapter
-    const craft = (this.craft?.completed ?? 0) * craftRules.sunshinePerStory
-    const park = (this.park?.completed ?? 0) * parkRules.sunshinePerSeason
-    const shows = (this.festival?.performed ?? 0) * festivalRules.sunshinePerShow
     let tasks = 0
     for (const id of this.collectedAwards) tasks += balance.milestones[id].sun
-    return (
-      shopRewards +
-      shifts +
-      gardenRewards +
-      orders +
-      stream +
-      mail +
-      craft +
-      park +
-      shows +
-      tasks +
-      (this.welcomeSun ?? 0) -
-      this.claimed
-    )
+    return shopRewards + shifts + tasks + (this.welcomeSun ?? 0) - this.claimed
   }
-  constructor(layout: Layout) {
+  constructor(layout: Layout, format: 'chapter' | 'legacy' = 'chapter') {
     this.forest = new Game(layout)
+    if (format === 'chapter') {
+      this.shift.state.chapter = newBook()
+      this.shift.bindForest(this.forest)
+      this.shift.prepare()
+    }
   }
   get game() {
     return this.shift.outlet ?? (this.active === 'lake' ? this.lake! : this.forest)
   }
 
   reward(video = false) {
-    if (this.trail?.active || this.sunLeft > 0 || (!video && !this.sunshine)) return false
+    if (this.sunLeft > 0 || (!video && !this.sunshine)) return false
     if (!video) this.claimed++
     this.sunLeft = balance.sunshine.seconds
     return true
   }
   private otherSeconds = 0
   tick(seconds: number, serving = true) {
-    if (this.trail?.active || this.game.paused || !Number.isFinite(seconds) || seconds <= 0) return []
+    if (this.game.paused || this.shift.blocked || !Number.isFinite(seconds) || seconds <= 0) return []
     const active = Math.min(this.sunLeft, seconds)
     this.sunLeft -= active
     if (this.lake) {
@@ -296,111 +233,15 @@ export class Profile {
     return events
   }
 
-  private support() {
-    return {
-      known: this.nursery!.known,
-      blooms: this.trail!.blooms,
-      terraces: this.stream!.completed,
-      islands: this.mail!.completed,
-      shops: this.craft!.completed,
-      invitation: this.craft!.choices[0],
-      parkB: this.park!.designs - this.park!.solved,
-    }
-  }
-  celebrate() {
-    if (this.game.paused || !this.park?.active || this.park.completed < festivalRules.requiredSeasons)
-      return false
-    if (!this.festival) this.festival = new Festival(this.support())
-    else {
-      this.festival.support = this.support()
-      this.festival.active = !this.festival.active
-    }
-    return true
-  }
-  seasons() {
-    if (
-      this.festival?.active ||
-      this.game.paused ||
-      !this.craft?.active ||
-      this.craft.completed < parkRules.requiredStories
-    )
-      return false
-    if (!this.park) this.park = new SeasonPark()
-    else this.park.active = !this.park.active
-    return true
-  }
-  street() {
-    if (
-      this.park?.active ||
-      this.game.paused ||
-      !this.mail?.active ||
-      this.mail.completed < craftRules.requiredChapters
-    )
-      return false
-    if (!this.craft) this.craft = new CraftStreet(this.mail.completed)
-    else {
-      this.craft.ports = this.mail.completed
-      this.craft.active = !this.craft.active
-    }
-    return true
-  }
-  islands() {
-    if (
-      this.craft?.active ||
-      this.game.paused ||
-      !this.stream?.active ||
-      this.stream.completed < mailRules.requiredChapters
-    )
-      return false
-    if (!this.mail) this.mail = new IslandPost()
-    else this.mail.active = !this.mail.active
-    return true
-  }
-  terraces() {
-    if (
-      this.mail?.active ||
-      this.game.paused ||
-      !this.nursery?.active ||
-      this.nursery.completed < streamRules.requiredStories
-    )
-      return false
-    if (!this.stream) this.stream = new Terraces()
-    else this.stream.active = !this.stream.active
-    return true
-  }
-  glasshouse() {
-    if (
-      this.stream?.active ||
-      this.game.paused ||
-      !this.trail?.active ||
-      this.trail.blooms < greenhouse.requiredBlooms
-    )
-      return false
-    if (!this.nursery) this.nursery = new Nursery(this.trail.blooms)
-    else {
-      this.nursery.sync(this.trail.blooms)
-      this.nursery.active = !this.nursery.active
-    }
-    return true
-  }
-  garden() {
-    if (
-      this.nursery?.active ||
-      this.game.paused ||
-      this.active !== 'lake' ||
-      !this.lake ||
-      this.lake.stars < rules.pierStars
-    )
-      return false
-    if (!this.trail) this.trail = new Trails()
-    else this.trail.active = !this.trail.active
-    return true
-  }
-
   travel(layout: Layout) {
-    // Compatibility for pre-campaign journeys and historical fixtures.
-    if (this.trail?.active || this.game.paused || this.selected !== null) return false
-    if (this.active === 'forest' && !this.forest.auto && !this.unlocked(1)) return false
+    // Older forest and pier saves used automatic planting to open the route.
+    if (this.game.paused || this.selected !== null) return false
+    if (
+      this.active === 'forest' &&
+      !this.unlocked(1) &&
+      (this.shifts.forest.state.chapter || !this.forest.auto)
+    )
+      return false
     return this.enter(this.active === 'lake' ? 0 : 1, layout)
   }
 
@@ -423,13 +264,6 @@ export class Profile {
       shifts: this.shifts.snapshot(),
       forestIncome: this.forestIncome,
       active: this.active,
-      festival: this.festival?.snapshot() ?? null,
-      park: this.park?.snapshot() ?? null,
-      craft: this.craft?.snapshot() ?? null,
-      mail: this.mail?.snapshot() ?? null,
-      stream: this.stream?.snapshot() ?? null,
-      nursery: this.nursery?.snapshot() ?? null,
-      trail: this.trail?.snapshot() ?? null,
       goals: [this.forest.goal, this.lake?.goal ?? null],
       dewMode: this.forest.dewMode,
       claimed: this.claimed,
@@ -442,10 +276,21 @@ export class Profile {
   }
 
   static restore(raw: unknown, layout: Layout) {
+    const profile = Profile.readSnapshot(raw, layout)
+    const shift = profile.shifts.forest
+    if (!shift.state.chapter) {
+      shift.legacyTransition = profile.lake ? 'pier' : 'old'
+      if (!shift.done) shift.migrateForest(profile.forest, !!profile.lake)
+    }
+    return profile
+  }
+
+  // Decode with the source version's invariants before changing the campaign.
+  static readSnapshot(raw: unknown, layout: Layout) {
     const data = raw as ReturnType<Profile['snapshot']>
     if (!data || (data.active !== 'lake' && data.active !== 'forest')) throw Error('Missing location')
     // Restore into fresh objects. A failed import must never mutate a running game.
-    const profile = new Profile(layout)
+    const profile = new Profile(layout, 'legacy')
     const forest = profile.forest
     forest.restore(data.forest)
     const spent =
@@ -456,61 +301,27 @@ export class Profile {
       (forest.speed ? balance.speedCost : 0) +
       (forest.hired ? balance.hireCost : 0) +
       (forest.auto ? balance.autoCost : 0)
-    if (forest.coins + spent + forest.basketSpent + trayCost(data.shifts?.forest) !== forest.earned)
+    const book = data.shifts?.forest?.chapter
+    if (book && book.legacyPier && book.inherited < balance.campaign.introLevels && !data.lake)
+      throw Error('Missing inherited pier')
+    const free = book ? sum(book.freeBeds.map((i) => balance.beds[i].costs[0])) : 0
+    if (forest.coins + spent - free + forest.basketSpent + trayCost(data.shifts?.forest) !== forest.earned)
       throw Error('Forest ledger mismatch')
     if (data.shifts !== undefined) profile.shifts.forest.restore(forest, data.shifts.forest)
     if (data.lake !== null) {
-      if ((!forest.auto && !profile.unlocked(1)) || !data.lake) throw Error('Workshop locked')
+      if (((!!book || !forest.auto) && !profile.unlocked(1)) || !data.lake) throw Error('Workshop locked')
       const lake = new Lake(layout)
       lake.restore(data.lake.game)
       lake.restoreExtra(data.lake.extra, trayCost(data.shifts?.lake), trayStems(data.shifts?.lake))
       profile.lake = lake
     }
     if (data.active === 'lake' && !profile.lake) throw Error('Missing workshop')
-    if (data.trail !== undefined && data.trail !== null) {
-      if (!profile.lake || profile.lake.stars < rules.pierStars) throw Error('Garden locked')
-      profile.trail = Trails.restore(data.trail)
-      if (profile.trail.active && data.active !== 'lake') throw Error('Missing pier')
-    }
-    if (data.nursery !== undefined && data.nursery !== null) {
-      if (!profile.trail || profile.trail.blooms < greenhouse.requiredBlooms) throw Error('Greenhouse locked')
-      profile.nursery = Nursery.restore(data.nursery, profile.trail.blooms)
-      if (profile.nursery.active && !profile.trail.active) throw Error('Missing garden')
-    }
-    if (data.stream !== undefined && data.stream !== null) {
-      if (!profile.nursery || profile.nursery.completed < streamRules.requiredStories)
-        throw Error('Terraces locked')
-      profile.stream = Terraces.restore(data.stream)
-      if (profile.stream.active && !profile.nursery.active) throw Error('Missing greenhouse')
-    }
-    if (data.mail != null) {
-      if (!profile.stream || profile.stream.completed < mailRules.requiredChapters)
-        throw Error('Island post locked')
-      profile.mail = IslandPost.restore(data.mail)
-      if (profile.mail.active && !profile.stream.active) throw Error('Missing terraces')
-    }
-    if (data.craft != null) {
-      if (!profile.mail || profile.mail.completed < craftRules.requiredChapters) throw Error('Street locked')
-      profile.craft = CraftStreet.restore(data.craft, profile.mail.completed)
-      if (profile.craft.active && !profile.mail.active) throw Error('Missing island post')
-    }
-    if (data.park != null) {
-      if (!profile.craft || profile.craft.completed < parkRules.requiredStories) throw Error('Park locked')
-      profile.park = SeasonPark.restore(data.park)
-      if (profile.park.active && !profile.craft.active) throw Error('Missing street')
-    }
-    if (data.festival != null) {
-      if (!profile.park || profile.park.completed < festivalRules.requiredSeasons)
-        throw Error('Festival locked')
-      profile.festival = Festival.restore(data.festival, profile.support())
-      if (profile.festival.active && !profile.park.active) throw Error('Missing festival grounds')
-    }
     // Both additions are optional for v1 journals written before stage 4.
     if (data.goals !== undefined) {
       if (
         !Array.isArray(data.goals) ||
         data.goals.length !== 2 ||
-        !validGoal(forest, data.goals[0]) ||
+        !validGoal(forest, data.goals[0], true) ||
         !validGoal(profile.lake, data.goals[1])
       )
         throw Error('Invalid goal')
@@ -541,7 +352,7 @@ export class Profile {
       }
     }
     if (data.campaign != null) {
-      if (!profile.lake || !data.campaign || profile.trail?.active) throw Error('Missing campaign base')
+      if (!profile.lake) throw Error('Missing campaign base')
       const { selected, outlets } = data.campaign
       if (!Array.isArray(outlets) || outlets.length !== shops.length) throw Error('Invalid shops')
       for (const [j, entry] of outlets.entries()) {
@@ -562,7 +373,15 @@ export class Profile {
     }
     if (data.awards !== undefined) {
       if (!Array.isArray(data.awards) || data.awards.length > awards.length) throw Error('Invalid awards')
-      for (const id of data.awards) if (!profile.collectAward(id)) throw Error('Invalid award')
+      for (const id of data.awards) {
+        const previousFinale =
+          id === 'finale' &&
+          profile.inheritedShop &&
+          shops.every((_, i) => profile.cleared(i + 2) === levelCount(i + 2)) &&
+          profile.cleared(1) === levelCount(1)
+        if (previousFinale && !profile.collectedAwards.has(id)) profile.collectedAwards.add(id)
+        else if (!profile.collectAward(id)) throw Error('Invalid award')
+      }
     }
     if (data.welcomeSun !== undefined) {
       if (data.welcomeSun !== balance.welcome.gift.sun || forest.earned < balance.welcome.gift.coins)

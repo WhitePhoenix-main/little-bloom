@@ -1,4 +1,6 @@
 import { dayText, levelCount, shopName } from './campaign'
+import { forestLevels } from './forest'
+import { forestOverview, levelName, hintText, starGoals } from './forest-text'
 import { tr } from './i18n'
 import type { Profile } from './profile'
 import { balance } from './shop'
@@ -73,6 +75,14 @@ function result(p: Profile, day: number, locked: boolean) {
   if (locked)
     return `<div class="level-result">${image(lock)}
     <strong>${tr(`Сначала пройдите уровень ${day}`, `Clear level ${day} first`)}</strong></div>`
+  if (p.shift.state.chapter && day === p.shift.completed)
+    return (
+      '<div class="level-result">' +
+      image(bouquet) +
+      '<strong>' +
+      tr('Следующий уровень', 'Next level') +
+      '</strong></div>'
+    )
   // Only the forest stores individual grades. A legacy save without a grade still gets its cup.
   const earned = p.shift.levelStars(day)
   const rating = earned
@@ -86,33 +96,60 @@ export function levelDialog(p: Profile, day: number) {
   const shift = p.shift
   const count = levelCount(p.location)
   const current = shift.preparing && day === shift.state.day
-  const locked = day > shift.state.day
+  const locked = day > (shift.state.chapter ? shift.completed : shift.state.day)
   const title = dayText(day + 1, count)
-  const shop = shopName(p.location)
+  const free = !!shift.state.chapter && day >= count
+  const waiting =
+    current && !!shift.part?.required.maxActiveSec && shift.preparation(p.game).some((row) => row.missing)
+  const l = shift.state.chapter && forestLevels[day]
+  const replay = !!l && !locked && !current && !shift.attempting
+  const selectedReplay = current && l && day < shift.completed && !shift.attempting
+  const backLabel =
+    shift.completed === count ? tr('К сменам', 'Free play') : dayText(shift.completed + 1, count)
+  const shop = l ? levelName(l) : shopName(p.location)
   const goal = shift.goalFor(day)
   const { starTippedRatio, starCombo, comboSeconds, extraStarCoins } = balance.shifts
   const stats = [
     [bouquet, tr('Букеты', 'Bouquets'), goal],
-    [tip, tr('Чаевые', 'Tips'), Math.ceil(goal * starTippedRatio)],
-    [streak, tr('Серия', 'Combo'), '×' + starCombo],
+    [
+      tip,
+      l ? tr('Чаевые, с', 'Tips, s') : tr('Чаевые', 'Tips'),
+      l ? l.phases[0].tipSec : Math.ceil(goal * starTippedRatio),
+    ],
+    [
+      streak,
+      l ? tr('Сложность', 'Difficulty') : tr('Серия', 'Combo'),
+      l ? l.pressure + '/5' : '×' + starCombo,
+    ],
     [coin, tr('Премия', 'Bonus'), '+' + shift.bonusFor(day)],
   ] as const
-  const heading = current
-    ? tr('Подготовка', 'Preparation')
-    : locked
-      ? tr('Уровень закрыт', 'Level locked')
-      : tr('Результат', 'Result')
-  const tips = [
-    tr('Выдайте все букеты.', 'Serve all bouquets.'),
-    tr(
-      'Для чаевых отдайте букет, пока видна зелёная полоска.',
-      'Serve while the bar is green to earn a tip.',
-    ),
-    tr(
-      `Серия — чаевые подряд с паузой до ${comboSeconds} с.`,
-      `Combo — consecutive tips within ${comboSeconds}s of each other.`,
-    ),
-  ]
+  const heading = selectedReplay
+    ? tr('Повтор', 'Replay')
+    : current
+      ? tr('Подготовка', 'Preparation')
+      : locked
+        ? tr('Уровень закрыт', 'Level locked')
+        : tr('Результат', 'Result')
+  const tips = free
+    ? [
+        tr(
+          'Готовьте букеты, чтобы заработать монеты и вырастить гибриды. Звёзды и премии за уровни доступны на тропе.',
+          'Serve orders to earn coins and grow hybrids. Replay story levels for stars and bonuses.',
+        ),
+      ]
+    : l
+      ? [hintText(l), forestOverview(l), tr('Все цели действуют вместе.', 'Goals are cumulative.')]
+      : [
+          tr('Выдайте все букеты.', 'Serve all bouquets.'),
+          tr(
+            'Для чаевых отдайте букет, пока видна зелёная полоска.',
+            'Serve while the bar is green to earn a tip.',
+          ),
+          tr(
+            `Серия — чаевые подряд с паузой до ${comboSeconds} с.`,
+            `Combo — consecutive tips within ${comboSeconds}s of each other.`,
+          ),
+        ]
   return `<div class="level-heading">
     <h2 id="book-title">${title}</h2>
     <button id="book-close" aria-label="${tr('Закрыть', 'Close')}">
@@ -131,18 +168,27 @@ export function levelDialog(p: Profile, day: number) {
       )
       .join('')}
     </div>
+    ${
+      l
+        ? '<div class="forest-goals">' +
+          starGoals(l)
+            .map((text, i) => '<div><b>' + '★'.repeat(i + 1) + '</b>' + text + '</div>')
+            .join('') +
+          '</div>'
+        : ''
+    }
     <button id="level-help" aria-label="${tr('Как получить звёзды', 'How to earn stars')}" aria-controls="level-tips" aria-expanded="false">
       <span>${heading}</span><span>${tr('Как получить звёзды', 'How to earn stars')}</span><i aria-hidden="true"></i>
     </button>
     <div class="level-middle">
       ${current ? quickActions(p) : result(p, day, locked)}
       <div id="level-tips" hidden>${tips.map((line) => `<div>${image(star)}${line}</div>`).join('')}
-        <strong>${tr(`За каждую дополнительную звезду +${extraStarCoins} монет`, `+${extraStarCoins} coins for each extra star`)}</strong>
+        <strong ${free ? 'hidden' : ''}>${tr(`За каждую дополнительную звезду +${extraStarCoins} монет`, `+${extraStarCoins} coins for each extra star`)}</strong>
       </div>
     </div>
     <div class="level-actions">
-      <button data-action="${current ? 'shop' : 'close'}">${current ? tr('Улучшения', 'Upgrades') : tr('К карте', 'Back')}</button>
-      <button data-action="${current ? 'play' : 'current'}">${current ? tr('Играть', 'Play') : dayText(shift.state.day + 1, count)}</button>
+      <button data-action="${selectedReplay ? 'resume-route' : current ? 'shop' : 'close'}">${selectedReplay ? backLabel : current ? tr('Улучшения', 'Upgrades') : tr('К карте', 'Back')}</button>
+      <button data-action="${waiting ? 'stock' : current ? 'play' : replay ? 'replay' : 'current'}">${waiting ? tr('Запасы', 'Stock') : current ? tr('Играть', 'Play') : replay ? (day === shift.completed ? tr('Выбрать', 'Select') : tr('Повторить', 'Replay')) : dayText(shift.state.day + 1, count)}</button>
     </div>
   </div>`
 }

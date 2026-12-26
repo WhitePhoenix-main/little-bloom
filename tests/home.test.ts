@@ -1,10 +1,11 @@
+import { legacyLevelCount as levelCount } from './legacy-profile'
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { levelCount, shopCount } from '../src/campaign'
+import { shopCount } from '../src/campaign'
 import { charmStation, shopCharms } from '../src/florist-tools'
 import { decode, encode } from '../src/journal'
 import { arrange } from '../src/layout'
-import { Profile } from '../src/profile'
+import { LegacyProfile as Profile } from './legacy-profile'
 import { basketOffer, expandBasket } from '../src/purchases'
 import { balance } from '../src/shop'
 

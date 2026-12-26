@@ -1,5 +1,5 @@
 import { arrangeOrder, tieOrder } from './assemble.mjs'
-import { pressHud } from './hud.mjs'
+import { deferGift, pressHud } from './hud.mjs'
 import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { mkdir } from 'node:fs/promises'
@@ -11,7 +11,11 @@ import balance from '../BALANCE.json' with { type: 'json' }
 const folder = 'qa/campaign/'
 await mkdir(folder, { recursive: true })
 const { introLevels, shops } = balance.campaign
-const levels = [introLevels, introLevels, ...shops.map((shop) => shop.levels.length)]
+const levels = [
+  balance.campaign.forest.levels.length,
+  introLevels,
+  ...shops.map((shop) => shop.levels.length),
+]
 const server = await createServer({ server: { host: '127.0.0.1', port: 0, open: false, hmr: false } })
 let browser
 try {
@@ -34,7 +38,17 @@ try {
   const advance = (dt) => page.evaluate((dt) => window.qa.advance(dt), dt)
   const current = () => page.evaluate(() => window.qa.profile.location)
   async function ready() {
-    await page.waitForFunction(() => window.qa?.game && !window.qa.game.paused)
+    await page
+      .waitForFunction(() => window.qa?.game && !window.qa.game.paused, null, { timeout: 25000 })
+      .catch(async (error) => {
+        console.error(
+          await page.evaluate(() => ({
+            text: document.body.innerText.slice(0, 400),
+            dialogs: [...document.querySelectorAll('dialog[open]')].map((d) => d.id),
+          })),
+        )
+        throw error
+      })
     await page.evaluate(() => document.fonts.ready)
     await advance(0)
   }
@@ -217,6 +231,7 @@ try {
   const offline = await browser.newPage({ offline: true, viewport: phone, locale: 'ru-RU' })
   offline.on('pageerror', (e) => errors.push(e.message))
   await offline.goto(pathToFileURL('dist/Little-Bloom.html').href)
+  await deferGift(offline)
   await offline.locator('#wallet').click()
   await offline.locator('#save-file').setInputFiles(file)
   await offline.locator('#confirm-load').click({ timeout: 8000 })

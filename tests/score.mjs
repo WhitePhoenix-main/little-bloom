@@ -18,9 +18,7 @@ export const score = {
         let player
         let clock=0
         let lake=false
-        let garden=false
-        let festival=-1
-        const sync=()=>player?.update(true,true,lake,garden,festival)
+        const sync=()=>player?.update(true,true,lake)
         window.startScore=(seconds=15)=>{
           const ctx=new OfflineAudioContext(1,Math.round(seconds*48000),48000)
           const virtual=new Proxy(ctx,{get(target,key){
@@ -43,8 +41,7 @@ export const score = {
         }
         return {
           play(event){player?.play(event)},
-          lake(value,flying=false){lake=value;garden=flying;sync()},
-          festival(n){if(festival!==n){festival=n;sync()}},
+          lake(value){lake=value;sync()},
           unlock(){},mute(){},set(){}
         }
       }`

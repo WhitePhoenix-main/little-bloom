@@ -20,13 +20,16 @@ export function trayButton(game: Game, shift: Shift) {
   const cost = trayPrice(shift)
   const owned = !isFinite(cost)
   const title = tr('Второй поднос', 'Second tray')
-  const detail = tr('Собирайте два букета одновременно', 'Work on two bouquets at once')
+  const detail =
+    !owned && !game.allows('tray2')
+      ? tr('После первой победы', 'After the first win')
+      : tr('Собирайте два букета одновременно', 'Work on two bouquets at once')
   const action = owned
     ? tr('Куплено', 'Purchased')
     : game.coins < cost
       ? tr(`Не хватает монет · ${cost - game.coins}`, `Coins needed · ${cost - game.coins}`)
       : tr(`Купить за ${cost} монет`, `Buy for ${cost} coins`)
-  return `<button id="upgrade-tray" class="row${owned ? ' done' : ''}" ${game.coins < cost ? 'disabled' : ''}
+  return `<button id="upgrade-tray" class="row${owned ? ' done' : ''}" ${game.coins < cost || !game.allows('tray2') ? 'disabled' : ''}
     title="${action}" aria-label="${title} · ${detail} · ${action}">
     <i class="icon">${tray}</i><span>${title}<small class="tool-desc">${detail}</small></span>
     <b class="buy">${owned ? '✓' : coin + cost}</b>

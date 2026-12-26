@@ -3,7 +3,7 @@ import { afterEach, beforeEach, mock, test } from 'node:test'
 import { legacyRate, claimIdle } from '../src/idle'
 import { encode, Journal, slots } from '../src/journal'
 import { arrange } from '../src/layout'
-import { Profile } from '../src/profile'
+import { LegacyProfile as Profile } from './legacy-profile'
 import { balance } from '../src/shop'
 
 const layout = arrange(false)

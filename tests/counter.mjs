@@ -45,8 +45,17 @@ try {
     assert.equal(target.id, target.expected, 'tappable guest at ' + JSON.stringify(target))
     await page.touchscreen.tap(target.x, target.y)
   }
-  await tap('.bloom-step.today')
-  await tap('#florist-book [data-action=play]')
+  // A v14 first shift is still a four-guest order. Finish it in the current client.
+  await page.evaluate(async () => {
+    const { LegacyProfile } = await import('/tests/legacy-profile.ts')
+    const { arrange } = await import('/src/layout.ts')
+    const { slots, encode } = await import('/src/journal.ts')
+    const p = new LegacyProfile(arrange(false))
+    p.shift.refill(p.game)
+    localStorage.setItem(slots[0], encode(p.snapshot(), 1000))
+  })
+  await page.reload()
+  await page.waitForFunction(() => window.qa?.game && !window.qa.game.paused)
   await step(walkIn * 0.46)
   assert.ok((await page.isHidden('#ticket-0')) && (await page.isVisible('#pad-0')))
   assert.ok(await page.isVisible('#pad-1.locked .tray-lock'))
@@ -317,11 +326,11 @@ try {
   const still = await guestDrawing()
   await step(1)
   assert.equal((await guestDrawing()) === still, true, 'reduced motion must hold a steady pose')
-  // On day two the bunny, raccoon, bear and Lea have all switched sides.
+  // The next preparation migrates to the two-seat second forest level.
   await resize(1280, 1066)
-  const newLane = await page.getAttribute('.counter-guest[data-kind="0"]', 'data-lane')
-  assert.notEqual(newLane, '0')
-  for (const lane of ['0', '1', '2', '3']) {
+  assert.equal(await page.locator('.ticket:visible').count(), 2)
+  assert.equal(await page.evaluate(() => window.qa.profile.cleared(0)), 1)
+  for (const lane of ['0', '1']) {
     const guest = page.locator('.counter-guest[data-lane="' + lane + '"]')
     const ticket = page.locator('.ticket[data-lane="' + lane + '"]:visible')
     const face = await guest.boundingBox()
@@ -334,7 +343,7 @@ try {
   await show('next-pairs')
   // Use the isolated forest preview for an unlocked booster and long wallet labels.
   await page.goto('http://127.0.0.1:' + server.httpServer.address().port + '/?qa&tools&preview=forest')
-  await tap('.bloom-step.today')
+  await tap('#plan-goals')
   await tap('#florist-book [data-action=play]')
   await step(walkIn + stagger)
   await page.evaluate(() => document.fonts.ready)

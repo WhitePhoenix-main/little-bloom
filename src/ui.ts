@@ -135,9 +135,24 @@ function purchase(game: Game, key: number | Perk, selected: number, bulk: boolea
           : tr('Нужны Буся и лаванда', 'Needs Busya and lavender')
     }
   }
+  if (game.forestPolicy && !done && !isFinite(cost)) {
+    const forest = balance.campaign.forest
+    const id = typeof key === 'number' ? 'bed' + key + '_' + (bed!.level + 1) : key
+    const row = forest.upgrades.find((u) => u.id === id)
+    const free = typeof key === 'number' && !bed!.level
+    const level = free ? forest.flowers[key as number].availableAfterClear : row?.afterClear
+    if (level !== undefined && !game.allows(id))
+      desc =
+        (free ? tr('Бесплатно после уровня ', 'Free after level ') : tr('После уровня ', 'After level ')) +
+        level +
+        (row ? ' · ' + coin + row.cost : '')
+  }
   const enabled = game.coins >= cost
   const tool = forestKeys.findIndex((k) => k === key)
-  const toolLine = tool >= 0 ? '<small class="tool-desc">' + toolOffer(game, tool) + '</small>' : ''
+  const toolLine =
+    tool >= 0 && !(key === 1 && game.forestPolicy)
+      ? '<small class="tool-desc">' + toolOffer(game, tool) + '</small>'
+      : ''
   const label = done ? '✓' : isFinite(cost) ? coin + cost : tr('Позже', 'Later')
   return line(
     game,
@@ -215,8 +230,8 @@ function overview(game: Game, visited: boolean, opened: boolean) {
       )
   const invite = !opened
     ? tr(
-        `Завершите ${balance.campaign.introLevels} уровня в лесу. Для каждого достаточно выдать все букеты.`,
-        `Finish ${balance.campaign.introLevels} forest levels by serving all the bouquets.`,
+        `Пройдите все уровни леса до свадьбы включительно (всего ${balance.campaign.forest.levels.length}).`,
+        `Clear all ${balance.campaign.forest.levels.length} forest levels through the wedding.`,
       )
     : visited
       ? tr(
@@ -294,7 +309,7 @@ export function controls(
         mapTrigger = null
       }
     }
-    if (index >= 0) get('upgrade-' + index).scrollIntoView({ block: 'nearest' })
+    if (index >= 0) get('upgrade-' + index)?.scrollIntoView({ block: 'nearest' })
   }
   function update() {
     if (game.time > until) toast.hidden = true
@@ -311,6 +326,8 @@ export function controls(
       game.upgrades,
       game.capacity,
       shift.state.trays.length,
+      shift.completed,
+      shift.attempting,
       page,
       watering,
     ].join()
@@ -368,10 +385,10 @@ export function controls(
     const basket = basketOffer(game)
     if (basket) costs.push(basket.cost)
     const tray = trayPrice(shift)
-    if (isFinite(tray)) costs.push(tray)
+    if (isFinite(tray) && game.allows('tray2')) costs.push(tray)
     const count = costs.filter((c) => c <= game.coins).length
     get('improve').innerHTML =
-      `<i class="icon">${icons.improve}</i><span>${titles.improve()}<small>${target(game) || (game.complete && !basket && !isFinite(tray) ? tr('Все куплены', 'All bought') : isFinite(game.cost('hire')) ? `${tr('Буся', 'Busya')} · ${coin} ${balance.hireCost}` : `${tr('от', 'from')} ${coin} ${Math.min(...costs)}`)}</small></span>${count ? `<b class="badge">${count}</b>` : ''}`
+      `<i class="icon">${icons.improve}</i><span>${titles.improve()}<small>${target(game) || (!isFinite(Math.min(...costs)) && game.forestPolicy ? tr('Между сменами', 'Between shifts') : game.complete && !basket && !isFinite(tray) ? tr('Все куплены', 'All bought') : isFinite(game.cost('hire')) ? `${tr('Буся', 'Busya')} · ${coin} ${balance.hireCost}` : `${tr('от', 'from')} ${coin} ${Math.min(...costs)}`)}</small></span>${count ? `<b class="badge">${count}</b>` : ''}`
     get('improve').classList.toggle('ready', game.goal === null ? !!count : canBuyGoal)
     for (const id of Object.keys(titles)) get(id).setAttribute('aria-expanded', String(page === id))
     if (page) {
@@ -386,11 +403,15 @@ export function controls(
           ? orders(game)
           : page === 'rank'
             ? overview(game, visited, opened())
-            : `<p>${game.complete ? tr('Лавка достигла высшего уровня', 'Shop at maximum level') : tr(`Уровень лавки ${game.rank} · до нового уровня ещё ${next - game.upgrades}`, `Shop level ${game.rank} · ${next - game.upgrades} more to level up`)}</p>` +
-              trayButton(game, shift) +
-              basketButton(game) +
-              plan(game, items, bulk) +
-              items.map((k) => purchase(game, k, selected, bulk)).join('')
+            : shift.attempting
+              ? '<p>' +
+                tr('Улучшения можно купить между попытками.', 'Upgrades are available between attempts.') +
+                '</p>'
+              : `<p>${game.complete ? tr('Лавка достигла высшего уровня', 'Shop at maximum level') : tr(`Уровень лавки ${game.rank} · до нового уровня ещё ${next - game.upgrades}`, `Shop level ${game.rank} · ${next - game.upgrades} more to level up`)}</p>` +
+                trayButton(game, shift) +
+                basketButton(game) +
+                plan(game, items, bulk) +
+                items.map((k) => purchase(game, k, selected, bulk)).join('')
       contents.scrollTop = scroll
       if (current && contents.contains(get(current))) get(current).focus({ preventScroll: true })
     }

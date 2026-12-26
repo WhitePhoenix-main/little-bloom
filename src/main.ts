@@ -11,6 +11,7 @@ import { preferences, options } from './settings'
 import { controls, artFor, flowerFor, get } from './ui'
 import { workshop } from './workshop'
 import { gardenUI } from './garden-ui'
+import { chapterUI } from './forest-ui'
 import { preparationUI } from './preparation-ui'
 import { Lake, lakeBalance } from './lake'
 import { openProfile, saveMenu } from './save-ui'
@@ -147,12 +148,11 @@ function change() {
 function enter() {
   game = profile.game
   plan.invalidate()
-  audio.lake(game instanceof Lake, false)
+  audio.lake(game instanceof Lake)
   const mapLabel = tr('Карта лавок', 'Shop map')
   get('open-map').setAttribute('aria-label', mapLabel)
   get('open-map').title = mapLabel
   get('open-map').querySelector('span')!.textContent = tr('Карта', 'Map')
-  busya.decorate(profile.trail?.pin ?? -1, profile.trail?.gold(profile.trail.pin) ?? false)
   delightedAt = -10
   previousPurchases = countPurchases()
   previousStars = stars()
@@ -564,6 +564,7 @@ function draw() {
   }
   ui.update()
   florist.update()
+  forestUI.update(inGarden)
   settings.update()
   if (inGarden) labels.forEach((update) => update())
   for (const run of effects) if (!run(time)) effects.delete(run)
@@ -667,6 +668,7 @@ cameraButton.onclick = () => {
   resize()
 }
 function advance(dt: number) {
+  if (forestUI.confirming()) return
   const done = game.ordersDone.length
   const events = profile.tick(dt, atCounter)
   previousDew = game.dew
@@ -678,7 +680,8 @@ function advance(dt: number) {
     if (event.type === 'pick' && event.stems)
       burst(layout.beds[event.bed].at, 0, event.bed, undefined, event.stems)
   if (!game.paused) saves.checkpoint(events.length > 0)
-  draw()
+  if (atCounter && profile.shift.preparing) resize()
+  else draw()
 }
 
 let last = 0,
@@ -725,6 +728,7 @@ const book = floristBook(
   () => audio.play('star'),
 )
 get('open-map').onclick = openMap
+const forestUI = chapterUI(() => profile, change)
 const florist = shiftUI(
   () => profile,
   plant,
@@ -736,6 +740,7 @@ const florist = shiftUI(
   go,
   openMap,
   book.open,
+  forestUI.confirmCancel,
   counter,
 )
 const settings = options(
