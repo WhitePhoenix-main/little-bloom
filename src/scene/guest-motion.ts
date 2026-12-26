@@ -72,13 +72,14 @@ export function guestReaction({ ticket, kind }: Visit) {
   }
 }
 
+// Friends greeting the player have no order, deadline or handoff.
 export function guestMotion(
-  visit: Visit,
+  visit: Omit<Visit, 'ticket'> & { ticket?: Ticket },
   time: number,
   age: number,
   cues: Reaction,
   instant: boolean,
-  readyForPickup = readyToGive(visit.ticket),
+  readyForPickup = visit.ticket ? readyToGive(visit.ticket) : false,
 ) {
   const { kind, start, stop, ticket } = visit
   const ready = readyForPickup ? (instant ? 1 : smooth(cues.readyAge, 0, timing.handoff)) : 0
@@ -114,7 +115,7 @@ export function guestMotion(
   const wristHeight = mix(-gait.pawLift, arm.drop[kind], hang)
   // Use only game time so a pause, a repeated frame or a change of screen
   // size leaves the pose intact. Breathing and shifts of weight drift apart.
-  const cycle = instant ? 0 : time + kind * 0.87 + ticket.guest * 0.36
+  const cycle = instant ? 0 : time + kind * 0.87 + (ticket?.guest ?? kind) * 0.36
   const lungs = (cycle * 2 * pi) / beats.breathSeconds[kind] + 0.18 * Math.sin(1.42 * cycle)
   const breath = Math.sin(lungs)
   const sway = Math.sin(cycle * 1.29 + 0.32 * Math.sin(cycle * 0.73))
@@ -133,7 +134,7 @@ export function guestMotion(
   // or shift their weight, without replaying a greeting.
   const atRest = Math.max(0, elapsed - beats.settle[kind])
   const idle = (atRest + 0.22 * Math.sin(atRest * 1.27)) / (beats.idle + beats.idleOffset[kind])
-  const impatience = instant ? 0 : waitingWeight(elapsed, ticket.patience) * release * (1 - respond)
+  const impatience = instant || !ticket ? 0 : waitingWeight(elapsed, ticket.patience) * release * (1 - respond)
   const waiting = waitingPose(kind, atRest, impatience)
   const listen = instant ? 0 : beat(idle % 1, 0.21, 0.29, 0.56) * release * (1 - respond) * (1 - impatience)
   const hello = (elapsed + beats.leadIn) / beats.greeting
@@ -224,7 +225,7 @@ export function guestMotion(
       joy,
       ready,
       reactionAge: cues.flowerAge,
-      patience: ticket.patience,
+      patience: ticket?.patience ?? null,
       instant,
     }),
     down,
@@ -242,10 +243,28 @@ export function guestMotion(
 }
 export type GuestPose = ReturnType<typeof guestMotion>
 
+export type GazeTarget = { x: number; y: number; horizontal: number; vertical: number; contact?: number }
+
+// Each pupil follows its own ray to the same point. An elliptical limit
+// keeps the iris under the lids without changing the direction of the ray.
+export function pupilOffset(target: GazeTarget, x: number, y: number, rx: number, ry: number) {
+  const dx = target.x - x
+  const dy = target.y - y
+  const limit = Math.max(1, Math.hypot(dx / (rx * target.horizontal), dy / (ry * target.vertical)))
+  // Looking out at the player centres the irises in their own sockets.
+  const travel = (1 - (target.contact ?? 0)) / limit
+  return { x: dx * travel, y: dy * travel }
+}
+
 // A head tilt around the chin carries the ears much farther than the paws.
 // On a crowded counter the shoulders lean back into balance. Keep the head
 // angle and the planted wrists, and release the correction for the handoff.
-export function shoulderX(p: GuestPose, { kind, lane }: Visit, tilt: number, sideOrders: boolean) {
+export function shoulderX(
+  p: GuestPose,
+  { kind, lane }: Pick<Visit, 'kind' | 'lane'>,
+  tilt: number,
+  sideOrders: boolean,
+) {
   const lean = p.lean + p.waiting.lean
   if (!sideOrders || !p.balanceWeight) return lean
   const angle = MathUtils.degToRad(tilt - beats.restTilt[kind] * 0.72)

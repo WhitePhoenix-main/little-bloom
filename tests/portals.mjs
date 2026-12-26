@@ -246,6 +246,7 @@ async function rewards(page, log) {
   log.calls = lifecycle
   await page.reload()
   await ready(page, log.target)
+  assert.ok(await page.isHidden('#welcome[open]'))
   await page.locator('#sun-time').waitFor()
   const restored = await journal(page)
   assert.equal(restored.snapshot.sunLeft, after.snapshot.sunLeft)
@@ -316,17 +317,43 @@ async function check(browser, target, html, mode) {
     const initial = await calls(page)
     assert.deepEqual(
       initial,
-      missing
-        ? []
-        : [
-            'init',
-            ...(target.startsWith('crazy') ? ['loading'] : []),
-            'ready',
-            ...(target === 'poki' || noStorage ? [] : ['start']),
-          ],
+      missing ? [] : ['init', ...(target.startsWith('crazy') ? ['loading'] : []), 'ready'],
     )
     log.startup = initial
     assert.equal(await page.locator('#loading [role=progressbar]').getAttribute('aria-valuenow'), '100')
+    const welcome = page.locator('#welcome[open]')
+    if (noStorage) {
+      assert.ok(await welcome.isHidden(), 'the save warning takes priority')
+    } else {
+      await welcome.waitFor()
+      assert.ok(await page.locator('main').evaluate((main) => main.inert))
+      if (startupOnly) {
+        const claim = page.locator('#welcome-claim')
+        await claim.waitFor()
+        assert.deepEqual(await calls(page), initial, 'the gift must pause gameplay')
+        await claim.click()
+      } else {
+        // Ad eligibility must be tested without a free sunshine charge.
+        await page.keyboard.press('Escape')
+      }
+      await welcome.waitFor({ state: 'hidden' })
+      if (!missing) await activity(page, true)
+      log.afterWelcome = await calls(page)
+      assert.deepEqual(log.afterWelcome, missing ? [] : [...initial, 'start'])
+      if (startupOnly) {
+        const { snapshot } = await journal(page)
+        log.gift = {
+          coins: snapshot.forest.coins,
+          daisies: snapshot.shifts.forest.stock[0],
+          dew: snapshot.forest.dew,
+          sun: snapshot.welcomeSun,
+        }
+        assert.deepEqual(log.gift, balance.welcome.gift)
+      } else {
+        assert.equal(await page.textContent('#money'), '0')
+        assert.equal(await page.textContent('#forest-power b'), '0')
+      }
+    }
     assert.equal(await page.locator('main').evaluate((main) => main.inert), false)
     if (!noStorage) await pressHud(page, '#wallet')
     await page.locator('#vault[open]').waitFor()

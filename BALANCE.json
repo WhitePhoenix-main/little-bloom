@@ -45,6 +45,38 @@
     "driftMs": 5900,
     "bloomStart": 32
   },
+  "welcome": {
+    "gift": { "coins": 5, "daisies": 1, "dew": 1, "sun": 1 },
+    "mapMs": 480,
+    "entranceMs": 420,
+    "friends": {
+      "helloDelayMs": [180, 400, 660, 900],
+      "gaze": { "horizontal": 0.34, "vertical": 0.26 },
+      "glances": {
+        "openingMs": [
+          [2040, 2740, 2200, 1890],
+          [6680, 6460, 6150, 6360],
+          [9860, 10490, 10630, 10210],
+          [14050, 14050, 14590, 14050]
+        ],
+        "toPlayerMs": [150, 155, 185, 140],
+        "holdMs": [435, 530, 465, 430],
+        "holdScales": [0.35, 1, 1, 1.65],
+        "toButtonMs": [185, 215, 220, 190],
+        "pauseMs": 2100,
+        "repeatMs": [13000, 22000]
+      },
+      "shoulderFollow": 0.84,
+      "shoulderDip": 0.4,
+      "offerLift": 6,
+      "offerTilt": 3
+    },
+    "giftStepMs": 75,
+    "confettiMs": 2400,
+    "confettiCount": 34,
+    "gleamMs": 2500,
+    "collectMs": 490
+  },
   "forestMap": { "dragThresholdPx": 7 },
   "campaign": {
     "introLevels": 3,

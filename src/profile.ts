@@ -32,6 +32,28 @@ export class Profile {
     return i === 0 ? this.forest : i === 1 ? this.lake : this.outletAt(i - 2)
   }
   private readonly collectedAwards = new Set<Milestone>()
+  // Absence means unclaimed, including in saves from before the welcome gift.
+  private welcomeSun?: number
+  get welcomeGift() {
+    if (this.welcomeSun !== undefined || this.location !== 0 || !this.shift.preparing) return null
+    const { gift } = balance.welcome
+    const room = this.shift.basketLimit(this.forest, 0) - this.shift.state.stock[0]
+    return {
+      ...gift,
+      daisies: Math.min(gift.daisies, room),
+      dew: Math.min(gift.dew, balance.dew.capacity - this.forest.dew),
+    }
+  }
+  claimWelcome() {
+    const gift = this.welcomeGift
+    if (!gift) return false
+    this.forest.coins += gift.coins
+    this.forest.earned += gift.coins
+    this.shift.state.stock[0] += gift.daisies
+    this.forest.dew += gift.dew
+    this.welcomeSun = gift.sun
+    return true
+  }
   // All counters are derived from permanent shop progress, including old saves.
   milestones() {
     const stats = { bouquets: 0, levels: 0, basket: 0, tools: 0, decor: 0, stars: 0, shops: 0, finale: 0 }
@@ -239,7 +261,8 @@ export class Profile {
       craft +
       park +
       shows +
-      tasks -
+      tasks +
+      (this.welcomeSun ?? 0) -
       this.claimed
     )
   }
@@ -410,6 +433,7 @@ export class Profile {
       goals: [this.forest.goal, this.lake?.goal ?? null],
       dewMode: this.forest.dewMode,
       claimed: this.claimed,
+      ...(this.welcomeSun !== undefined ? { welcomeSun: this.welcomeSun } : {}),
       ...(this.collectedAwards.size ? { awards: [...this.collectedAwards] } : {}),
       sunLeft: this.sunLeft,
       forest: this.forest.snapshot(),
@@ -539,6 +563,11 @@ export class Profile {
     if (data.awards !== undefined) {
       if (!Array.isArray(data.awards) || data.awards.length > awards.length) throw Error('Invalid awards')
       for (const id of data.awards) if (!profile.collectAward(id)) throw Error('Invalid award')
+    }
+    if (data.welcomeSun !== undefined) {
+      if (data.welcomeSun !== balance.welcome.gift.sun || forest.earned < balance.welcome.gift.coins)
+        throw Error('Invalid welcome gift')
+      profile.welcomeSun = data.welcomeSun
     }
     if (data.claimed !== undefined) {
       if (!Number.isSafeInteger(data.claimed) || data.claimed < 0 || data.claimed > profile.sunshine)

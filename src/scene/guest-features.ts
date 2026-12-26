@@ -1,5 +1,5 @@
 import { MathUtils } from 'three'
-import type { GuestPose } from './guest-motion'
+import { pupilOffset, type GazeTarget, type GuestPose } from './guest-motion'
 import { eyes } from './guest-face'
 import { mouthShape } from './guest-mouth'
 import { animateBrow } from './guest-brows'
@@ -18,7 +18,7 @@ function eye(kind: number, i: number, nodes: Nodes) {
   const [x, y, rx, ry, cx, cy] = eyes[kind][i]
   const offsetX = kind === 1 || i ? 4 : -4
   const offsetY = [0, -10, 1, -7][kind]
-  return (p: GuestPose) => {
+  return (p: GuestPose, target?: GazeTarget) => {
     // Both eyes track the same point. Account for the convergence and
     // downward gaze already painted into the three-quarter portraits.
     const gaze = (p.glance - 1.1) * 2 + offsetX
@@ -27,8 +27,9 @@ function eye(kind: number, i: number, nodes: Nodes) {
     // painted for the bouquet would leave one eye looking at the florist.
     const dx = MathUtils.clamp(cx - x + gaze, -rx * 0.46, rx * 0.46)
     const dy = MathUtils.clamp(cy - y + down, -ry * 0.45, ry * 0.46)
-    const px = x + MathUtils.lerp(dx, -rx * p.pivot.focus, p.pivot.gaze)
-    const py = y + MathUtils.lerp(dy, 0, p.pivot.gaze)
+    const focus = target && pupilOffset(target, x, y, rx, ry)
+    const px = x + (focus?.x ?? MathUtils.lerp(dx, -rx * p.pivot.focus, p.pivot.gaze))
+    const py = y + (focus?.y ?? MathUtils.lerp(dy, 0, p.pivot.gaze))
     pupil.setAttribute('transform', move(px, py) + ` scale(${n(p.iris)})`)
     const wink = i === 1 ? p.wink : 0
     const shut = Math.max(p.eye, wink)
@@ -71,9 +72,9 @@ export function animateFace(kind: number, nodes: Nodes) {
     lip = nodes('lip')[0]
   const tongue = nodes('tongue')[0],
     blush = nodes('blush')[0]
-  return (p: GuestPose) => {
+  return (p: GuestPose, target?: GazeTarget) => {
     ears(p)
-    sockets.forEach((update) => update(p))
+    sockets.forEach((update) => update(p, target))
     brows.forEach((update) => update(p))
     opacity(blush, p.cheek * 0.24 + p.flush * 0.14)
     const mouth = mouthShape(kind, p)

@@ -464,6 +464,9 @@ try {
       name + ' missing intermediate stage',
     )
   }
+  await page.locator('#welcome[open]').waitFor()
+  assert.ok(await page.locator('main').evaluate((main) => main.inert))
+  await page.locator('#welcome-claim').tap()
   await page.locator('main:not([inert])').waitFor()
   await page.locator('#forest-goals').tap()
   await page.locator('#florist-book[data-section="level"]').waitFor()

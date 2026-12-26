@@ -343,7 +343,7 @@ export function controls(
     const next = balance.rankSteps[game.rank]
     get('rank').innerHTML =
       `<strong>${tr('Лесная лавка', 'Forest Shop')}</strong><small>${opened() ? tr('К озеру →', 'To the lake →') : `${tr('Улучшения', 'Upgrades')} · ${game.upgrades}/${next ?? game.upgrades}`}</small>`
-    dew.hidden = game.crops < balance.dew.every
+    dew.hidden = !game.dew && game.crops < balance.dew.every
     dew.setAttribute('aria-pressed', String(watering))
     dew.innerHTML = icons.dew + `<span>${game.dew}<small>×${balance.dew.multiplier}</small></span>`
     dew.title = tr('Золотая роса · двойной урожай', 'Golden Dew · double the harvest')

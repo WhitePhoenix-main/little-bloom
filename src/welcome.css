@@ -1,0 +1,405 @@
+/* The map remains visible between the portraits, the ribbon and the prizes. */
+#welcome {
+  --banner: min(94vw, 79dvh, 1050px);
+  --unit: min(10vw, 9.5dvh, 140px);
+  --pair: min(35vw, 54dvh);
+  --show-items: calc(var(--map) + var(--enter) * 0.6);
+  --prompt: calc(var(--show-items) + var(--step) * 3 + var(--enter));
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  color: #fff3a7;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#welcome::backdrop {
+  background: transparent;
+}
+.welcome-shade,
+.welcome-confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.welcome-shade {
+  background: radial-gradient(ellipse at 50% 53%, #180d21c7 0%, #071326ca 64%, #09102cd6 100%);
+}
+body:has(#welcome[open]:not(.collecting))
+  main
+  :is(header, #settings, .forest-sides, .forest-dock, .forest-host) {
+  opacity: 0;
+  transition: opacity var(--welcome-fade) var(--welcome-delay);
+}
+.welcome-heading {
+  position: absolute;
+  inset: 17% 0 auto;
+  margin: auto;
+  width: var(--banner);
+  text-align: center;
+}
+.welcome-heading svg {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 0.55dvh 0.55dvh #32090d80);
+}
+.welcome-heading p {
+  margin: 1.1dvh 0 0;
+  font-size: clamp(17px, min(4.8vw, 3.25dvh), 44px);
+  color: #fff593;
+  text-shadow:
+    0 0.08em 0.06em #52250b,
+    0 0 0.35em #380e04;
+}
+.welcome-friends {
+  position: absolute;
+  width: var(--pair);
+  height: var(--pair);
+  bottom: -1%;
+}
+.welcome-friends.left {
+  left: -3%;
+  --side: -1;
+}
+.welcome-friends.right {
+  right: -3%;
+  --side: 1;
+}
+.welcome-friends > svg {
+  position: absolute;
+  overflow: visible;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  bottom: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0.4dvh 0.75dvh #1a080952);
+}
+.welcome-friends .friend-back {
+  width: 67%;
+  right: -4%;
+  bottom: -3%;
+  rotate: 8deg;
+  transform-origin: 50% 80%;
+}
+.welcome-friends .friend-front {
+  left: -7%;
+  width: 75%;
+  bottom: -3%;
+}
+.right .friend-back {
+  left: -5.5%;
+  width: 66%;
+  rotate: -5deg;
+  bottom: -5%;
+}
+.right .friend-front {
+  left: auto;
+  right: -9%;
+  width: 76%;
+  rotate: 3deg;
+  bottom: -4%;
+}
+#welcome-items {
+  position: absolute;
+  top: 57%;
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: start;
+  gap: 0.55em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: var(--unit);
+}
+#welcome-items li {
+  width: 1em;
+  flex: none;
+}
+.welcome-icon {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+}
+.welcome-icon::before,
+.welcome-icon::after {
+  content: '';
+  position: absolute;
+}
+.welcome-icon::before {
+  inset: -51%;
+  background: radial-gradient(closest-side, #ffffe3 12%, #ffcf38b5 39%, #ffb23630 67%, transparent);
+}
+.welcome-icon::after {
+  top: -3%;
+  left: 6%;
+  width: 35%;
+  aspect-ratio: 1;
+  background: white;
+  clip-path: polygon(50% 0, 59% 39%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 39%);
+}
+.welcome-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  filter: drop-shadow(0 0.045em 0.03em #6b2706b5);
+}
+#welcome-items b {
+  display: block;
+  position: relative;
+  margin-top: 0.13em;
+  color: #fff582;
+  font-size: 0.45em;
+  text-shadow:
+    0 0.075em #703305,
+    0 0.1em 0.14em #200f0c;
+  -webkit-text-stroke: 0.07em #6e2b0a;
+  paint-order: stroke;
+}
+#welcome-claim {
+  position: absolute;
+  bottom: max(15%, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 50%;
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 0.5em 0.9em;
+  border-radius: 2em;
+  background: radial-gradient(ellipse closest-side, #bf510cac 5%, #e783172e 74%, transparent 100%);
+  font-size: clamp(15px, min(2.35vw, 3.1dvh), 42px);
+  text-shadow:
+    0 0.08em 0.04em #642409,
+    0 0 0.24em #7d3704;
+  color: #ffefbf;
+}
+#welcome-claim:focus-visible {
+  outline-color: #ffe083;
+}
+#welcome-claim::before,
+#welcome-claim::after {
+  content: '';
+  display: inline-block;
+  width: 0.43em;
+  height: 0.43em;
+  background: #ffe675;
+  rotate: 45deg;
+  margin: 0 0.69em 0.1em;
+  box-shadow: 0 0 0.5em #ffb52e;
+}
+@media (max-aspect-ratio: 23/20) {
+  #welcome {
+    --unit: min(11vw, 10dvh);
+    --pair: 37vw;
+  }
+  .welcome-heading {
+    top: 16%;
+  }
+  #welcome-items {
+    top: 51%;
+  }
+  #welcome-claim {
+    bottom: 32%;
+    font-size: min(3.75vw, 3dvh);
+  }
+}
+@media (max-aspect-ratio: 7/10) {
+  #welcome {
+    --unit: 15.4vw;
+    --pair: 51vw;
+  }
+  .welcome-heading {
+    top: 19%;
+  }
+  .welcome-heading p {
+    font-size: 5.3vw;
+    margin-top: 2.4dvh;
+  }
+  #welcome-items {
+    top: 47%;
+  }
+  #welcome-claim {
+    bottom: max(27dvh, 52vw);
+    font-size: 4.65vw;
+  }
+}
+@media (max-aspect-ratio: 1/2) {
+  #welcome-items {
+    top: 50%;
+  }
+}
+@media (max-height: 510px) and (aspect-ratio > 23/20) {
+  #welcome {
+    --banner: min(85vw, 95dvh);
+    --unit: min(11dvh, 9.5vw);
+    --pair: min(30vw, 49dvh);
+  }
+  .welcome-heading {
+    top: 10%;
+  }
+  .welcome-heading p {
+    margin-top: 0.6dvh;
+    font-size: 4.6dvh;
+  }
+  #welcome-items {
+    top: 56%;
+  }
+  #welcome-claim {
+    bottom: 16%;
+    font-size: min(4.3dvh, 2.65vw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(#welcome[open]) main :is(header, #settings, .forest-sides, .forest-dock, .forest-host) {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-shade {
+    animation: welcome-in calc(var(--enter) * 0.63) var(--map) backwards;
+  }
+  .welcome-heading {
+    animation: welcome-pop var(--enter) var(--map) backwards;
+  }
+  .welcome-heading p {
+    animation: welcome-in var(--enter) calc(var(--map) + 0.38 * var(--enter)) backwards;
+  }
+  #welcome:not(.friends-in-place):not(.collecting) .welcome-friends {
+    animation: welcome-join var(--enter) var(--map) cubic-bezier(.22, .82, .31, 1) backwards;
+  }
+  #welcome-items li {
+    animation: welcome-pop var(--enter) calc(var(--show-items) + var(--slot) * var(--step)) backwards;
+  }
+  .welcome-icon::after {
+    animation: welcome-glint var(--gleam) calc(var(--prompt) + var(--slot) * var(--gleam) * 0.25) infinite
+      both;
+  }
+  #welcome-claim {
+    animation:
+      welcome-in calc(0.65 * var(--enter)) var(--prompt) backwards,
+      welcome-beckon var(--gleam) var(--prompt) ease-in-out infinite;
+  }
+  .welcome-confetti i {
+    position: absolute;
+    top: 96%;
+    width: calc(0.27 * var(--unit));
+    height: calc(0.16 * var(--unit));
+    border-radius: 0 85% 0 85%;
+    background: currentColor;
+    box-shadow: inset 0 -0.03em #83240357;
+    animation: welcome-shower var(--shower) calc(var(--show-items) + var(--offset) * var(--shower)) both;
+  }
+  .welcome-confetti i:nth-child(3n) {
+    border-radius: 50%;
+    width: calc(0.32 * var(--unit));
+    height: calc(0.32 * var(--unit));
+    border: calc(0.09 * var(--unit)) solid transparent;
+    border-top-color: currentColor;
+    background: none;
+    box-shadow: none;
+  }
+  #welcome.collecting #welcome-items li {
+    animation: none;
+  }
+  #welcome.collecting
+    :is(
+      .welcome-friends,
+      .welcome-heading,
+      .welcome-shade,
+      .welcome-confetti,
+      #welcome-items b,
+      #welcome-claim
+    ),
+  #welcome.collecting .welcome-icon::before,
+  #welcome.collecting .welcome-icon::after {
+    animation: welcome-out calc(var(--collect) * 0.58) ease-in both;
+  }
+  #welcome.collecting .welcome-shade {
+    animation-duration: var(--collect);
+  }
+}
+@keyframes welcome-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes welcome-in {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@keyframes welcome-pop {
+  from {
+    scale: 0.58;
+    opacity: 0;
+  }
+  62% {
+    scale: 1.07;
+    opacity: 1;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes welcome-join {
+  from {
+    translate: calc(115% * var(--side)) 10%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@keyframes welcome-glint {
+  0%,
+  27%,
+  100% {
+    transform: scale(0) rotate(-35deg);
+  }
+  12% {
+    transform: scale(1.05) rotate(25deg);
+  }
+}
+@keyframes welcome-beckon {
+  50% {
+    filter: brightness(1.22) drop-shadow(0 0 0.23em #ffb631);
+  }
+}
+@keyframes welcome-shower {
+  from {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0) rotateX(0);
+    animation-timing-function: ease-out;
+  }
+  6% {
+    opacity: 1;
+  }
+  38% {
+    transform: translate(calc(var(--dx) * 0.7), calc(-1 * var(--lift))) rotate(calc(var(--turn) * 0.36))
+      rotateX(250deg);
+    animation-timing-function: ease-in;
+  }
+  84% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx), 8dvh) rotate(var(--turn)) rotateX(820deg);
+  }
+}

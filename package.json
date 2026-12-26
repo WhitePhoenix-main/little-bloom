@@ -12,6 +12,8 @@
     "qa:home": "node tests/home.mjs",
     "qa:loading": "node tests/loading.mjs",
     "record:loading": "node tests/loading-video.mjs",
+    "qa:welcome": "node tests/welcome.mjs",
+    "record:welcome": "node tests/loading-video.mjs --welcome",
     "qa:forest": "node tests/forest.mjs",
     "qa:level": "node tests/level-dialog.mjs",
     "record:forest": "node tests/forest-video.mjs",

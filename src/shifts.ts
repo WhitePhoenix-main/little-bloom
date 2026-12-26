@@ -285,7 +285,7 @@ export class Shift {
   }
 
   // Keep the space needed for undo until the player folds the paper.
-  private basketLimit(game: Game, i: number) {
+  basketLimit(game: Game, i: number) {
     let limit = game.capacity
     const { tickets, trays, pendingTray } = this.state
     const loose = game instanceof Lake ? [...trays] : [...tickets, ...trays]

@@ -35,6 +35,7 @@ import { createStall } from './scene/stall'
 import { garden } from './scene/garden'
 import { meadow } from './scene/meadow'
 import { loadingScreen } from './loading'
+import { welcomeScreen } from './welcome'
 
 const preview = new URLSearchParams(location.search)
 const qa = import.meta.env.DEV && preview.has('qa')
@@ -714,6 +715,7 @@ window.addEventListener('keydown', (e) => {
 })
 window.addEventListener('resize', resize)
 let savePaused = document.hidden
+let welcome: HTMLDialogElement | undefined
 const map = shopMap(() => profile, syncPause, go)
 const book = floristBook(
   () => profile,
@@ -752,7 +754,8 @@ const settings = options(
 )
 function syncPause() {
   const blocked = !loading.screen.hidden || portal.paused()
-  main.inert = blocked
+  main.inert = blocked || !!welcome?.open
+  if (welcome) welcome.inert = blocked
   game.paused =
     savePaused ||
     document.hidden ||
@@ -760,7 +763,7 @@ function syncPause() {
     florist.paused() ||
     map.paused() ||
     book.paused() ||
-    blocked
+    main.inert
   if (game.paused) {
     last = 0
     settings.interrupt()
@@ -810,6 +813,14 @@ saves = saveMenu(
     syncPause()
   },
 )
+// A storage warning takes precedence. An active shift resumes directly at the counter.
+if ((!qa || preview.has('welcome')) && !inGarden && !saves.paused()) {
+  welcome = welcomeScreen(profile, change, () => {
+    welcome = undefined
+    syncPause()
+    if (!profile.welcomeGift) audio.play('star')
+  })
+}
 portal.ready(syncPause)
 if (qa) {
   Object.assign(window, {

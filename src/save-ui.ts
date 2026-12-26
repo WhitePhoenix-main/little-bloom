@@ -14,7 +14,7 @@ const demo = import.meta.env.DEV ? new URLSearchParams(location.search).get('pre
 const destination = demo
   ? ['lake', 'garden', 'nursery', 'terraces', 'mail', 'craft', 'park', 'festival'].indexOf(demo) + 1
   : 0
-const preview = destination > 0 || demo === 'forest'
+const preview = destination > 0 || demo === 'forest' || demo === 'welcome'
 const equipped = preview && new URLSearchParams(location.search).has('tools')
 const savePrefix = demo + (equipped ? ':tools' : '') + ':'
 
@@ -83,7 +83,7 @@ export function openProfile(layout: Layout) {
     /* Storage access can be disabled by the browser. */
   }
   const journal = new Journal(
-    storage && (destination > 1 || equipped || demo === 'forest')
+    storage && (destination > 1 || equipped || demo === 'forest' || demo === 'welcome')
       ? {
           getItem: (key) => storage!.getItem(savePrefix + key),
           setItem: (key, text) => storage!.setItem(savePrefix + key, text),
@@ -91,7 +91,7 @@ export function openProfile(layout: Layout) {
       : storage,
   )
   const loaded = journal.load((value) => Profile.restore(value, layout))
-  const profile = loaded ?? (preview ? firstCrossing(layout) : new Profile(layout))
+  const profile = loaded ?? (preview && demo !== 'welcome' ? firstCrossing(layout) : new Profile(layout))
   profile.resumeCampaign(layout)
   profile.shift.prepare()
   return { journal, profile }
@@ -424,6 +424,7 @@ export function saveMenu(
   relabel()
   if (journal.status === 'recovered') notify(tr('Загружена резервная копия', 'Backup restored'))
   else if (journal.status !== 'ok') show()
-  else if (preview) notify(tr('Демо · основное сохранение не изменится', 'Demo · your main save stays safe'))
+  else if (preview && demo !== 'welcome')
+    notify(tr('Демо · основное сохранение не изменится', 'Demo · your main save stays safe'))
   return { checkpoint, paused: () => dialog.open, relabel }
 }

@@ -2,7 +2,7 @@
 export const slots = ['little-bloom:save:a', 'little-bloom:save:b'] as const
 export const fileLimit = 256 * 1024
 // Upgrade only when the profile uses features an older game cannot read.
-const latestVersion = 14
+const latestVersion = 15
 type Store = Pick<Storage, 'getItem' | 'setItem'>
 type RecordPair = [string | null, string | null]
 type Status = 'ok' | 'recovered' | 'corrupt' | 'newer' | 'unavailable' | 'conflict' | 'temporary'
@@ -26,6 +26,7 @@ export function encode(snapshot: unknown, revision = 1, savedAt = Date.now()) {
   type GardenFields = { harvests?: number; basketLevel?: number }
   const data = snapshot as {
     awards?: string[]
+    welcomeSun?: number
     forest?: GardenFields
     shifts?: { forest?: ShiftFields; lake?: ShiftFields }
     lake?: {
@@ -91,7 +92,8 @@ export function encode(snapshot: unknown, revision = 1, savedAt = Date.now()) {
                       : data?.nursery
                         ? 3
                         : 2
-  const body = { version: independent ? latestVersion : previous, revision, savedAt, snapshot }
+  const version = data?.welcomeSun !== undefined ? latestVersion : independent ? 14 : previous
+  const body = { version, revision, savedAt, snapshot }
   return JSON.stringify({ ...body, checksum: checksum(JSON.stringify(body)) })
 }
 class FutureVersion extends Error {}
@@ -110,6 +112,7 @@ export function decode<T>(text: string, restore: (data: unknown) => T) {
   if (
     !Number.isSafeInteger(v) ||
     v < 1 ||
+    (v >= 15) !== (snapshot?.welcomeSun !== undefined) ||
     (v >= 10 && !snapshot?.forest) ||
     (v < 10 && (v === 9) !== !!snapshot?.campaign) ||
     (v < 9 &&

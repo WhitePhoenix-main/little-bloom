@@ -2,7 +2,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { counterFrame, CounterQueue, type Visit } from '../src/counter'
 import { balance } from '../src/shop'
-import { armPose, bouquetLift, guestMotion, guestPosition, guestReaction, shoulderX } from '../src/scene/guest-motion'
+import { playerGlances, welcomeMotion } from '../src/welcome-motion'
+import { armPose, bouquetLift, guestMotion, guestPosition, guestReaction, pupilOffset, shoulderX } from '../src/scene/guest-motion'
 import { footfall, gaits } from '../src/scene/guest-walk'
 import layout from '../art/forest-study/customers/turns.json'
 
@@ -25,6 +26,190 @@ function guest(kind: number): Visit {
     },
   }
 }
+
+test('the shoulders follow the bear’s bow and the bunny’s wave without shifting their wrists', () => {
+  for (const kind of [0, 2]) {
+    const visit = { kind, lane: 0, start: -walkIn, stop: 0 }
+    const delay = balance.welcome.friends.helloDelayMs[kind]
+    let travel = 0
+    for (let ms = 0; ms <= 1600; ms += 10) {
+      const pose = welcomeMotion(kind, delay + ms, false)
+      const shop = guestMotion(visit, ms / 1000, -1, idleCues, false)
+      const { dip, shoulders } = pose.greeting
+      travel = Math.max(travel, Math.abs(shoulders))
+      assert.ok(Math.abs(dip - shoulders) <= Math.abs(dip - shop.greeting.shoulders))
+      for (const side of [-1, 1]) {
+        const wrist = armPose(pose, kind, side).wrist
+        const base = armPose(shop, kind, side).wrist
+        const offer = kind === 2 ? balance.welcome.friends.offerLift * pose.gesture : 0
+        assert.equal(wrist.x, base.x)
+        assert.ok(Math.abs(wrist.y + offer - base.y) < 1e-8)
+      }
+    }
+    assert.ok(travel > (kind === 2 ? guests.greetings.bear.shoulders : 0))
+  }
+})
+
+test('both pupils aim at the same target without reaching the edge of the eye', () => {
+  const { gaze } = balance.welcome.friends
+  for (const [x, y] of [[600, 20], [-600, 20], [0, -800], [35, 40]]) {
+    for (const eyeX of [-35, 35]) {
+      const offset = pupilOffset({ ...gaze, x, y }, eyeX, 40, 42, 33)
+      const dx = x - eyeX
+      const dy = y - 40
+      assert.ok(Math.hypot(offset.x / 42, offset.y / 33) < 0.46)
+      if (!dx && !dy) assert.deepEqual(offset, { x: 0, y: 0 })
+      else {
+        assert.ok(dx * offset.x + dy * offset.y > 0)
+        assert.ok(Math.abs(dx * offset.y - dy * offset.x) < 1e-8)
+      }
+    }
+  }
+})
+
+test('all 24 opening orders keep each glance between blinks and return to the button', () => {
+  const { glances, gaze } = balance.welcome.friends
+  const target = { x: 600, y: -50, ...gaze }
+  const atButton = pupilOffset(target, 0, 0, 42, 33)
+  const orders = new Set<string>()
+  function check(draws: number[], shortestFirst: boolean) {
+    // Sample the duration independently of the order, then take the minimum repeat pause.
+    const samples = [...draws, 0].flatMap((draw) => [draw, shortestFirst ? 0 : 0.99, 0])
+    const glance = playerGlances(() => samples.shift() ?? 0)
+    const scales = [...glances.holdScales]
+    if (!shortestFirst) scales.reverse()
+    const order: number[] = []
+    let end = 0
+    for (const [slot, starts] of glances.openingMs.entries()) {
+      const { kind, contact } = glance(end)
+      order.push(kind)
+      const start = starts[kind]
+      if (slot) assert.ok(start - end >= glances.pauseMs)
+      assert.equal(contact, 0)
+      const turn = glances.toPlayerMs[kind]
+      const back = turn + Math.round(glances.holdMs[kind] * scales[slot])
+      end = start + back + glances.toButtonMs[kind]
+      assert.equal(glance(start).contact, 0)
+      const longest = Math.round(glances.holdMs[kind] * Math.max(...scales))
+      const latestEnd = start + turn + longest + glances.toButtonMs[kind]
+      for (let t = start; t <= latestEnd; t += 5) {
+        const pose = welcomeMotion(kind, t, false)
+        assert.equal(pose.eye + pose.wink, 0)
+      }
+      for (let t = 5; start + t < end; t += 5) {
+        const look = glance(start + t)
+        assert.equal(look.kind, kind)
+        const { x, y } = pupilOffset({ ...target, contact: look.contact }, 0, 0, 42, 33)
+        if (t >= turn && t <= back) assert.equal(Math.hypot(x, y), 0)
+        else assert.ok(x > 0 && x < atButton.x)
+      }
+    }
+    assert.equal(glance(end).contact, 0)
+    assert.equal(new Set(order).size, 4)
+    orders.add(order.join(''))
+  }
+  for (const a of [0, 0.25, 0.5, 0.75]) {
+    for (const b of [0, 1 / 3, 2 / 3]) {
+      for (const c of [0, 0.5]) {
+        check([a, b, c], true)
+        check([a, b, c], false)
+      }
+    }
+  }
+  assert.equal(orders.size, 24)
+})
+
+test('a reopened gift starts with a different friend even with the same random draws', () => {
+  for (const value of [0, 0.25, 0.5, 0.75]) {
+    const first = playerGlances(() => value)(0).kind
+    assert.notEqual(playerGlances(() => value, first)(0).kind, first)
+  }
+})
+
+test('fleeting and lingering glances stay visible and leave a pause even when several friends are due', () => {
+  const { pauseMs, repeatMs, holdMs, holdScales } = balance.welcome.friends.glances
+  const samples = [0.98, 0, 0.1, 0.4]
+  let i = 0
+  const glance = playerGlances(() => samples[i++ % samples.length])
+  const seen = [0, 0, 0, 0]
+  const lastByKind = seen.map(() => -Infinity)
+  const order: number[] = []
+  const holds: number[] = []
+  let contactMs = 0
+  let previous = -1
+  let last = -Infinity
+  for (let ms = 0; ms < 150000; ms += 10) {
+    const look = glance(ms)
+    assert.deepEqual(glance(ms), look)
+    if (look.contact === 1) {
+      assert.equal(welcomeMotion(look.kind, ms, false).eye, 0)
+      contactMs += 10
+    } else if (contactMs) {
+      const scale = holdScales.find((s) => Math.abs(Math.round(s * holdMs[look.kind]) - contactMs) <= 10)
+      assert.ok(scale)
+      holds.push(scale)
+      if (holds.length === holdScales.length) {
+        assert.deepEqual(holds.sort(), [...holdScales].sort())
+        holds.length = 0
+      }
+      contactMs = 0
+    }
+    if (!look.contact) {
+      previous = -1
+      continue
+    }
+    if (previous !== look.kind) {
+      assert.ok(ms - last >= pauseMs)
+      assert.ok(ms - lastByKind[look.kind] >= repeatMs[0])
+      assert.notEqual(look.kind, order.at(-1))
+      if (order.length % seen.length === 0) assert.notEqual(look.kind, order.at(-seen.length))
+      order.push(look.kind)
+      if (order.length % seen.length === 0) assert.equal(new Set(order.slice(-seen.length)).size, seen.length)
+      seen[look.kind]++
+      previous = look.kind
+    }
+    lastByKind[look.kind] = ms
+    last = ms
+  }
+  assert.ok(seen.every((count) => count >= 5))
+})
+
+test('welcome portraits keep their greeting timing and expressions', () => {
+  const { helloDelayMs } = balance.welcome.friends
+  for (const [kind, delay] of helloDelayMs.entries()) {
+    const visit = { ...guest(kind), start: -walkIn, stop: 0 }
+    for (const ms of [0, 450, 750, 1700]) {
+      const pose = welcomeMotion(kind, delay + ms, false)
+      const shop = guestMotion(visit, ms / 1000, -1, idleCues, false)
+      for (const key of ['tilt', 'eye', 'wink', 'gesture', 'ears', 'headLift'] as const) {
+        assert.deepEqual(pose[key], shop[key], key)
+      }
+    }
+    assert.deepEqual(welcomeMotion(kind, 0, true), welcomeMotion(kind, 5000, true))
+  }
+})
+
+test('welcome friends greet once and keep breathing without getting impatient or leaving', () => {
+  for (let kind = 0; kind < 4; kind++) {
+    const friend = { kind, lane: kind % 2, start: -walkIn, stop: 0 }
+    const pose = (t: number, reduced = false) => guestMotion(friend, t, -1, idleCues, reduced)
+    const midpoint = guests.greeting / 2
+    const hello = pose(midpoint)
+    assert.ok(hello.gesture > 0)
+    const customer = guestMotion(guest(kind), walkIn + midpoint, -1, idleCues, false)
+    assert.deepEqual(hello.greeting, customer.greeting)
+    const rest = pose(guests.waiting.full)
+    assert.notEqual(rest.breath, pose(guests.waiting.full + guests.breathSeconds[kind] / 4).breath)
+    for (let t = guests.waiting.full; t < guests.waiting.full + guests.waiting.period[kind]; t += 0.1) {
+      const p = pose(t)
+      assert.equal(p.pivot.view, 0)
+      assert.equal(p.gesture, 0)
+      assert.equal(p.receive, 0)
+      assert.deepEqual(p.waiting, hello.waiting)
+    }
+    assert.deepEqual(pose(0, true), pose(guests.waiting.full, true))
+  }
+})
 
 test('a late browser frame cannot skip the turn of an arriving or departing customer', () => {
   const queue = new CounterQueue()

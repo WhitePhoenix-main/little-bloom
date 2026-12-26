@@ -1,24 +1,11 @@
 import type { CounterFrame, Visit } from '../counter'
 import { matches, type Tray } from '../free-trays'
 import { readyToGive } from '../shifts'
-import { face } from './guest-face'
 import { followStep, profilePlayer, profiles } from './guest-profile'
-import { animateFace } from './guest-features'
-import { body, coatSide, underSleeves } from './guest-clothes'
-import { arms, carryArm, holdSleeve } from './guest-arms'
-import { guestPaint, portraits, n, move, zoom } from './guest-paint'
-import {
-  armPose,
-  chinOffset,
-  coatPose,
-  collarY,
-  guestMotion,
-  guestReaction,
-  guestPosition,
-  shoulderX,
-  guestHeight,
-  guestUnit,
-} from './guest-motion'
+import { carryArm, holdSleeve } from './guest-arms'
+import { guestPaint, portraits, n, move } from './guest-paint'
+import { animateGuest, guestLayers } from './guest-layers'
+import { collarY, guestMotion, guestReaction, guestPosition, guestHeight, guestUnit } from './guest-motion'
 
 let serial = 0
 const portrait = (parts: string) =>
@@ -32,36 +19,23 @@ export function customer(parent: HTMLElement, visit: Visit) {
   host.dataset.lane = String(visit.lane)
   // Mirror the visit once, at the lane. The beret flower and the scarf
   // knot must stay on the same side in the standing and turning artwork.
-  const { cx, cy, eyeAngle } = portraits[kind]
-  const align = `scale(${zoom}) translate(${-cx} ${-cy})`
+  const { eyeAngle } = portraits[kind]
   const id = 'visitor' + serial++ + '-'
   // Only the paws can rest over the worktop. Clip the lower end of the
   // clothing even when a step brings the shoulders closer to the viewer.
-  const paws = arms(kind)
+  const { figure, fingers } = guestLayers(kind)
   const art =
     guestPaint(kind) +
     `<clipPath id="counter"><rect x="-210" y="-50" width="420" height="${guestHeight + 50}"/></clipPath>
      <g data-figure clip-path="url(#counter)">
-       <g data-back>
-         ${coatSide(kind)}
-         <g data-underlay><g transform="${align}">${underSleeves(kind)}</g></g>
-       </g>
-       ${paws.rear}
-       <g data-portrait>
-         <g data-coat><g transform="${align}">${body(kind)}</g></g>
-         <g data-neck><g transform="${align}">${face(kind)}</g></g>
-       </g>
+       ${figure}
        ${profiles(kind)}
        ${carryArm(kind)}
      </g>` +
-    paws.front
+    fingers
   host.innerHTML = portrait(art.replace(/url\(#|id="|href="#/g, (token) => token + id))
   const nodes = (name: string) => Array.from(host.querySelectorAll<SVGElement>('[data-' + name + ']'))
-  const torso = nodes('coat')[0],
-    sidePanel = nodes('coat-side')[0],
-    lining = nodes('underlay')[0],
-    head = nodes('neck')[0]
-  const features = animateFace(kind, nodes)
+  const animate = animateGuest(visit, nodes)
   const faceOn = [nodes('portrait')[0], nodes('back')[0]]
   const outfit = nodes('outfit')[0]
   const showProfile = profilePlayer(kind, nodes('angle')[0])
@@ -73,7 +47,6 @@ export function customer(parent: HTMLElement, visit: Visit) {
   const fold = nodes('fold')[0]
   let currentView = 0
   const forearms = nodes('forearms')[0],
-    wrists = nodes('paw'),
     upper = nodes('upper-paw')
   parent.append(host)
   const reaction = guestReaction(visit)
@@ -103,12 +76,8 @@ export function customer(parent: HTMLElement, visit: Visit) {
       parent.parentElement!.append(front)
     }
     if (front) (front.firstElementChild as SVGSVGElement).style.transform = position
-    const tilt = p.tilt * 0.72 + p.greeting.tilt + p.waiting.tilt + p.joy.tilt + 1.2 * p.down
-    const bodyX = shoulderX(p, visit, tilt, f.sideOrders)
+    const { bodyX, tilt, settle, near } = animate(p, f.sideOrders)
     const { view } = p.pivot
-    const coat = coatPose(p, kind)
-    const settle = chinOffset(p, tilt, coat.roll)
-    const near = armPose(p, kind, 1)
     if (view !== currentView) {
       if (Math.sign(view) !== Math.sign(currentView)) {
         for (const part of faceOn) part.setAttribute('visibility', view ? 'hidden' : 'visible')
@@ -130,30 +99,6 @@ export function customer(parent: HTMLElement, visit: Visit) {
       outfit.setAttribute('transform', move(bodyX + p.pivot.collar, shoulderY, turnTilt))
       if (view > 0) holdSleeve(elbow, kind, view, bodyX + p.pivot.collar, shoulderY, turnTilt, near.wrist)
       followStep(tips, p)
-    } else {
-      const waist = guestHeight - collarY
-      // Let the shoulders shift above a planted paw without sliding it along the desk.
-      const collar = move(
-        bodyX + p.pivot.collar,
-        collarY + p.lift + p.greeting.shoulders + p.waiting.shoulders,
-        coat.angle,
-      )
-      const coatTransform = collar + ` scale(${n(coat.width)} 1) translate(0 ${waist})`
-      sidePanel.setAttribute(
-        'transform',
-        collar + ` translate(${n(coat.seam)} 0) scale(${n(p.pivot.side)} 1)`,
-      )
-      torso.setAttribute('transform', coatTransform)
-      lining.setAttribute('transform', coatTransform)
-      const chin = guestHeight - 64
-      // The base of the chin follows the same joint as the collar until the
-      // entire front view is exchanged for a single connected side view.
-      head.setAttribute(
-        'transform',
-        move(bodyX + p.headLead, chin + p.lift + 1 + settle + p.greeting.dip + p.waiting.dip, tilt) +
-          ' translate(0 64)',
-      )
-      features(p)
     }
     // At full profile only the tips of the far paw curl around the paper.
     fold.setAttribute('cx', String(n(p.pivot.fold * 35)))
@@ -163,12 +108,6 @@ export function customer(parent: HTMLElement, visit: Visit) {
     reveal.setAttribute('cx', String(n(112 * p.pivot.tuck)))
     // Swing behind the worktop until the palms clear the wooden edge.
     rim.setAttribute('height', String(n(guestHeight + 50 + 50 * Math.max(0, 1 - 4 * p.farHang))))
-    for (const [i, w] of wrists.entries()) {
-      const { wrist, angle } = i ? near : armPose(p, kind, -1)
-      const transform = move(wrist.x, wrist.y, angle)
-      upper[i].setAttribute('transform', transform)
-      w.setAttribute('transform', transform)
-    }
     const scale = guestUnit(f)
     return {
       x: x + facing * p.grip.x * scale,

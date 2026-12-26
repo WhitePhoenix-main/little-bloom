@@ -3,23 +3,23 @@
   "archives": [
     {
       "target": "yandex",
-      "bytes": 8117451,
-      "sha256": "3ffae085cf31248a0409b7660a5ea91249581aabd7c3aff639701f579c26f389"
+      "bytes": 8125206,
+      "sha256": "b2db6c6e75f6e71bacdddf948b2a9ad40827f6d145389d498e8b4851c669035e"
     },
     {
       "target": "poki",
-      "bytes": 8117500,
-      "sha256": "24083a82cf19080169a577e78752c4580394a9fbf68c6c04d98c7ac35d8da576"
+      "bytes": 8125238,
+      "sha256": "fc1d806aa427f0a2f99a5d099031c1a417486dd00d4f44d0db5b03f547a533d4"
     },
     {
       "target": "crazygames-basic",
-      "bytes": 8117511,
-      "sha256": "67c8f8d08bbdf62c659dc6772e7ae17ab0c05e6306672e092cde7aad4c99eb29"
+      "bytes": 8125251,
+      "sha256": "442ed0828382ee34f32139d07d51319ae3f91d0ab4e693f699bddbe991acf73f"
     },
     {
       "target": "crazygames",
-      "bytes": 8117503,
-      "sha256": "fd07a3c1f59e6efcaeaf7333efefea4cdc91b54f1c3f9555e3585459dc18e476"
+      "bytes": 8125241,
+      "sha256": "d74fbe8c77e3fa3125aed6967838332a2351742bcac678f268e4dcf874d4fd18"
     }
   ],
   "scenarios": [
@@ -33,9 +33,19 @@
       "passed": true,
       "startup": [
         "init",
+        "ready"
+      ],
+      "afterWelcome": [
+        "init",
         "ready",
         "start"
       ],
+      "gift": {
+        "coins": 5,
+        "daisies": 1,
+        "dew": 1,
+        "sun": 1
+      },
       "sdkPause": true
     },
     {
@@ -46,7 +56,14 @@
       "ads": false,
       "sdkRequests": 1,
       "passed": true,
-      "startup": []
+      "startup": [],
+      "afterWelcome": [],
+      "gift": {
+        "coins": 5,
+        "daisies": 1,
+        "dew": 1,
+        "sun": 1
+      }
     },
     {
       "target": "poki",
@@ -59,7 +76,18 @@
       "startup": [
         "init",
         "ready"
-      ]
+      ],
+      "afterWelcome": [
+        "init",
+        "ready",
+        "start"
+      ],
+      "gift": {
+        "coins": 5,
+        "daisies": 1,
+        "dew": 1,
+        "sun": 1
+      }
     },
     {
       "target": "poki",
@@ -69,7 +97,14 @@
       "ads": false,
       "sdkRequests": 1,
       "passed": true,
-      "startup": []
+      "startup": [],
+      "afterWelcome": [],
+      "gift": {
+        "coins": 5,
+        "daisies": 1,
+        "dew": 1,
+        "sun": 1
+      }
     },
     {
       "target": "crazygames-basic",
@@ -82,9 +117,20 @@
       "startup": [
         "init",
         "loading",
+        "ready"
+      ],
+      "afterWelcome": [
+        "init",
+        "loading",
         "ready",
         "start"
-      ]
+      ],
+      "gift": {
+        "coins": 5,
+        "daisies": 1,
+        "dew": 1,
+        "sun": 1
+      }
     },
     {
       "target": "crazygames",
@@ -97,9 +143,20 @@
       "startup": [
         "init",
         "loading",
+        "ready"
+      ],
+      "afterWelcome": [
+        "init",
+        "loading",
         "ready",
         "start"
-      ]
+      ],
+      "gift": {
+        "coins": 5,
+        "daisies": 1,
+        "dew": 1,
+        "sun": 1
+      }
     },
     {
       "target": "crazygames",
@@ -109,7 +166,14 @@
       "ads": false,
       "sdkRequests": 1,
       "passed": true,
-      "startup": []
+      "startup": [],
+      "afterWelcome": [],
+      "gift": {
+        "coins": 5,
+        "daisies": 1,
+        "dew": 1,
+        "sun": 1
+      }
     },
     {
       "target": "crazygames",

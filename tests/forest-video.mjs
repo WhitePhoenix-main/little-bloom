@@ -18,6 +18,8 @@ try {
   })
   await page.goto(pathToFileURL('dist/Little-Bloom.html').href)
   await page.locator('#loading').waitFor({ state: 'hidden' })
+  await page.locator('#welcome[open]').waitFor()
+  await page.keyboard.press('Escape')
   await page.locator('main:not([inert])').waitFor()
   await page.waitForSelector('#preparation.forest')
   await page.evaluate(() => document.fonts.ready)

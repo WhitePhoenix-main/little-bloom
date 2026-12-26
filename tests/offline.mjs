@@ -2,6 +2,9 @@ import { chromium } from 'playwright-core'
 import { pressHud } from './hud.mjs'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
+import balance from '../BALANCE.json' with { type: 'json' }
+
+const { gift } = balance.welcome
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 try {
   const page = await browser.newPage({
@@ -11,9 +14,25 @@ try {
   const errors = []
   page.on('pageerror', (e) => errors.push(String(e)))
   page.on('requestfailed', (r) => errors.push(r.url()))
+  const welcome = page.locator('#welcome[open]')
+  const loaded = () => page.locator('#loading').waitFor({ state: 'hidden', timeout: 8000 })
+  const reload = async () => {
+    await page.reload()
+    await loaded()
+    assert.ok(await welcome.isHidden())
+    assert.equal(await page.locator('main').evaluate((main) => main.inert), false)
+  }
+  const checkGift = async () => {
+    assert.equal(await page.textContent('#money'), String(gift.coins))
+    assert.equal(await page.textContent('.plan-have'), String(gift.daisies))
+    assert.equal(await page.textContent('#forest-power b'), String(gift.sun))
+    assert.equal(await page.textContent('#dew span'), gift.dew + '×' + balance.dew.multiplier)
+  }
   await page.goto(pathToFileURL('dist/Little-Bloom.html').href)
-  await page.locator('#loading').waitFor({ state: 'hidden', timeout: 8000 })
+  await loaded()
   assert.equal(await page.evaluate(() => typeof window.qa), 'undefined')
+  await welcome.waitFor()
+  assert.ok(await page.locator('main').evaluate((main) => main.inert))
   // The standalone file must include both paintings and all sprite sheets.
   for (const [width, height] of [
     [390, 844],
@@ -54,6 +73,18 @@ try {
     assert.equal(missing, null)
   }
   assert.equal(await page.innerText('.plan-need'), '5')
+  await page.locator('#welcome-claim').click()
+  await welcome.waitFor({ state: 'hidden' })
+  await checkGift()
+  await reload()
+  await checkGift()
+  // With a gift stem in stock the counter box selects it. Plant in the garden
+  // so the test still covers manual sowing and the bear's first harvest.
+  await page.locator('#prepare-garden').click()
+  const bed = page.locator('#garden-stock button:first-child')
+  await bed.click()
+  assert.ok(await bed.isDisabled())
+  await page.locator('#garden-note').click()
   await page.locator('.bloom-step.today').click()
   const icons = await page.locator('#florist-book img').evaluateAll(async (images) => {
     await Promise.all(images.map((image) => image.decode()))
@@ -61,8 +92,6 @@ try {
   })
   assert.ok(icons)
   await page.locator('#florist-book [data-action=play]').click()
-  await page.locator('#pot-0').click()
-  await page.waitForSelector('#pot-0:disabled')
   await page.waitForSelector('.counter-guest [data-head]')
   assert.ok((await page.locator('.counter-guest [data-paw]').count()) >= 2)
   const counterArt = await page.evaluate(async () => {
@@ -125,15 +154,18 @@ try {
   const landscape = await deskWidth()
   await page.setViewportSize({ width: 390, height: 844 })
   assert.notEqual(await deskWidth(), landscape, 'portrait layout loads its own embedded painting')
-  await page.waitForFunction(() => document.querySelector('#pot-0').dataset.action === 'select', null, {
-    timeout: 24000,
-  })
+  const harvested = gift.daisies + balance.shifts.stemsAtHarvest
+  await page.waitForFunction(
+    (total) => Number(document.querySelector('#pot-0 .quantity').textContent) >= total,
+    harvested,
+    { timeout: 24000 },
+  )
   await page.setViewportSize({ width: 1366, height: 768 })
   await page.waitForTimeout(1400)
-  assert.equal(await page.locator('#money').textContent(), '0')
-  await page.reload()
-  await page.locator('#loading').waitFor({ state: 'hidden', timeout: 8000 })
-  assert.equal(await page.locator('#money').textContent(), '0')
+  assert.equal(await page.textContent('#money'), String(gift.coins))
+  await reload()
+  assert.equal(await page.textContent('#money'), String(gift.coins))
+  assert.ok(Number(await page.textContent('#pot-0 .quantity')) >= harvested)
   const first = page.locator('#ticket-0')
   await first.locator('.sample .bouquet-art').waitFor({ state: 'visible' })
   await page.waitForFunction(
@@ -146,7 +178,7 @@ try {
   await page.locator('#rack-gold').dragTo(page.locator('#pad-0[data-action=tie]'))
   assert.ok(await page.isVisible('#pad-0.unmatched'))
   await first.click()
-  assert.equal(await page.locator('#money').textContent(), '0')
+  assert.equal(await page.textContent('#money'), String(gift.coins))
   await page.locator('#discard-0').click()
   await page.locator('#pot-0[data-action=select]').click()
   await page.locator('#pad-0[data-action=place]').click()
@@ -166,10 +198,12 @@ try {
   })
   assert.ok(sameDrawing, 'offline tray and order use the same embedded artwork')
   await page.locator('#ticket-0[data-action=give]').click()
-  await page.waitForFunction(() => Number(document.querySelector('#money').textContent) >= 5)
+  await page.waitForFunction(
+    (minimum) => Number(document.querySelector('#money').textContent) >= minimum,
+    gift.coins + balance.beds[0].prices[0],
+  )
   const paid = await page.locator('#money').textContent()
-  await page.reload()
-  await page.locator('#loading').waitFor({ state: 'hidden', timeout: 8000 })
+  await reload()
   assert.equal(await page.locator('#money').textContent(), paid)
   await pressHud(page, '#wallet')
   assert.ok(
@@ -180,7 +214,7 @@ try {
   )
   assert.deepEqual(errors, [])
   console.log(
-    'Offline HTML kept the harvest and the manual sale after a discard, rotation and two reloads.',
+    'Offline HTML kept the gift, harvest and manual sale after a discard, rotation and three reloads.',
     paid,
     'coins',
   )

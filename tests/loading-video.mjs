@@ -4,9 +4,11 @@ import { pathToFileURL } from 'node:url'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
+import balance from '../BALANCE.json' with { type: 'json' }
 
+const welcome = process.argv.includes('--welcome')
 const sway = process.argv.includes('--sway')
-const directory = 'qa/loading'
+const directory = welcome ? 'qa/welcome' : 'qa/loading'
 
 // Keep the timestamps of actual browser frames, including pauses during startup.
 async function capture(browser, name, width, height, preview) {
@@ -19,7 +21,6 @@ async function capture(browser, name, width, height, preview) {
   if (preview) {
     // Include a full set of ear gestures and the bear's return. Only the
     // optional recording holds the game script back.
-    const { default: balance } = await import('../BALANCE.json', { with: { type: 'json' } })
     const { bearRockMs, bunnyEarMs } = balance.loading
     await page.route('**/assets/*.js', async (route) => {
       await page.waitForTimeout(Math.max(1.5 * bearRockMs, 1.2 * bunnyEarMs))
@@ -39,6 +40,20 @@ async function capture(browser, name, width, height, preview) {
   const firstPaint = await page.evaluate(() =>
     (performance.timeOrigin + performance.getEntriesByName('first-contentful-paint')[0].startTime) / 1000,
   )
+  await page.locator('#welcome[open]').waitFor()
+  let greetingStart, promptStart, greetingEnd
+  if (welcome) {
+    greetingStart = await page.evaluate(() => (performance.timeOrigin + performance.now()) / 1000)
+    await page.locator('#welcome-claim').waitFor()
+    promptStart = await page.evaluate(() => (performance.timeOrigin + performance.now()) / 1000)
+    // Keep the full set of glances, with time for the fourth guest to look back.
+    const { openingMs, toPlayerMs, holdMs, holdScales, toButtonMs, pauseMs } = balance.welcome.friends.glances
+    const longest = Math.max(...holdScales)
+    const returns = openingMs.at(-1).map((start, i) => start + toPlayerMs[i] + Math.round(holdMs[i] * longest) + toButtonMs[i])
+    await page.waitForTimeout(Math.max(...returns) + pauseMs)
+    greetingEnd = await page.evaluate(() => (performance.timeOrigin + performance.now()) / 1000)
+    await page.locator('#welcome-claim').click()
+  } else await page.keyboard.press('Escape')
   await page.locator('main:not([inert])').waitFor()
   await page.waitForTimeout(1400)
   await cdp.send('Page.stopScreencast')
@@ -62,6 +77,21 @@ async function capture(browser, name, width, height, preview) {
   encoder.stdin.end()
   if ((await done)[0] !== 0) throw new Error('Video encoding failed')
   console.log(file, frames.length, 'browser frames')
+  if (welcome && name === 'launch') {
+    // Keep the button in the gaze clip so the viewer can follow each change of focus.
+    async function excerpt(name, start, filter) {
+      const clip = spawn(ffmpeg.path, [
+        '-loglevel', 'error', '-y', '-ss', String(start - firstPaint), '-i', file,
+        '-t', String(greetingEnd - start), '-filter_complex', filter,
+        '-an', '-vcodec', 'libx264', '-crf', '16', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+        directory + '/' + name + '.mp4',
+      ], { windowsHide: true, stdio: ['ignore', 'ignore', 'inherit'] })
+      if ((await once(clip, 'exit'))[0] !== 0) throw new Error('Failed to extract ' + name)
+    }
+    await excerpt('friends', greetingStart,
+      'split[l][r];[l]crop=416:384:0:682,pad=424:384:0:0:color=0x202137[left];[r]crop=416:384:864:682[right];[left][right]hstack')
+    await excerpt('gaze', promptStart, 'crop=1280:384:0:682')
+  }
 }
 
 await mkdir(directory, { recursive: true })
