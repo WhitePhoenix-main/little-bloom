@@ -9,6 +9,7 @@
   "hireAfterSales": 13,
   "orderChoices": 3,
   "loading": {
+    "rotateMs": 3000,
     "start": 3,
     "module": 34,
     "profile": 56,

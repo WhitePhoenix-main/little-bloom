@@ -104,7 +104,7 @@ try {
     await capture(browser, 'sway', 1440, 810, server)
   } else {
     await capture(browser, 'launch', 1280, 1066)
-    await capture(browser, 'launch-portrait', 390, 844)
+    await capture(browser, 'launch-phone', 844, 390)
   }
 } finally {
   await browser.close()

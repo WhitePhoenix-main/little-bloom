@@ -24,7 +24,7 @@ try {
   browser = await chromium.launch({ channel: 'chrome', headless: true })
   const errors = []
   const desktop = { width: 1366, height: 768 },
-    phone = { width: 390, height: 844 }
+    phone = { width: 844, height: 390 }
   const page = await browser.newPage({ viewport: desktop, hasTouch: true, locale: 'ru-RU' })
   page.setDefaultTimeout(12000)
   page.on('pageerror', (e) => {
@@ -100,11 +100,11 @@ try {
       )
       if (i === 8) {
         for (const [width, height] of [
-          [320, 568],
+          [640, 360],
           [667, 375],
           [844, 390],
           [740, 640],
-          [390, 844],
+          [1024, 768],
         ]) {
           await page.setViewportSize({ width, height })
           await advance(0)

@@ -2,7 +2,7 @@ import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import { createServer } from 'vite'
 
-const output = 'qa/stage4/catalog'
+const output = 'qa/catalog'
 const formats = [
   ['yandex-icon', 512, 512],
   ['yandex-cover', 800, 470],

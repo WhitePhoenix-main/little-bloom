@@ -126,33 +126,26 @@ async function trigger(page, ...actions) {
     for (const action of actions) window.probe.ads.at(-1)[action]()
   }, actions)
 }
-// The counter limits each frame during arrivals and departures.
-// Wait for the combo to expire on the game clock.
-async function expireStreak(page) {
+const firstPhase = balance.campaign.forest.levels[0].phases[0]
+const firstLevel = firstPhase.orders.length
+// Wait out tips on two orders to test video offers without a free three-star boost.
+async function expireTips(page) {
   await page.clock.pauseAt(new Date((await page.evaluate(() => Date.now())) + 1000))
   try {
-    const limit = Math.ceil(balance.shifts.comboSeconds * balance.counter.guests.walk.minMotionFps) + 2
-    for (let frame = 0; frame < limit && (await page.isVisible('#combo')); frame++)
-      await page.clock.fastForward(250)
-    assert.ok(await page.isHidden('#combo'))
+    for (let frame = 0; frame < (firstPhase.tipSec + 1) * 4; frame++) await page.clock.fastForward(250)
   } finally {
     await page.clock.resume()
   }
 }
-const firstLevel = balance.shifts.sizes[0]
 async function sellBouquet(page, served, freeStar) {
   const click = (id) => page.locator(id).click()
   if (served === 1) {
     await click('.bloom-step.today')
     await click('#florist-book [data-action=play]')
     if (await page.isVisible('#pot-0[data-action=plant]')) await click('#pot-0')
-  } else if (served === balance.shifts.starCombo && !freeStar) await expireStreak(page)
-  // The ticket list shrinks and reorders after each sale. Match an arrived
-  // order by stem count, then read the paper and ribbon from its actual card.
-  const count = balance.shifts.recipes[0][served - 1][0]
-  const ticket = page
-    .locator(`#tickets .ticket[data-action=choose]:not(.approaching)[aria-label*="× ${count} ·"]`)
-    .first()
+  }
+  const count = firstPhase.orders[served - 1].need[0]
+  const ticket = page.locator('#tickets .ticket[data-action=choose]:not(.approaching)').first()
   await ticket.waitFor()
   const slot = Number((await ticket.getAttribute('id')).slice('ticket-'.length))
   await page.waitForFunction(
@@ -161,12 +154,17 @@ async function sellBouquet(page, served, freeStar) {
   )
   await arrangeOrder(page, click, slot, Array(count).fill(0))
   await page.locator('#ticket-' + slot + '[data-action=tie]').waitFor()
+  if (served > 1 && !freeStar) await expireTips(page)
+  if (await page.isVisible('#rare-request')) {
+    await click('#rare-request')
+    await click('[data-forest=decline]')
+  }
   await tieOrder(page, click, slot)
   await click('#ticket-' + slot + '[data-action=give]')
   assert.equal(await page.textContent('#shift .day-track b'), served + '/' + firstLevel)
   if (served === 1) {
-    assert.equal(Number(await page.textContent('#money')), balance.beds[0].prices[0] + balance.shifts.tip)
-    assert.ok(await page.isVisible('#combo'))
+    assert.equal(Number(await page.textContent('#money')), 0)
+    assert.ok(await page.isHidden('#combo'))
   }
   if (served === firstLevel) await click('#collapse')
   return count
@@ -200,19 +198,9 @@ async function ad(page, n) {
   return before
 }
 async function rewards(page, log) {
-  // The first bed can already be full. Unlocking the second always starts a fresh crop.
-  await page.locator('#register').click()
-  const funds = Number(await page.innerText('#panel-cash b'))
-  await page.locator('#upgrade-1').click()
-  await page.locator('#camera').click()
   const before = await ad(page, 1)
-  assert.equal(before.snapshot.forest.coins, funds - balance.beds[1].costs[0])
-  assert.equal(before.snapshot.forest.beds[1].phase, 'growing')
-  const timer = page.locator('#plots .tag').nth(1).locator('.time')
-  const left = await timer.textContent()
-  // Cover a full autosave interval while a stem would otherwise be growing.
+  // The saved shop and all its timers must stay still for a full autosave interval.
   await page.waitForTimeout(2350)
-  assert.equal(await timer.textContent(), left)
   assert.deepEqual((await journal(page)).snapshot, before.snapshot)
   await trigger(page, 'close', 'success', 'close')
   await activity(page, true)
@@ -384,7 +372,14 @@ async function check(browser, target, html, mode) {
     await page.locator('#dismiss').click()
     if (!missing) await activity(page, true)
     if (target === 'yandex' && !missing) {
+      await page.setViewportSize({ width: 600, height: 960 })
+      await page.locator('#rotate:modal').waitFor()
+      await activity(page, false)
+      await page.keyboard.press('Escape')
+      assert.ok(await page.isVisible('#rotate:modal'))
       await page.evaluate(() => window.probe.events.game_api_pause())
+      await page.setViewportSize({ width: 960, height: 600 })
+      await page.locator('#rotate').waitFor({ state: 'hidden' })
       await activity(page, false)
       assert.ok(await page.locator('main').evaluate((el) => el.inert))
       await page.evaluate(() => window.probe.events.game_api_resume())
@@ -404,7 +399,7 @@ async function check(browser, target, html, mode) {
     }
     log.offerChecks = []
     const minimum = balance.sunshine.offerAfterSales
-    const freeStar = target === 'crazygames-basic'
+    const freeStar = !ads
     let stems = 0
     for (let sales = 0; sales <= firstLevel; sales++) {
       if (sales > 0) stems += await sellBouquet(page, sales, freeStar)
@@ -418,7 +413,7 @@ async function check(browser, target, html, mode) {
       )
       if (!noStorage) {
         const { snapshot } = await journal(page)
-        assert.equal(snapshot.forest.bouquetStems, stems)
+        assert.equal(snapshot.forest.bouquetStems, sales === firstLevel ? stems : 0)
         assert.equal(snapshot.shifts.forest.served, sales)
       }
       log.offerChecks.push({ sales, stems, offered: !!offered })

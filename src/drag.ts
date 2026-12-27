@@ -129,6 +129,7 @@ export function holdToPlace(button: HTMLButtonElement, begin: () => (() => boole
   })
   for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) button.addEventListener(name, stop)
   window.addEventListener('blur', stop)
+  window.addEventListener('resize', stop)
   button.addEventListener(
     'click',
     (e) => {

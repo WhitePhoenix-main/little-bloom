@@ -1,0 +1,37 @@
+<svg viewBox="0 0 200 160" aria-hidden="true">
+  <defs>
+    <linearGradient id="turn-frame" x2="0" y2="1">
+      <stop stop-color="#fffef0"/>
+      <stop offset="1" stop-color="#ffce74"/>
+    </linearGradient>
+    <linearGradient id="turn-glass" x2=".35" y2="1">
+      <stop stop-color="#75edce"/>
+      <stop offset="1" stop-color="#159c96"/>
+    </linearGradient>
+    <radialGradient id="turn-gold" cx=".35" cy=".2" r=".8">
+      <stop stop-color="#fff495"/>
+      <stop offset="1" stop-color="#ffa217"/>
+    </radialGradient>
+    <ellipse id="turn-petal" cx="100" cy="66" rx="5.6" ry="9.5" fill="#fffdf3"/>
+  </defs>
+  <g fill="#ffda59" stroke="#ffda59" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M149 17Q177 34 180 65" fill="none" stroke-width="8"/>
+    <path d="M166 56L181 71L192 51Z" stroke-width="5"/>
+  </g>
+  <g class="rotate-phone">
+    <rect x="64" y="18" width="72" height="124" rx="15" fill="url(#turn-frame)" stroke="#87441f" stroke-width="3"/>
+    <rect x="71" y="26" width="58" height="108" rx="9" fill="url(#turn-glass)" stroke="#236360" stroke-width="3"/>
+    <path d="M72.5 68V35Q72.5 27.5 80 27.5H120Q124 27.5 126 30Z" fill="#fff" opacity=".27"/>
+    <rect x="90" y="25" width="20" height="7" rx="3.5" fill="#236360"/>
+    <path d="M90 128H110" stroke="#c6fff0" stroke-linecap="round" stroke-width="3"/>
+    <use href="#turn-petal"/>
+    <use href="#turn-petal" transform="rotate(45 100 80)"/>
+    <use href="#turn-petal" transform="rotate(90 100 80)"/>
+    <use href="#turn-petal" transform="rotate(135 100 80)"/>
+    <use href="#turn-petal" transform="rotate(180 100 80)"/>
+    <use href="#turn-petal" transform="rotate(225 100 80)"/>
+    <use href="#turn-petal" transform="rotate(270 100 80)"/>
+    <use href="#turn-petal" transform="rotate(315 100 80)"/>
+    <circle cx="100" cy="80" r="9" fill="url(#turn-gold)" stroke="#ef9b27" stroke-width="1.5"/>
+  </g>
+</svg>

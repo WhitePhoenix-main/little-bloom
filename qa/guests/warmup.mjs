@@ -10,7 +10,7 @@ try {
   await server.listen()
   browser = await chromium.launch({ channel: 'chrome' })
   for (const [width, height] of [
-    [390, 844],
+    [800, 360],
     [844, 390],
   ]) {
     const page = await browser.newPage({

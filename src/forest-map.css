@@ -476,30 +476,6 @@ main.planning:has(#panel:not([hidden])) .forest :is(.forest-dock, .forest-sides,
     transform: translateY(-50%);
   }
 }
-@media (max-aspect-ratio: 9/10) {
-  main.planning #preparation.forest {
-    --centre: 45dvh;
-  }
-  #preparation.forest .bloom-world {
-    width: min(131dvh, 200vw);
-  }
-  .forest-dock {
-    font-size: min(10.85vw, 7.65dvh);
-    bottom: max(3.1dvh, env(safe-area-inset-bottom));
-  }
-  .forest .bloom-journey:has(.bloom-node:nth-of-type(4)) {
-    font-size: min(3.9dvh, 5.25vw);
-  }
-}
-@media (max-width: 600px) and (orientation: portrait) {
-  main.planning #preparation.forest {
-    --centre: 49dvh;
-  }
-  .forest-dock {
-    font-size: 11.25vw;
-    gap: 0.095em;
-  }
-}
 @media (max-height: 420px) and (orientation: landscape) {
   .forest .bloom-journey {
     translate: 0 -1.15dvh;

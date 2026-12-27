@@ -13,9 +13,9 @@ try {
   for (const [width, height, name] of [
     [1280, 820, 'wide'],
     [1280, 1066, 'reference-size'],
-    [390, 844, 'phone'],
+    [800, 360, 'phone'],
     [844, 390, 'landscape'],
-    [768, 1024, 'tablet'],
+    [1024, 768, 'tablet'],
   ]) {
     const page = await browser.newPage({
       locale: 'ru-RU',

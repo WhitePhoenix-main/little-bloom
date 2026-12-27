@@ -7,15 +7,6 @@ main.counter {
   --board-edge: max(1.45vw, env(safe-area-inset-left), env(safe-area-inset-right));
   --board-disc: clamp(34px, min(6.7vw, 8.2dvh), 86px);
 }
-@media (max-aspect-ratio: 1/1) {
-  main.counter {
-    --board-w: 68vw;
-    --wallet-w: 34%;
-    --board-h: min(9.5dvh, 14vw, 116px);
-    --board-disc: min(11.5vw, 7.9dvh, 94px);
-    --board-edge: max(2vw, env(safe-area-inset-left), env(safe-area-inset-right));
-  }
-}
 main.counter #celebration.compact {
   top: calc(var(--board-top) + var(--board-h) + 3.2dvh);
 }

@@ -20,6 +20,8 @@ Little Bloom · Цветочная лавка
 
 ### Как играть
 
+Поверните телефон или планшет горизонтально.
+
 1. Коснитесь грядки, чтобы посадить цветы. Когда бутоны раскроются, срежьте урожай.
 2. Сверьтесь с карточкой гостя. Перетащите нужные цветы из ящика на поднос или коснитесь сначала цветка, затем подноса.
 3. Выберите бумагу, дождитесь окончания упаковки и завяжите ленту. Если на карточке есть украшение, добавьте его к букету.
@@ -44,6 +46,8 @@ Bear tends the garden while you work at the counter. Cut the flowers yourself fo
 Discover new flowers and recipes across 58 levels. Your guests are happy to wait and leave tips for quick service. After the last level, return to your favourite shop for a free shift.
 
 ### How to play
+
+Hold your phone or tablet horizontally to play.
 
 1. Tap a garden bed to plant flowers. Harvest them once they bloom.
 2. Check a guest’s order. Drag the flowers from the crates onto a tray, or tap a flower and then the tray.

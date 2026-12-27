@@ -8,7 +8,7 @@ const { gift } = balance.welcome
 const browser = await chromium.launch({ channel: 'chrome', headless: true })
 try {
   const page = await browser.newPage({
-    viewport: { width: 1366, height: 768 },
+    viewport: { width: 768, height: 1024 },
     offline: true,
   })
   const errors = []
@@ -31,11 +31,17 @@ try {
   await page.goto(pathToFileURL('dist/Little-Bloom.html').href)
   await loaded()
   assert.equal(await page.evaluate(() => typeof window.qa), 'undefined')
+  await page.locator('#rotate:modal').waitFor()
+  await page.locator('#rotate img').evaluate((img) => img.decode())
+  await page.keyboard.press('Escape')
+  assert.ok(await page.isVisible('#rotate:modal'))
+  await page.setViewportSize({ width: 1366, height: 768 })
+  await page.locator('#rotate').waitFor({ state: 'hidden' })
   await welcome.waitFor()
   assert.ok(await page.locator('main').evaluate((main) => main.inert))
   // The standalone file must include both paintings and all sprite sheets.
   for (const [width, height] of [
-    [390, 844],
+    [1024, 768],
     [1366, 768],
   ]) {
     await page.setViewportSize({ width, height })
@@ -144,16 +150,14 @@ try {
     return external?.src.slice(0, 60) ?? null
   })
   assert.equal(counterArt, null)
-  const deskWidth = () =>
-    page.locator('.flower-desk').evaluate(async (desk) => {
-      const img = new Image()
-      img.src = getComputedStyle(desk, '::before').backgroundImage.match(/url\("([^"]+)"\)/)[1]
-      await img.decode()
-      return img.naturalWidth
-    })
-  const landscape = await deskWidth()
   await page.setViewportSize({ width: 390, height: 844 })
-  assert.notEqual(await deskWidth(), landscape, 'portrait layout loads its own embedded painting')
+  const turn = page.locator('#rotate:modal')
+  await turn.waitFor()
+  await turn.locator('img').evaluate((img) => img.decode())
+  assert.ok((await turn.locator('img').getAttribute('src')).startsWith('data:image/webp'))
+  assert.ok(await page.locator('main').evaluate((el) => el.inert))
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.locator('main:not([inert])').waitFor()
   const harvested = gift.daisies + balance.shifts.stemsAtHarvest
   await page.waitForFunction(
     (total) => Number(document.querySelector('#pot-0 .quantity').textContent) >= total,

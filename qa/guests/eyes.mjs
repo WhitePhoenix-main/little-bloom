@@ -53,7 +53,7 @@ try {
   browser = await chromium.launch({ channel: 'chrome' })
   const page = await browser.newPage({
     locale: 'ru-RU',
-    viewport: { width: 390, height: 844 },
+    viewport: { width: 844, height: 390 },
     reducedMotion: 'no-preference',
   })
   const errors = []
@@ -106,6 +106,9 @@ try {
     await page.waitForFunction(() => !window.qa.game.paused)
     const { width, height } = page.viewportSize()
     await page.setViewportSize({ width: height, height: width })
+    await page.locator('#rotate:modal').waitFor()
+    await page.setViewportSize({ width, height })
+    await page.locator('#rotate').waitFor({ state: 'hidden' })
     await page.evaluate(
       () => new Promise((resolve) => requestAnimationFrame(() => resolve(window.qa.advance(0)))),
     )

@@ -7,7 +7,7 @@ import layout from '../../art/forest-study/customers/turns.json' with { type: 'j
 
 const { walkIn, stagger, handoff, walkOut, guests } = balance.counter
 const stress = process.argv.includes('--stall')
-const portrait = process.argv.includes('--portrait')
+const phone = process.argv.includes('--phone')
 const forest = process.argv.includes('--forest')
 const server = await createServer({ server: { host: '127.0.0.1', port: 0, open: false, hmr: false } })
 let browser
@@ -16,7 +16,7 @@ try {
   browser = await chromium.launch({ channel: 'chrome' })
   const page = await browser.newPage({
     locale: 'ru-RU',
-    viewport: portrait ? { width: 390, height: 844 } : { width: 1280, height: 1066 },
+    viewport: phone ? { width: 844, height: 390 } : { width: 1280, height: 1066 },
     reducedMotion: 'no-preference',
   })
   const step = (dt) => page.evaluate((dt) => window.qa.advance(dt), dt)
@@ -95,7 +95,7 @@ try {
           Array(balance.shifts.tickets).fill(i < count ? 0 : -layout.frames),
         ),
       )
-      console.log(preview, portrait ? 'portrait' : 'landscape', 'start to walk', Math.round(delay), 'ms')
+      console.log(preview, phone ? 'phone' : 'landscape', 'start to walk', Math.round(delay), 'ms')
     }
     for (const kind of leaving ? [0] : [0, 1, 2, 3]) {
       const group = trace.filter((r) => r.kind === kind)

@@ -90,11 +90,6 @@ main.counter.warming-guests .ticket.approaching {
   background: url('./art/counter-wide.webp?inline') center / 100% 100% no-repeat;
   box-shadow: 0 1.5dvh 1.6dvh #4d190dcc;
 }
-@media (aspect-ratio < 89/100) {
-  .flower-desk::before {
-    background-image: url('./art/counter-phone.webp?inline');
-  }
-}
 .display-tray {
   position: absolute;
   left: calc(50% - var(--seat));
@@ -212,12 +207,6 @@ main.outlet .counter-pot img {
   background: var(--item) center / 100% 100% no-repeat;
   filter: drop-shadow(0 0.35dvh 0.18dvh #52220d99);
 }
-@media (aspect-ratio < 89/100) {
-  #supply .supply-item::after {
-    max-width: calc(0.4 * var(--desk-height));
-    max-height: 12vw;
-  }
-}
 #supply .supply-item[aria-pressed='true']::after {
   translate: 0 -10%;
   filter: drop-shadow(0 0 0.43dvh #fcff7c);
@@ -295,10 +284,4 @@ main.counter nav :is(#camera, #orders) > span {
 }
 main.counter nav #orders.ready .icon {
   filter: drop-shadow(0 0 0.32em #ffea74);
-}
-@media (max-aspect-ratio: 89/100) {
-  main.counter nav {
-    --shortcut: min(13.5vw, 8dvh, 97px);
-    bottom: max(env(safe-area-inset-bottom), 1.5dvh);
-  }
 }

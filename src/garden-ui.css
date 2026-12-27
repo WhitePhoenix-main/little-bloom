@@ -118,7 +118,7 @@ main #plots .tag :is(svg) {
   width: 1.65em;
   height: 1.65em;
 }
-@media (max-aspect-ratio: 1/1), (max-width: 930px) {
+@media (max-width: 930px) {
   #garden-note {
     top: calc(var(--hud-top) + var(--hud-size) + 0.65em);
     font-size: clamp(12px, 2.2vmin, 17px);

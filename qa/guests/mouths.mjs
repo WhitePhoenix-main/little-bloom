@@ -4,7 +4,7 @@ import { createServer } from 'vite'
 import { arrangeOrder, tieOrder } from '../../tests/assemble.mjs'
 import balance from '../../BALANCE.json' with { type: 'json' }
 
-const { walkIn, stagger, turnaround, handoff, guests } = balance.counter
+const { walkIn, stagger, handoff, guests } = balance.counter
 const server = await createServer({ server: { host: '127.0.0.1', port: 0, open: false, hmr: false } })
 let browser
 try {
@@ -12,7 +12,7 @@ try {
   browser = await chromium.launch({ channel: 'chrome' })
   const page = await browser.newPage({
     locale: 'ru-RU',
-    viewport: { width: 390, height: 844 },
+    viewport: { width: 844, height: 390 },
     reducedMotion: 'no-preference',
   })
   const errors = []
@@ -27,13 +27,15 @@ try {
   // cannot detect a frozen outline or a stale clip over the tongue.
   async function track(kinds, phase, seconds) {
     const traces = await page.evaluate(
-      ({ kinds, seconds }) => {
-        const hosts = kinds.map((kind) => document.querySelector('.counter-guest[data-kind="' + kind + '"]'))
+      ({ kinds, seconds, phase }) => {
+        const hosts = kinds.map(() => null)
         const traces = kinds.map(() => [])
         const frames = Math.ceil(seconds * 60)
         for (let frame = 0; frame <= frames; frame++) {
           if (frame) window.qa.advance(seconds / frames)
-          hosts.forEach((host, i) => {
+          kinds.forEach((kind, i) => {
+            const host = (hosts[i] ??= document.querySelector('.counter-guest[data-kind="' + kind + '"]'))
+            if (!host && phase === 'greeting') return
             // The initially staggered guests may still be turning. Their
             // painted profiles have no animated lip contours to measure.
             if (host.querySelector('[data-angle][display="inline"]') && !traces[i].length) return
@@ -47,7 +49,7 @@ try {
         }
         return traces
       },
-      { kinds, seconds },
+      { kinds, seconds, phase },
     )
     for (const [i, trace] of traces.entries()) {
       const label = 'Guest ' + kinds[i] + ' ' + phase
@@ -73,7 +75,7 @@ try {
   await press('#start-shift')
   const patience = await page.evaluate(() => window.qa.profile.shift.patience)
   await step(walkIn - guests.leadIn)
-  await track([0, 1], 'greeting', stagger + guests.greeting * 1.4)
+  await track([0, 1, 2, 3], 'greeting', 3 * stagger + guests.greeting * 1.4)
   for (const kind of [0, 1, 2, 3]) {
     const slot = await page.evaluate(
       (id) => window.qa.profile.shift.state.tickets.findIndex((t) => t.guest === id),
@@ -112,14 +114,14 @@ try {
     const held = await mouth()
     const { width, height } = page.viewportSize()
     await page.setViewportSize({ width: height, height: width })
+    await page.locator('#rotate:modal').waitFor()
+    await page.setViewportSize({ width, height })
+    await page.locator('#rotate').waitFor({ state: 'hidden' })
     await page.evaluate(
       () => new Promise((resolve) => requestAnimationFrame(() => resolve(window.qa.advance(0)))),
     )
     assert.deepEqual(await mouth(), held, 'Rotating during thanks changed guest ' + kind)
-    if (kind < 2) {
-      await step(turnaround + walkIn - guests.leadIn - duration)
-      await track([kind + 2], 'greeting', guests.greeting * 1.4)
-    }
+
   }
   assert.equal(await page.evaluate(() => window.qa.profile.shift.state.served), 4)
   assert.deepEqual(errors, [])

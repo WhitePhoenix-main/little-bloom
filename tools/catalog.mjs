@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
 
-const directory = 'qa/stage4/catalog/'
+const directory = 'qa/catalog/'
 const files = { 'LISTING.md': await readFile('docs/LISTING.md') }
 const read = async (name) => (files[name] = await readFile(directory + name))
 for (const [name, w, h] of [
@@ -38,7 +38,7 @@ for (const [name, w, h, duration] of [
 }
 for (const lang of ['ru', 'en'])
   for (const device of ['mobile', 'desktop'])
-    for (const name of ['bear', 'team', 'bouquet']) {
+    for (const name of ['garden', 'counter', 'bouquet']) {
       const img = await read('screens/' + lang + '-' + device + '-' + name + '.jpg')
       assert.ok(img.length < 5 * 1024 * 1024 && img.readUInt16BE() === 0xffd8)
     }

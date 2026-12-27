@@ -31,7 +31,7 @@ function checkGrip({ paws: [a, b], knot }, label) {
 }
 
 // Include the offscreen margin used by guestPosition. Recompute on both
-// sides of a viewport rotation, including when a guest is turning in place.
+// sides of a viewport change, including when a guest is turning in place.
 function distanceToSeat(host) {
   const centre = (node) => {
     const box = node.getBoundingClientRect()
@@ -202,7 +202,7 @@ try {
   browser = await chromium.launch({ channel: 'chrome' })
   const page = await browser.newPage({
     locale: 'ru-RU',
-    viewport: { width: 390, height: 844 },
+    viewport: { width: 844, height: 390 },
     reducedMotion: 'no-preference',
   })
   const errors = []
@@ -220,9 +220,9 @@ try {
     await advance(0)
   }
   const pose = (guest) => guest.evaluate(readPose, { dt: 0, scale: guests.artScale })
-  async function rotate() {
-    const { width, height } = page.viewportSize()
-    await page.setViewportSize({ width: height, height: width })
+  async function resize() {
+    const tablet = page.viewportSize().width === 844
+    await page.setViewportSize(tablet ? { width: 1024, height: 768 } : { width: 844, height: 390 })
     await page.evaluate(
       () => new Promise((resolve) => requestAnimationFrame(() => resolve(window.qa.advance(0)))),
     )
@@ -242,30 +242,30 @@ try {
       time >= expected - 1e-7 && time <= expected + 1 / fps + 1e-7,
       label + ' switched at ' + time + 's, expected ' + expected + 's',
     )
-    // Inspect the same instant in the opposite orientation. Restore the
+    // Inspect the same instant in the other landscape layout. Restore the
     // viewport so adding an in-between never changes the reference shots.
     async function captureTurn() {
       if (Math.abs(angle) !== Math.floor(fullProfile / 2)) return
-      const { width, height } = page.viewportSize()
+      const { width } = page.viewportSize()
       const stage = angle > 0 ? 'carry' : 'arrive'
       await page.screenshot({
-        path: 'qa/guests/' + stage + (width < height ? '-portrait-' : '-landscape-') + kind + '.png',
+        path: 'qa/guests/' + stage + '-' + width + '-' + kind + '.png',
         animations: 'disabled',
       })
     }
     await captureTurn()
-    await rotate()
-    const rotated = await guest.evaluate(readTurn)
+    await resize()
+    const resized = await guest.evaluate(readTurn)
     await captureTurn()
-    assert.equal(rotated.angle, angle, label + ' changed after rotation')
-    if (leg.leaving) checkGrip(await pose(guest), label + ' after rotation')
+    assert.equal(resized.angle, angle, label + ' changed after resize')
+    if (leg.leaving) checkGrip(await pose(guest), label + ' after resize')
     else if (angle !== arrivalProfile)
-      assert.ok(Math.abs(await guest.evaluate(distanceToSeat)) < 0.001, label + ' drifted during rotation')
-    await rotate()
+      assert.ok(Math.abs(await guest.evaluate(distanceToSeat)) < 0.001, label + ' drifted during resize')
+    await resize()
     assert.equal((await guest.evaluate(readTurn)).angle, angle, label + ' changed after restoring viewport')
   }
 
-  async function pauseAndRotate(leg) {
+  async function pauseAndResize(leg) {
     const { guest, kind, leaving } = leg
     const snapshot = () =>
       guest
@@ -289,10 +289,10 @@ try {
     assert.deepEqual(await snapshot(), before, 'Pause changed gait of guest ' + kind)
     await press('#hide-shift')
     await page.waitForFunction(() => !window.qa.game.paused)
-    await rotate()
-    assert.deepEqual(await snapshot(), before, 'Rotation changed gait of guest ' + kind)
+    await resize()
+    assert.deepEqual(await snapshot(), before, 'Resize changed gait of guest ' + kind)
     await checkTurn(leg)
-    if (leaving) checkGrip(await pose(guest), 'Guest ' + kind + ' after rotation')
+    if (leaving) checkGrip(await pose(guest), 'Guest ' + kind + ' after resize')
   }
 
   async function track(...legs) {
@@ -323,7 +323,7 @@ try {
           }
           if (time >= midTurn && !leg.pausedTurning) {
             leg.pausedTurning = true
-            await pauseAndRotate(leg)
+            await pauseAndResize(leg)
           }
           if (time <= start) checkGrip(await pose(guest), 'Guest ' + kind + ' turn frame ' + frame)
         }
@@ -348,8 +348,8 @@ try {
           if (leg.angle === Math.floor(arrivalProfile / 2) && !leg.pausedTurning) {
             leg.pausedTurning = true
             await page.screenshot({ path: 'qa/guests/arrive-' + kind + '.png', animations: 'disabled' })
-            await pauseAndRotate(leg)
-            await rotate()
+            await pauseAndResize(leg)
+            await resize()
           }
         }
         if (time >= end) {
@@ -368,7 +368,7 @@ try {
             assert.equal(leg.angle, fullProfile, 'Guest ' + kind + ' still turning halfway to exit')
             assert.ok(state.knot.x < state.x, 'Guest ' + kind + ' bow lags behind chest')
           }
-          await pauseAndRotate(leg)
+          await pauseAndResize(leg)
           leg.paused = true
         }
       }
@@ -411,7 +411,7 @@ try {
     arrivalViews.length,
     'inward views, turns in place,',
     fullProfile,
-    'outward views per guest in both orientations, bouquet grips and pause',
+    'outward views per guest at both widths, bouquet grips and pause',
   )
 } finally {
   await browser?.close()

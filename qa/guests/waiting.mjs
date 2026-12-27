@@ -6,7 +6,7 @@ import balance from '../../BALANCE.json' with { type: 'json' }
 import { arrangeOrder, tieOrder } from '../../tests/assemble.mjs'
 import { readPose } from './pose.mjs'
 
-const { walkIn, stagger, turnaround, handoff, guests } = balance.counter
+const { walkIn, stagger, handoff, guests } = balance.counter
 const fps = 30
 const recording = process.argv.includes('--record')
 const clips = [[], [], [], []]
@@ -37,7 +37,7 @@ let browser
 try {
   await server.listen()
   browser = await chromium.launch({ channel: 'chrome' })
-  const viewport = { width: 1380, height: 1650 }
+  const viewport = { width: 1730, height: 1650 }
   const page = await browser.newPage({
     locale: 'ru-RU',
     deviceScaleFactor: 2,
@@ -61,7 +61,7 @@ try {
     Promise.all(Array.from(document.querySelectorAll('.shop-front img'), (i) => i.decode())),
   )
   const first = (await clock()) + walkIn
-  const arrivals = [first, first + stagger]
+  const arrivals = clips.map((_, kind) => first + kind * stagger)
   for (const kind of clips.keys()) {
     const slot = await page.evaluate(
       (id) => window.qa.profile.shift.state.tickets.findIndex((t) => t.guest === id),
@@ -100,7 +100,7 @@ try {
         clips[kind].push(await page.screenshot({ clip, type: 'jpeg', quality: 97, animations: 'disabled' }))
       if (frame === [32, 35, 44, 44][kind]) {
         for (const [view, width, height] of [
-          ['phone', 390, 844],
+          ['phone', 800, 360],
           ['wide', 844, 390],
           ['original', viewport.width, viewport.height],
         ]) {
@@ -126,7 +126,6 @@ try {
     await tieOrder(page, press, slot)
     await step(handoff)
     await press('#ticket-' + slot)
-    arrivals.push((await clock()) + turnaround + walkIn)
     const held = await sample(handoff)
     const [left, right] = held.paws
     assert.ok(Math.abs((left.x + right.x) / 2 - held.knot.x) < 0.3)

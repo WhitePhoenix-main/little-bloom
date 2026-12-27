@@ -93,15 +93,6 @@
 @media (max-aspect-ratio: 6/5) {
   .loose-counter { --lane: calc(var(--focus-y) + 10vh); }
 }
-@media (max-aspect-ratio: 19/20) {
-  .drift-sky { --to: 44vw 19vh; }
-  .drift-hills { --from: 107vw 7vh; --to: 58vw 25vh; }
-  .drift-counter { --from: 28vw 68vh; }
-  .loose-sky { --from: 2vw -19vh; --to: -12vw 10vh; }
-  .loose-ribbon { --from: 19vw -14vh; --to: -21vw 14vh; }
-  .loose-counter { --from: 14vw 0vh; --to: -21vw 10vh; }
-  .loose-leaf { --from: -18vw -30vh; --to: -15vw 6vh; --phase: -.4; }
-}
 @keyframes drift-across {
   from { translate: var(--from); opacity: 0; }
   14%, 80% { opacity: 1; }

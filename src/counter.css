@@ -166,18 +166,6 @@ main:not(.counter) #camera {
     0 3px #3a9465,
     0 0 0.6em #d5ff60;
 }
-@media (max-aspect-ratio: 89/100) {
-  #charms {
-    height: min(10.3dvh, calc(var(--gear-height) * 1.25));
-  }
-  #fittings #charms button {
-    height: 100%;
-  }
-  #fittings button span {
-    font-size: clamp(7px, calc(var(--gear) * 0.176), 16px);
-    padding-inline: 0.27em;
-  }
-}
 #fittings button[aria-pressed='true'],
 #worktop .pad.tool-target {
   animation: none;
@@ -204,19 +192,10 @@ main:not(.counter) #camera {
     padding: 0.26em 0.35em 0.34em;
   }
 }
-@media (min-aspect-ratio: 89/100) {
-  main.counter.equipped #toast {
-    padding: 0.38em 0.85em;
-    max-width: 64%;
-    width: max-content;
-  }
-}
-@media (max-aspect-ratio: 89/100) {
-  main.counter.equipped #toast {
-    max-width: 88%;
-    width: max-content;
-    padding: 0.44em 0.85em;
-  }
+main.counter.equipped #toast {
+  padding: 0.38em 0.85em;
+  max-width: 64%;
+  width: max-content;
 }
 #fittings button,
 .supply-item {
@@ -464,45 +443,20 @@ main.counter #toast {
 }
 main.counter #meter {
   bottom: auto;
-  top: 31%;
+  top: calc(var(--board-top) + var(--board-h) / 2);
+  right: calc(var(--board-edge) + var(--board-disc) + .8vw);
+  translate: 0 -50%;
+  font-size: clamp(9px, 1.65vw, 14px);
+  padding-inline: .4em;
+}
+main.counter:has(#rare-request:not([hidden])) #meter {
+  top: calc(var(--desk-line) + 1em);
+  right: var(--board-edge);
 }
 main.counter.side-orders #toast {
-  top: calc(var(--desk-line) + 2.4dvh);
+  top: calc(var(--desk-line) + 1.25em);
 }
-@media (max-aspect-ratio: 89/100) {
-  main:not(.counter) #camera {
-    padding: 0.3em;
-    border-radius: 50%;
-    left: 0.35em;
-    top: 32%;
-  }
-  #camera span {
-    display: none;
-  }
-  main.counter nav #bench .pot {
-    font-size: min(3.68vw, 2.14dvh, 21px);
-  }
-  main.counter #bench .pot .quantity {
-    bottom: 25%;
-    right: 5%;
-  }
-  main.counter #bench .pot .tool {
-    right: 0;
-    bottom: 60%;
-  }
-  main.counter #bench .tap-guide {
-    right: 10%;
-    bottom: 28%;
-  }
-  main.counter #toast {
-    max-width: 90%;
-    font-size: clamp(12px, 3.3vw, 17px);
-  }
-  main.counter #meter {
-    top: 51%;
-  }
-}
-@media (max-height: 520px) and (min-aspect-ratio: 89/100) {
+@media (max-height: 520px) {
   #camera {
     padding: 0.16em 0.5em 0.16em 0.26em;
     font-size: 11px;

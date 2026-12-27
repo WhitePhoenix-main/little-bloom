@@ -355,15 +355,31 @@ main:has(#panel:not([hidden])) :is(#chapter-hud, .forest-pages) {
   #florist-book[open][data-section='level']:has(.forest-goals) {
     font-size: min(3vw, 3.32dvh);
   }
-  .shift-result:has(.forest-receipt) {
-    font-size: 0.85em;
+  main #celebration:not(.compact) .shift-result:has(.forest-receipt) {
+    font-size: min(4dvh, 2.35vw, 16px);
+    width: min(90vw, 40em);
+    grid-template-columns: 2fr 3fr;
+    column-gap: 1em;
+  }
+  .shift-result:has(.forest-receipt) :is(.victory, .discovery, .next-actions) {
+    grid-column: 1 / -1;
+  }
+  .forest-receipt {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
   }
   #chapter-hud #part-progress {
     font-size: 10px;
     padding: 0.18em 0.55em;
   }
   #chapter-hud #rare-request {
+    top: .65dvh;
     right: 9vw;
     padding: 0.12em 0.45em;
+  }
+  #rare-request :is(img, svg) {
+    width: min(2.5em, 6.6dvh);
+    height: min(2.5em, 6.6dvh);
   }
 }

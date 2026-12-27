@@ -182,9 +182,6 @@ function measure(file, arrival, turn) {
 }
 
 const result = measure('qa/guests/walk-60.mp4', guests.walk.arrival.views, guests.walk.turn.views)
-// The old clip used shorter turns. Including its walking frames would
-// inflate the arrival peak before the guest had reached the tray.
-if (process.argv.includes('--compare')) measure('qa/guests/before-orbit-60.mp4', [0.036, 0.27], [0.94, 1.62])
 for (const [kind, { peak, last, exitPeak, sweep, gripStep }] of result.entries()) {
   assert.ok(peak < 16 && last < 8, 'Check turn and portrait alignment for guest ' + kind)
   assert.ok(sweep > 60 && sweep < 165, 'Check outgoing profile or tracking for guest ' + kind)

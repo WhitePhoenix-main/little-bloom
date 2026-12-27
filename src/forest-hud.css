@@ -333,17 +333,7 @@ main.planning:has(.forest) #toast {
   left: 50%;
   max-width: 58vw;
 }
-@media (max-aspect-ratio: 9/10) {
-  main.planning:has(#preparation.forest) {
-    --side-unit: min(14.5vw, 9.5dvh);
-    --portrait-size: min(12.1vw, 9.5dvh);
-    --side-gap: 1.6vw;
-    --row-one: calc(var(--north) + var(--portrait-size) + 1.7dvh);
-    --row-two: calc(var(--row-one) + 1.4 * var(--side-unit));
-    --row-three: calc(var(--row-two) + 1.4 * var(--side-unit));
-  }
-}
-@media (max-aspect-ratio: 9/10), (max-width: 470px) {
+@media (max-width: 470px) {
   main.planning:has(#preparation.forest) {
     --bar-h: clamp(34px, 9.5vw, 75px);
   }

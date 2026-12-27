@@ -5,8 +5,7 @@ import { createServer } from 'vite'
 import { finishLocation } from './finish-location.mjs'
 import balance from '../BALANCE.json' with { type: 'json' }
 
-const study = process.argv.includes('--header-study')
-const dir = study ? 'qa/forest/header/' : 'qa/forest/'
+const dir = 'qa/forest/'
 await mkdir(dir, { recursive: true })
 const server = await createServer({
   server: { host: '127.0.0.1', port: 0, open: false, hmr: false },
@@ -32,9 +31,7 @@ try {
       () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
     )
   }
-  await page.goto(
-    'http://127.0.0.1:' + server.httpServer.address().port + '/?qa' + (study ? '&header=study' : ''),
-  )
+  await page.goto('http://127.0.0.1:' + server.httpServer.address().port + '/?qa')
   await page.waitForSelector('#preparation.forest')
   await page.evaluate(() => document.fonts.ready)
   const steps = page.locator('.bloom-step')
@@ -75,12 +72,12 @@ try {
   for (const [name, w, h] of [
     ['map', 1440, 810],
     ['ref-size', 1280, 1066],
-    ['wide', 844, 390],
+    ['wide', 932, 430],
     ['small', 568, 320],
     ['square', 740, 640],
-    ['tablet', 768, 1024],
-    ['tiny', 320, 568],
-    ['phone', 390, 844],
+    ['tablet', 1024, 768],
+    ['tiny', 640, 360],
+    ['phone', 844, 390],
   ]) {
     await resize(w, h)
     const portraitPainting = await page.locator('.forest-picture').evaluate(async (img) => {
@@ -183,7 +180,7 @@ try {
     assert.deepEqual(issues, [], name)
   }
 
-  // All shortcuts are usable on a portrait screen, even before the first sale.
+  // All shortcuts are usable on a phone, even before the first sale.
   assert.equal(await page.innerText('#forest-stars b'), '0')
   assert.equal(await page.innerText('#forest-power b'), '0')
   assert.ok(await page.isHidden('#forest-rewards b'))
@@ -202,7 +199,7 @@ try {
     await panel.waitFor()
     await panel.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)))
     const rect = await panel.boundingBox()
-    assert.ok(rect.x >= 0 && rect.x + rect.width <= 390 && rect.y >= 0 && rect.y + rect.height <= 844, action)
+    assert.ok(rect.x >= 0 && rect.x + rect.width <= 844 && rect.y >= 0 && rect.y + rect.height <= 390, action)
     if (name !== 'improve') await shot(name)
     await tap('#close')
   }
@@ -232,6 +229,7 @@ try {
   assert.match(await page.innerText('#forest-stock-open'), /✓/)
 
   // A swipe starting on the building must not accidentally open goals.
+  await resize(1024, 940)
   const touch = await page.context().newCDPSession(page)
   const swipe = async (x1, x2) => {
     for (let i = 0; i <= 6; i++) {
@@ -250,12 +248,12 @@ try {
   const initial = await first()
   const orders = page.locator('#forest-orders')
   const anchored = await orders.boundingBox()
-  await swipe(75, 370)
+  await swipe(320, 720)
   assert.ok((await first()).x > initial.x + 180)
   assert.deepEqual(await orders.boundingBox(), anchored)
   await shot('river')
-  await swipe(330, 26)
-  await swipe(330, 26)
+  await swipe(720, 320)
+  await swipe(720, 320)
   await shot('pier')
   await tap('#forest-pier')
   assert.ok(await page.isDisabled('[data-shop="1"]'))
@@ -317,7 +315,7 @@ try {
       await tap('#forest-power')
       await tap('#book-close')
       assert.equal(await page.evaluate(() => window.qa.profile.sunshine), bonus)
-      await resize(320, 568)
+      await resize(640, 360)
       await tap('#forest-power')
       await tap('#florist-book [data-action="use"]')
       for (const elapsed of [0, 1]) {
@@ -363,7 +361,7 @@ try {
   await page.waitForSelector('#preparation.forest')
   assert.equal(await page.locator('.forest-rating img').count(), stars)
   assert.equal(await page.locator('.bloom-step.won').count(), balance.forestMap.pageSize)
-  await resize(390, 844)
+  await resize(844, 390)
   await tap('#settings')
   await tap('#en')
   await tap('#resume')

@@ -1,6 +1,6 @@
 # Иллюстрации для первой карты Little Bloom
 
-[Исходный образец](forest.png) · [Ранняя примерка](preview.png) · [Кадры и видео из игры](../../qa/forest/REPORT.md)
+[Исходный образец](forest.png) · [Проверка карты в Chrome](../../tests/forest.mjs)
 
 Для подготовки графики использован встроенный ImageGen. [Описание первой иллюстрации](README.md) указывает кадры из предоставленного ролика. Для игры из утверждённой иллюстрации получены фон без персонажа, вариант с запасом неба и травы для телефона, отдельный мишка, кнопки и иконки. Интерфейс и движения собраны в коде. Исходный ролик и ранняя примерка в сборку не входят.
 
@@ -21,7 +21,7 @@
 
 ## Деревянная панель
 
-Встроенный ImageGen создал цельную текстуру клёна 2172 × 724. Для игры она экспортирована через Canvas в Chrome в [maple.webp](../../src/art/maple.webp) размером 1260 × 420, качество 0,88. Одна текстура проходит под всеми тремя счётчиками. В CSS добавлены светлая кромка, тень снизу и полупрозрачные углубления. Звезда и солнце используют прежние рисунки. [Результат в Chrome](../../qa/forest/header/REPORT.md).
+Встроенный ImageGen создал цельную текстуру клёна 2172 × 724. Для игры она экспортирована через Canvas в Chrome в [maple.webp](../../src/art/maple.webp) размером 1260 × 420, качество 0,88. Одна текстура проходит под всеми тремя счётчиками. В CSS добавлены светлая кромка, тень снизу и полупрозрачные углубления. Звезда и солнце используют прежние рисунки.
 
 ```text
 Use case: stylized-concept. A production-ready hand-painted wood grain surface texture map for the upper resource bar of a cheerful casual flower shop mobile game. Ultra-wide landscape canvas, aspect ratio 3:1. Fill EVERY pixel edge to edge with the face of ONE smooth solid honey maple board viewed exactly straight-on, extending infinitely beyond all four edges. This is purely a material texture swatch for a game artist. No actual user interface, no border, no plank ends, no outline or external background.
@@ -37,7 +37,7 @@ Warm luminous golden honey, butterscotch and light chestnut, with darker caramel
 Make one precise removal edit to the supplied game background. Remove only the little standing teddy bear in front of the shop, the small bunch of flowers he holds in his paw, and his floor shadow. Paint in the small area behind him with the continuation of the shop wall, pavement and flower pots in the exact same style. Keep all other flowers including the big pots to his right. No characters. Preserve the entire remaining image unchanged pixel-for-pixel, same framing, composition, geometry, palette, sharpness and illustration. Keep the whole original wide 16:9 image edge to edge, no text, no UI, no border.
 ```
 
-## Высокий вариант для телефона и планшета
+## Фон для окна с пропорциями до 3∶2
 
 Входной рисунок — фон без мишки.
 

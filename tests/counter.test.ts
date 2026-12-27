@@ -166,12 +166,11 @@ test('unlocking a new pier menu replaces both orders but only the paying guest g
 
 test('painted compartments, scissors, till and both trays have separate touch targets', () => {
   for (const [width, height] of [
-    [320, 568],
-    [390, 844],
+    [844, 390],
     [568, 320],
     [740, 640],
-    [768, 1024],
-    [900, 1000],
+    [1000, 900],
+    [879, 800],
     [1024, 768],
     [1366, 768],
     [1920, 1080],
@@ -238,7 +237,7 @@ test('side cards stay closer to their owner than to the next guest without crowd
       }
     }
   }
-  const phone = counterFrame(390, 844)
+  const phone = counterFrame(879, 800)
   assert.equal(phone.sideOrders, false)
   for (const variants of phone.seats) {
     assert.ok(variants.every((seat) => seat.orderOffset === 0 && seat.x === variants[0].x))
@@ -247,9 +246,8 @@ test('side cards stay closer to their owner than to the next guest without crowd
 
 test('trays, pots and scissors stay on the projected worktop on phones and wide displays', () => {
   for (const [w, h] of [
-    [320, 568],
-    [390, 844],
-    [768, 1024],
+    [844, 390],
+    [1024, 768],
     [740, 640],
     [568, 320],
     [1366, 768],

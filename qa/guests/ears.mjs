@@ -4,13 +4,13 @@ import { createServer } from 'vite'
 import { arrangeOrder, tieOrder } from '../../tests/assemble.mjs'
 import balance from '../../BALANCE.json' with { type: 'json' }
 
-const { walkIn, stagger, turnaround, handoff, walkOut, guests } = balance.counter
+const { walkIn, stagger, handoff, walkOut, guests } = balance.counter
 const arrival = (kind, start) => [
   [kind, 'walk in', start, start + walkIn - guests.walk.arrival.views[0]],
   [kind, 'greeting', start + walkIn, start + walkIn + guests.greeting],
 ]
 
-// Walk-ins overlap departures. Sample both on the same game clock.
+// Sample staggered arrivals on the same game clock.
 function sample(windows) {
   // The two visible tips share a single attachment in a side view.
   const traces = windows.map(([, phase]) =>
@@ -71,7 +71,7 @@ try {
   browser = await chromium.launch({ channel: 'chrome' })
   const page = await browser.newPage({
     locale: 'ru-RU',
-    viewport: { width: 390, height: 844 },
+    viewport: { width: 844, height: 390 },
     reducedMotion: 'no-preference',
   })
   const errors = []
@@ -92,7 +92,7 @@ try {
   await page.waitForSelector('#start-shift')
   await step(3.5)
   await press('#start-shift')
-  await track(...arrival(0, 0), ...arrival(1, stagger))
+  await track(...[0, 1, 2, 3].flatMap((kind) => arrival(kind, kind * stagger)))
 
   const patience = await page.evaluate(() => window.qa.profile.shift.patience)
   for (const kind of [0, 1, 2, 3]) {
@@ -117,6 +117,9 @@ try {
     await page.waitForFunction(() => !window.qa.game.paused)
     const { width, height } = page.viewportSize()
     await page.setViewportSize({ width: height, height: width })
+    await page.locator('#rotate:modal').waitFor()
+    await page.setViewportSize({ width, height })
+    await page.locator('#rotate').waitFor({ state: 'hidden' })
     await page.evaluate(
       () => new Promise((resolve) => requestAnimationFrame(() => resolve(window.qa.advance(0)))),
     )
@@ -142,7 +145,6 @@ try {
     await track(
       [kind, 'gift', 0, handoff + guests.thanks],
       [kind, 'walk out', handoff + guests.thanks, handoff + walkOut],
-      ...(kind < 2 ? arrival(kind + 2, turnaround) : []),
     )
   }
   assert.equal(await page.evaluate(() => window.qa.profile.shift.state.served), 4)

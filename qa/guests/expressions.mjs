@@ -10,7 +10,7 @@ const names = ['Зайка', 'Енот', 'Мишка', 'Лея']
 const moments = ['Встреча', 'Ожидание', 'Первый цветок', 'Спасибо!']
 const frames = names.map(() => [])
 const crop = { width: 280, height: 324 }
-const { walkIn, stagger, turnaround, handoff, guests } = balance.counter
+const { walkIn, stagger, handoff, guests } = balance.counter
 
 function checkGrip({ paws: [left, right], knot }, pose) {
   assert.ok(left.x < knot.x && right.x > knot.x, pose + ' paws on opposite sides of the bow')
@@ -69,7 +69,7 @@ try {
   browser = await chromium.launch({ channel: 'chrome' })
   const page = await browser.newPage({
     locale: 'ru-RU',
-    viewport: { width: 1380, height: 1650 },
+    viewport: { width: 1730, height: 1650 },
     reducedMotion: 'no-preference',
   })
   page.setDefaultTimeout(12000)
@@ -97,8 +97,7 @@ try {
     assert.equal(paws.length, 2, pose + ' paw count')
     const [left, right] = paws
     if (moment === 0) {
-      // This snapshot can catch either beat of the greeting. sizes.mjs
-      // follows the whole movement, including the bear's low bow.
+      // Check the pose during the greeting, including the bear’s low bow.
       assert.ok(
         paws.every((p) => p.y >= guests.paws.restY[kind] - 22 && p.y <= guests.paws.restY[kind] + 3),
         pose + ' paws stay near the counter',
@@ -146,12 +145,6 @@ try {
     const png = await page.screenshot({ clip, animations: 'disabled' })
     frames[kind][moment] = png.toString('base64')
   }
-  async function meet(kinds, delay) {
-    await step(delay + walkIn + guests.greeting * 0.37)
-    for (const kind of kinds) await capture(kind, 0)
-    await step(guests.greeting * 0.87)
-    for (const kind of kinds) await capture(kind, 1)
-  }
   async function receive(kind, slot) {
     const guest = page.locator('.counter-guest[data-kind="' + kind + '"]')
     const sample = (dt) => guest.evaluate(readPose, { dt, scale: guests.artScale })
@@ -192,10 +185,10 @@ try {
       await advance(half / steps, true)
       if (i === steps) {
         await capture(kind, 3)
-        // Rotate at the peak of the reaction without advancing the game clock.
+        // Resize at the peak of the reaction without advancing the game clock.
         const original = page.viewportSize()
         for (const [view, width, height] of [
-          ['phone', 390, 844],
+          ['phone', 800, 360],
           ['wide', 844, 390],
         ]) {
           await resize({ width, height })
@@ -219,7 +212,13 @@ try {
   await page.evaluate(() =>
     Promise.all(Array.from(document.querySelectorAll('.shop-front img'), (i) => i.decode())),
   )
-  await meet([0, 1], stagger)
+  // All four guests arrive in sequence before the first handoff.
+  for (const kind of names.keys()) {
+    await step(kind === 0 ? walkIn + guests.greeting * 0.37 : stagger)
+    await capture(kind, 0)
+  }
+  await step(guests.greeting * 0.87)
+  for (const kind of names.keys()) await capture(kind, 1)
   for (const kind of names.keys()) {
     const slot = await page.evaluate(
       (id) => window.qa.profile.shift.state.tickets.findIndex((t) => t.guest === id),
@@ -244,7 +243,6 @@ try {
     await tieOrder(page, press, slot)
     await step(guests.reaction)
     await receive(kind, slot)
-    if (kind < 2) await meet([kind + 2], turnaround - handoff - guests.thanks)
   }
   assert.equal(await page.evaluate(() => window.qa.profile.shift.state.served), 4)
   assert.deepEqual(errors, [])

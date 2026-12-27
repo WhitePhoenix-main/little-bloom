@@ -318,8 +318,17 @@
   padding: 0.6em 0;
 }
 @media (max-height: 500px) and (orientation: landscape) {
+  main.counter #celebration:not(.compact) {
+    padding-top: calc(var(--board-top) + var(--board-h) + 3dvh);
+  }
   main #celebration:not(.compact) .shift-result {
-    font-size: min(3.88dvh, 15px);
+    font-size: min(3.55dvh, 15px);
+  }
+  #celebration:not(.compact) .prize {
+    padding: .25em 0;
+  }
+  #celebration:not(.compact) .prize .medals {
+    font-size: 2.6em;
   }
   .result-loot {
     margin-top: 0.34em;

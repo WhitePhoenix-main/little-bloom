@@ -214,31 +214,6 @@ body:has(#welcome[open]:not(.collecting))
     font-size: min(3.75vw, 3dvh);
   }
 }
-@media (max-aspect-ratio: 7/10) {
-  #welcome {
-    --unit: 15.4vw;
-    --pair: 51vw;
-  }
-  .welcome-heading {
-    top: 19%;
-  }
-  .welcome-heading p {
-    font-size: 5.3vw;
-    margin-top: 2.4dvh;
-  }
-  #welcome-items {
-    top: 47%;
-  }
-  #welcome-claim {
-    bottom: max(27dvh, 52vw);
-    font-size: 4.65vw;
-  }
-}
-@media (max-aspect-ratio: 1/2) {
-  #welcome-items {
-    top: 50%;
-  }
-}
 @media (max-height: 510px) and (aspect-ratio > 23/20) {
   #welcome {
     --banner: min(85vw, 95dvh);

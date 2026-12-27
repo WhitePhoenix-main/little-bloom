@@ -52,7 +52,7 @@ function recipe(i: number) {
 }
 export function albumRare(book: Book) {
   return (
-    '<div class="stamp-title">' +
+    '<div class="stamp-title hybrid-title">' +
     tr('Гибриды', 'Hybrids') +
     '</div><div class="book-stamps">' +
     book.rare

@@ -238,44 +238,6 @@
     --focus-y: 50%;
   }
 }
-@media (max-aspect-ratio: 19/20) {
-  .shade-cheek {
-    transform: translate(-14px, 12px);
-  }
-  .shade-back {
-    transform: translate(25px, 42px) scaleX(.79);
-  }
-  .shade-bow {
-    transform: translate(-47px, 11px);
-  }
-  #loading {
-    --art-width: 941;
-    --art-height: 1672;
-    --overscan: 1.02;
-    --focus-x: 80%;
-    --focus-y: 41%;
-    --bear-x: -95;
-    --bear-y: 407;
-    --bear-width: 675;
-    --nose-x: 778;
-    --nose-y: 659;
-    --face-size: 117;
-    --daisy: scale(calc(100 / 79), calc(100 / 63)) translate(-617px, -1086px);
-  }
-  .loading-meter {
-    width: 77%;
-    font-size: clamp(14px, 3.8vw, 26px);
-  }
-  .loading-plant {
-    --stem: calc(1.23 * var(--growth));
-    height: 8.15em;
-    bottom: -1.34em;
-    right: -1.72em;
-  }
-  .loading-track {
-    padding-right: 1.4em;
-  }
-}
 @media (prefers-reduced-motion: no-preference) {
   /* The shoulders lead. The wrists follow on a smaller arc around the
      base of the paper, with a longer return to the relaxed pose. */

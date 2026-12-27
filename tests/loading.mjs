@@ -19,12 +19,6 @@ const bearPixels = {
     flower: { daisy: [775, 765] },
     base: [590, 1080],
   },
-  tall: {
-    rock: { head: [281, 710], body: [91, 1220], apron: [210, 1308] },
-    bouquet: { paw: [362, 1260], farPaw: [621, 1288], knot: [486, 1224] },
-    flower: { daisy: [617, 1086] },
-    base: [405, 1430],
-  },
 }
 
 // Sample the cycles without waiting for them, preserving the relative timing of the layers.
@@ -273,11 +267,9 @@ try {
   for (const [name, width, height, art] of [
     ['wide', 1440, 810, 'wide'],
     ['ref-size', 1280, 1066, 'square'],
-    ['square', 1000, 1000, 'square'],
-    ['tablet', 768, 920, 'tall'],
+    ['compact', 1024, 980, 'square'],
+    ['tablet', 1024, 768, 'square'],
     ['small-wide', 568, 320, 'wide'],
-    ['small-portrait', 320, 568, 'tall'],
-    ['portrait', 390, 844, 'tall'],
   ]) {
     await page.setViewportSize({ width, height })
     await page.waitForFunction(
@@ -323,7 +315,7 @@ try {
     assert.ok(await smile.isVisible(), name + ' missing bear smile')
     assert.ok(await rabbit.locator('canvas.loading-rabbit-body').isVisible(), name)
     assert.equal(await rabbit.locator('canvas.loading-ear').count(), 2, name)
-    // The right ear reaches almost one face width past the nose in all three pictures.
+    // The right ear reaches almost one face width past the nose in both pictures.
     const face = await rabbit.locator('svg.loading-bunny').boundingBox()
     assert.ok(face.x + 1.4 * face.width <= width, name + ' cropped rabbit ear')
     const ribbons = loading.locator('.loading-bouquet > canvas.loading-ribbon:visible')
@@ -522,7 +514,7 @@ try {
   assert.deepEqual(errors, [])
   console.log(
     browser.version(),
-    'loading labels, plant growth, bear and rabbit motion, seven viewports, forest goals OK',
+    'loading labels, plant growth, bear and rabbit motion, five landscape viewports, forest goals OK',
     frames.length,
     'frames',
   )

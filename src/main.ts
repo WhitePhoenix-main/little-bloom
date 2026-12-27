@@ -40,6 +40,9 @@ import { welcomeScreen } from './welcome'
 
 const preview = new URLSearchParams(location.search)
 const qa = import.meta.env.DEV && preview.has('qa')
+const portrait = matchMedia('(orientation: portrait)')
+const rotate = document.querySelector<HTMLDialogElement>('#rotate')!
+rotate.oncancel = (event) => event.preventDefault()
 const loading = loadingScreen(qa)
 const portal = platform()
 const audio = soundscape()
@@ -668,7 +671,7 @@ cameraButton.onclick = () => {
   resize()
 }
 function advance(dt: number) {
-  if (forestUI.confirming()) return
+  if (portrait.matches || forestUI.confirming()) return
   const done = game.ordersDone.length
   const events = profile.tick(dt, atCounter)
   previousDew = game.dew
@@ -711,12 +714,16 @@ document.addEventListener('visibilitychange', () => {
   last = 0
 })
 window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && !game.paused) {
+  if (e.key !== 'Escape') return
+  if (portrait.matches) e.preventDefault()
+  else if (!game.paused) {
     ui.close()
     draw()
   }
 })
-window.addEventListener('resize', resize)
+window.addEventListener('resize', () => {
+  if (!portrait.matches) resize()
+})
 let savePaused = document.hidden
 let welcome: HTMLDialogElement | undefined
 const map = shopMap(() => profile, syncPause, go)
@@ -758,9 +765,17 @@ const settings = options(
   notify,
 )
 function syncPause() {
-  const blocked = !loading.screen.hidden || portal.paused()
+  const blocked = !loading.screen.hidden || portal.paused() || portrait.matches
   main.inert = blocked || !!welcome?.open
   if (welcome) welcome.inert = blocked
+  // Native dialogs (including a late save warning) sit above every z-index.
+  // Keep the underlying dialog open so the player returns to the same action.
+  if (!portrait.matches) {
+    if (rotate.open) rotate.close()
+  } else if (saves && document.activeElement !== rotate) {
+    if (rotate.open) rotate.close()
+    rotate.showModal()
+  }
   game.paused =
     savePaused ||
     document.hidden ||
@@ -777,10 +792,11 @@ function syncPause() {
   portal.gameplay(!game.paused)
 }
 function handleInput() {
-  if (!loading.screen.hidden || portal.paused()) return
+  if (!loading.screen.hidden || portal.paused() || portrait.matches) return
   portal.input()
   audio.unlock()
 }
+portrait.addEventListener('change', syncPause)
 window.addEventListener('focus', syncPause)
 window.addEventListener('blur', () => audio.mute(true))
 window.addEventListener('pointerdown', handleInput, true)
@@ -793,7 +809,7 @@ window.addEventListener(
   true,
 )
 window.addEventListener('contextmenu', (e) => e.preventDefault())
-game.paused = document.hidden
+game.paused = document.hidden || portrait.matches
 enter()
 // The illustrated map covers the canvas. Warm its shaders without drawing a hidden garden.
 if (!atCounter && !inGarden) {

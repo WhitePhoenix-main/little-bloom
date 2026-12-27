@@ -4,8 +4,8 @@ import { chromium } from 'playwright-core'
 import { pressHud } from './hud.mjs'
 import { createServer } from 'vite'
 
-const output = 'qa/shifts/settings'
-const portrait = { width: 320, height: 568 }
+const output = 'qa/settings'
+const phone = { width: 844, height: 390 }
 const landscape = { width: 568, height: 320 }
 const report = {
   device: 'Настольный Chrome с сенсорной эмуляцией и DPR 3',
@@ -30,9 +30,12 @@ async function ready() {
 async function rotate(viewport) {
   await page.setViewportSize(viewport)
   await page.waitForFunction(({ width, height }) => {
-    const canvas = document.querySelector('canvas')
-    const horizontal = canvas.width > canvas.height
-    return innerWidth === width && innerHeight === height && horizontal === width > height
+    const canvas = document.querySelector('main > canvas')
+    return (
+      innerWidth === width &&
+      innerHeight === height &&
+      Math.abs(canvas.width / canvas.height - width / height) < 0.02
+    )
   }, viewport)
 }
 
@@ -127,7 +130,7 @@ async function preferences() {
   await check('settings-ru', 'options')
   await rotate(landscape)
   await check('settings-ru-small', 'options')
-  await rotate(portrait)
+  await rotate(phone)
   await sounds(true, true)
   await tap('music')
   await sounds(false, true)
@@ -179,7 +182,7 @@ async function menus(location) {
       ? ['Upgrades', 'Neighbors’ Orders', 'Forest Shop']
       : ['Workshop', 'Send Bouquets', 'Lakeside Pier']
   for (const [orientation, viewport] of [
-    ['portrait', portrait],
+    ['phone', phone],
     ['landscape', landscape],
   ]) {
     await rotate(viewport)
@@ -202,7 +205,7 @@ async function menus(location) {
 }
 
 async function measurement() {
-  await rotate(portrait)
+  await rotate(phone)
   await settings()
   await page.evaluate(() => window.qa.live(true))
   await tap('measure')
@@ -212,6 +215,18 @@ async function measurement() {
   const began = Date.now()
   await page.waitForFunction((time) => window.qa.game.time > 1.3 + time, start.time)
   await check('meter-live')
+  assert.equal(report.soundStates.at(-1), 'running')
+  await page.setViewportSize({ width: phone.height, height: phone.width })
+  await page.locator('#rotate:modal').waitFor()
+  const blocked = await current()
+  assert.ok(blocked.paused)
+  await page.waitForTimeout(500)
+  assert.deepEqual(await current(), blocked)
+  assert.equal(report.soundStates.at(-1), 'suspended')
+  await rotate(phone)
+  await resume()
+  await page.waitForFunction((time) => window.qa.game.time > time + 0.3, blocked.time)
+  assert.equal(report.soundStates.at(-1), 'running')
   await settings()
   const paused = await current()
   const frozen = await text('meter')
@@ -243,8 +258,8 @@ async function measurement() {
     pausedReading: frozen,
   }
   await check('measurement-landscape', 'options')
-  await rotate(portrait)
-  await check('measurement-portrait', 'options')
+  await rotate(phone)
+  await check('measurement-phone', 'options')
   assert.equal(await text('reading'), result)
   await tap('resume')
   await resume()
@@ -257,7 +272,7 @@ try {
   browser = await chromium.launch({ channel: 'chrome', headless: true })
   report.chrome = browser.version()
   const context = await browser.newContext({
-    viewport: portrait,
+    viewport: phone,
     deviceScaleFactor: 3,
     hasTouch: true,
     isMobile: true,
@@ -273,13 +288,13 @@ try {
   for (const event of ['WebAudio.contextCreated', 'WebAudio.contextChanged'])
     audio.on(event, ({ context }) => report.soundStates.push(context.contextState))
   await audio.send('WebAudio.enable')
-  await page.goto(url)
+  await page.goto(url, { timeout: 30000 })
   await ready()
   await tap('start-shift')
   await preferences()
   await menus('forest')
   // Built-in, isolated demo reaches the pier using the normal game simulation.
-  await page.goto(url + '&preview=lake')
+  await page.goto(url + '&preview=lake', { timeout: 30000 })
   await ready()
   await tap('start-shift')
   assert.equal(await page.evaluate(() => window.qa.profile.active), 'lake')

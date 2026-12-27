@@ -136,10 +136,10 @@ try {
   for (const [name, width, height] of [
     ['reference-size', 1280, 1066],
     ['desktop', 1280, 720],
-    ['phone', 390, 844],
-    ['tiny', 320, 568],
+    ['phone', 844, 390],
+    ['tiny', 640, 360],
     ['small', 568, 320],
-    ['tablet', 768, 1024],
+    ['tablet', 1024, 768],
   ]) {
     await page.setViewportSize({ width, height })
     await tick()
@@ -264,7 +264,7 @@ try {
   await tap('#en')
   await tap('#resume')
   await page.waitForFunction(() => !window.qa.game.paused)
-  await page.setViewportSize({ width: 390, height: 844 })
+  await page.setViewportSize({ width: 844, height: 390 })
   await tap('.bloom-step.today')
   await checkLevel(1)
   assert.match(await page.innerText('#book-title'), /Level\s*2/i)
@@ -281,7 +281,7 @@ try {
   await tap('#level-help')
   await shot('festival-help')
   await tap('#book-close')
-  await page.setViewportSize({ width: 320, height: 568 })
+  await page.setViewportSize({ width: 844, height: 390 })
   const last = page.locator('.bloom-step.later').last()
   await last.tap()
   await checkLevel(Number(await last.getAttribute('data-stage')))

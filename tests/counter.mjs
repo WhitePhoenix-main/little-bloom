@@ -76,10 +76,10 @@ try {
     ['square', 740, 640],
     ['side-threshold', 880, 800],
     ['top-threshold', 879, 800],
-    ['tablet', 768, 1024],
+    ['tablet', 1024, 768],
     ['small', 568, 320],
-    ['tiny', 320, 568],
-    ['phone', 390, 844],
+    ['tiny', 640, 360],
+    ['phone', 844, 390],
   ]) {
     await resize(w, h)
     await show(name)
@@ -227,7 +227,8 @@ try {
   assert.ok(during.trays[0].wrapping > 0)
   await show('wrap')
   await tap('#camera')
-  assert.ok(await page.isVisible('#plots .tag:not([hidden])'))
+  // The tag nearest the bear can be hidden while he walks over the bed.
+  assert.ok(await page.isVisible('#plots .tag:visible'))
   assert.ok(await page.isVisible('nav #improve'))
   await show('garden')
   assert.ok(await page.isHidden('#pad-0'))
@@ -301,7 +302,7 @@ try {
     const slot = Number((await ticket.getAttribute('id')).split('-')[1])
     const order = (await state()).tickets[slot]
     if (lane === 3) {
-      await resize(390, 844)
+      await resize(844, 390)
       if ((await state()).stock[0] < order.need[0]) await step(12)
       await show('last')
     }
@@ -353,7 +354,7 @@ try {
   await tap('#dew')
   assert.equal(await page.getAttribute('#dew', 'aria-pressed'), 'false')
   for (const [width, height] of [
-    [320, 568],
+    [640, 360],
     [568, 320],
     [1280, 1066],
   ]) {

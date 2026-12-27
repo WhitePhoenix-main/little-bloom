@@ -108,7 +108,7 @@ function play() {
 try {
   await server.listen()
   browser = await chromium.launch({ channel: 'chrome', headless: true })
-  const phone = { width: 390, height: 844 }
+  const phone = { width: 844, height: 390 }
   const page = await browser.newPage({ viewport: phone, locale: 'ru-RU', hasTouch: true, isMobile: true })
   page.setDefaultTimeout(5000)
   const errors = []
@@ -219,7 +219,7 @@ try {
     }
     if (location === 5 || location === 1 || location === 8) {
       for (const [width, height] of [
-        [320, 568],
+        [640, 360],
         [568, 320],
         [667, 375],
         [844, 390],

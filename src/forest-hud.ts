@@ -2,7 +2,6 @@ import { tr } from './i18n'
 import type { Profile } from './profile'
 import { get } from './ui'
 import { forestIcons } from './forest-icons'
-import { headerStudy } from './forest-header-study'
 import orders from './art/orders.webp?inline'
 import trophy from './art/tasks.webp?inline'
 import bouquet from './art/bouquet.webp?inline'
@@ -52,11 +51,6 @@ export function forestHud(panel: HTMLElement) {
   const avatar = get('forest-profile')
   const ordersButton = get('forest-orders')
   const rewardsButton = get('forest-rewards')
-  // The preview adds the coin flight to the same map layout.
-  const study =
-    import.meta.env.DEV && new URLSearchParams(location.search).get('header') === 'study'
-      ? headerStudy(panel)
-      : undefined
   const label = (id: string, value: string) => {
     get('forest-' + id).querySelector('span')!.textContent = value
   }
@@ -91,7 +85,6 @@ export function forestHud(panel: HTMLElement) {
     label('workshop', tr('Улучшения', 'Upgrades'))
     alert(ordersButton, game.order === null && game.availableOrders.length ? '!' : '')
     alert(rewardsButton, available ? String(available) : '')
-    study?.(p)
   }
 
   function sunshine(charges: number, seconds: number) {

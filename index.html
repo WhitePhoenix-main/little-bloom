@@ -10,13 +10,24 @@
     <title>Little Bloom · Цветочная лавка</title>
     <link rel="icon" type="image/svg+xml" href="./bloom.svg" />
     <!-- Paint before the game module and its fonts arrive. -->
-    <style>/* loading.css *//* loading-drift.css */</style>
+    <style>/* rotate.css *//* loading.css *//* loading-drift.css */</style>
   </head>
   <body>
+    <dialog id="rotate" aria-labelledby="rotate-title" aria-describedby="rotate-help" style="--turn: __ROTATE_MS__ms">
+      <img src="./src/art/loading-tall.webp" loading="lazy" alt="" />
+      <!-- rotate.svg -->
+      <h1 id="rotate-title">
+        <span lang="ru">Поверните экран</span>
+        <span lang="en">Rotate your screen</span>
+      </h1>
+      <p id="rotate-help">
+        <span lang="ru">Для игры держите телефон или планшет горизонтально</span>
+        <span lang="en">Hold your phone or tablet horizontally to play</span>
+      </p>
+    </dialog>
     <div id="loading" style="__LOADING_TIMES__">
       <div class="loading-scene">
         <picture>
-          <source media="(max-aspect-ratio: 19/20)" srcset="./src/art/loading-tall.webp" />
           <source media="(max-aspect-ratio: 3/2)" srcset="./src/art/loading-square.webp" />
           <img src="./src/art/loading-wide.webp" alt="" fetchpriority="high" />
         </picture>

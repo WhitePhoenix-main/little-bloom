@@ -109,7 +109,7 @@ try {
     const items = page.locator('#fittings button:visible')
     const count = await items.count()
     assert.equal(count, name === 'lake' ? 5 : 6, name)
-    await size(...(index % 2 ? [390, 844] : [1280, 720]))
+    await size(...(index % 2 ? [844, 390] : [1280, 720]))
     const actions = await items.evaluateAll((buttons) => buttons.map((b) => b.dataset.tool))
     const tool = (kind) => '#fittings button[data-tool="' + kind + '"]'
     const choices = await page
@@ -153,17 +153,17 @@ try {
       await step(4)
       await shot('request-phone')
       for (const [w, h] of [
-        [320, 568],
+        [640, 360],
         [568, 320],
         [667, 375],
         [740, 640],
-        [768, 1024],
-        [900, 1000],
+        [1024, 768],
+        [1000, 900],
         [1024, 768],
         [1366, 768],
       ]) {
         await size(w, h)
-        if ([320, 568, 768].includes(w)) await shot('tools-' + w)
+        if ([640, 568, 1024].includes(w)) await shot('tools-' + w)
       }
       await size(1280, 720)
       await shot('request')
@@ -231,8 +231,8 @@ try {
         assert.ok(await page.isHidden('#worktop'))
         await size(1280, 720)
         await shot('garden-1280')
-        await size(390, 844)
-        await shot('garden-390')
+        await size(844, 390)
+        await shot('garden-844')
         assert.ok(await page.isHidden('#ticket-0'))
         await tap('#camera')
         await step(0)
@@ -282,7 +282,7 @@ try {
       assert.deepEqual((await tray()).arrangement, arranged)
     }
     if (name === 'mail') {
-      await size(390, 844)
+      await size(844, 390)
       await step(3.2)
       await shot('mail-phone')
     }
@@ -336,7 +336,7 @@ try {
   // The next guest is the first who can ask for a card.
   await page.goto(url.replace('&tools', '') + 'mail')
   await ready()
-  await size(390, 844)
+  await size(844, 390)
   await page.evaluate(finishLocation, true)
   await tap('#next-shift')
   await tap('#start-shift')

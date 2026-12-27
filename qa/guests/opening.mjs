@@ -6,15 +6,15 @@ import { createServer } from 'vite'
 
 // Record the actual first click with the browser clock, including GPU stalls.
 // Never drive the simulation, discard a wait or synthesize missing poses.
-const portrait = process.argv.includes('--portrait')
+const phone = process.argv.includes('--phone')
 const service = process.argv.includes('--service')
-const viewport = portrait
-  ? { width: 390, height: 844 }
+const viewport = phone
+  ? { width: 844, height: 390 }
   : service
     ? { width: 1280, height: 1066 }
     : { width: 1152, height: 824 }
 const file =
-  'qa/guests/' + (service ? 'counter-scale' : 'four-opening') + (portrait ? '-portrait' : '') + '.mp4'
+  'qa/guests/' + (service ? 'counter-scale' : 'four-opening') + (phone ? '-phone' : '') + '.mp4'
 const server = await createServer({ server: { host: '127.0.0.1', port: 0, open: false, hmr: false } })
 let browser
 const shots = []

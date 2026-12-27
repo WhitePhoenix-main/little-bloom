@@ -1,0 +1,101 @@
+/* Paint on the very first frame, even before the game can open the modal. */
+#rotate,
+html:lang(ru) #rotate [lang='en'],
+html:lang(en) #rotate [lang='ru'] {
+  display: none;
+}
+@media (orientation: portrait) {
+  #loading {
+    visibility: hidden;
+  }
+  #rotate {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    box-sizing: border-box;
+    margin: 0;
+    border: 0;
+    outline: none;
+    padding: 0 4vw max(6dvh, calc(env(safe-area-inset-bottom) + 1em));
+    overflow: hidden;
+    user-select: none;
+    touch-action: none;
+    background: #186c65;
+    color: #fffcef;
+    font:
+      900 min(4.6vw, 2.8dvh, 30px)/1.3 Nunito,
+      Arial,
+      sans-serif;
+    text-align: center;
+    text-shadow: 0 0.11em 0.2em #073f39;
+  }
+  #rotate img,
+  #rotate::before {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 48% 49%;
+    z-index: -2;
+  }
+  #rotate::before {
+    content: '';
+    z-index: -1;
+    background: linear-gradient(transparent 46%, #06353555 56%, #063a38ed 80%, #10574f);
+  }
+  #rotate svg {
+    width: min(46vw, 26dvh, 300px);
+    filter: drop-shadow(0 0.18em 0.2em #0438319c);
+  }
+  #rotate h1 {
+    margin: 0.25em 0;
+    font-size: 1.77em;
+    line-height: 1.1;
+  }
+  #rotate p {
+    max-width: 17em;
+    margin: 0;
+    color: #ffecb4;
+    text-wrap: balance;
+  }
+  .rotate-phone {
+    transform-origin: center;
+    transform: rotate(90deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .rotate-phone {
+      animation: turn-to-play var(--turn) ease-in-out infinite;
+    }
+  }
+}
+@keyframes turn-to-play {
+  0%,
+  15% {
+    transform: rotate(0);
+  }
+  47% {
+    transform: rotate(94deg);
+  }
+  55%,
+  85% {
+    transform: rotate(90deg);
+    opacity: 1;
+  }
+  93% {
+    transform: rotate(90deg);
+    opacity: 0;
+  }
+  94% {
+    transform: rotate(0);
+    opacity: 0;
+  }
+}

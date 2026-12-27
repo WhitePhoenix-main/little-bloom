@@ -59,6 +59,7 @@ try {
       const { game, shift } = window.qa.profile
       return {
         coins: game.coins,
+        pending: shift.pending,
         stock: game.beds.map((_, i) => shift.available(game, i)),
         served: shift.state.served,
         tickets: shift.state.tickets,
@@ -73,12 +74,12 @@ try {
   await shot('sow')
   await tap('#garden-stock button:first-child')
   await step(1.45)
-  await shot('sprouts', 390, 844)
+  await shot('sprouts', 844, 390)
   await step(3.3)
   await shot('harvest')
   assert.equal((await state()).stock[0], balance.shifts.stemsAtHarvest)
   await step(35)
-  await shot('stock', 390, 844)
+  await shot('stock', 844, 390)
   const stored = await state()
   assert.equal(stored.coins, 0)
   assert.equal(stored.stock[0], balance.shifts.basket)
@@ -103,27 +104,30 @@ try {
   await shot('sale')
   const paid = await state()
   assert.equal(paid.served, 1)
-  assert.ok(paid.coins > 0)
+  assert.equal(paid.coins, 0)
+  assert.ok(paid.pending > 0)
   await tap('#camera')
   await step(42)
   assert.equal((await state()).combo, paid.combo)
   assert.equal((await state()).coins, paid.coins)
   await tap('#improve')
-  assert.ok(await page.isVisible('#upgrade-1'))
+  assert.match(await page.innerText('#panel'), /между попытками/i)
   await tap('#close')
   await tap('#camera')
   await page.evaluate(finishLocation, true)
-  await tap('#collapse')
-  await tap('#camera')
+  await tap('#next-shift')
+  assert.ok((await state()).coins >= paid.pending)
+  await tap('#start-shift')
+  await page.evaluate(finishLocation, true)
+  await tap('#next-shift')
+  // The shop supplies tulips after level two at no cost.
   const funds = (await state()).coins
-  await tap('#improve')
-  await tap('#upgrade-1')
+  await tap('#prepare-garden')
   await step(25)
   const grown = await state()
-  assert.equal(grown.coins, funds - balance.beds[1].costs[0])
+  assert.equal(grown.coins, funds)
   assert.ok(grown.stock[1] > 0)
-  await tap('#camera')
-  await tap('#next-shift')
+  await tap('#garden-note')
   await tap('#start-shift')
   await step(1.7)
   assert.equal((await state()).stock[1], grown.stock[1])
@@ -132,14 +136,14 @@ try {
   assert.ok(await page.isVisible('#garden-stock'))
   await step(4)
   await shot('forest')
-  await shot('forest-phone', 390, 844)
-  await shot('small', 320, 568)
+  await shot('forest-phone', 844, 390)
+  await shot('small', 640, 360)
   await shot('wide', 568, 320)
   await open('&preview=mail&tools')
   await tap('#start-shift')
   await tap('#camera')
   await shot('mail')
-  await shot('mail-phone', 390, 844)
+  await shot('mail-phone', 844, 390)
   await open('&preview=lake')
   await tap('#start-shift')
   await tap('#camera')
@@ -150,7 +154,7 @@ try {
   assert.deepEqual(errors, [])
   console.log(
     browser.version(),
-    'garden supply, manual sale, tips, upgrades, three gardens and four sizes passed',
+    'garden supply, manual sale, tips, tulip unlock, three gardens and four sizes passed',
   )
 } finally {
   await browser?.close()

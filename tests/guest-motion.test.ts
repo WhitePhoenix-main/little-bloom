@@ -232,7 +232,7 @@ test('a late browser frame cannot skip the turn of an arriving or departing cust
 
 test('guests enter from opposite sides, greet in place and keep the lane when the order list changes', () => {
   for (const [w, h] of [
-    [320, 568],
+    [568, 320],
     [1280, 1066],
     [1366, 768],
   ]) {
@@ -311,7 +311,7 @@ test('guests walk inward in profile, finish their turn at the tray and greet wit
   assert.equal(layout.frames, 36)
   assert.equal(views[0], guests.leadIn)
   const travel = walkIn - views[views.length - 1]
-  const f = counterFrame(390, 844)
+  const f = counterFrame(879, 800)
   for (const kind of [0, 1, 2, 3]) {
     for (const lane of [0, 1]) {
       const start = lane ? balance.counter.stagger : balance.counter.turnaround
@@ -957,9 +957,9 @@ test('pausing or resizing during a greeting, preparation or sale preserves both 
         guestPosition(counterFrame(width, height), v, pose)
         return [-1, 1].map((side) => armPose(pose, kind, side))
       }
-      const initial = render(390, 844)
+      const initial = render(879, 800)
       assert.deepEqual(render(844, 390), initial)
-      assert.deepEqual(render(390, 844), initial)
+      assert.deepEqual(render(879, 800), initial)
     }
   }
 })

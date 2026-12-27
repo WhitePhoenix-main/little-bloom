@@ -46,12 +46,13 @@ export default defineConfig({
             'drift-time': loading.driftMs,
           }
           return html
-            .replace(/\/\* (loading(?:-drift)?\.css|loading-motion\.js) \*\//g, (_, file) =>
+            .replace(/\/\* (rotate\.css|loading(?:-drift)?\.css|loading-motion\.js) \*\//g, (_, file) =>
               readFileSync(new URL('./src/' + file, import.meta.url), 'utf8'),
             )
-            .replace(/<!-- (loading-[a-z]+\.svg) -->/g, (_, file) =>
+            .replace(/<!-- ((?:loading-[a-z]+|rotate)\.svg) -->/g, (_, file) =>
               readFileSync(new URL('./src/art/' + file, import.meta.url), 'utf8'),
             )
+            .replace('__ROTATE_MS__', String(loading.rotateMs))
             .replaceAll('__LOADING_START__', String(loading.start))
             .replace(
               '__LOADING_TIMES__',

@@ -217,7 +217,7 @@ try {
   assert.ok((await state()).stock[0] >= 4, 'enough stems for a mistake and a retry')
   // Exercise native touch capture on the newly opened tray. Mistakes now
   // consume the chosen material and can be kept for later or discarded.
-  await resize(390, 844)
+  await resize(844, 390)
   const beforeTouch = await state()
   await touchDrag('pot-0', 'pad-1', true)
   assert.deepEqual(await state(), beforeTouch)
@@ -283,9 +283,9 @@ try {
   await loose(1, [2, 1])
   const sizes = [
     [568, 320],
-    [320, 568],
+    [640, 360],
     [740, 640],
-    [390, 844],
+    [844, 390],
   ]
   await show('paper')
   for (const [w, h] of sizes) {
@@ -337,7 +337,7 @@ try {
   await step(1)
   assert.equal(await wings.count(), 0)
   await show('mixed')
-  await resize(390, 844)
+  await resize(844, 390)
   await show('phone-mixed')
   await touchDrag('rack-peach', 'pad-1')
   assert.equal((await state()).trays[1].arrangement.paper, 'peach')
@@ -407,7 +407,7 @@ try {
   assert.equal(await page.locator('.guest-hold [data-paw]').count(), 4)
   await show('handoff')
   // Resizing mid-handoff should keep the bouquet between the paws.
-  await resize(390, 844)
+  await resize(844, 390)
   for (const lane of [0, 1]) {
     const hands = page.locator('.guest-hold[data-lane="' + lane + '"] [data-paws]')
     const grip = await hands.boundingBox()

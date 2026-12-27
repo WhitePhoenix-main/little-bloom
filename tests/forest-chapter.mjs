@@ -8,8 +8,8 @@ const folder = 'qa/forest-chapter/'
 const levels = balance.campaign.forest.levels
 const sizes = [
   [1280, 720],
-  [360, 800],
-  [390, 844],
+  [800, 360],
+  [1024, 768],
   [844, 390],
 ]
 await mkdir(folder, { recursive: true })
@@ -70,7 +70,7 @@ try {
     )
     assert.deepEqual(issues, [])
   }
-  await page.goto('http://127.0.0.1:' + server.httpServer.address().port + '/?qa')
+  await page.goto('http://127.0.0.1:' + server.httpServer.address().port + '/?qa', { timeout: 30000 })
   await page.waitForFunction(() => window.qa?.game && !window.qa.game.paused, null, { timeout: 30000 })
   await step(0)
   await shot('map')

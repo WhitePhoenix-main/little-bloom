@@ -230,48 +230,39 @@ main.counter #tickets {
     scale: 1.08;
   }
 }
-@media (aspect-ratio < 67/100) {
-  main.counter #tickets {
-    --type: min(3.2vw, 1.8dvh, 24px);
-    --card-height: min(39vw, var(--space) * 0.9);
-    --card-width: 22.8vw;
+main.counter:not(.side-orders) #tickets {
+  .ticket:has(.order-parts:empty) {
+    width: min(var(--card-width), var(--card-height) * 1.55);
   }
-}
-@media (aspect-ratio >= 67/100) {
-  main.counter:not(.side-orders) #tickets {
-    .ticket:has(.order-parts:empty) {
-      width: min(var(--card-width), var(--card-height) * 1.55);
-    }
-    .slip {
-      padding: 0.61em 0.54em 0.65em 1.42em;
-      grid-template-columns: minmax(0, 1fr) minmax(0, var(--aside, 0fr));
-      grid-template-rows: minmax(0, 1fr);
-      border-radius: 15% / 23%;
-    }
-    .slip:has(.order-parts:not(:empty)) {
-      --aside: 0.88fr;
-    }
-    .ingredients[data-size='3']:only-child {
-      flex-wrap: wrap;
-      max-height: 100%;
-      gap: 0.08em;
-    }
-    .ingredients[data-size='3']:only-child i {
-      width: 48%;
-      height: 47%;
-    }
-    .ingredients[data-size='3']:only-child em {
-      font-size: 0.95em;
-    }
-    .tip-track {
-      top: 17%;
-      bottom: 17%;
-      left: 5.3%;
-      width: 5%;
-    }
-    .ticket .order-hint {
-      top: 115%;
-    }
+  .slip {
+    padding: 0.61em 0.54em 0.65em 1.42em;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--aside, 0fr));
+    grid-template-rows: minmax(0, 1fr);
+    border-radius: 15% / 23%;
+  }
+  .slip:has(.order-parts:not(:empty)) {
+    --aside: 0.88fr;
+  }
+  .ingredients[data-size='3']:only-child {
+    flex-wrap: wrap;
+    max-height: 100%;
+    gap: 0.08em;
+  }
+  .ingredients[data-size='3']:only-child i {
+    width: 48%;
+    height: 47%;
+  }
+  .ingredients[data-size='3']:only-child em {
+    font-size: 0.95em;
+  }
+  .tip-track {
+    top: 17%;
+    bottom: 17%;
+    left: 5.3%;
+    width: 5%;
+  }
+  .ticket .order-hint {
+    top: 115%;
   }
 }
 /* A side card spans the space from the HUD to the worktop. Its short

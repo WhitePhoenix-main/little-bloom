@@ -177,11 +177,6 @@ main:not(.counter) .order-hint {
   left: 67%;
   top: 62%;
 }
-@media (aspect-ratio < 89/100) {
-  .tray-tools .undo {
-    top: 10%;
-  }
-}
 @media (max-height: 450px) {
   .tray-tools button {
     width: clamp(24px, 7dvh, 30px);
