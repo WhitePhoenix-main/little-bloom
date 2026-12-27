@@ -65,12 +65,22 @@ try {
       const [turn] = el.getAnimations()
       turn.pause()
       turn.currentTime = t * turn.effect.getTiming().duration
-      const rect = el.getBoundingClientRect()
-      return rect.width > rect.height
+      const style = getComputedStyle(el)
+      const matrix = new DOMMatrix(style.transform)
+      return {
+        angle: Math.round((Math.atan2(matrix.b, matrix.a) * 180) / Math.PI),
+        opacity: Number(style.opacity),
+      }
     }, fraction)
-  assert.equal(await pose(0), false)
+  assert.deepEqual(await pose(0), { angle: 0, opacity: 1 })
   await shot('rotate-start')
-  assert.equal(await pose(0.7), true)
+  // The phone must stay upright while fading back in, including the loop boundary.
+  const appearing = await pose(0.97)
+  assert.ok(appearing.opacity > 0 && appearing.opacity < 1)
+  assert.equal(appearing.angle, 0)
+  await shot('rotate-appearing')
+  for (const t of [0.999, 1, 1.001]) assert.equal((await pose(t)).angle, 0)
+  assert.deepEqual(await pose(0.7), { angle: 90, opacity: 1 })
   await shot('rotate-end')
   await page.keyboard.press('Escape')
   await page.keyboard.press('Enter')

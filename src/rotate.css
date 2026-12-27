@@ -79,8 +79,10 @@ html:lang(en) #rotate [lang='ru'] {
 }
 @keyframes turn-to-play {
   0%,
-  15% {
+  15%,
+  100% {
     transform: rotate(0);
+    opacity: 1;
   }
   47% {
     transform: rotate(94deg);

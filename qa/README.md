@@ -18,7 +18,7 @@
 | `pnpm run qa:service`, `pnpm run qa:campaign` | Весь маршрут через интерфейс и проверка переноса сохранения | `service`, `campaign` |
 | `pnpm run qa:portals` | События локальных имитаций SDK | `counter/portals` |
 
-В `mobile` файлы `rotate-start.png` и `rotate-end.png` показывают две фазы поворота. Кадры `rotate-tablet.png` и `rotate-reduced.png` показывают планшет и режим сокращённого движения. После возврата идут `map.png`, `garden.png`, `bouquet.png` и `sale.png`.
+В `mobile` файлы `rotate-start.png` и `rotate-end.png` показывают начало и конец поворота. Кадр `rotate-appearing.png` показывает повторное появление телефона в вертикальном положении. Кадры `rotate-tablet.png` и `rotate-reduced.png` показывают планшет и режим сокращённого движения. После возврата идут `map.png`, `garden.png`, `bouquet.png` и `sale.png`.
 
 Для проверки отдельных движений гостей используйте [сценарии прилавка](guests/). Для проверки автономной игры выполните `pnpm run test:offline`. Состав материалов для каталога описан в [документации площадок](../docs/PLATFORMS.md).
 
