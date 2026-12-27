@@ -1,7 +1,7 @@
 import { forestBear } from './forest-bear'
 import { balance } from './shop'
-import wide from './art/forest.webp?inline'
-import tall from './art/forest-tall.webp?inline'
+import wide from './art/forest.webp'
+import tall from './art/forest-tall.webp'
 
 // The SVG road and its button positions share the same parabola. The two
 // short tails follow the bend towards the bridge and the pier.

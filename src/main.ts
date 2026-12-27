@@ -810,6 +810,8 @@ window.addEventListener(
 )
 window.addEventListener('contextmenu', (e) => e.preventDefault())
 game.paused = document.hidden || portrait.matches
+const showWelcome = (!qa || preview.has('welcome')) && !inGarden
+const portraitsReady = showWelcome && profile.welcomeGift ? counter.prepareWelcome() : undefined
 enter()
 // The illustrated map covers the canvas. Warm its shaders without drawing a hidden garden.
 if (!atCounter && !inGarden) {
@@ -817,6 +819,7 @@ if (!atCounter && !inGarden) {
   else await stage.prepare()
 }
 loading.progress('frame')
+await portraitsReady
 await loading.finish()
 saves = saveMenu(
   session.journal,
@@ -835,7 +838,7 @@ saves = saveMenu(
   },
 )
 // A storage warning takes precedence. An active shift resumes directly at the counter.
-if ((!qa || preview.has('welcome')) && !inGarden && !saves.paused()) {
+if (showWelcome && !saves.paused()) {
   welcome = welcomeScreen(profile, change, () => {
     welcome = undefined
     syncPause()
@@ -843,6 +846,8 @@ if ((!qa || preview.has('welcome')) && !inGarden && !saves.paused()) {
   })
 }
 portal.ready(syncPause)
+// Only the first guest needs a turn sheet while the player is still on the map.
+if (profile.shift.preparing && !portrait.matches) counter.prepareOpening(profile, !reduced.matches)
 if (qa) {
   Object.assign(window, {
     qa: {

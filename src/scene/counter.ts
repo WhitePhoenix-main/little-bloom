@@ -1,11 +1,13 @@
 import { Group } from 'three'
-import { CounterQueue, counterFrame, type CounterFrame } from '../counter'
+import { CounterQueue, counterFrame, guestKind, type CounterFrame } from '../counter'
 import { shelfSize } from '../florist-tools'
 import { balance } from '../shop'
 import type { Profile } from '../profile'
 import { group } from './primitives'
 import { shopfront } from './shopfront'
 import { worktop } from './worktop'
+import { portraits } from './guest-paint'
+import { turnSheets } from './guest-profile'
 
 export function shopCounter(parent: Group) {
   const root = group(parent)
@@ -16,6 +18,27 @@ export function shopCounter(parent: Group) {
   const main = document.querySelector('main')!
   const tickets = document.getElementById('tickets')!
   const frames = balance.counter.guests.walk.warmupFramesPerPose
+  // SVG images inside a hidden group can start loading too late for a walk.
+  // Reuse each request and only hold the entrance for its own artwork.
+  const images = new Map<string, HTMLImageElement>()
+  function request(src: string) {
+    if (src.startsWith('data:')) return
+    let image = images.get(src)
+    if (!image) {
+      image = new Image()
+      image.src = src
+      images.set(src, image)
+    }
+    return image
+  }
+  function prepareGuest(kind: number, walking: boolean) {
+    const face = request(portraits[kind].src)
+    const turns = walking && request(turnSheets[kind])
+    return (!face || face.complete) && (!turns || turns.complete)
+  }
+  async function prepareWelcome() {
+    await Promise.allSettled(portraits.map(({ src }) => request(src)?.decode()))
+  }
   let painted = 0
   let cold = true
   // The GPU needs a real paint of the SVG masks and order cards, then
@@ -30,6 +53,7 @@ export function shopCounter(parent: Group) {
       queue.visits.every((v) => time <= v.start && v.start < v.stop) &&
       painted < frames * 2
     ) {
+      if (queue.visits.some((visit) => !prepareGuest(visit.kind, true))) return true
       if (!painted) {
         main.classList.add('warming-guests')
         tickets.inert = true
@@ -95,6 +119,14 @@ export function shopCounter(parent: Group) {
 
   function pose(p: Profile, instant: boolean) {
     const clock = instant ? 0 : p.game.time
+    // Load the next visitor while the current order is being served.
+    if (!instant && queue.visits.length) {
+      for (const visit of queue.visits) {
+        if (clock < visit.start) prepareGuest(visit.kind, true)
+      }
+      const next = p.shift.state.served + queue.visits.length
+      if (next < p.shift.goal) prepareGuest(guestKind(p.shift, next), true)
+    }
     front.pose(p, view, queue, instant)
     desk.pose(p, clock, instant, queue.held, typeof queue.tool === 'number' ? queue.tool : undefined)
   }
@@ -102,6 +134,10 @@ export function shopCounter(parent: Group) {
     root,
     queue,
     warmup,
+    prepareOpening(p: Profile, walking: boolean) {
+      prepareGuest(guestKind(p.shift, 0), walking)
+    },
+    prepareWelcome,
     arrange,
     pose,
     get view() {

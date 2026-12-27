@@ -6,7 +6,8 @@ import type { ToolPick } from './florist-tools'
 
 const timing = balance.counter
 export const isRightLane = (lane: number) => lane % 2 === 1
-export const guestKind = (day: number, ticket: Ticket) => (day + ticket.guest) % 4
+export const guestKind = (shift: Shift, guest: number) =>
+  shift.part?.host === 'bear' && shift.goal === 1 ? 2 : (shift.state.day + guest) % 4
 export type Visit = { ticket: Ticket; kind: number; lane: number; start: number; stop: number }
 export type Departure = Visit & { paid: number }
 
@@ -78,7 +79,7 @@ export class CounterQueue {
       shift.approach(ticket, stop)
       // Out-of-order sales can leave the next recipe's usual guest in
       // another seat. Preserve that guest and pick an unoccupied portrait.
-      const preferred = shift.part?.host === 'bear' && shift.goal === 1 ? 2 : guestKind(day, ticket)
+      const preferred = guestKind(shift, ticket.guest)
       const kind =
         Array.from({ length: 4 }, (_, i) => (preferred + i) % 4).find(
           (kind) => !staying.some((v) => v.kind === kind),

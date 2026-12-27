@@ -31,8 +31,15 @@ function double(target) {
   window.probe = { calls, ads, events }
   const log = (name) => () => calls.push(name)
   const start = log('start'),
-    stop = log('stop'),
-    ready = log('ready')
+    stop = log('stop')
+  function ready() {
+    window.probe.atReady = {
+      loaded: document.querySelector('#loading').hidden,
+      welcome: !!document.querySelector('#welcome[open]'),
+      portrait: matchMedia('(orientation: portrait)').matches,
+    }
+    calls.push('ready')
+  }
   const register = (ad) => {
     calls.push('request')
     ads.push(ad)
@@ -264,7 +271,7 @@ async function rewards(page, log) {
 }
 
 async function ready(page, target) {
-  await page.locator('#loading').waitFor({ state: 'hidden', timeout: 24000 })
+  await page.locator('#loading[hidden]').waitFor({ state: 'attached', timeout: 24000 })
   assert.equal(await page.locator('html').getAttribute('data-portal'), target)
   assert.equal(await page.evaluate(() => typeof window.qa), 'undefined')
   await page.evaluate(() => document.fonts.ready)
@@ -275,11 +282,12 @@ async function check(browser, target, html, mode) {
   const locale = target === 'poki' ? 'ru-RU' : 'en-US'
   const expected = target === 'yandex' && !missing ? 'ru' : locale.slice(0, 2)
   const ads = !missing && target !== 'crazygames-basic'
+  const portrait = startupOnly && mode === 'mock'
   const log = { target, mode, locale, expected, ads, sdkRequests: 0, passed: false }
   report.scenarios.push(log)
   const page = await browser.newPage({
     locale,
-    viewport: { width: 960, height: 600 },
+    viewport: portrait ? { width: 600, height: 960 } : { width: 960, height: 600 },
     offline: true,
     serviceWorkers: 'block',
   })
@@ -323,6 +331,17 @@ async function check(browser, target, html, mode) {
       missing ? [] : ['init', ...(target.startsWith('crazy') ? ['loading'] : []), 'ready'],
     )
     log.startup = initial
+    if (!missing) {
+      log.atReady = await page.evaluate(() => window.probe.atReady)
+      assert.deepEqual(log.atReady, { loaded: true, welcome: !noStorage, portrait })
+    }
+    if (portrait) {
+      await page.locator('#rotate:modal').waitFor()
+      assert.ok(await page.locator('#welcome').evaluate((dialog) => dialog.inert))
+      await page.setViewportSize({ width: 960, height: 600 })
+      await page.locator('#welcome[open]:not([inert])').waitFor()
+      assert.deepEqual(await calls(page), initial, 'rotation repeated ready or started gameplay')
+    }
     assert.equal(await page.locator('#loading [role=progressbar]').getAttribute('aria-valuenow'), '100')
     const welcome = page.locator('#welcome[open]')
     if (noStorage) {

@@ -1,13 +1,14 @@
 /* Scene below WebGL. The counter layout uses the same anchors as the controls. */
+/* Keep the room and desk ready for the first tap while the map is up. */
 .shop-front {
-  display: none;
-}
-main.counter .shop-front {
-  display: block;
+  visibility: hidden;
   position: absolute;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+}
+main.counter .shop-front {
+  visibility: visible;
 }
 .customer-room,
 .counter-guests,
@@ -18,7 +19,7 @@ main.counter .shop-front {
   overflow: hidden;
 }
 .customer-room {
-  background: #f6cb86 url('./art/shop-room.webp?inline') center 53% / cover no-repeat;
+  background: #f6cb86 url('./art/shop-room.webp') center 53% / cover no-repeat;
   filter: saturate(0.89);
 }
 .shop-front.tinted .customer-room::before {
@@ -80,14 +81,14 @@ main.counter.warming-guests .ticket.approaching {
   inset: var(--desk-line) 0 0;
   background:
     linear-gradient(#52140196 60%, #8d3a1c66 93%, #481706d6),
-    url('./art/maple.webp?inline') center/100% 100%;
+    var(--maple-texture) center/100% 100%;
 }
 .flower-desk::before {
   content: '';
   position: absolute;
   inset: 0 0 auto;
   height: var(--desk-height);
-  background: url('./art/counter-wide.webp?inline') center / 100% 100% no-repeat;
+  background: url('./art/counter-wide.webp') center / 100% 100% no-repeat;
   box-shadow: 0 1.5dvh 1.6dvh #4d190dcc;
 }
 .display-tray {
@@ -137,7 +138,7 @@ main:has(#worktop[data-carry='1']) .tray-bouquet[data-lane='1']:not(.leaving) {
   width: var(--box-w);
   height: var(--box-h);
   translate: -50% -100%;
-  background: url('./art/stock-empty.webp?inline') center / 100% 100% no-repeat;
+  background: url('./art/stock-empty.webp') center / 100% 100% no-repeat;
   filter: drop-shadow(0 0.65dvh 0.28dvh #481506bd);
 }
 main:not(.outlet) .counter-pot.sealed {
@@ -161,7 +162,7 @@ main.outlet .counter-pot img {
   display: none;
 }
 .counter nav .pot[data-action='unlock'] .tool {
-  background: url('./art/lock.webp?inline') center / contain no-repeat;
+  background: url('./art/lock.webp') center / contain no-repeat;
   width: 1.75em;
   height: 1.75em;
 }
@@ -176,27 +177,27 @@ main.outlet .counter-pot img {
 /* Sprites sit inside the actual buttons so that they follow the drag targets. */
 #rack-peach,
 .serve-action[data-supply='peach'] {
-  --item: url('./art/supply-peach.webp?inline');
+  --item: url('./art/supply-peach.webp');
 }
 #rack-sky,
 .serve-action[data-supply='sky'] {
-  --item: url('./art/supply-sky.webp?inline');
+  --item: url('./art/supply-sky.webp');
 }
 #rack-lilac,
 .serve-action[data-supply='lilac'] {
-  --item: url('./art/supply-lilac.webp?inline');
+  --item: url('./art/supply-lilac.webp');
 }
 #rack-mint,
 .serve-action[data-supply='mint'] {
-  --item: url('./art/supply-mint.webp?inline');
+  --item: url('./art/supply-mint.webp');
 }
 #rack-berry,
 .serve-action[data-supply='berry'] {
-  --item: url('./art/supply-berry.webp?inline');
+  --item: url('./art/supply-berry.webp');
 }
 #rack-gold,
 .serve-action[data-supply='gold'] {
-  --item: url('./art/supply-gold.webp?inline');
+  --item: url('./art/supply-gold.webp');
 }
 #supply .supply-item::after {
   content: '';
@@ -220,7 +221,7 @@ main.outlet .counter-pot img {
   filter: drop-shadow(0 0.47dvh 0.22dvh #5b220e9c);
 }
 #scissors::after {
-  background-image: url('./art/desk-scissors.webp?inline');
+  background-image: url('./art/desk-scissors.webp');
   rotate: calc(-21deg - var(--snip-lift) * 22deg);
   translate: 0 calc(-25% * var(--snip-lift));
 }
@@ -228,7 +229,7 @@ main.outlet .counter-pot img {
   visibility: hidden;
 }
 #register::before {
-  background-image: url('./art/desk-register.webp?inline');
+  background-image: url('./art/desk-register.webp');
   rotate: calc(-4deg * var(--drawer));
   translate: 0 calc(-6% * var(--drawer));
 }
@@ -237,7 +238,7 @@ main.outlet .counter-pot img {
   inset: 70% 22% 12%;
   rotate: 6deg;
   background:
-    url('./art/coin.webp?inline') center/contain space,
+    var(--coin-texture) center/contain space,
     #853b19;
   border-radius: 15%;
   border: 0.36dvh solid #ffc765;
@@ -270,13 +271,13 @@ main.counter nav #camera::before {
   display: block;
   width: 100%;
   height: 100%;
-  background: url('./art/orders.webp?inline') center / contain no-repeat;
+  background: url('./art/orders.webp') center / contain no-repeat;
   border-radius: 0;
   border: 0;
   box-shadow: none;
 }
 main.counter nav #camera::before {
-  background-image: url('./art/garden.webp?inline');
+  background-image: url('./art/garden.webp');
 }
 main.counter nav :is(#camera, #orders) svg,
 main.counter nav :is(#camera, #orders) > span {

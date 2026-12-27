@@ -1,6 +1,6 @@
-import garden from './art/garden.webp?inline'
-import basket from './art/basket.webp?inline'
-import star from './art/star.webp?inline'
+import garden from './art/garden.webp'
+import basket from './art/basket.webp'
+import star from './art/star.webp'
 
 const icon = (src: string) => `<img alt="" draggable="false" src="${src}">`
 const glyph = (body: string) =>

@@ -273,7 +273,8 @@ try {
       if (!pattern?.matches('pattern')) return null
       const source = pattern.querySelector('use')?.getAttribute('href')
       const sheet = document.getElementById(source?.match(/^#([\w-]+)$/)?.[1] ?? '')
-      if (!sheet?.matches('image') || !sheet.getAttribute('href')?.startsWith('data:image/webp;base64,'))
+      const href = sheet?.getAttribute('href')
+      if (!sheet?.matches('image') || !href || !new URL(href, document.baseURI).pathname.endsWith('.webp'))
         return null
       const guest = sheet.closest('.counter-guest.departing')
       return guest?.contains(pattern) ? guest.getAttribute('data-lane') : null

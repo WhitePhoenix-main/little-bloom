@@ -78,7 +78,7 @@
     </g>
   </g>
   <!-- The painted leaves and soil hide the root throughout the sway. -->
-  <image class="loading-pot" href="./src/art/garden.webp?inline" x="-46" y="-39" width="91" height="92"/>
+  <image class="loading-pot" href="./src/art/garden.webp" x="-46" y="-39" width="91" height="92"/>
   <g class="loading-pollen">
     <use href="#sprout-spark" x="-46" y="-89"/>
     <use href="#sprout-spark" x="46" y="-52"/>

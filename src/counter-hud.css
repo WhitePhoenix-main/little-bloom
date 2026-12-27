@@ -170,7 +170,7 @@ main.counter #shift .progress-score::after {
   width: 0.84em;
   height: 0.84em;
   translate: -50% 0;
-  background: url('./art/bouquet.webp?inline') center / contain no-repeat;
+  background: url('./art/bouquet.webp') center / contain no-repeat;
   filter: drop-shadow(0 0.027em 0.019em #742908ba);
 }
 
@@ -268,7 +268,7 @@ main.counter #settings #sun-time {
   gap: 0.15em;
 }
 main.counter #sun-time::before {
-  background: url('./art/sun.webp?inline') center / contain no-repeat;
+  background: url('./art/sun.webp') center / contain no-repeat;
   width: 1.05em;
   height: 1.05em;
   box-shadow: none;

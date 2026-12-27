@@ -3,8 +3,8 @@ import { animateGuest, guestLayers } from './scene/guest-layers'
 import { guestHeight, type GazeTarget } from './scene/guest-motion'
 import { guestPaint, move, n, portraits, zoom } from './scene/guest-paint'
 import { playerGlances, welcomeMotion } from './welcome-motion'
-import chest from './art/gift.webp?inline'
-import flowers from './art/bouquet.webp?inline'
+import chest from './art/gift.webp'
+import flowers from './art/bouquet.webp'
 
 const { welcome, counter } = balance
 const motion = welcome.friends

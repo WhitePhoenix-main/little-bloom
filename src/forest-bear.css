@@ -8,7 +8,7 @@
   aspect-ratio: 480 / 543;
   bottom: -4.5%;
   left: 15%;
-  background-image: url('./art/bear-body.webp?inline');
+  background-image: url('./art/bear-body.webp');
 }
 .fb-face {
   width: 65%;
@@ -16,7 +16,7 @@
   top: -5%;
   left: 6.5%;
   transform-origin: 59% 82%;
-  background-image: url('./art/bear.webp?inline');
+  background-image: var(--bear-texture);
 }
 @media (prefers-reduced-motion: no-preference) {
   .fb-face {
@@ -28,7 +28,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: url('./art/bear-blink.webp?inline') 0 0 / contain no-repeat;
+    background: url('./art/bear-blink.webp') 0 0 / contain no-repeat;
     mask-image: radial-gradient(ellipse 29% 21% at 62% 46%, black 82%, transparent);
     opacity: 0;
     animation: fb-blink 4.7s linear infinite;

@@ -111,25 +111,30 @@ async function checkFriends(probe, animated) {
 
 // Keep the bytes in Chrome after the dialog closes. Only compare the front
 // portrait, excluding gifts and the counter's extra sheets for turning.
-function rememberPortraits(dialog) {
-  const read = (actor) => {
+async function rememberPortraits(dialog) {
+  const read = async (actor) => {
     const href = actor.querySelector('image[id$="-sheet"]')?.getAttribute('href')
-    const prefix = 'data:image/webp;base64,'
-    if (!href?.startsWith(prefix)) throw Error('Missing embedded portrait')
-    const bytes = atob(href.slice(prefix.length))
-    if (!bytes.startsWith('RIFF') || bytes.slice(8, 12) !== 'WEBP') throw Error('Invalid WebP portrait')
-    return bytes
+    if (!href) throw Error('Missing portrait')
+    const response = await fetch(href)
+    if (!response.ok) throw Error('Missing portrait file')
+    const bytes = new Uint8Array(await response.arrayBuffer())
+    const header = new TextDecoder().decode(bytes.subarray(0, 12))
+    if (!header.startsWith('RIFF') || header.slice(8) !== 'WEBP') throw Error('Invalid WebP portrait')
+    return bytes.toBase64()
   }
   const portraits = new Map()
   for (const actor of dialog.querySelectorAll('[data-friend]'))
-    portraits.set(actor.dataset.friend, read(actor))
+    portraits.set(actor.dataset.friend, await read(actor))
   if (new Set(portraits.values()).size !== 4) throw Error('Expected four distinct welcome portraits')
-  return () =>
-    Array.from(document.querySelectorAll('main.counter .counter-guest'), (actor) => {
+  return async () => {
+    const kinds = []
+    for (const actor of document.querySelectorAll('main.counter .counter-guest')) {
       const { kind } = actor.dataset
-      if (read(actor) !== portraits.get(kind)) throw Error('Different portrait for guest ' + kind)
-      return kind
-    }).sort()
+      if ((await read(actor)) !== portraits.get(kind)) throw Error('Different portrait for guest ' + kind)
+      kinds.push(kind)
+    }
+    return kinds.sort()
+  }
 }
 
 const dir = 'qa/welcome/'

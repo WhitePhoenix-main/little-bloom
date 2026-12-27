@@ -3,6 +3,10 @@
 
 :root {
   --edge: clamp(14px, 2.4vmin, 32px);
+  /* Share one copy of each WebP across the map and counter in single-file builds. */
+  --bear-texture: url('./art/bear.webp');
+  --coin-texture: url('./art/coin.webp');
+  --maple-texture: url('./art/maple.webp');
   --paper: linear-gradient(#fffdf1, #fff0cf);
   --text: #67391f;
   --shadow: 0 3px 0 #db9d56, 0 6px 12px #76330942;

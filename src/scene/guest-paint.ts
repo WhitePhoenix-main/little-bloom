@@ -1,8 +1,8 @@
 import atlas from '../../art/forest-study/customers/customers.json'
-import bunny from '../art/customer-bunny.webp?inline'
-import raccoon from '../art/customer-raccoon.webp?inline'
-import bear from '../art/customer-bear.webp?inline'
-import leya from '../art/customer-leya.webp?inline'
+import bunny from '../art/customer-bunny.webp'
+import raccoon from '../art/customer-raccoon.webp'
+import bear from '../art/customer-bear.webp'
+import leya from '../art/customer-leya.webp'
 import { balance } from '../shop'
 
 // Artwork coordinates always refer to the untrimmed source atlas. Pivots

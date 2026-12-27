@@ -155,7 +155,7 @@ function customer(
       return
     }
     const visit = queue.visits.find((v) => v.ticket === t)
-    const kind = visit?.kind ?? guestKind(shift.state.day, t)
+    const kind = visit?.kind ?? guestKind(shift, t.guest)
     place(frame, visit?.lane ?? slot, kind)
     b.classList.toggle('approaching', !shift.arrived(game, t))
     if (t !== ticket) marks.clear()

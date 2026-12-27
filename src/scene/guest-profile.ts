@@ -1,7 +1,7 @@
-import bunny from '../art/customer-turn-bunny.webp?inline'
-import raccoon from '../art/customer-turn-raccoon.webp?inline'
-import bear from '../art/customer-turn-bear.webp?inline'
-import leya from '../art/customer-turn-leya.webp?inline'
+import bunny from '../art/customer-turn-bunny.webp'
+import raccoon from '../art/customer-turn-raccoon.webp'
+import bear from '../art/customer-turn-bear.webp'
+import leya from '../art/customer-turn-leya.webp'
 import layout from '../../art/forest-study/customers/turns.json'
 import { n } from './guest-paint'
 import type { GuestPose } from './guest-motion'
@@ -9,8 +9,9 @@ import type { GuestPose } from './guest-motion'
 // Keep just two crop windows per guest. Retarget them together on the
 // same simulation tick so the ear tips and collar cannot switch separately.
 const { w, h, x, y, unit, columns, frames } = layout
+export const turnSheets = [bunny, raccoon, bear, leya]
 export function profiles(kind: number) {
-  const src = [bunny, raccoon, bear, leya][kind]
+  const src = turnSheets[kind]
   const ear = layout.ears[kind]
   const elbow = kind === 2 ? `<ellipse data-elbow cy="${y + 31}" rx="27" ry="30" fill="url(#elbow)"/>` : ''
   return `<defs><image id="turns" href="${src}" width="${w * columns}" height="${h * Math.ceil((frames * 2) / columns)}"/>

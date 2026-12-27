@@ -24,7 +24,9 @@ try {
     await page.waitForSelector('#start-shift')
     await page.evaluate(() => document.fonts.ready)
     await page.evaluate(() => window.qa.advance(3.5))
-    await page.locator('#start-shift').click()
+    // A mouse click would leave the cursor over a pot, animating the hover
+    // filter during the pixel comparison even with the simulation stopped.
+    await page.locator('#start-shift').press('Enter')
     const step = (dt) => page.evaluate((dt) => window.qa.advance(dt), dt)
     // Let the real animation callback paint one phase at a time without
     // introducing a separate code path for launching the shift.

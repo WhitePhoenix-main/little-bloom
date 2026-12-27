@@ -77,10 +77,15 @@ export default defineConfig({
   // Keep the default development origin stable for local saves.
   server: { host: '127.0.0.1', port: 5174 },
   build: {
-    assetsInlineLimit: 30000,
-    // One entry, including Three.js, for the offline double-click edition.
-    rolldownOptions: { output: { codeSplitting: false } },
-    // Both locations and the renderer ship together, including in file:// builds.
+    // Keep the renderer cacheable across game updates. The portable build
+    // packs its own copy of the renderer and images in a single HTML file.
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: 'three', test: /[\\/]node_modules[\\/]three[\\/]/ }],
+        },
+      },
+    },
     chunkSizeWarningLimit: 720,
   },
 })

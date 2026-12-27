@@ -1,6 +1,6 @@
 /* Every overlay uses the 16:9 strip through the centre of both paintings. */
 main.planning:has(.forest) {
-  --forest-red: url('./art/red.webp?inline');
+  --forest-red: url('./art/red.webp');
 }
 main.planning #preparation.forest {
   display: block;
@@ -102,7 +102,7 @@ main.planning #preparation.forest {
   left: 84%;
   top: 67%;
   color: #fffbc9;
-  background: url('./art/pier.webp?inline') center / contain no-repeat;
+  background: url('./art/pier.webp') center / contain no-repeat;
   font-size: min(2.93dvh, 3.65vw);
   line-height: 1;
   text-shadow: 0 0.11em #7d3326;
@@ -459,7 +459,7 @@ main.planning:has(.forest) .coin::after {
   display: none;
 }
 main.planning:has(.forest) .coin {
-  background: url('./art/coin.webp?inline') center / contain no-repeat;
+  background: var(--coin-texture) center / contain no-repeat;
   box-shadow: none;
 }
 main.planning:has(#panel:not([hidden])) .forest :is(.forest-dock, .forest-sides, #plan-goals, #forest-pier) {

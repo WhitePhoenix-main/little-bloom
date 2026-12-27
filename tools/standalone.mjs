@@ -1,33 +1,53 @@
-import { readFile, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { build } from 'vite'
 import { licenses } from './notices.mjs'
 
-const read = (file) => readFile(file, 'utf8')
-let html = await read('dist/index.html')
-const bundled = async (pattern) => {
-  const match = html.match(pattern)
-  if (!match) throw new Error('Missing Vite entry ' + pattern)
-  return [match[0], await read(join('dist', match[1]))]
+// A separate HTML entry for file:// and the portals. Let Vite inline the
+// very same artwork and fonts without affecting the cacheable web build.
+function pack(bundle) {
+  const html = bundle['index.html'].source
+  delete bundle['index.html']
+  const take = (pattern) => {
+    const match = html.match(pattern)
+    if (!match) throw new Error('Missing portable entry ' + pattern)
+    const file = match[1]
+    const asset = bundle[file]
+    delete bundle[file]
+    return [match[0], asset.type === 'chunk' ? asset.code : asset.source]
+  }
+  const [script, js] = take(/<script [^>]*src="\.\/([^"]+\.js)"[^>]*><\/script>/)
+  const [link, css] = take(/<link [^>]*href="\.\/([^"]+\.css)"[^>]*>/)
+  const [href, icon] = take(/href="\.\/([^"]+\.svg)"/)
+  const extra = Object.keys(bundle)
+  if (extra.length) throw new Error('Unpacked files in portable game: ' + extra.join(', '))
+  const notice = '<!--\n' + licenses.replaceAll('--', '—') + '\n-->'
+  return html
+    .replace(script, '')
+    .replace(
+      '</body>',
+      () => '<script type="module">' + js.replaceAll('</script', '<\\/script') + '</script>\n</body>',
+    )
+    .replace(link, () => '<style>' + css + '</style>')
+    .replace(href, 'href="data:image/svg+xml;base64,' + Buffer.from(icon).toString('base64') + '"')
+    .replace('</html>', () => notice + '\n</html>')
 }
-const [script, js] = await bundled(/<script [^>]*src="([^"]+\.js)"[^>]*><\/script>/)
-const [link, css] = await bundled(/<link [^>]*href="([^"]+\.css)"[^>]*>/)
-const icon = await readFile('bloom.svg')
-const notice = '<!--\n' + licenses.replaceAll('--', '—') + '\n-->'
-// The web edition downloads just the selected splash illustration. Embed all
-// orientations in the portable file so rotation also works without a network.
-for (const [, path] of html.matchAll(/(?:src|srcset)="([^"]+\.webp)"/g)) {
-  const image = await readFile(join('dist', path))
-  html = html.replace(path, 'data:image/webp;base64,' + image.toString('base64'))
-}
-html = html
-  .replace(script, '')
-  .replace(
-    '</body>',
-    () => '<script type="module">' + js.replaceAll('</script', '<\\/script') + '</script>\n</body>',
-  )
-  .replace(link, () => '<style>' + css + '</style>')
-  .replace(/href="[^"]+\.svg"/, 'href="data:image/svg+xml;base64,' + icon.toString('base64') + '"')
-  .replace('</html>', () => notice + '\n</html>')
-await writeFile('dist/Little-Bloom.html', html)
-await writeFile('dist/NOTICE.txt', licenses)
-console.log('Portable game saved to dist/Little-Bloom.html')
+
+await build({
+  build: {
+    emptyOutDir: false,
+    assetsInlineLimit: () => true,
+    rolldownOptions: { output: { codeSplitting: false } },
+  },
+  plugins: [
+    {
+      name: 'portable-html',
+      enforce: 'post',
+      generateBundle: {
+        order: 'post',
+        handler(_, bundle) {
+          this.emitFile({ type: 'asset', fileName: 'Little-Bloom.html', source: pack(bundle) })
+          this.emitFile({ type: 'asset', fileName: 'NOTICE.txt', source: licenses })
+        },
+      },
+    },
+  ],
+})

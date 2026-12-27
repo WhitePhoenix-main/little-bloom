@@ -90,7 +90,8 @@ try {
       const bad = []
       const box = (selector) => document.querySelector(selector).getBoundingClientRect()
       const background = getComputedStyle(document.querySelector('main header')).backgroundImage
-      if (!background.includes('url("data:image/webp') || !background.includes('gradient('))
+      const texture = background.match(/url\("([^"]+)"\)/)?.[1]
+      if (!texture || !new URL(texture).pathname.endsWith('/maple.webp') || !background.includes('gradient('))
         bad.push('header texture')
 
       const wallet = box('#wallet')

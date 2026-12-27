@@ -32,7 +32,7 @@ main.planning:has(.forest) header {
   /* The same grain shows through the carved counters. */
   background:
     linear-gradient(#fff0ac52 12%, transparent 44%, #a34b131c 88%, #68230340),
-    #d48a3b url('./art/maple.webp?inline') center 15% / 100% 155% no-repeat;
+    #d48a3b var(--maple-texture) center 15% / 100% 155% no-repeat;
   border: 0.025em solid #793912;
   box-shadow:
     inset 0 0 0 0.026em #ffdf86c9,
@@ -179,7 +179,7 @@ main.planning:has(.forest) #settings {
   position: absolute;
   inset: 0;
   border-radius: 17%;
-  background: url('./art/bear.webp?inline') 50% 32% / 112% auto no-repeat;
+  background: var(--bear-texture) 50% 32% / 112% auto no-repeat;
 }
 #forest-profile b {
   position: absolute;
@@ -204,7 +204,7 @@ main.planning:has(.forest) #settings {
   border-color: #ffce52;
   border-radius: 50%;
   background:
-    url('./art/gear.webp?inline') center / 89% no-repeat,
+    url('./art/gear.webp') center / 89% no-repeat,
     linear-gradient(#5fd7ff, #1875cd 75%, #134b9e);
 }
 main.planning:has(.forest) :is(#settings, #open-map) svg {
@@ -279,7 +279,7 @@ main.planning:has(.forest) #open-map::before {
 }
 main.planning:has(.forest) #open-map::before {
   background:
-    url('./art/map.webp?inline') 50% 45% / 96% 96% no-repeat,
+    url('./art/map.webp') 50% 45% / 96% 96% no-repeat,
     linear-gradient(#50f4e3, #048788);
   filter: none;
 }

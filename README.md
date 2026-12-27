@@ -45,6 +45,7 @@ pnpm dev
 | `pnpm build` | Проверка TypeScript, веб-сборка в `dist`, автономный `dist/Little-Bloom.html` и четыре ZIP для площадок |
 | `pnpm preview` | Локальный просмотр веб-сборки |
 | `pnpm run build:pages` | Отдельная сборка GitHub Pages в `dist/pages` |
+| `pnpm run qa:web` | Проверка загрузки готовой версии Pages в Chrome, размеров JS и побайтного совпадения WebP |
 | `pnpm exec vite preview --outDir dist/pages --base /little-bloom/` | Просмотр версии Pages с нужным путём |
 
 Собирайте Pages последней, так как обычная сборка очищает `dist`. Автономный HTML открывается с диска без сервера. [Описание для каталога](docs/LISTING.md) и [проверки площадок](docs/PLATFORMS.md) лежат в `docs`.

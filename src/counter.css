@@ -7,7 +7,7 @@
   left: calc(50% + var(--seat));
 }
 .counter :is(#wallet, #effects, #panel-cash, #shift-wallet) .coin {
-  background: url('./art/coin.webp?inline') center/contain no-repeat;
+  background: var(--coin-texture) center/contain no-repeat;
   border: 0;
   box-shadow: none;
 }
