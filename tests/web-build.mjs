@@ -4,9 +4,10 @@ import { createServer } from 'node:http'
 import { gzipSync } from 'node:zlib'
 import { chromium } from 'playwright-core'
 import { resolveConfig } from 'vite'
+import { classicDist } from './legacy-server.mjs'
 
 const output = 'qa/web-build/'
-const dir = 'dist/pages/'
+const dir = classicDist + '/pages/'
 const base = '/little-bloom/'
 const limit = (await resolveConfig({}, 'build')).build.chunkSizeWarningLimit * 1000
 const types = {

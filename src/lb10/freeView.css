@@ -1,0 +1,403 @@
+.day-sheet {
+  width: min(94%, 178dvh);
+  height: min(86%, 55vw);
+  margin-top: 4dvh;
+  padding: calc(4.4 * var(--unit)) 2.4% calc(1.75 * var(--unit));
+  display: grid;
+  grid-template-rows: 14% minmax(0, 1fr) 16%;
+  gap: 3.6%;
+}
+.free-locations,
+.day-main,
+.day-left,
+.day-right,
+.day-difficulty,
+.day-themes,
+.day-foot,
+.day-goal,
+.day-goal > span,
+.day-earn,
+.days-off,
+.days-off strong,
+.day-difficulty .tile > span,
+.day-flowers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.free-locations {
+  background: linear-gradient(#f6ba62, #ffde9e);
+  border-radius: 3em;
+  box-shadow:
+    inset 0 0.11em 0.22em #a24808b0,
+    0 0.08em 0.06em #fff7dc;
+  padding: 0.13em;
+}
+.free-tab {
+  flex: 1;
+  height: 100%;
+  font-size: 0.91em;
+}
+.free-tab.chosen {
+  color: #fffce2;
+  background: linear-gradient(#15d2cf, #007d81);
+  border-radius: 4em;
+  box-shadow:
+    inset 0 0.1em 0.08em #77ffff,
+    0 0.08em 0.1em #96610a99;
+  text-shadow: 0 0.09em 0.08em #005361;
+}
+.day-main {
+  align-items: stretch;
+  gap: 3.3%;
+  min-height: 0;
+}
+.day-left,
+.day-right {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  min-width: 0;
+}
+.day-left {
+  width: 33%;
+  gap: 5%;
+}
+.day-right {
+  flex: 1;
+}
+.day-difficulty,
+.day-themes {
+  gap: 2.6%;
+  align-items: stretch;
+}
+.day-postcard {
+  flex: 1;
+  min-height: 0;
+  border-radius: 1.2em;
+  position: relative;
+}
+.day-photo {
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    0 0 0 var(--s) #d66615,
+    0 0.14em 0.22em #77370885;
+  overflow: hidden;
+  border-radius: inherit;
+  isolation: isolate;
+  background: #5eddfb;
+}
+.day-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 var(--s) #ffeab0,
+    inset 0 0.22em 0.4em #7d380590;
+  pointer-events: none;
+}
+.day-photo > canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+.day-photo .price {
+  position: absolute;
+  bottom: 1.4%;
+  left: 50%;
+  translate: -50%;
+  max-width: 96%;
+  font-size: 0.82em;
+  min-height: 1.95em;
+  z-index: 2;
+  padding: 0 0.94em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  width: max-content;
+  line-height: 1.04;
+  padding-block: 0.2em;
+}
+.day-photo .change-tag {
+  position: absolute;
+  right: 4%;
+  top: 5%;
+  z-index: 2;
+}
+.day-left .boost-slot small {
+  font-size: 0.82em;
+  line-height: 1.32;
+}
+.day-left .boost-slot b {
+  display: block;
+  font-size: 0.85em;
+  line-height: 1.22;
+}
+.day-flowers {
+  position: absolute;
+  width: 100%;
+  height: 39%;
+  left: 0;
+  bottom: 10%;
+  filter: drop-shadow(0 0.09em 0.09em #5e1a09a1);
+}
+.day-flowers canvas {
+  height: 100%;
+  max-width: 35%;
+  object-fit: contain;
+  filter: drop-shadow(0 0.1em 0.06em #59150899);
+}
+.day-flowers canvas:nth-child(2) {
+  z-index: 1;
+  transform: scale(1.12) translateY(-8%);
+}
+.day-photo:has(.wide-sign) .day-flowers {
+  bottom: 23%;
+}
+.day-left .boost-slot {
+  font-size: 0.87em;
+  min-height: 2.8em;
+  padding: 0.1em 0.12em;
+  gap: 0.12em;
+}
+.day-left .boost-slot > .icon {
+  width: 0.81em;
+  height: 0.81em;
+}
+.day-difficulty {
+  height: 26%;
+}
+.day-difficulty > .tile {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.24em;
+}
+.day-difficulty b {
+  font-size: 1em;
+}
+.day-difficulty .tile > span {
+  font-size: 0.83em;
+  color: #994613;
+  gap: 0.24em;
+}
+.day-difficulty .pic {
+  width: 1.5em;
+  height: 1.5em;
+}
+.day-event {
+  display: grid;
+  grid-template-rows: 1fr 23%;
+  gap: 6%;
+  height: 45%;
+  min-height: 0;
+}
+.day-event p {
+  font-size: 0.796em;
+  color: #944011;
+}
+.day-stamp {
+  flex: 1;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 29%;
+  padding: 0 1% 0.35em;
+  justify-items: center;
+}
+.day-stamp > i {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.day-stamp i > canvas,
+.day-stamp i > .lb-friend {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  max-width: 90%;
+  object-fit: contain;
+  margin: 0;
+}
+.day-stamp i > .lb-friend {
+  width: auto;
+  height: 96%;
+  inset: auto;
+  aspect-ratio: var(--portrait);
+}
+.day-stamp > span {
+  font-size: 0.74em;
+  display: flex;
+  align-items: center;
+  line-height: 1.01;
+}
+.days-off {
+  background: linear-gradient(90deg, transparent, #fff8e4 15% 85%, transparent);
+  gap: 1.13em;
+  border-block: 1px dashed #c16c2d74;
+  height: 40%;
+}
+.days-off > div .pic {
+  height: 3.1em;
+  width: 3.1em;
+}
+.days-off strong {
+  gap: 0.4em;
+  margin-top: 0.32em;
+}
+.days-off i:not(.stamped) > .pic {
+  filter: grayscale(0.8);
+  opacity: 0.48;
+}
+.days-off p {
+  color: #974016;
+}
+.day-goal {
+  height: 18%;
+  font-size: 0.86em;
+  background: linear-gradient(100deg, #ffe38a, #ffc860);
+  border-radius: 2em;
+  padding: 0 0.56em 0 0.85em;
+  box-shadow:
+    inset 0 0.11em 0.11em #fff5c3,
+    0 0 0 1px #e69b39,
+    0 0.07em 0.1em #9938128a;
+  justify-content: space-between;
+}
+.day-goal > span,
+.day-earn {
+  gap: 0.34em;
+}
+.day-goal b {
+  width: 1.67em;
+  height: 1.67em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(#06bdc4, #007c86);
+  box-shadow:
+    inset 0 0.12em 0.12em #a7ffff,
+    0 0.1em 0.06em #655516;
+  color: white;
+}
+.day-goal .pic {
+  width: 1.58em;
+  height: 1.58em;
+}
+.day-goal .icon {
+  width: 0.84em;
+  height: 0.84em;
+}
+.day-foot {
+  gap: 0.96em;
+}
+.day-earn {
+  margin-right: auto;
+  min-width: 33%;
+  font-size: 0.91em;
+}
+.day-earn .pic {
+  width: 2.17em;
+  height: 2.17em;
+}
+.day-foot .pill {
+  min-width: 26%;
+  min-height: 2.42em;
+}
+.day-foot .pill.lime {
+  min-width: 32%;
+  font-size: 1.14em;
+}
+.day-info p {
+  max-width: 94%;
+}
+@media (min-aspect-ratio: 2/1) {
+  .day-sheet {
+    padding-inline: 3.8dvh;
+  }
+}
+@media (max-aspect-ratio: 3/2) {
+  .day-sheet {
+    height: min(68vw, 84%);
+    padding-block: 5vw 2.5vw;
+    gap: 3%;
+    grid-template-rows: 12% minmax(0, 1fr) 13%;
+  }
+  .day-photo > canvas {
+    object-fit: cover;
+    object-position: 50% 50%;
+  }
+}
+@media (max-height: 460px), (max-width: 800px) {
+  .day-sheet {
+    width: min(94%, 186dvh);
+    height: 86%;
+  }
+  .free-tab {
+    font-size: 0.92em;
+  }
+  .day-stamp {
+    padding-bottom: 0.24em;
+  }
+  .day-stamp > span {
+    font-size: 0.76em;
+  }
+  .day-foot .pill {
+    min-height: 2.5em;
+  }
+  .day-foot .pill.lime {
+    min-height: 2.22em;
+  }
+}
+@media (max-height: 350px) {
+  .day-difficulty > .tile {
+    gap: 0.06em;
+  }
+  .day-difficulty .pic {
+    width: 1.32em;
+    height: 1.32em;
+  }
+}
+.day-earn.risky {
+  background: linear-gradient(#fff0ba, #ffbd59);
+  border-radius: 2em;
+  min-height: 2.73em;
+  gap: 0.47em;
+  text-shadow: 0 0.06em 0.02em #fff7da;
+}
+.day-earn.risky canvas {
+  width: 2.26em;
+  height: 2.26em;
+}
+.day-earn.risky b {
+  color: #fff3bd;
+  background: linear-gradient(#ff8930, #d2440f);
+  width: 1.55em;
+  height: 1.55em;
+  border-radius: 50%;
+  box-shadow: 0 0.09em 0.12em #74300990;
+  display: grid;
+  place-items: center;
+  text-shadow: 0 0.07em 0.08em #7d280b;
+}
+.supply-case {
+  gap: 0.6em;
+}
+.supply-case canvas {
+  height: 4.7em;
+  width: 4.7em;
+}
+.supply-case p {
+  margin-block: 0.22em;
+}
+.supply-name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 1.1em;
+}

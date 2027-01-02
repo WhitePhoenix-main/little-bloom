@@ -7,6 +7,9 @@ type Ya = {
     showRewardedVideo: (opts: {
       callbacks: { onOpen: VoidFn; onRewarded: VoidFn; onClose: VoidFn; onError: VoidFn }
     }) => void
+    showFullscreenAdv?: (opts: {
+      callbacks: { onOpen: VoidFn; onClose: (wasShown?: boolean) => void; onError: VoidFn }
+    }) => void
   }
 }
 type Prefs = { muteAudio?: boolean }
@@ -22,8 +25,8 @@ type Crazy = {
   }
   ad?: {
     requestAd: (
-      kind: 'rewarded',
-      callbacks: { adStarted: VoidFn; adFinished: VoidFn; adError: (error?: { code: string }) => void },
+      kind: 'rewarded' | 'midgame',
+      callbacks: { adStarted: VoidFn; adFinished: VoidFn; adError: (error?: { code?: string }) => void },
     ) => void
   }
 }
@@ -44,7 +47,7 @@ declare global {
 
 // No SDK or external scripts in the regular and portable editions. An ad blocker
 // or a failed initialization must still leave both shops playable.
-export function platform() {
+export function platform({ legacyAds = true } = {}) {
   const target = document.documentElement.dataset.portal
   let ya: Ya | undefined, crazy: Crazy | undefined, poki: Poki | undefined
   let playing = false,
@@ -70,14 +73,31 @@ export function platform() {
     muted = p.muteAudio === true
     sync()
   }
-  const sdk = document.getElementById('portal-sdk')
+  let cancelLoad: VoidFn | undefined
   async function connect() {
-    if (!target) return
-    if (!window.YaGames && !window.PokiSDK && !window.CrazyGames)
-      await new Promise<void>((resolve, reject) => {
-        sdk?.addEventListener('load', () => resolve(), { once: true })
-        sdk?.addEventListener('error', () => reject(), { once: true })
+    if (target !== 'yandex' && target !== 'poki' && target !== 'crazygames' && target !== 'crazygames-basic')
+      return
+    const available =
+      target === 'yandex' ? window.YaGames : target === 'poki' ? window.PokiSDK : window.CrazyGames?.SDK
+    if (!available) {
+      const sdk = document.getElementById('portal-sdk')
+      if (!sdk) return
+      // A late script must not start a new SDK session after local play has begun.
+      const loaded = await new Promise<boolean>((resolve) => {
+        const finish = (ok: boolean) => {
+          sdk.removeEventListener('load', success)
+          sdk.removeEventListener('error', failure)
+          cancelLoad = undefined
+          resolve(ok)
+        }
+        const success = () => finish(true)
+        const failure = () => finish(false)
+        cancelLoad = failure
+        sdk.addEventListener('load', success)
+        sdk.addEventListener('error', failure)
       })
+      if (!loaded) return
+    }
     if (target === 'yandex') return { ya: await window.YaGames!.init() }
     if (target === 'poki') {
       const poki = window.PokiSDK!
@@ -95,7 +115,10 @@ export function platform() {
       const data = await Promise.race([
         connect(),
         new Promise<undefined>((resolve) => {
-          timeout = window.setTimeout(() => resolve(undefined), 6000)
+          timeout = window.setTimeout(() => {
+            cancelLoad?.()
+            resolve(undefined)
+          }, 6000)
         }),
       ])
       if (!data) return
@@ -112,6 +135,7 @@ export function platform() {
     } catch {
       /* Keep the local game available. */
     } finally {
+      cancelLoad?.()
       clearTimeout(timeout)
     }
   }
@@ -125,6 +149,7 @@ export function platform() {
     safely(() => poki?.[event]())
   }
   const enabled = () =>
+    legacyAds &&
     !unavailable &&
     !watching &&
     !blocked &&
@@ -180,6 +205,12 @@ export function platform() {
   }
   return {
     initialized: start(),
+    // Both providers share the game bootstrap. A basic launch, failed init
+    // or an unrelated portal cannot supply a video provider.
+    adProvider<T>(providers: { yandex: (sdk: Ya) => T; crazygames: (sdk: Crazy) => T }): T | undefined {
+      if (target === 'yandex' && ya) return providers.yandex(ya)
+      if (target === 'crazygames' && crazy) return providers.crazygames(crazy)
+    },
     language: () => ya?.environment?.i18n?.lang ?? (target ? navigator.language : 'ru'),
     ready(onChange: VoidFn) {
       sync = onChange

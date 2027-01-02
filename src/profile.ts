@@ -286,7 +286,7 @@ export class Profile {
   }
 
   // Decode with the source version's invariants before changing the campaign.
-  static readSnapshot(raw: unknown, layout: Layout) {
+  static readSnapshot(raw: unknown, layout: Layout, retiredAreas = 0) {
     const data = raw as ReturnType<Profile['snapshot']>
     if (!data || (data.active !== 'lake' && data.active !== 'forest')) throw Error('Missing location')
     // Restore into fresh objects. A failed import must never mutate a running game.
@@ -357,7 +357,9 @@ export class Profile {
       if (!Array.isArray(outlets) || outlets.length !== shops.length) throw Error('Invalid shops')
       for (const [j, entry] of outlets.entries()) {
         if (entry === null) continue
-        if (!profile.unlocked(j + 2)) throw Error('Shop locked')
+        // In the retired game each visited area also opened its own shop.
+        // Only the archive reader supplies a count after replaying that area.
+        if (j >= retiredAreas && !profile.unlocked(j + 2)) throw Error('Shop locked')
         const game = new Outlet(layout, shops[j])
         game.load(entry.game, entry.gear, trayCost(entry.shift))
         const shift = new Shift(game)

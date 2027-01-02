@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Little Bloom · Снимки из игры</title>
+  <meta name="theme-color" content="#123f37">
+  <link rel="icon" href="%%icon%%">
+  <style>%%css%%</style>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M9 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4a1.5 1.5 0 0 1 2.3-1.26l13 8a1.5 1.5 0 0 1 0 2.52l-13 8A1.5 1.5 0 0 1 6 20z"/></symbol>
+    <symbol id="movie" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-3v10l-6-3z"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <img class="brand" width="44" height="44" src="%%icon%%" alt="">
+      <div>
+        <h1>Little Bloom</h1>
+        <p>Альбом игры <span>· версия 1.0</span></p>
+      </div>
+      <button id="watch" type="button" aria-label="Смотреть видео" title="Смотреть видео" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#movie"/></svg><span>Видео</span></button>
+      <a class="play" href="./Little-Bloom.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#play"/></svg>Играть</a>
+    </header>
+    <div class="toolbar">
+      <div class="topics-wrap">
+        <button class="prev" id="topics-back" type="button" aria-label="Прокрутить разделы влево" aria-controls="topics" hidden><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <nav id="topics" aria-label="Разделы альбома"></nav>
+        <button id="topics-more" type="button" aria-label="Прокрутить разделы вправо" aria-controls="topics" hidden><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <button id="mode" aria-label="Сетка кадров" aria-pressed="false" title="Сетка кадров">
+        <svg aria-hidden="true"><use href="#tiles"/></svg><span>Сетка</span>
+      </button>
+    </div>
+    <section id="album" aria-label="Кадр из игры">
+      <div class="folio">
+        <a id="open" class="mat" target="_blank" rel="noopener" title="Открыть PNG в новом окне">
+          <img id="photo" alt="">
+        </a>
+        <article>
+          <div class="heading" aria-live="polite" aria-atomic="true">
+            <p class="category" id="section"></p>
+            <h2 id="title"></h2>
+            <p id="caption"></p>
+          </div>
+          <div class="credits">
+            <p id="source"></p>
+            <a id="original" target="_blank" rel="noopener"><span id="spec"></span><svg aria-hidden="true"><use href="#expand"/></svg></a>
+          </div>
+          <div class="paging">
+            <button type="button" class="prev" id="prev" aria-label="Предыдущий кадр" title="Предыдущий кадр (←)"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <output id="number"></output>
+            <button type="button" id="next" aria-label="Следующий кадр" title="Следующий кадр (→)"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </article>
+      </div>
+      <div class="rail" id="strip" role="group" aria-label="Выбрать кадр"></div>
+    </section>
+    <section id="grid" aria-label="Сетка кадров" hidden></section>
+    <footer><span>Снимки из Chrome без ретуши. Размеры указаны для окна браузера.</span>
+      <span class="help">Листайте стрелками <kbd>←</kbd> <kbd>→</kbd></span>
+    </footer>
+    <noscript>Для просмотра включите JavaScript или откройте PNG в каталоге screens.</noscript>
+  </main>
+  <dialog id="film" aria-labelledby="film-title">
+    <div class="film-heading">
+      <strong id="film-title">Летнее утро</strong>
+      <a href="./Little-Bloom.mp4" download>Скачать MP4</a>
+      <button type="button" id="close-film" aria-label="Закрыть видео" autofocus><svg aria-hidden="true"><use href="#x"/></svg></button>
+    </div>
+    <video id="footage" aria-label="Создание и продажа букета в игре" controls playsinline muted preload="none"></video>
+    <div class="cues" role="group" aria-label="Эпизоды записи">
+      <button type="button">Мастерская</button>
+      <button type="button">Урожай</button>
+      <button type="button">Продажа</button>
+    </div>
+    <p>Три эпизода из автономной игры без звука. Между ними пропущены пять смен роста и переход к заказу в павильоне.</p>
+  </dialog>
+  <script type="application/json" id="data">%%data%%</script>
+  <script>%%script%%</script>
+</body>
+</html>

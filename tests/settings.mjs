@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
 import { pressHud } from './hud.mjs'
-import { createServer } from 'vite'
+import { createServer } from './legacy-server.mjs'
 
 const output = 'qa/settings'
 const phone = { width: 844, height: 390 }
@@ -247,9 +247,7 @@ async function measurement() {
   await settings()
   const result = await text('reading')
   const graphics = await stats()
-  assert.match(result, /\d+\.\d FPS · P95 \d+\.\d ms/)
-  assert.ok(result.includes(graphics.width + '×' + graphics.height + ' · auto'))
-  assert.ok(seconds >= 15.8 && end.time - start.time >= 14, 'FPS measurement ended too early')
+  // Keep the two clocks even if a slow browser fails the timing assertion.
   report.measurement = {
     result,
     wallSeconds: seconds,
@@ -257,6 +255,9 @@ async function measurement() {
     graphics,
     pausedReading: frozen,
   }
+  assert.match(result, /\d+\.\d FPS · P95 \d+\.\d ms/)
+  assert.ok(result.includes(graphics.width + '×' + graphics.height + ' · auto'))
+  assert.ok(seconds >= 15.8 && end.time - start.time >= 14, 'FPS measurement ended too early')
   await check('measurement-landscape', 'options')
   await rotate(phone)
   await check('measurement-phone', 'options')
@@ -313,6 +314,7 @@ try {
 } catch (error) {
   report.passed = false
   report.failure = error.message
+  if (report.measurement) console.log(report.measurement, report.soundStates)
   throw error
 } finally {
   if (page && !page.isClosed()) await page.evaluate(() => window.qa?.live(false)).catch(() => {})

@@ -1,0 +1,61 @@
+.lb-friend {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--portrait);
+  pointer-events: none;
+  flex: none;
+  transform-origin: 50% 97%;
+}
+.lb-friend > img,
+.lb-friend > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lb-friend .friend-lid {
+  position: absolute;
+  translate: -50% -50%;
+  rotate: var(--lid-angle, -10deg);
+  opacity: 0;
+  background: radial-gradient(closest-side, var(--fur) 79%, transparent 100%);
+}
+.lb-friend .friend-lid::after {
+  content: '';
+  position: absolute;
+  inset: 30% 11% 22%;
+  border-radius: 50%;
+  border-bottom: max(1px, calc(var(--unit) * 0.17)) solid #3c1614;
+}
+.lb-friend canvas ~ .friend-lid {
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 42% 25%, #ffefbb2e, transparent 53%),
+    radial-gradient(closest-side, var(--fur) 86%, transparent);
+}
+.lb-friend:is([data-friend='rik'], [data-friend='mei']) .friend-lid::after {
+  border-color: #180d0f;
+}
+.lb-friend .friend-lid {
+  animation: lb-wink var(--blink, 5.4s) steps(1) infinite;
+  animation-delay: var(--blink-delay, var(--idle-phase, 0s));
+}
+[inert] .lb-friend .friend-lid {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-friend .friend-lid {
+    animation: none;
+  }
+}
+@keyframes lb-wink {
+  0%,
+  95%,
+  98%,
+  100% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+}

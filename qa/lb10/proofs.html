@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="UTF-8" />
+  <title>Little Bloom · Силуэты</title
+  ><link rel="icon" href="/bloom.svg" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #522408;
+      background: #ffe4c1;
+      font: 900 34px Nunito;
+      text-align: center;
+    }
+    #shapes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    section {
+      background: radial-gradient(ellipse, #fffcf4, #ffebd4);
+      border: 1px solid #d5a477;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    section > canvas {
+      display: block;
+      width: 100%;
+    }
+    section:nth-child(n + 5):nth-child(-n + 8) > canvas {
+      width: 88%;
+    }
+    section:nth-child(n + 13) {
+      border: solid 3px #be6d28;
+      border-radius: 32px;
+      box-shadow:
+        0 6px 6px #70350070,
+        inset 0 0 8px white;
+      margin: 16px 38px;
+    }
+    section:nth-child(n + 13) > canvas {
+      width: 72%;
+    }
+    section:nth-child(n + 13):before {
+      content: '';
+      position: absolute;
+      left: 8%;
+      top: 10%;
+      width: 5%;
+      height: 80%;
+      background: linear-gradient(to bottom, #ffbc03 22%, #8bcf00 22%, #5f9800);
+      border-radius: 16px;
+    }
+    #all {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+    }
+    #all canvas {
+      width: 100%;
+    }
+  </style>
+  <div id="shapes"></div>
+  <div id="all"></div>
+  <script type="module">
+    import { shapes, shapeName, base, species, shades } from '/src/lb10/catalog.ts'
+    import { summerMorning } from '/src/lb10/bouquet.ts'
+    import { paintBouquet } from '/src/lb10/art/arrangement.ts'
+    import { Brush, stamp } from '/src/lb10/art/brush.ts'
+    import { bloomArt, paint } from '/src/lb10/art/draw.ts'
+    import '@fontsource/nunito/cyrillic-900.css'
+    const root = document.querySelector('#shapes')
+    for (const phase of ['title', 'stems', 'finished', 'finished'])
+      for (const shape of shapes) {
+        const node = document.createElement('section')
+        root.append(node)
+        if (phase === 'title') node.textContent = shapeName(shape)
+        else node.append(stamp(640, (b) => paintBouquet(b, { ...summerMorning(), shape }, phase)))
+      }
+    const all = document.querySelector('#all')
+    all.innerHTML =
+      species.map((s, i) => bloomArt(base(i))).join('') +
+      shades.map((c) => bloomArt('daisy.' + c, false)).join('')
+    paint(all)
+  </script>
+</html>

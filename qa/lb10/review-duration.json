@@ -1,0 +1,8533 @@
+{
+  "summary": {
+    "humanTest": false,
+    "continuous": false,
+    "recoveries": 4,
+    "wallSpanSec": 45296.477,
+    "outsideCompletedAttemptsSec": 29408.946,
+    "checkpointResumes": 6,
+    "deliberateStall": false,
+    "levels": 75,
+    "shifts": 144,
+    "attempts": 144,
+    "failed": 0,
+    "served": 1788,
+    "lost": 0,
+    "mistakes": 0,
+    "stars": 225,
+    "earned": 37800,
+    "wallet": 37820,
+    "sun": 131,
+    "taps": 11688,
+    "turns": 2085,
+    "activeSec": 15887.531,
+    "activeMinutes": 264.79,
+    "menuSec": 1472.787,
+    "counterWallSec": 14414.752,
+    "counterGameSec": 14166.224,
+    "counterWallMinusGameSec": 248.528,
+    "counterWithoutInputWaitSec": 5450.683,
+    "counterWithoutWaitSec": 972.043,
+    "failedSec": 0,
+    "readSec": 1622.622,
+    "tapSec": 7342.673,
+    "arrivalSec": 0,
+    "benchSec": 4122.611,
+    "refillSec": 356.029,
+    "stallSec": 0,
+    "complete": true
+  },
+  "label": "continuous",
+  "settings": {
+    "tap-ms": 620,
+    "read-ms": 900,
+    "brief-ms": 5800,
+    "result-ms": 4100,
+    "world-ms": 1800,
+    "party-ms": 6700,
+    "retry-ms": 2800,
+    "stall-ms": 42000,
+    "stall-once": "",
+    "variation": 0.12,
+    "seed": 7109
+  },
+  "visits": [
+    {
+      "started": "2027-01-01T20:00:04.412Z",
+      "fromAttempt": 1,
+      "browser": "159.0.8154.113",
+      "focusEvents": [
+        {
+          "type": "initial",
+          "at": "2027-01-01T20:00:04.430Z",
+          "visibility": "visible",
+          "focused": true
+        }
+      ],
+      "inProgress": {
+        "id": "L09-S1",
+        "attempt": 11,
+        "started": "2027-01-01T20:11:37.012Z"
+      }
+    },
+    {
+      "started": "2027-01-01T20:14:09.730Z",
+      "fromAttempt": 11,
+      "browser": "159.0.8154.113",
+      "focusEvents": [
+        {
+          "type": "initial",
+          "at": "2027-01-01T20:14:09.736Z",
+          "visibility": "visible",
+          "focused": true
+        }
+      ],
+      "resumed": {
+        "id": "L09-S1",
+        "attempt": 11,
+        "served": 5
+      },
+      "inProgress": {
+        "id": "L15-S3",
+        "attempt": 24,
+        "started": "2027-01-01T20:33:14.164Z"
+      }
+    },
+    {
+      "started": "2027-01-01T20:35:31.638Z",
+      "fromAttempt": 24,
+      "browser": "159.0.8154.113",
+      "focusEvents": [
+        {
+          "type": "initial",
+          "at": "2027-01-01T20:35:31.643Z",
+          "visibility": "visible",
+          "focused": true
+        }
+      ],
+      "resumed": {
+        "id": "L15-S3",
+        "attempt": 24,
+        "served": 11
+      },
+      "inProgress": {
+        "id": "L50-S2",
+        "attempt": 91,
+        "started": "2027-01-01T22:37:48.412Z"
+      }
+    },
+    {
+      "started": "2027-01-01T23:29:43.512Z",
+      "fromAttempt": 91,
+      "browser": "159.0.8154.113",
+      "focusEvents": [
+        {
+          "type": "initial",
+          "at": "2027-01-01T23:29:43.533Z",
+          "visibility": "visible",
+          "focused": true
+        }
+      ],
+      "resumed": {
+        "id": "L50-S2",
+        "attempt": 91,
+        "served": 6
+      },
+      "inProgress": {
+        "id": "L50-S2",
+        "attempt": 91,
+        "started": "2027-01-01T23:29:43.543Z"
+      }
+    },
+    {
+      "started": "2027-01-02T06:43:12.344Z",
+      "fromAttempt": 91,
+      "browser": "159.0.8154.113",
+      "focusEvents": [
+        {
+          "type": "initial",
+          "at": "2027-01-02T06:43:12.352Z",
+          "visibility": "visible",
+          "focused": true
+        }
+      ],
+      "resumed": {
+        "id": "L50-S2",
+        "attempt": 91,
+        "served": 8
+      },
+      "inProgress": {
+        "id": "L70-S1",
+        "attempt": 130,
+        "started": "2027-01-02T08:00:03.236Z"
+      }
+    },
+    {
+      "started": "2027-01-02T08:01:43.411Z",
+      "fromAttempt": 130,
+      "browser": "159.0.8154.113",
+      "focusEvents": [
+        {
+          "type": "initial",
+          "at": "2027-01-02T08:01:43.466Z",
+          "visibility": "visible",
+          "focused": true
+        }
+      ],
+      "resumed": {
+        "id": "L70-S1",
+        "attempt": 130,
+        "served": 5
+      },
+      "inProgress": {
+        "id": "L70-S1",
+        "attempt": 130,
+        "started": "2027-01-02T08:01:43.473Z"
+      }
+    },
+    {
+      "started": "2027-01-02T08:04:37.218Z",
+      "fromAttempt": 130,
+      "browser": "159.0.8154.113",
+      "focusEvents": [
+        {
+          "type": "initial",
+          "at": "2027-01-02T08:04:37.226Z",
+          "visibility": "visible",
+          "focused": true
+        }
+      ],
+      "resumed": {
+        "id": "L70-S1",
+        "attempt": 130,
+        "served": 8
+      },
+      "stopped": "2027-01-02T08:35:00.889Z"
+    }
+  ],
+  "rows": [
+    {
+      "id": "L01-S1",
+      "level": 1,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 1,
+      "retry": 0,
+      "started": "2027-01-01T20:00:04.459Z",
+      "ended": "2027-01-01T20:00:37.712Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 12,
+      "turns": 0,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 25,
+      "gameSec": 18.238,
+      "counterWallSec": 19.643,
+      "menuSec": 13.61,
+      "activeSec": 33.253,
+      "served": 3,
+      "planned": 3,
+      "earned": 30,
+      "stars": 3,
+      "levelComplete": 1,
+      "wallet": 30,
+      "sun": 0,
+      "playerMs": 10183,
+      "pauses": {
+        "world": {
+          "count": 1,
+          "ms": 1604
+        },
+        "brief": {
+          "count": 1,
+          "ms": 6504
+        },
+        "read": {
+          "count": 3,
+          "ms": 2717
+        },
+        "tap": {
+          "count": 12,
+          "ms": 7466
+        },
+        "bench": {
+          "count": 6,
+          "ms": 7470
+        },
+        "result": {
+          "count": 1,
+          "ms": 4533
+        }
+      },
+      "withWaitSec": 19.643,
+      "withoutInputWaitSec": 9.46,
+      "withoutWaitSec": 1.99
+    },
+    {
+      "id": "L02-S1",
+      "level": 2,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 2,
+      "retry": 0,
+      "started": "2027-01-01T20:00:38.040Z",
+      "ended": "2027-01-01T20:01:18.512Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 20,
+      "turns": 0,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 35,
+      "gameSec": 30.199,
+      "counterWallSec": 31.599,
+      "menuSec": 8.865,
+      "activeSec": 40.464,
+      "served": 5,
+      "planned": 5,
+      "earned": 45,
+      "stars": 3,
+      "levelComplete": 2,
+      "wallet": 75,
+      "sun": 0,
+      "playerMs": 16862,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5154
+        },
+        "read": {
+          "count": 5,
+          "ms": 4610
+        },
+        "tap": {
+          "count": 20,
+          "ms": 12252
+        },
+        "bench": {
+          "count": 10,
+          "ms": 12456
+        },
+        "result": {
+          "count": 1,
+          "ms": 3647
+        }
+      },
+      "withWaitSec": 31.599,
+      "withoutInputWaitSec": 14.737,
+      "withoutWaitSec": 2.281
+    },
+    {
+      "id": "L03-S1",
+      "level": 3,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 3,
+      "retry": 0,
+      "started": "2027-01-01T20:01:18.573Z",
+      "ended": "2027-01-01T20:02:11.240Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 28,
+      "turns": 0,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 45,
+      "gameSec": 42.708,
+      "counterWallSec": 43.628,
+      "menuSec": 9.039,
+      "activeSec": 52.667,
+      "served": 7,
+      "planned": 7,
+      "earned": 60,
+      "stars": 3,
+      "levelComplete": 3,
+      "wallet": 135,
+      "sun": 0,
+      "playerMs": 24024,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5191
+        },
+        "read": {
+          "count": 7,
+          "ms": 6348
+        },
+        "tap": {
+          "count": 28,
+          "ms": 17676
+        },
+        "bench": {
+          "count": 14,
+          "ms": 17487
+        },
+        "result": {
+          "count": 1,
+          "ms": 3800
+        }
+      },
+      "withWaitSec": 43.628,
+      "withoutInputWaitSec": 19.604,
+      "withoutWaitSec": 2.117
+    },
+    {
+      "id": "L04-S1",
+      "level": 4,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 4,
+      "retry": 0,
+      "started": "2027-01-01T20:02:11.949Z",
+      "ended": "2027-01-01T20:03:14.416Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 36,
+      "turns": 0,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 55,
+      "gameSec": 51.543,
+      "counterWallSec": 52.917,
+      "menuSec": 9.549,
+      "activeSec": 62.466,
+      "served": 8,
+      "planned": 8,
+      "earned": 100,
+      "stars": 3,
+      "levelComplete": 4,
+      "wallet": 235,
+      "sun": 0,
+      "playerMs": 30216,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5220
+        },
+        "read": {
+          "count": 8,
+          "ms": 7570
+        },
+        "tap": {
+          "count": 36,
+          "ms": 22646
+        },
+        "bench": {
+          "count": 16,
+          "ms": 19962
+        },
+        "result": {
+          "count": 1,
+          "ms": 4291
+        }
+      },
+      "withWaitSec": 52.917,
+      "withoutInputWaitSec": 22.701,
+      "withoutWaitSec": 2.739
+    },
+    {
+      "id": "L05-S1",
+      "level": 5,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 5,
+      "retry": 0,
+      "started": "2027-01-01T20:03:14.450Z",
+      "ended": "2027-01-01T20:04:22.540Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 39,
+      "turns": 0,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 60,
+      "gameSec": 57.373,
+      "counterWallSec": 58.76,
+      "menuSec": 9.33,
+      "activeSec": 68.09,
+      "served": 9,
+      "planned": 9,
+      "earned": 52,
+      "stars": 0,
+      "levelComplete": 4,
+      "wallet": 307,
+      "sun": 1,
+      "playerMs": 33156,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5249
+        },
+        "read": {
+          "count": 9,
+          "ms": 8514
+        },
+        "tap": {
+          "count": 39,
+          "ms": 24642
+        },
+        "bench": {
+          "count": 18,
+          "ms": 22385
+        },
+        "result": {
+          "count": 1,
+          "ms": 4036
+        }
+      },
+      "withWaitSec": 58.76,
+      "withoutInputWaitSec": 25.604,
+      "withoutWaitSec": 3.219
+    },
+    {
+      "id": "L05-S2",
+      "level": 5,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 6,
+      "retry": 0,
+      "started": "2027-01-01T20:04:22.595Z",
+      "ended": "2027-01-01T20:05:49.900Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 52,
+      "turns": 0,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 80,
+      "gameSec": 76.251,
+      "counterWallSec": 77.662,
+      "menuSec": 9.642,
+      "activeSec": 87.305,
+      "served": 12,
+      "planned": 12,
+      "earned": 78,
+      "stars": 3,
+      "levelComplete": 5,
+      "wallet": 385,
+      "sun": 3,
+      "playerMs": 43853,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5278
+        },
+        "read": {
+          "count": 12,
+          "ms": 10920
+        },
+        "tap": {
+          "count": 52,
+          "ms": 32933
+        },
+        "bench": {
+          "count": 24,
+          "ms": 29986
+        },
+        "result": {
+          "count": 1,
+          "ms": 4326
+        }
+      },
+      "withWaitSec": 77.662,
+      "withoutInputWaitSec": 33.809,
+      "withoutWaitSec": 3.823
+    },
+    {
+      "id": "L06-S1",
+      "level": 6,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 7,
+      "retry": 0,
+      "started": "2027-01-01T20:05:49.934Z",
+      "ended": "2027-01-01T20:07:14.179Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 48,
+      "turns": 0,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 75,
+      "gameSec": 69.715,
+      "counterWallSec": 71.295,
+      "menuSec": 12.95,
+      "activeSec": 84.244,
+      "served": 11,
+      "planned": 11,
+      "earned": 95,
+      "stars": 3,
+      "levelComplete": 6,
+      "wallet": 480,
+      "sun": 3,
+      "playerMs": 39768,
+      "pauses": {
+        "world": {
+          "count": 2,
+          "ms": 3432
+        },
+        "brief": {
+          "count": 1,
+          "ms": 5204
+        },
+        "read": {
+          "count": 11,
+          "ms": 9941
+        },
+        "tap": {
+          "count": 48,
+          "ms": 29827
+        },
+        "bench": {
+          "count": 22,
+          "ms": 27761
+        },
+        "result": {
+          "count": 1,
+          "ms": 4213
+        }
+      },
+      "withWaitSec": 71.295,
+      "withoutInputWaitSec": 31.527,
+      "withoutWaitSec": 3.766
+    },
+    {
+      "id": "L07-S1",
+      "level": 7,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 8,
+      "retry": 0,
+      "started": "2027-01-01T20:07:14.211Z",
+      "ended": "2027-01-01T20:08:35.133Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 41,
+      "turns": 0,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 68,
+      "gameSec": 69.6,
+      "counterWallSec": 71.003,
+      "menuSec": 9.919,
+      "activeSec": 80.922,
+      "served": 9,
+      "planned": 9,
+      "earned": 64,
+      "stars": 0,
+      "levelComplete": 6,
+      "wallet": 544,
+      "sun": 3,
+      "playerMs": 33771,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5340
+        },
+        "read": {
+          "count": 9,
+          "ms": 8278
+        },
+        "tap": {
+          "count": 41,
+          "ms": 25493
+        },
+        "refill": {
+          "count": 3,
+          "ms": 11988
+        },
+        "bench": {
+          "count": 18,
+          "ms": 22434
+        },
+        "result": {
+          "count": 1,
+          "ms": 4541
+        }
+      },
+      "withWaitSec": 71.003,
+      "withoutInputWaitSec": 37.232,
+      "withoutWaitSec": 2.81
+    },
+    {
+      "id": "L07-S2",
+      "level": 7,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 9,
+      "retry": 0,
+      "started": "2027-01-01T20:08:35.165Z",
+      "ended": "2027-01-01T20:10:13.482Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 51,
+      "turns": 0,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 83,
+      "gameSec": 87,
+      "counterWallSec": 88.372,
+      "menuSec": 9.945,
+      "activeSec": 98.316,
+      "served": 11,
+      "planned": 11,
+      "earned": 96,
+      "stars": 3,
+      "levelComplete": 7,
+      "wallet": 640,
+      "sun": 3,
+      "playerMs": 41828,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5377
+        },
+        "read": {
+          "count": 11,
+          "ms": 9917
+        },
+        "tap": {
+          "count": 51,
+          "ms": 31911
+        },
+        "refill": {
+          "count": 4,
+          "ms": 15974
+        },
+        "bench": {
+          "count": 22,
+          "ms": 27362
+        },
+        "result": {
+          "count": 1,
+          "ms": 4532
+        }
+      },
+      "withWaitSec": 88.372,
+      "withoutInputWaitSec": 46.544,
+      "withoutWaitSec": 3.208
+    },
+    {
+      "id": "L08-S1",
+      "level": 8,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 10,
+      "retry": 0,
+      "started": "2027-01-01T20:10:13.527Z",
+      "ended": "2027-01-01T20:11:36.994Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 51,
+      "turns": 0,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 75,
+      "gameSec": 72.45,
+      "counterWallSec": 73.844,
+      "menuSec": 9.623,
+      "activeSec": 83.467,
+      "served": 10,
+      "planned": 10,
+      "earned": 152,
+      "stars": 3,
+      "levelComplete": 8,
+      "wallet": 792,
+      "sun": 3,
+      "playerMs": 41626,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5404
+        },
+        "read": {
+          "count": 10,
+          "ms": 8972
+        },
+        "tap": {
+          "count": 51,
+          "ms": 32654
+        },
+        "bench": {
+          "count": 20,
+          "ms": 24918
+        },
+        "refill": {
+          "count": 1,
+          "ms": 3984
+        },
+        "result": {
+          "count": 1,
+          "ms": 4169
+        }
+      },
+      "withWaitSec": 73.844,
+      "withoutInputWaitSec": 32.218,
+      "withoutWaitSec": 3.316
+    },
+    {
+      "id": "L09-S1",
+      "level": 9,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 11,
+      "retry": 0,
+      "started": "2027-01-01T20:11:37.029Z",
+      "ended": "2027-01-01T20:14:41.757Z",
+      "resumes": 1,
+      "won": true,
+      "taps": 43,
+      "turns": 0,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 68,
+      "gameSec": 63.641,
+      "counterWallSec": 65.717,
+      "menuSec": 9.834,
+      "activeSec": 75.55,
+      "served": 9,
+      "planned": 9,
+      "earned": 73,
+      "stars": 0,
+      "levelComplete": 8,
+      "wallet": 865,
+      "sun": 3,
+      "playerMs": 35328,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5435
+        },
+        "read": {
+          "count": 9,
+          "ms": 8228
+        },
+        "tap": {
+          "count": 43,
+          "ms": 27100
+        },
+        "bench": {
+          "count": 18,
+          "ms": 23112
+        },
+        "refill": {
+          "count": 1,
+          "ms": 3994
+        },
+        "result": {
+          "count": 1,
+          "ms": 4349
+        }
+      },
+      "withWaitSec": 65.717,
+      "withoutInputWaitSec": 30.389,
+      "withoutWaitSec": 3.283
+    },
+    {
+      "id": "L09-S2",
+      "level": 9,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 12,
+      "retry": 0,
+      "started": "2027-01-01T20:14:41.808Z",
+      "ended": "2027-01-01T20:16:14.659Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 53,
+      "turns": 0,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 82,
+      "gameSec": 81.517,
+      "counterWallSec": 82.93,
+      "menuSec": 9.922,
+      "activeSec": 92.851,
+      "served": 11,
+      "planned": 11,
+      "earned": 110,
+      "stars": 3,
+      "levelComplete": 9,
+      "wallet": 975,
+      "sun": 3,
+      "playerMs": 43726,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5465
+        },
+        "read": {
+          "count": 11,
+          "ms": 9948
+        },
+        "tap": {
+          "count": 53,
+          "ms": 33778
+        },
+        "bench": {
+          "count": 22,
+          "ms": 27323
+        },
+        "refill": {
+          "count": 2,
+          "ms": 7966
+        },
+        "result": {
+          "count": 1,
+          "ms": 4270
+        }
+      },
+      "withWaitSec": 82.93,
+      "withoutInputWaitSec": 39.204,
+      "withoutWaitSec": 3.915
+    },
+    {
+      "id": "L10-S1",
+      "level": 10,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 13,
+      "retry": 0,
+      "started": "2027-01-01T20:16:14.710Z",
+      "ended": "2027-01-01T20:17:29.456Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 43,
+      "turns": 0,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 67,
+      "gameSec": 63.466,
+      "counterWallSec": 64.893,
+      "menuSec": 9.854,
+      "activeSec": 74.747,
+      "served": 9,
+      "planned": 9,
+      "earned": 90,
+      "stars": 0,
+      "levelComplete": 9,
+      "wallet": 1065,
+      "sun": 3,
+      "playerMs": 35197,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5500
+        },
+        "read": {
+          "count": 9,
+          "ms": 8317
+        },
+        "tap": {
+          "count": 43,
+          "ms": 26880
+        },
+        "bench": {
+          "count": 18,
+          "ms": 22345
+        },
+        "refill": {
+          "count": 1,
+          "ms": 3996
+        },
+        "result": {
+          "count": 1,
+          "ms": 4281
+        }
+      },
+      "withWaitSec": 64.893,
+      "withoutInputWaitSec": 29.696,
+      "withoutWaitSec": 3.355
+    },
+    {
+      "id": "L10-S2",
+      "level": 10,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 14,
+      "retry": 0,
+      "started": "2027-01-01T20:17:29.793Z",
+      "ended": "2027-01-01T20:19:03.884Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 56,
+      "turns": 0,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 82,
+      "gameSec": 83.033,
+      "counterWallSec": 84.427,
+      "menuSec": 9.663,
+      "activeSec": 94.091,
+      "served": 11,
+      "planned": 11,
+      "earned": 276,
+      "stars": 3,
+      "levelComplete": 10,
+      "wallet": 1341,
+      "sun": 6,
+      "playerMs": 45461,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5529
+        },
+        "read": {
+          "count": 11,
+          "ms": 10026
+        },
+        "tap": {
+          "count": 56,
+          "ms": 35435
+        },
+        "bench": {
+          "count": 22,
+          "ms": 27370
+        },
+        "refill": {
+          "count": 2,
+          "ms": 7975
+        },
+        "result": {
+          "count": 1,
+          "ms": 4079
+        }
+      },
+      "withWaitSec": 84.427,
+      "withoutInputWaitSec": 38.966,
+      "withoutWaitSec": 3.621
+    },
+    {
+      "id": "L11-S1",
+      "level": 11,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 15,
+      "retry": 0,
+      "started": "2027-01-01T20:19:04.160Z",
+      "ended": "2027-01-01T20:20:37.976Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 62,
+      "turns": 2,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 90,
+      "gameSec": 82.8,
+      "counterWallSec": 84.195,
+      "menuSec": 9.621,
+      "activeSec": 93.816,
+      "served": 13,
+      "planned": 13,
+      "earned": 147,
+      "stars": 3,
+      "levelComplete": 11,
+      "wallet": 1488,
+      "sun": 6,
+      "playerMs": 50920,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5558
+        },
+        "read": {
+          "count": 13,
+          "ms": 12046
+        },
+        "tap": {
+          "count": 62,
+          "ms": 38874
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29674
+        },
+        "result": {
+          "count": 1,
+          "ms": 3997
+        }
+      },
+      "withWaitSec": 84.195,
+      "withoutInputWaitSec": 33.275,
+      "withoutWaitSec": 3.601
+    },
+    {
+      "id": "L12-S1",
+      "level": 12,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 16,
+      "retry": 0,
+      "started": "2027-01-01T20:20:38.011Z",
+      "ended": "2027-01-01T20:22:05.782Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 54,
+      "turns": 6,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 81,
+      "gameSec": 76.525,
+      "counterWallSec": 77.901,
+      "menuSec": 9.87,
+      "activeSec": 87.771,
+      "served": 10,
+      "planned": 10,
+      "earned": 99,
+      "stars": 0,
+      "levelComplete": 11,
+      "wallet": 1587,
+      "sun": 6,
+      "playerMs": 43059,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5578
+        },
+        "read": {
+          "count": 10,
+          "ms": 9062
+        },
+        "tap": {
+          "count": 54,
+          "ms": 33997
+        },
+        "refill": {
+          "count": 2,
+          "ms": 7977
+        },
+        "bench": {
+          "count": 20,
+          "ms": 23561
+        },
+        "result": {
+          "count": 1,
+          "ms": 4248
+        }
+      },
+      "withWaitSec": 77.901,
+      "withoutInputWaitSec": 34.842,
+      "withoutWaitSec": 3.304
+    },
+    {
+      "id": "L12-S2",
+      "level": 12,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 17,
+      "retry": 0,
+      "started": "2027-01-01T20:22:05.821Z",
+      "ended": "2027-01-01T20:23:43.565Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 60,
+      "turns": 2,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 99,
+      "gameSec": 86.125,
+      "counterWallSec": 87.508,
+      "menuSec": 10.236,
+      "activeSec": 97.743,
+      "served": 12,
+      "planned": 12,
+      "earned": 289,
+      "stars": 3,
+      "levelComplete": 12,
+      "wallet": 1876,
+      "sun": 6,
+      "playerMs": 48799,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5611
+        },
+        "read": {
+          "count": 12,
+          "ms": 10979
+        },
+        "tap": {
+          "count": 60,
+          "ms": 37820
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27197
+        },
+        "refill": {
+          "count": 2,
+          "ms": 7981
+        },
+        "result": {
+          "count": 1,
+          "ms": 4583
+        }
+      },
+      "withWaitSec": 87.508,
+      "withoutInputWaitSec": 38.709,
+      "withoutWaitSec": 3.531
+    },
+    {
+      "id": "L13-S1",
+      "level": 13,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 18,
+      "retry": 0,
+      "started": "2027-01-01T20:23:43.603Z",
+      "ended": "2027-01-01T20:25:15.568Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 61,
+      "turns": 4,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 81,
+      "gameSec": 75.579,
+      "counterWallSec": 82.105,
+      "menuSec": 9.86,
+      "activeSec": 91.965,
+      "served": 11,
+      "planned": 11,
+      "earned": 120,
+      "stars": 0,
+      "levelComplete": 12,
+      "wallet": 1996,
+      "sun": 6,
+      "playerMs": 50942,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5647
+        },
+        "read": {
+          "count": 11,
+          "ms": 9526
+        },
+        "tap": {
+          "count": 61,
+          "ms": 41416
+        },
+        "bench": {
+          "count": 22,
+          "ms": 26276
+        },
+        "result": {
+          "count": 1,
+          "ms": 4170
+        }
+      },
+      "withWaitSec": 82.105,
+      "withoutInputWaitSec": 31.163,
+      "withoutWaitSec": 4.887
+    },
+    {
+      "id": "L13-S2",
+      "level": 13,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 19,
+      "retry": 0,
+      "started": "2027-01-01T20:25:15.604Z",
+      "ended": "2027-01-01T20:26:55.117Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 70,
+      "turns": 2,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 99,
+      "gameSec": 88.15,
+      "counterWallSec": 89.535,
+      "menuSec": 9.978,
+      "activeSec": 99.513,
+      "served": 13,
+      "planned": 13,
+      "earned": 180,
+      "stars": 3,
+      "levelComplete": 13,
+      "wallet": 2176,
+      "sun": 6,
+      "playerMs": 56134,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5669
+        },
+        "read": {
+          "count": 13,
+          "ms": 11991
+        },
+        "tap": {
+          "count": 70,
+          "ms": 44143
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29697
+        },
+        "result": {
+          "count": 1,
+          "ms": 4165
+        }
+      },
+      "withWaitSec": 89.535,
+      "withoutInputWaitSec": 33.401,
+      "withoutWaitSec": 3.704
+    },
+    {
+      "id": "L14-S1",
+      "level": 14,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 20,
+      "retry": 0,
+      "started": "2027-01-01T20:26:55.160Z",
+      "ended": "2027-01-01T20:28:17.689Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 53,
+      "turns": 2,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 81,
+      "gameSec": 71.167,
+      "counterWallSec": 72.564,
+      "menuSec": 9.964,
+      "activeSec": 82.528,
+      "served": 11,
+      "planned": 11,
+      "earned": 142,
+      "stars": 0,
+      "levelComplete": 13,
+      "wallet": 2318,
+      "sun": 6,
+      "playerMs": 43368,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5709
+        },
+        "read": {
+          "count": 11,
+          "ms": 10006
+        },
+        "tap": {
+          "count": 53,
+          "ms": 33362
+        },
+        "bench": {
+          "count": 22,
+          "ms": 26029
+        },
+        "result": {
+          "count": 1,
+          "ms": 4207
+        }
+      },
+      "withWaitSec": 72.564,
+      "withoutInputWaitSec": 29.196,
+      "withoutWaitSec": 3.167
+    },
+    {
+      "id": "L14-S2",
+      "level": 14,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 21,
+      "retry": 0,
+      "started": "2027-01-01T20:28:17.722Z",
+      "ended": "2027-01-01T20:30:02.776Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 74,
+      "turns": 4,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 99,
+      "gameSec": 93.824,
+      "counterWallSec": 95.241,
+      "menuSec": 9.813,
+      "activeSec": 105.054,
+      "served": 14,
+      "planned": 14,
+      "earned": 352,
+      "stars": 3,
+      "levelComplete": 14,
+      "wallet": 2670,
+      "sun": 6,
+      "playerMs": 58934,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5733
+        },
+        "read": {
+          "count": 14,
+          "ms": 12542
+        },
+        "tap": {
+          "count": 74,
+          "ms": 46392
+        },
+        "bench": {
+          "count": 28,
+          "ms": 32143
+        },
+        "result": {
+          "count": 1,
+          "ms": 4034
+        }
+      },
+      "withWaitSec": 95.241,
+      "withoutInputWaitSec": 36.307,
+      "withoutWaitSec": 4.164
+    },
+    {
+      "id": "L15-S1",
+      "level": 15,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 22,
+      "retry": 0,
+      "started": "2027-01-01T20:30:02.811Z",
+      "ended": "2027-01-01T20:31:29.491Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 63,
+      "turns": 10,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 81,
+      "gameSec": 75.005,
+      "counterWallSec": 77.204,
+      "menuSec": 9.476,
+      "activeSec": 86.68,
+      "served": 10,
+      "planned": 10,
+      "earned": 96,
+      "stars": 0,
+      "levelComplete": 14,
+      "wallet": 2766,
+      "sun": 6,
+      "playerMs": 48166,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5766
+        },
+        "read": {
+          "count": 10,
+          "ms": 9140
+        },
+        "tap": {
+          "count": 63,
+          "ms": 39026
+        },
+        "bench": {
+          "count": 20,
+          "ms": 23630
+        },
+        "result": {
+          "count": 1,
+          "ms": 3650
+        }
+      },
+      "withWaitSec": 77.204,
+      "withoutInputWaitSec": 29.038,
+      "withoutWaitSec": 5.408
+    },
+    {
+      "id": "L15-S2",
+      "level": 15,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 23,
+      "retry": 0,
+      "started": "2027-01-01T20:31:29.583Z",
+      "ended": "2027-01-01T20:33:14.147Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 72,
+      "turns": 12,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 89,
+      "gameSec": 93.533,
+      "counterWallSec": 94.948,
+      "menuSec": 9.616,
+      "activeSec": 104.564,
+      "served": 11,
+      "planned": 11,
+      "earned": 135,
+      "stars": 0,
+      "levelComplete": 14,
+      "wallet": 2901,
+      "sun": 6,
+      "playerMs": 55655,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5804
+        },
+        "read": {
+          "count": 11,
+          "ms": 10116
+        },
+        "tap": {
+          "count": 72,
+          "ms": 45539
+        },
+        "bench": {
+          "count": 22,
+          "ms": 26069
+        },
+        "refill": {
+          "count": 2,
+          "ms": 7974
+        },
+        "result": {
+          "count": 1,
+          "ms": 3698
+        }
+      },
+      "withWaitSec": 94.948,
+      "withoutInputWaitSec": 39.293,
+      "withoutWaitSec": 5.25
+    },
+    {
+      "id": "L15-S3",
+      "level": 15,
+      "part": 2,
+      "shop": "forest",
+      "attempt": 24,
+      "retry": 0,
+      "started": "2027-01-01T20:33:14.183Z",
+      "ended": "2027-01-01T20:35:46.182Z",
+      "resumes": 1,
+      "won": true,
+      "taps": 76,
+      "turns": 10,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 100,
+      "gameSec": 100.065,
+      "counterWallSec": 102.329,
+      "menuSec": 9.556,
+      "activeSec": 111.884,
+      "served": 12,
+      "planned": 12,
+      "earned": 294,
+      "stars": 3,
+      "levelComplete": 15,
+      "wallet": 3195,
+      "sun": 8,
+      "playerMs": 58782,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5825
+        },
+        "read": {
+          "count": 12,
+          "ms": 11019
+        },
+        "tap": {
+          "count": 76,
+          "ms": 47763
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27214
+        },
+        "refill": {
+          "count": 3,
+          "ms": 9906
+        },
+        "result": {
+          "count": 1,
+          "ms": 3687
+        }
+      },
+      "withWaitSec": 102.329,
+      "withoutInputWaitSec": 43.547,
+      "withoutWaitSec": 6.427
+    },
+    {
+      "id": "L16-S1",
+      "level": 16,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 25,
+      "retry": 0,
+      "started": "2027-01-01T20:35:46.230Z",
+      "ended": "2027-01-01T20:37:44.047Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 84,
+      "turns": 11,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 102,
+      "gameSec": 106.483,
+      "counterWallSec": 107.891,
+      "menuSec": 9.927,
+      "activeSec": 117.817,
+      "served": 13,
+      "planned": 13,
+      "earned": 264,
+      "stars": 3,
+      "levelComplete": 16,
+      "wallet": 3459,
+      "sun": 8,
+      "playerMs": 64297,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5861
+        },
+        "read": {
+          "count": 13,
+          "ms": 12055
+        },
+        "tap": {
+          "count": 84,
+          "ms": 52242
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29783
+        },
+        "refill": {
+          "count": 2,
+          "ms": 7973
+        },
+        "result": {
+          "count": 1,
+          "ms": 3891
+        }
+      },
+      "withWaitSec": 107.891,
+      "withoutInputWaitSec": 43.594,
+      "withoutWaitSec": 5.838
+    },
+    {
+      "id": "L17-S1",
+      "level": 17,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 26,
+      "retry": 0,
+      "started": "2027-01-01T20:37:44.090Z",
+      "ended": "2027-01-01T20:39:29.934Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 72,
+      "turns": 9,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 92,
+      "gameSec": 94.116,
+      "counterWallSec": 95.533,
+      "menuSec": 10.31,
+      "activeSec": 105.843,
+      "served": 12,
+      "planned": 12,
+      "earned": 112,
+      "stars": 0,
+      "levelComplete": 16,
+      "wallet": 3571,
+      "sun": 8,
+      "playerMs": 55795,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5893
+        },
+        "read": {
+          "count": 12,
+          "ms": 11258
+        },
+        "tap": {
+          "count": 72,
+          "ms": 44537
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27274
+        },
+        "refill": {
+          "count": 2,
+          "ms": 7296
+        },
+        "result": {
+          "count": 1,
+          "ms": 4355
+        }
+      },
+      "withWaitSec": 95.533,
+      "withoutInputWaitSec": 39.738,
+      "withoutWaitSec": 5.168
+    },
+    {
+      "id": "L17-S2",
+      "level": 17,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 27,
+      "retry": 0,
+      "started": "2027-01-01T20:39:29.976Z",
+      "ended": "2027-01-01T20:41:32.192Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 86,
+      "turns": 11,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 112,
+      "gameSec": 110.65,
+      "counterWallSec": 112.094,
+      "menuSec": 10.123,
+      "activeSec": 122.216,
+      "served": 14,
+      "planned": 14,
+      "earned": 308,
+      "stars": 3,
+      "levelComplete": 17,
+      "wallet": 3879,
+      "sun": 8,
+      "playerMs": 67046,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5927
+        },
+        "read": {
+          "count": 14,
+          "ms": 13187
+        },
+        "tap": {
+          "count": 86,
+          "ms": 53859
+        },
+        "bench": {
+          "count": 28,
+          "ms": 32349
+        },
+        "refill": {
+          "count": 2,
+          "ms": 6693
+        },
+        "result": {
+          "count": 1,
+          "ms": 4129
+        }
+      },
+      "withWaitSec": 112.094,
+      "withoutInputWaitSec": 45.048,
+      "withoutWaitSec": 6.006
+    },
+    {
+      "id": "L18-S1",
+      "level": 18,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 28,
+      "retry": 0,
+      "started": "2027-01-01T20:41:32.263Z",
+      "ended": "2027-01-01T20:43:08.329Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 69,
+      "turns": 10,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 92,
+      "gameSec": 84.817,
+      "counterWallSec": 86.222,
+      "menuSec": 9.845,
+      "activeSec": 96.067,
+      "served": 12,
+      "planned": 12,
+      "earned": 125,
+      "stars": 0,
+      "levelComplete": 17,
+      "wallet": 4004,
+      "sun": 8,
+      "playerMs": 53760,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5949
+        },
+        "read": {
+          "count": 12,
+          "ms": 11081
+        },
+        "tap": {
+          "count": 69,
+          "ms": 42679
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27186
+        },
+        "result": {
+          "count": 1,
+          "ms": 3836
+        }
+      },
+      "withWaitSec": 86.222,
+      "withoutInputWaitSec": 32.462,
+      "withoutWaitSec": 5.276
+    },
+    {
+      "id": "L18-S2",
+      "level": 18,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 29,
+      "retry": 0,
+      "started": "2027-01-01T20:43:08.388Z",
+      "ended": "2027-01-01T20:45:14.701Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 94,
+      "turns": 18,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 112,
+      "gameSec": 114.083,
+      "counterWallSec": 115.902,
+      "menuSec": 10.411,
+      "activeSec": 126.313,
+      "served": 15,
+      "planned": 15,
+      "earned": 187,
+      "stars": 3,
+      "levelComplete": 18,
+      "wallet": 4191,
+      "sun": 8,
+      "playerMs": 72671,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5980
+        },
+        "read": {
+          "count": 15,
+          "ms": 13621
+        },
+        "tap": {
+          "count": 94,
+          "ms": 59050
+        },
+        "bench": {
+          "count": 30,
+          "ms": 35546
+        },
+        "result": {
+          "count": 1,
+          "ms": 4355
+        }
+      },
+      "withWaitSec": 115.902,
+      "withoutInputWaitSec": 43.231,
+      "withoutWaitSec": 7.685
+    },
+    {
+      "id": "L19-S1",
+      "level": 19,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 30,
+      "retry": 0,
+      "started": "2027-01-01T20:45:14.804Z",
+      "ended": "2027-01-01T20:47:02.418Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 69,
+      "turns": 8,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 92,
+      "gameSec": 96.2,
+      "counterWallSec": 97.673,
+      "menuSec": 9.941,
+      "activeSec": 107.615,
+      "served": 10,
+      "planned": 10,
+      "earned": 200,
+      "stars": 0,
+      "levelComplete": 18,
+      "wallet": 4391,
+      "sun": 8,
+      "playerMs": 52776,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6015
+        },
+        "read": {
+          "count": 10,
+          "ms": 8953
+        },
+        "tap": {
+          "count": 69,
+          "ms": 43823
+        },
+        "refill": {
+          "count": 6,
+          "ms": 14122
+        },
+        "bench": {
+          "count": 20,
+          "ms": 23472
+        },
+        "result": {
+          "count": 1,
+          "ms": 3828
+        }
+      },
+      "withWaitSec": 97.673,
+      "withoutInputWaitSec": 44.897,
+      "withoutWaitSec": 7.303
+    },
+    {
+      "id": "L19-S2",
+      "level": 19,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 31,
+      "retry": 0,
+      "started": "2027-01-01T20:47:02.529Z",
+      "ended": "2027-01-01T20:49:12.580Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 90,
+      "turns": 11,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 112,
+      "gameSec": 118.667,
+      "counterWallSec": 120.095,
+      "menuSec": 9.956,
+      "activeSec": 130.051,
+      "served": 13,
+      "planned": 13,
+      "earned": 440,
+      "stars": 3,
+      "levelComplete": 19,
+      "wallet": 4831,
+      "sun": 8,
+      "playerMs": 67446,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6045
+        },
+        "read": {
+          "count": 13,
+          "ms": 11627
+        },
+        "tap": {
+          "count": 90,
+          "ms": 55819
+        },
+        "refill": {
+          "count": 6,
+          "ms": 14299
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29528
+        },
+        "result": {
+          "count": 1,
+          "ms": 3803
+        }
+      },
+      "withWaitSec": 120.095,
+      "withoutInputWaitSec": 52.649,
+      "withoutWaitSec": 8.822
+    },
+    {
+      "id": "L20-S1",
+      "level": 20,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 32,
+      "retry": 0,
+      "started": "2027-01-01T20:49:12.683Z",
+      "ended": "2027-01-01T20:51:01.495Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 79,
+      "turns": 9,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 92,
+      "gameSec": 97.683,
+      "counterWallSec": 98.668,
+      "menuSec": 10.144,
+      "activeSec": 108.812,
+      "served": 13,
+      "planned": 13,
+      "earned": 119,
+      "stars": 0,
+      "levelComplete": 19,
+      "wallet": 4950,
+      "sun": 8,
+      "playerMs": 61152,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6068
+        },
+        "read": {
+          "count": 13,
+          "ms": 11827
+        },
+        "tap": {
+          "count": 79,
+          "ms": 49325
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29482
+        },
+        "result": {
+          "count": 1,
+          "ms": 3947
+        }
+      },
+      "withWaitSec": 98.668,
+      "withoutInputWaitSec": 37.516,
+      "withoutWaitSec": 8.034
+    },
+    {
+      "id": "L20-S2",
+      "level": 20,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 33,
+      "retry": 0,
+      "started": "2027-01-01T20:51:01.625Z",
+      "ended": "2027-01-01T20:52:56.673Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 77,
+      "turns": 6,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 101,
+      "gameSec": 103.366,
+      "counterWallSec": 104.349,
+      "menuSec": 10.699,
+      "activeSec": 115.047,
+      "served": 14,
+      "planned": 14,
+      "earned": 167,
+      "stars": 0,
+      "levelComplete": 19,
+      "wallet": 5117,
+      "sun": 8,
+      "playerMs": 60868,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6097
+        },
+        "read": {
+          "count": 14,
+          "ms": 12315
+        },
+        "tap": {
+          "count": 77,
+          "ms": 48553
+        },
+        "bench": {
+          "count": 28,
+          "ms": 32047
+        },
+        "refill": {
+          "count": 1,
+          "ms": 3965
+        },
+        "result": {
+          "count": 1,
+          "ms": 4511
+        }
+      },
+      "withWaitSec": 104.349,
+      "withoutInputWaitSec": 43.481,
+      "withoutWaitSec": 7.469
+    },
+    {
+      "id": "L20-S3",
+      "level": 20,
+      "part": 2,
+      "shop": "forest",
+      "attempt": 34,
+      "retry": 0,
+      "started": "2027-01-01T20:52:56.793Z",
+      "ended": "2027-01-01T20:55:07.609Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 89,
+      "turns": 10,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 113,
+      "gameSec": 119.5,
+      "counterWallSec": 120.962,
+      "menuSec": 9.854,
+      "activeSec": 130.815,
+      "served": 15,
+      "planned": 15,
+      "earned": 330,
+      "stars": 3,
+      "levelComplete": 20,
+      "wallet": 5447,
+      "sun": 11,
+      "playerMs": 69868,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6131
+        },
+        "read": {
+          "count": 15,
+          "ms": 13659
+        },
+        "tap": {
+          "count": 89,
+          "ms": 56209
+        },
+        "bench": {
+          "count": 30,
+          "ms": 34356
+        },
+        "refill": {
+          "count": 2,
+          "ms": 7248
+        },
+        "result": {
+          "count": 1,
+          "ms": 3613
+        }
+      },
+      "withWaitSec": 120.962,
+      "withoutInputWaitSec": 51.094,
+      "withoutWaitSec": 9.49
+    },
+    {
+      "id": "L21-S1",
+      "level": 21,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 35,
+      "retry": 0,
+      "started": "2027-01-01T20:55:07.707Z",
+      "ended": "2027-01-01T20:57:09.585Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 87,
+      "turns": 13,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 112,
+      "gameSec": 110.25,
+      "counterWallSec": 111.723,
+      "menuSec": 10.155,
+      "activeSec": 121.878,
+      "served": 15,
+      "planned": 15,
+      "earned": 360,
+      "stars": 3,
+      "levelComplete": 21,
+      "wallet": 5807,
+      "sun": 11,
+      "playerMs": 68723,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6159
+        },
+        "read": {
+          "count": 15,
+          "ms": 13657
+        },
+        "tap": {
+          "count": 87,
+          "ms": 55066
+        },
+        "bench": {
+          "count": 30,
+          "ms": 34405
+        },
+        "result": {
+          "count": 1,
+          "ms": 3875
+        }
+      },
+      "withWaitSec": 111.723,
+      "withoutInputWaitSec": 43,
+      "withoutWaitSec": 8.595
+    },
+    {
+      "id": "L22-S1",
+      "level": 22,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 36,
+      "retry": 0,
+      "started": "2027-01-01T20:57:09.693Z",
+      "ended": "2027-01-01T20:58:55.040Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 77,
+      "turns": 15,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 100,
+      "gameSec": 93.833,
+      "counterWallSec": 94.806,
+      "menuSec": 10.542,
+      "activeSec": 105.347,
+      "served": 12,
+      "planned": 12,
+      "earned": 208,
+      "stars": 0,
+      "levelComplete": 21,
+      "wallet": 6015,
+      "sun": 11,
+      "playerMs": 60158,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6196
+        },
+        "read": {
+          "count": 12,
+          "ms": 11136
+        },
+        "tap": {
+          "count": 77,
+          "ms": 49022
+        },
+        "bench": {
+          "count": 24,
+          "ms": 26965
+        },
+        "result": {
+          "count": 1,
+          "ms": 4243
+        }
+      },
+      "withWaitSec": 94.806,
+      "withoutInputWaitSec": 34.648,
+      "withoutWaitSec": 7.683
+    },
+    {
+      "id": "L22-S2",
+      "level": 22,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 37,
+      "retry": 0,
+      "started": "2027-01-01T20:58:55.189Z",
+      "ended": "2027-01-01T21:01:16.525Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 100,
+      "turns": 14,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 123,
+      "gameSec": 129.9,
+      "counterWallSec": 131.331,
+      "menuSec": 10.004,
+      "activeSec": 141.335,
+      "served": 16,
+      "planned": 16,
+      "earned": 452,
+      "stars": 3,
+      "levelComplete": 22,
+      "wallet": 6467,
+      "sun": 11,
+      "playerMs": 77895,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6226
+        },
+        "read": {
+          "count": 16,
+          "ms": 14350
+        },
+        "tap": {
+          "count": 100,
+          "ms": 63545
+        },
+        "bench": {
+          "count": 32,
+          "ms": 37089
+        },
+        "refill": {
+          "count": 2,
+          "ms": 7970
+        },
+        "result": {
+          "count": 1,
+          "ms": 3654
+        }
+      },
+      "withWaitSec": 131.331,
+      "withoutInputWaitSec": 53.436,
+      "withoutWaitSec": 8.377
+    },
+    {
+      "id": "L23-S1",
+      "level": 23,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 38,
+      "retry": 0,
+      "started": "2027-01-01T21:01:16.566Z",
+      "ended": "2027-01-01T21:03:15.502Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 80,
+      "turns": 12,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 100,
+      "gameSec": 106.633,
+      "counterWallSec": 108.053,
+      "menuSec": 10.883,
+      "activeSec": 118.935,
+      "served": 12,
+      "planned": 12,
+      "earned": 109,
+      "stars": 0,
+      "levelComplete": 22,
+      "wallet": 6576,
+      "sun": 11,
+      "playerMs": 61111,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6249
+        },
+        "read": {
+          "count": 12,
+          "ms": 10771
+        },
+        "tap": {
+          "count": 80,
+          "ms": 50340
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27221
+        },
+        "refill": {
+          "count": 4,
+          "ms": 13907
+        },
+        "result": {
+          "count": 1,
+          "ms": 4594
+        }
+      },
+      "withWaitSec": 108.053,
+      "withoutInputWaitSec": 46.942,
+      "withoutWaitSec": 5.814
+    },
+    {
+      "id": "L23-S2",
+      "level": 23,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 39,
+      "retry": 0,
+      "started": "2027-01-01T21:03:15.548Z",
+      "ended": "2027-01-01T21:05:17.184Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 85,
+      "turns": 11,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 110,
+      "gameSec": 109.783,
+      "counterWallSec": 111.236,
+      "menuSec": 10.401,
+      "activeSec": 121.637,
+      "served": 14,
+      "planned": 14,
+      "earned": 153,
+      "stars": 0,
+      "levelComplete": 22,
+      "wallet": 6729,
+      "sun": 11,
+      "playerMs": 66342,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6278
+        },
+        "read": {
+          "count": 14,
+          "ms": 12627
+        },
+        "tap": {
+          "count": 85,
+          "ms": 53715
+        },
+        "bench": {
+          "count": 28,
+          "ms": 32178
+        },
+        "refill": {
+          "count": 2,
+          "ms": 6569
+        },
+        "result": {
+          "count": 1,
+          "ms": 4078
+        }
+      },
+      "withWaitSec": 111.236,
+      "withoutInputWaitSec": 44.894,
+      "withoutWaitSec": 6.147
+    },
+    {
+      "id": "L23-S3",
+      "level": 23,
+      "part": 2,
+      "shop": "forest",
+      "attempt": 40,
+      "retry": 0,
+      "started": "2027-01-01T21:05:17.235Z",
+      "ended": "2027-01-01T21:07:38.183Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 101,
+      "turns": 17,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 124,
+      "gameSec": 128.933,
+      "counterWallSec": 130.366,
+      "menuSec": 10.582,
+      "activeSec": 140.948,
+      "served": 15,
+      "planned": 15,
+      "earned": 175,
+      "stars": 3,
+      "levelComplete": 23,
+      "wallet": 6904,
+      "sun": 11,
+      "playerMs": 76159,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6310
+        },
+        "read": {
+          "count": 15,
+          "ms": 13724
+        },
+        "tap": {
+          "count": 101,
+          "ms": 62435
+        },
+        "bench": {
+          "count": 30,
+          "ms": 34741
+        },
+        "refill": {
+          "count": 4,
+          "ms": 12622
+        },
+        "result": {
+          "count": 1,
+          "ms": 4205
+        }
+      },
+      "withWaitSec": 130.366,
+      "withoutInputWaitSec": 54.207,
+      "withoutWaitSec": 6.844
+    },
+    {
+      "id": "L24-S1",
+      "level": 24,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 41,
+      "retry": 0,
+      "started": "2027-01-01T21:07:38.253Z",
+      "ended": "2027-01-01T21:09:45.239Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 83,
+      "turns": 6,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 111,
+      "gameSec": 114.816,
+      "counterWallSec": 116.231,
+      "menuSec": 10.755,
+      "activeSec": 126.986,
+      "served": 12,
+      "planned": 12,
+      "earned": 760,
+      "stars": 3,
+      "levelComplete": 24,
+      "wallet": 7664,
+      "sun": 11,
+      "playerMs": 63586,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6347
+        },
+        "read": {
+          "count": 12,
+          "ms": 10982
+        },
+        "tap": {
+          "count": 83,
+          "ms": 52604
+        },
+        "refill": {
+          "count": 6,
+          "ms": 19125
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27026
+        },
+        "result": {
+          "count": 1,
+          "ms": 4326
+        }
+      },
+      "withWaitSec": 116.231,
+      "withoutInputWaitSec": 52.645,
+      "withoutWaitSec": 6.494
+    },
+    {
+      "id": "L25-S1",
+      "level": 25,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 42,
+      "retry": 0,
+      "started": "2027-01-01T21:09:45.635Z",
+      "ended": "2027-01-01T21:11:46.083Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 89,
+      "turns": 13,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 120,
+      "gameSec": 108.533,
+      "counterWallSec": 109.954,
+      "menuSec": 10.493,
+      "activeSec": 120.448,
+      "served": 15,
+      "planned": 15,
+      "earned": 154,
+      "stars": 0,
+      "levelComplete": 24,
+      "wallet": 7818,
+      "sun": 11,
+      "playerMs": 69255,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6375
+        },
+        "read": {
+          "count": 15,
+          "ms": 13714
+        },
+        "tap": {
+          "count": 89,
+          "ms": 55541
+        },
+        "bench": {
+          "count": 30,
+          "ms": 34820
+        },
+        "result": {
+          "count": 1,
+          "ms": 4022
+        }
+      },
+      "withWaitSec": 109.954,
+      "withoutInputWaitSec": 40.699,
+      "withoutWaitSec": 5.879
+    },
+    {
+      "id": "L25-S2",
+      "level": 25,
+      "part": 1,
+      "shop": "forest",
+      "attempt": 43,
+      "retry": 0,
+      "started": "2027-01-01T21:11:46.383Z",
+      "ended": "2027-01-01T21:14:27.225Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 115,
+      "turns": 15,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 150,
+      "gameSec": 148.933,
+      "counterWallSec": 150.325,
+      "menuSec": 10.517,
+      "activeSec": 160.842,
+      "served": 16,
+      "planned": 16,
+      "earned": 216,
+      "stars": 0,
+      "levelComplete": 24,
+      "wallet": 8034,
+      "sun": 11,
+      "playerMs": 86469,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6410
+        },
+        "read": {
+          "count": 16,
+          "ms": 13992
+        },
+        "tap": {
+          "count": 115,
+          "ms": 72477
+        },
+        "bench": {
+          "count": 32,
+          "ms": 37271
+        },
+        "refill": {
+          "count": 7,
+          "ms": 19426
+        },
+        "result": {
+          "count": 1,
+          "ms": 4071
+        }
+      },
+      "withWaitSec": 150.325,
+      "withoutInputWaitSec": 63.856,
+      "withoutWaitSec": 7.159
+    },
+    {
+      "id": "L25-S3",
+      "level": 25,
+      "part": 2,
+      "shop": "forest",
+      "attempt": 44,
+      "retry": 0,
+      "started": "2027-01-01T21:14:27.537Z",
+      "ended": "2027-01-01T21:16:14.173Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 66,
+      "turns": 6,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 90,
+      "gameSec": 87.867,
+      "counterWallSec": 89.252,
+      "menuSec": 17.383,
+      "activeSec": 106.635,
+      "served": 10,
+      "planned": 10,
+      "earned": 386,
+      "stars": 3,
+      "levelComplete": 25,
+      "wallet": 8420,
+      "sun": 26,
+      "playerMs": 51129,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6434
+        },
+        "read": {
+          "count": 10,
+          "ms": 9199
+        },
+        "tap": {
+          "count": 66,
+          "ms": 41930
+        },
+        "bench": {
+          "count": 20,
+          "ms": 23560
+        },
+        "refill": {
+          "count": 3,
+          "ms": 10035
+        },
+        "result": {
+          "count": 1,
+          "ms": 4308
+        },
+        "party": {
+          "count": 1,
+          "ms": 6469
+        }
+      },
+      "withWaitSec": 89.252,
+      "withoutInputWaitSec": 38.123,
+      "withoutWaitSec": 4.528
+    },
+    {
+      "id": "L26-S1",
+      "level": 26,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 45,
+      "retry": 0,
+      "started": "2027-01-01T21:16:14.597Z",
+      "ended": "2027-01-01T21:17:48.266Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 61,
+      "turns": 8,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 83,
+      "gameSec": 79.666,
+      "counterWallSec": 81.071,
+      "menuSec": 12.598,
+      "activeSec": 93.669,
+      "served": 12,
+      "planned": 12,
+      "earned": 138,
+      "stars": 3,
+      "levelComplete": 26,
+      "wallet": 8558,
+      "sun": 26,
+      "playerMs": 49276,
+      "pauses": {
+        "world": {
+          "count": 1,
+          "ms": 2009
+        },
+        "brief": {
+          "count": 1,
+          "ms": 6349
+        },
+        "read": {
+          "count": 12,
+          "ms": 11160
+        },
+        "tap": {
+          "count": 61,
+          "ms": 38116
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27307
+        },
+        "result": {
+          "count": 1,
+          "ms": 4175
+        }
+      },
+      "withWaitSec": 81.071,
+      "withoutInputWaitSec": 31.795,
+      "withoutWaitSec": 4.488
+    },
+    {
+      "id": "L27-S1",
+      "level": 27,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 46,
+      "retry": 0,
+      "started": "2027-01-01T21:17:48.317Z",
+      "ended": "2027-01-01T21:19:19.598Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 64,
+      "turns": 12,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 82,
+      "gameSec": 79.4,
+      "counterWallSec": 80.809,
+      "menuSec": 10.472,
+      "activeSec": 91.281,
+      "served": 11,
+      "planned": 11,
+      "earned": 137,
+      "stars": 3,
+      "levelComplete": 27,
+      "wallet": 8695,
+      "sun": 26,
+      "playerMs": 50083,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6498
+        },
+        "read": {
+          "count": 11,
+          "ms": 9928
+        },
+        "tap": {
+          "count": 64,
+          "ms": 40155
+        },
+        "bench": {
+          "count": 22,
+          "ms": 26110
+        },
+        "result": {
+          "count": 1,
+          "ms": 3908
+        }
+      },
+      "withWaitSec": 80.809,
+      "withoutInputWaitSec": 30.726,
+      "withoutWaitSec": 4.616
+    },
+    {
+      "id": "L28-S1",
+      "level": 28,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 47,
+      "retry": 0,
+      "started": "2027-01-01T21:19:19.647Z",
+      "ended": "2027-01-01T21:20:42.976Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 59,
+      "turns": 11,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 74,
+      "gameSec": 72.983,
+      "counterWallSec": 74.402,
+      "menuSec": 8.927,
+      "activeSec": 83.329,
+      "served": 10,
+      "planned": 10,
+      "earned": 110,
+      "stars": 0,
+      "levelComplete": 27,
+      "wallet": 8805,
+      "sun": 26,
+      "playerMs": 46486,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5130
+        },
+        "read": {
+          "count": 10,
+          "ms": 8786
+        },
+        "tap": {
+          "count": 59,
+          "ms": 37700
+        },
+        "bench": {
+          "count": 20,
+          "ms": 23591
+        },
+        "result": {
+          "count": 1,
+          "ms": 3748
+        }
+      },
+      "withWaitSec": 74.402,
+      "withoutInputWaitSec": 27.916,
+      "withoutWaitSec": 4.325
+    },
+    {
+      "id": "L28-S2",
+      "level": 28,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 48,
+      "retry": 0,
+      "started": "2027-01-01T21:20:43.030Z",
+      "ended": "2027-01-01T21:22:18.658Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 68,
+      "turns": 10,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 91,
+      "gameSec": 84.7,
+      "counterWallSec": 86.119,
+      "menuSec": 9.509,
+      "activeSec": 95.628,
+      "served": 12,
+      "planned": 12,
+      "earned": 165,
+      "stars": 3,
+      "levelComplete": 28,
+      "wallet": 8970,
+      "sun": 26,
+      "playerMs": 53360,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5159
+        },
+        "read": {
+          "count": 12,
+          "ms": 10788
+        },
+        "tap": {
+          "count": 68,
+          "ms": 42572
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27271
+        },
+        "result": {
+          "count": 1,
+          "ms": 4306
+        }
+      },
+      "withWaitSec": 86.119,
+      "withoutInputWaitSec": 32.759,
+      "withoutWaitSec": 5.488
+    },
+    {
+      "id": "L29-S1",
+      "level": 29,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 49,
+      "retry": 0,
+      "started": "2027-01-01T21:22:18.698Z",
+      "ended": "2027-01-01T21:23:41.966Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 58,
+      "turns": 11,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 74,
+      "gameSec": 72.433,
+      "counterWallSec": 73.883,
+      "menuSec": 9.385,
+      "activeSec": 83.269,
+      "served": 10,
+      "planned": 10,
+      "earned": 110,
+      "stars": 0,
+      "levelComplete": 28,
+      "wallet": 9080,
+      "sun": 26,
+      "playerMs": 45566,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5201
+        },
+        "read": {
+          "count": 10,
+          "ms": 9011
+        },
+        "tap": {
+          "count": 58,
+          "ms": 36555
+        },
+        "bench": {
+          "count": 20,
+          "ms": 23497
+        },
+        "result": {
+          "count": 1,
+          "ms": 4140
+        }
+      },
+      "withWaitSec": 73.883,
+      "withoutInputWaitSec": 28.317,
+      "withoutWaitSec": 4.82
+    },
+    {
+      "id": "L29-S2",
+      "level": 29,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 50,
+      "retry": 0,
+      "started": "2027-01-01T21:23:42.016Z",
+      "ended": "2027-01-01T21:25:15.459Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 65,
+      "turns": 9,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 91,
+      "gameSec": 82.616,
+      "counterWallSec": 84.038,
+      "menuSec": 9.404,
+      "activeSec": 93.443,
+      "served": 12,
+      "planned": 12,
+      "earned": 165,
+      "stars": 3,
+      "levelComplete": 29,
+      "wallet": 9245,
+      "sun": 26,
+      "playerMs": 51820,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5233
+        },
+        "read": {
+          "count": 12,
+          "ms": 11218
+        },
+        "tap": {
+          "count": 65,
+          "ms": 40602
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27235
+        },
+        "result": {
+          "count": 1,
+          "ms": 4109
+        }
+      },
+      "withWaitSec": 84.038,
+      "withoutInputWaitSec": 32.218,
+      "withoutWaitSec": 4.983
+    },
+    {
+      "id": "L30-S1",
+      "level": 30,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 51,
+      "retry": 0,
+      "started": "2027-01-01T21:25:15.496Z",
+      "ended": "2027-01-01T21:26:37.321Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 58,
+      "turns": 10,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 74,
+      "gameSec": 71.3,
+      "counterWallSec": 72.721,
+      "menuSec": 9.104,
+      "activeSec": 81.825,
+      "served": 10,
+      "planned": 10,
+      "earned": 110,
+      "stars": 0,
+      "levelComplete": 29,
+      "wallet": 9355,
+      "sun": 26,
+      "playerMs": 44427,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5257
+        },
+        "read": {
+          "count": 10,
+          "ms": 8741
+        },
+        "tap": {
+          "count": 58,
+          "ms": 35686
+        },
+        "bench": {
+          "count": 20,
+          "ms": 23625
+        },
+        "result": {
+          "count": 1,
+          "ms": 3810
+        }
+      },
+      "withWaitSec": 72.721,
+      "withoutInputWaitSec": 28.294,
+      "withoutWaitSec": 4.669
+    },
+    {
+      "id": "L30-S2",
+      "level": 30,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 52,
+      "retry": 0,
+      "started": "2027-01-01T21:26:37.368Z",
+      "ended": "2027-01-01T21:28:07.742Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 62,
+      "turns": 6,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 91,
+      "gameSec": 79.883,
+      "counterWallSec": 81.305,
+      "menuSec": 9.069,
+      "activeSec": 90.374,
+      "served": 12,
+      "planned": 12,
+      "earned": 165,
+      "stars": 3,
+      "levelComplete": 30,
+      "wallet": 9520,
+      "sun": 29,
+      "playerMs": 49197,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5287
+        },
+        "read": {
+          "count": 12,
+          "ms": 10614
+        },
+        "tap": {
+          "count": 62,
+          "ms": 38583
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27192
+        },
+        "result": {
+          "count": 1,
+          "ms": 3724
+        }
+      },
+      "withWaitSec": 81.305,
+      "withoutInputWaitSec": 32.108,
+      "withoutWaitSec": 4.916
+    },
+    {
+      "id": "L31-S1",
+      "level": 31,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 53,
+      "retry": 0,
+      "started": "2027-01-01T21:28:07.797Z",
+      "ended": "2027-01-01T21:29:52.363Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 77,
+      "turns": 14,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 93,
+      "gameSec": 93.933,
+      "counterWallSec": 95.346,
+      "menuSec": 9.22,
+      "activeSec": 104.566,
+      "served": 13,
+      "planned": 13,
+      "earned": 178,
+      "stars": 3,
+      "levelComplete": 31,
+      "wallet": 9698,
+      "sun": 29,
+      "playerMs": 59928,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5311
+        },
+        "read": {
+          "count": 13,
+          "ms": 11450
+        },
+        "tap": {
+          "count": 77,
+          "ms": 48478
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29705
+        },
+        "result": {
+          "count": 1,
+          "ms": 3854
+        }
+      },
+      "withWaitSec": 95.346,
+      "withoutInputWaitSec": 35.418,
+      "withoutWaitSec": 5.713
+    },
+    {
+      "id": "L32-S1",
+      "level": 32,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 54,
+      "retry": 0,
+      "started": "2027-01-01T21:29:52.407Z",
+      "ended": "2027-01-01T21:31:20.502Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 65,
+      "turns": 11,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 84,
+      "gameSec": 77.35,
+      "counterWallSec": 78.829,
+      "menuSec": 9.266,
+      "activeSec": 88.095,
+      "served": 10,
+      "planned": 10,
+      "earned": 142,
+      "stars": 0,
+      "levelComplete": 31,
+      "wallet": 9840,
+      "sun": 29,
+      "playerMs": 49564,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5353
+        },
+        "read": {
+          "count": 10,
+          "ms": 9020
+        },
+        "tap": {
+          "count": 65,
+          "ms": 40544
+        },
+        "bench": {
+          "count": 20,
+          "ms": 24070
+        },
+        "result": {
+          "count": 1,
+          "ms": 3863
+        }
+      },
+      "withWaitSec": 78.829,
+      "withoutInputWaitSec": 29.265,
+      "withoutWaitSec": 5.195
+    },
+    {
+      "id": "L32-S2",
+      "level": 32,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 55,
+      "retry": 0,
+      "started": "2027-01-01T21:31:20.551Z",
+      "ended": "2027-01-01T21:33:08.523Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 79,
+      "turns": 11,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 103,
+      "gameSec": 97.767,
+      "counterWallSec": 98.749,
+      "menuSec": 9.223,
+      "activeSec": 107.972,
+      "served": 13,
+      "planned": 13,
+      "earned": 214,
+      "stars": 3,
+      "levelComplete": 32,
+      "wallet": 10054,
+      "sun": 29,
+      "playerMs": 61035,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5384
+        },
+        "read": {
+          "count": 13,
+          "ms": 11750
+        },
+        "tap": {
+          "count": 79,
+          "ms": 49285
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29553
+        },
+        "result": {
+          "count": 1,
+          "ms": 3777
+        }
+      },
+      "withWaitSec": 98.749,
+      "withoutInputWaitSec": 37.714,
+      "withoutWaitSec": 8.161
+    },
+    {
+      "id": "L33-S1",
+      "level": 33,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 56,
+      "retry": 0,
+      "started": "2027-01-01T21:33:08.677Z",
+      "ended": "2027-01-01T21:34:58.371Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 82,
+      "turns": 16,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 93,
+      "gameSec": 98.266,
+      "counterWallSec": 99.696,
+      "menuSec": 9.998,
+      "activeSec": 109.694,
+      "served": 13,
+      "planned": 13,
+      "earned": 178,
+      "stars": 3,
+      "levelComplete": 33,
+      "wallet": 10232,
+      "sun": 29,
+      "playerMs": 63338,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5412
+        },
+        "read": {
+          "count": 13,
+          "ms": 11742
+        },
+        "tap": {
+          "count": 82,
+          "ms": 51596
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29649
+        },
+        "result": {
+          "count": 1,
+          "ms": 4456
+        }
+      },
+      "withWaitSec": 99.696,
+      "withoutInputWaitSec": 36.358,
+      "withoutWaitSec": 6.709
+    },
+    {
+      "id": "L34-S1",
+      "level": 34,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 57,
+      "retry": 0,
+      "started": "2027-01-01T21:34:58.414Z",
+      "ended": "2027-01-01T21:36:30.202Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 66,
+      "turns": 11,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 84,
+      "gameSec": 81.116,
+      "counterWallSec": 82.534,
+      "menuSec": 9.254,
+      "activeSec": 91.788,
+      "served": 11,
+      "planned": 11,
+      "earned": 142,
+      "stars": 0,
+      "levelComplete": 33,
+      "wallet": 10374,
+      "sun": 29,
+      "playerMs": 51598,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5439
+        },
+        "read": {
+          "count": 11,
+          "ms": 9802
+        },
+        "tap": {
+          "count": 66,
+          "ms": 41796
+        },
+        "bench": {
+          "count": 22,
+          "ms": 26197
+        },
+        "result": {
+          "count": 1,
+          "ms": 3780
+        }
+      },
+      "withWaitSec": 82.534,
+      "withoutInputWaitSec": 30.936,
+      "withoutWaitSec": 4.739
+    },
+    {
+      "id": "L34-S2",
+      "level": 34,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 58,
+      "retry": 0,
+      "started": "2027-01-01T21:36:30.261Z",
+      "ended": "2027-01-01T21:38:16.730Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 79,
+      "turns": 11,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 103,
+      "gameSec": 95.417,
+      "counterWallSec": 96.835,
+      "menuSec": 9.634,
+      "activeSec": 106.469,
+      "served": 13,
+      "planned": 13,
+      "earned": 213,
+      "stars": 3,
+      "levelComplete": 34,
+      "wallet": 10587,
+      "sun": 29,
+      "playerMs": 61697,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5475
+        },
+        "read": {
+          "count": 13,
+          "ms": 12003
+        },
+        "tap": {
+          "count": 79,
+          "ms": 49694
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29726
+        },
+        "result": {
+          "count": 1,
+          "ms": 4097
+        }
+      },
+      "withWaitSec": 96.835,
+      "withoutInputWaitSec": 35.138,
+      "withoutWaitSec": 5.412
+    },
+    {
+      "id": "L35-S1",
+      "level": 35,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 59,
+      "retry": 0,
+      "started": "2027-01-01T21:38:16.776Z",
+      "ended": "2027-01-01T21:39:53.909Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 73,
+      "turns": 17,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 84,
+      "gameSec": 85.916,
+      "counterWallSec": 87.335,
+      "menuSec": 9.798,
+      "activeSec": 97.133,
+      "served": 11,
+      "planned": 11,
+      "earned": 133,
+      "stars": 0,
+      "levelComplete": 34,
+      "wallet": 10720,
+      "sun": 29,
+      "playerMs": 56166,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5505
+        },
+        "read": {
+          "count": 11,
+          "ms": 10135
+        },
+        "tap": {
+          "count": 73,
+          "ms": 46031
+        },
+        "bench": {
+          "count": 22,
+          "ms": 26122
+        },
+        "result": {
+          "count": 1,
+          "ms": 4245
+        }
+      },
+      "withWaitSec": 87.335,
+      "withoutInputWaitSec": 31.169,
+      "withoutWaitSec": 5.047
+    },
+    {
+      "id": "L35-S2",
+      "level": 35,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 60,
+      "retry": 0,
+      "started": "2027-01-01T21:39:53.959Z",
+      "ended": "2027-01-01T21:41:37.004Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 74,
+      "turns": 14,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 92,
+      "gameSec": 92.416,
+      "counterWallSec": 93.846,
+      "menuSec": 9.2,
+      "activeSec": 103.046,
+      "served": 12,
+      "planned": 12,
+      "earned": 187,
+      "stars": 0,
+      "levelComplete": 34,
+      "wallet": 10907,
+      "sun": 29,
+      "playerMs": 56961,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5529
+        },
+        "read": {
+          "count": 12,
+          "ms": 10775
+        },
+        "tap": {
+          "count": 74,
+          "ms": 46186
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27230
+        },
+        "refill": {
+          "count": 1,
+          "ms": 4390
+        },
+        "result": {
+          "count": 1,
+          "ms": 3625
+        }
+      },
+      "withWaitSec": 93.846,
+      "withoutInputWaitSec": 36.885,
+      "withoutWaitSec": 5.265
+    },
+    {
+      "id": "L35-S3",
+      "level": 35,
+      "part": 2,
+      "shop": "lake",
+      "attempt": 61,
+      "retry": 0,
+      "started": "2027-01-01T21:41:37.079Z",
+      "ended": "2027-01-01T21:43:27.318Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 84,
+      "turns": 13,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 104,
+      "gameSec": 98.766,
+      "counterWallSec": 100.196,
+      "menuSec": 10.043,
+      "activeSec": 110.24,
+      "served": 13,
+      "planned": 13,
+      "earned": 423,
+      "stars": 3,
+      "levelComplete": 35,
+      "wallet": 11330,
+      "sun": 33,
+      "playerMs": 64259,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5569
+        },
+        "read": {
+          "count": 13,
+          "ms": 11618
+        },
+        "tap": {
+          "count": 84,
+          "ms": 52641
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29630
+        },
+        "result": {
+          "count": 1,
+          "ms": 4393
+        }
+      },
+      "withWaitSec": 100.196,
+      "withoutInputWaitSec": 35.937,
+      "withoutWaitSec": 6.307
+    },
+    {
+      "id": "L36-S1",
+      "level": 36,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 62,
+      "retry": 0,
+      "started": "2027-01-01T21:43:27.407Z",
+      "ended": "2027-01-01T21:45:09.115Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 76,
+      "turns": 11,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 96,
+      "gameSec": 90.317,
+      "counterWallSec": 91.768,
+      "menuSec": 9.939,
+      "activeSec": 101.708,
+      "served": 12,
+      "planned": 12,
+      "earned": 200,
+      "stars": 3,
+      "levelComplete": 36,
+      "wallet": 11530,
+      "sun": 33,
+      "playerMs": 58365,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5594
+        },
+        "read": {
+          "count": 12,
+          "ms": 10989
+        },
+        "tap": {
+          "count": 76,
+          "ms": 47376
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27151
+        },
+        "result": {
+          "count": 1,
+          "ms": 4255
+        }
+      },
+      "withWaitSec": 91.768,
+      "withoutInputWaitSec": 33.403,
+      "withoutWaitSec": 6.252
+    },
+    {
+      "id": "L37-S1",
+      "level": 37,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 63,
+      "retry": 0,
+      "started": "2027-01-01T21:45:09.202Z",
+      "ended": "2027-01-01T21:46:43.718Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 74,
+      "turns": 14,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 86,
+      "gameSec": 83.35,
+      "counterWallSec": 84.787,
+      "menuSec": 9.728,
+      "activeSec": 94.515,
+      "served": 10,
+      "planned": 10,
+      "earned": 160,
+      "stars": 0,
+      "levelComplete": 36,
+      "wallet": 11690,
+      "sun": 33,
+      "playerMs": 55169,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5623
+        },
+        "read": {
+          "count": 10,
+          "ms": 9021
+        },
+        "tap": {
+          "count": 74,
+          "ms": 46148
+        },
+        "bench": {
+          "count": 20,
+          "ms": 23487
+        },
+        "result": {
+          "count": 1,
+          "ms": 4038
+        }
+      },
+      "withWaitSec": 84.787,
+      "withoutInputWaitSec": 29.618,
+      "withoutWaitSec": 6.131
+    },
+    {
+      "id": "L37-S2",
+      "level": 37,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 64,
+      "retry": 0,
+      "started": "2027-01-01T21:46:43.764Z",
+      "ended": "2027-01-01T21:48:44.750Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 93,
+      "turns": 20,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 106,
+      "gameSec": 109.1,
+      "counterWallSec": 111.095,
+      "menuSec": 9.891,
+      "activeSec": 120.986,
+      "served": 13,
+      "planned": 13,
+      "earned": 450,
+      "stars": 3,
+      "levelComplete": 37,
+      "wallet": 12140,
+      "sun": 33,
+      "playerMs": 69383,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5646
+        },
+        "read": {
+          "count": 13,
+          "ms": 11637
+        },
+        "tap": {
+          "count": 93,
+          "ms": 57746
+        },
+        "refill": {
+          "count": 1,
+          "ms": 4330
+        },
+        "bench": {
+          "count": 26,
+          "ms": 30125
+        },
+        "result": {
+          "count": 1,
+          "ms": 4176
+        }
+      },
+      "withWaitSec": 111.095,
+      "withoutInputWaitSec": 41.712,
+      "withoutWaitSec": 7.257
+    },
+    {
+      "id": "L38-S1",
+      "level": 38,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 65,
+      "retry": 0,
+      "started": "2027-01-01T21:48:44.823Z",
+      "ended": "2027-01-01T21:50:15.621Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 64,
+      "turns": 10,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 86,
+      "gameSec": 79.192,
+      "counterWallSec": 80.631,
+      "menuSec": 10.167,
+      "activeSec": 90.798,
+      "served": 11,
+      "planned": 11,
+      "earned": 160,
+      "stars": 0,
+      "levelComplete": 37,
+      "wallet": 12300,
+      "sun": 33,
+      "playerMs": 50445,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5690
+        },
+        "read": {
+          "count": 11,
+          "ms": 9947
+        },
+        "tap": {
+          "count": 64,
+          "ms": 40498
+        },
+        "bench": {
+          "count": 22,
+          "ms": 25973
+        },
+        "result": {
+          "count": 1,
+          "ms": 4405
+        }
+      },
+      "withWaitSec": 80.631,
+      "withoutInputWaitSec": 30.186,
+      "withoutWaitSec": 4.213
+    },
+    {
+      "id": "L38-S2",
+      "level": 38,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 66,
+      "retry": 0,
+      "started": "2027-01-01T21:50:15.680Z",
+      "ended": "2027-01-01T21:52:09.137Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 85,
+      "turns": 14,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 106,
+      "gameSec": 102.366,
+      "counterWallSec": 103.793,
+      "menuSec": 9.664,
+      "activeSec": 113.457,
+      "served": 14,
+      "planned": 14,
+      "earned": 240,
+      "stars": 3,
+      "levelComplete": 38,
+      "wallet": 12540,
+      "sun": 33,
+      "playerMs": 65922,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5710
+        },
+        "read": {
+          "count": 14,
+          "ms": 12645
+        },
+        "tap": {
+          "count": 85,
+          "ms": 53277
+        },
+        "bench": {
+          "count": 28,
+          "ms": 32057
+        },
+        "result": {
+          "count": 1,
+          "ms": 3884
+        }
+      },
+      "withWaitSec": 103.793,
+      "withoutInputWaitSec": 37.871,
+      "withoutWaitSec": 5.814
+    },
+    {
+      "id": "L39-S1",
+      "level": 39,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 67,
+      "retry": 0,
+      "started": "2027-01-01T21:52:09.222Z",
+      "ended": "2027-01-01T21:53:43.272Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 68,
+      "turns": 11,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 86,
+      "gameSec": 82.458,
+      "counterWallSec": 83.864,
+      "menuSec": 10.185,
+      "activeSec": 94.049,
+      "served": 10,
+      "planned": 10,
+      "earned": 160,
+      "stars": 0,
+      "levelComplete": 38,
+      "wallet": 12700,
+      "sun": 33,
+      "playerMs": 51997,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5739
+        },
+        "read": {
+          "count": 10,
+          "ms": 9270
+        },
+        "tap": {
+          "count": 68,
+          "ms": 42727
+        },
+        "bench": {
+          "count": 20,
+          "ms": 23480
+        },
+        "refill": {
+          "count": 1,
+          "ms": 3639
+        },
+        "result": {
+          "count": 1,
+          "ms": 4370
+        }
+      },
+      "withWaitSec": 83.864,
+      "withoutInputWaitSec": 31.867,
+      "withoutWaitSec": 4.748
+    },
+    {
+      "id": "L39-S2",
+      "level": 39,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 68,
+      "retry": 0,
+      "started": "2027-01-01T21:53:43.322Z",
+      "ended": "2027-01-01T21:55:31.267Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 81,
+      "turns": 14,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 106,
+      "gameSec": 96.308,
+      "counterWallSec": 97.732,
+      "menuSec": 10.213,
+      "activeSec": 107.945,
+      "served": 12,
+      "planned": 12,
+      "earned": 450,
+      "stars": 3,
+      "levelComplete": 39,
+      "wallet": 13150,
+      "sun": 33,
+      "playerMs": 61634,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5771
+        },
+        "read": {
+          "count": 12,
+          "ms": 10833
+        },
+        "tap": {
+          "count": 81,
+          "ms": 50801
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27095
+        },
+        "refill": {
+          "count": 1,
+          "ms": 3665
+        },
+        "result": {
+          "count": 1,
+          "ms": 4394
+        }
+      },
+      "withWaitSec": 97.732,
+      "withoutInputWaitSec": 36.098,
+      "withoutWaitSec": 5.338
+    },
+    {
+      "id": "L40-S1",
+      "level": 40,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 69,
+      "retry": 0,
+      "started": "2027-01-01T21:55:31.331Z",
+      "ended": "2027-01-01T21:57:01.764Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 68,
+      "turns": 14,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 86,
+      "gameSec": 79.766,
+      "counterWallSec": 80.751,
+      "menuSec": 9.682,
+      "activeSec": 90.433,
+      "served": 10,
+      "planned": 10,
+      "earned": 150,
+      "stars": 0,
+      "levelComplete": 39,
+      "wallet": 13300,
+      "sun": 33,
+      "playerMs": 51968,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5803
+        },
+        "read": {
+          "count": 10,
+          "ms": 9211
+        },
+        "tap": {
+          "count": 68,
+          "ms": 42757
+        },
+        "bench": {
+          "count": 20,
+          "ms": 23485
+        },
+        "result": {
+          "count": 1,
+          "ms": 3816
+        }
+      },
+      "withWaitSec": 80.751,
+      "withoutInputWaitSec": 28.783,
+      "withoutWaitSec": 5.298
+    },
+    {
+      "id": "L40-S2",
+      "level": 40,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 70,
+      "retry": 0,
+      "started": "2027-01-01T21:57:01.896Z",
+      "ended": "2027-01-01T21:58:51.508Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 84,
+      "turns": 17,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 95,
+      "gameSec": 97.692,
+      "counterWallSec": 99.097,
+      "menuSec": 10.515,
+      "activeSec": 109.612,
+      "served": 11,
+      "planned": 11,
+      "earned": 210,
+      "stars": 0,
+      "levelComplete": 39,
+      "wallet": 13510,
+      "sun": 33,
+      "playerMs": 63930,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5832
+        },
+        "read": {
+          "count": 11,
+          "ms": 10067
+        },
+        "tap": {
+          "count": 84,
+          "ms": 53863
+        },
+        "bench": {
+          "count": 22,
+          "ms": 26005
+        },
+        "refill": {
+          "count": 1,
+          "ms": 4320
+        },
+        "result": {
+          "count": 1,
+          "ms": 4593
+        }
+      },
+      "withWaitSec": 99.097,
+      "withoutInputWaitSec": 35.167,
+      "withoutWaitSec": 4.842
+    },
+    {
+      "id": "L40-S3",
+      "level": 40,
+      "part": 2,
+      "shop": "lake",
+      "attempt": 71,
+      "retry": 0,
+      "started": "2027-01-01T21:58:51.547Z",
+      "ended": "2027-01-01T22:00:45.528Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 92,
+      "turns": 22,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 107,
+      "gameSec": 102.392,
+      "counterWallSec": 103.805,
+      "menuSec": 10.176,
+      "activeSec": 113.981,
+      "served": 13,
+      "planned": 13,
+      "earned": 450,
+      "stars": 3,
+      "levelComplete": 40,
+      "wallet": 13960,
+      "sun": 37,
+      "playerMs": 69032,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5857
+        },
+        "read": {
+          "count": 13,
+          "ms": 11696
+        },
+        "tap": {
+          "count": 92,
+          "ms": 57336
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29715
+        },
+        "result": {
+          "count": 1,
+          "ms": 4257
+        }
+      },
+      "withWaitSec": 103.805,
+      "withoutInputWaitSec": 34.773,
+      "withoutWaitSec": 5.058
+    },
+    {
+      "id": "L41-S1",
+      "level": 41,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 72,
+      "retry": 0,
+      "started": "2027-01-01T22:00:45.585Z",
+      "ended": "2027-01-01T22:02:44.822Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 91,
+      "turns": 20,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 108,
+      "gameSec": 107.6,
+      "counterWallSec": 109.051,
+      "menuSec": 10.187,
+      "activeSec": 119.238,
+      "served": 14,
+      "planned": 14,
+      "earned": 250,
+      "stars": 3,
+      "levelComplete": 41,
+      "wallet": 14210,
+      "sun": 37,
+      "playerMs": 69751,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5892
+        },
+        "read": {
+          "count": 14,
+          "ms": 12553
+        },
+        "tap": {
+          "count": 91,
+          "ms": 57198
+        },
+        "bench": {
+          "count": 28,
+          "ms": 32117
+        },
+        "result": {
+          "count": 1,
+          "ms": 4235
+        }
+      },
+      "withWaitSec": 109.051,
+      "withoutInputWaitSec": 39.3,
+      "withoutWaitSec": 7.183
+    },
+    {
+      "id": "L42-S1",
+      "level": 42,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 73,
+      "retry": 0,
+      "started": "2027-01-01T22:02:44.892Z",
+      "ended": "2027-01-01T22:04:30.637Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 79,
+      "turns": 13,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 97,
+      "gameSec": 94.3,
+      "counterWallSec": 95.295,
+      "menuSec": 10.449,
+      "activeSec": 105.743,
+      "served": 12,
+      "planned": 12,
+      "earned": 200,
+      "stars": 0,
+      "levelComplete": 41,
+      "wallet": 14410,
+      "sun": 37,
+      "playerMs": 60334,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5919
+        },
+        "read": {
+          "count": 12,
+          "ms": 10883
+        },
+        "tap": {
+          "count": 79,
+          "ms": 49451
+        },
+        "bench": {
+          "count": 24,
+          "ms": 26922
+        },
+        "result": {
+          "count": 1,
+          "ms": 4459
+        }
+      },
+      "withWaitSec": 95.295,
+      "withoutInputWaitSec": 34.961,
+      "withoutWaitSec": 8.039
+    },
+    {
+      "id": "L42-S2",
+      "level": 42,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 74,
+      "retry": 0,
+      "started": "2027-01-01T22:04:30.792Z",
+      "ended": "2027-01-01T22:06:34.244Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 98,
+      "turns": 21,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 119,
+      "gameSec": 112.083,
+      "counterWallSec": 113.548,
+      "menuSec": 9.905,
+      "activeSec": 123.452,
+      "served": 14,
+      "planned": 14,
+      "earned": 510,
+      "stars": 3,
+      "levelComplete": 42,
+      "wallet": 14920,
+      "sun": 37,
+      "playerMs": 73797,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5952
+        },
+        "read": {
+          "count": 14,
+          "ms": 12434
+        },
+        "tap": {
+          "count": 98,
+          "ms": 61363
+        },
+        "bench": {
+          "count": 28,
+          "ms": 32022
+        },
+        "result": {
+          "count": 1,
+          "ms": 3831
+        }
+      },
+      "withWaitSec": 113.548,
+      "withoutInputWaitSec": 39.751,
+      "withoutWaitSec": 7.729
+    },
+    {
+      "id": "L43-S1",
+      "level": 43,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 75,
+      "retry": 0,
+      "started": "2027-01-01T22:06:34.323Z",
+      "ended": "2027-01-01T22:08:18.975Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 80,
+      "turns": 19,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 97,
+      "gameSec": 92.933,
+      "counterWallSec": 94.352,
+      "menuSec": 10.3,
+      "activeSec": 104.652,
+      "served": 12,
+      "planned": 12,
+      "earned": 188,
+      "stars": 0,
+      "levelComplete": 42,
+      "wallet": 15108,
+      "sun": 37,
+      "playerMs": 61571,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5981
+        },
+        "read": {
+          "count": 12,
+          "ms": 10868
+        },
+        "tap": {
+          "count": 80,
+          "ms": 50703
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27174
+        },
+        "result": {
+          "count": 1,
+          "ms": 4253
+        }
+      },
+      "withWaitSec": 94.352,
+      "withoutInputWaitSec": 32.781,
+      "withoutWaitSec": 5.607
+    },
+    {
+      "id": "L43-S2",
+      "level": 43,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 76,
+      "retry": 0,
+      "started": "2027-01-01T22:08:19.038Z",
+      "ended": "2027-01-01T22:10:18.623Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 92,
+      "turns": 19,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 107,
+      "gameSec": 108.166,
+      "counterWallSec": 109.608,
+      "menuSec": 9.978,
+      "activeSec": 119.586,
+      "served": 14,
+      "planned": 14,
+      "earned": 262,
+      "stars": 0,
+      "levelComplete": 42,
+      "wallet": 15370,
+      "sun": 37,
+      "playerMs": 70899,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6019
+        },
+        "read": {
+          "count": 14,
+          "ms": 12872
+        },
+        "tap": {
+          "count": 92,
+          "ms": 58027
+        },
+        "bench": {
+          "count": 28,
+          "ms": 32218
+        },
+        "result": {
+          "count": 1,
+          "ms": 3901
+        }
+      },
+      "withWaitSec": 109.608,
+      "withoutInputWaitSec": 38.709,
+      "withoutWaitSec": 6.491
+    },
+    {
+      "id": "L43-S3",
+      "level": 43,
+      "part": 2,
+      "shop": "lake",
+      "attempt": 77,
+      "retry": 0,
+      "started": "2027-01-01T22:10:18.679Z",
+      "ended": "2027-01-01T22:12:23.642Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 93,
+      "turns": 18,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 120,
+      "gameSec": 112.983,
+      "counterWallSec": 114.393,
+      "menuSec": 10.57,
+      "activeSec": 124.962,
+      "served": 14,
+      "planned": 14,
+      "earned": 300,
+      "stars": 3,
+      "levelComplete": 43,
+      "wallet": 15670,
+      "sun": 37,
+      "playerMs": 71298,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6040
+        },
+        "read": {
+          "count": 14,
+          "ms": 13045
+        },
+        "tap": {
+          "count": 93,
+          "ms": 58253
+        },
+        "bench": {
+          "count": 28,
+          "ms": 32058
+        },
+        "refill": {
+          "count": 1,
+          "ms": 4372
+        },
+        "result": {
+          "count": 1,
+          "ms": 4456
+        }
+      },
+      "withWaitSec": 114.393,
+      "withoutInputWaitSec": 43.095,
+      "withoutWaitSec": 6.665
+    },
+    {
+      "id": "L44-S1",
+      "level": 44,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 78,
+      "retry": 0,
+      "started": "2027-01-01T22:12:23.689Z",
+      "ended": "2027-01-01T22:14:16.743Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 87,
+      "turns": 14,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 108,
+      "gameSec": 101.033,
+      "counterWallSec": 102.453,
+      "menuSec": 10.601,
+      "activeSec": 113.054,
+      "served": 12,
+      "planned": 12,
+      "earned": 460,
+      "stars": 3,
+      "levelComplete": 44,
+      "wallet": 16130,
+      "sun": 37,
+      "playerMs": 65323,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6086
+        },
+        "read": {
+          "count": 12,
+          "ms": 10571
+        },
+        "tap": {
+          "count": 87,
+          "ms": 54752
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27243
+        },
+        "refill": {
+          "count": 1,
+          "ms": 4340
+        },
+        "result": {
+          "count": 1,
+          "ms": 4468
+        }
+      },
+      "withWaitSec": 102.453,
+      "withoutInputWaitSec": 37.13,
+      "withoutWaitSec": 5.547
+    },
+    {
+      "id": "L45-S1",
+      "level": 45,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 79,
+      "retry": 0,
+      "started": "2027-01-01T22:14:16.802Z",
+      "ended": "2027-01-01T22:15:54.918Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 71,
+      "turns": 10,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 97,
+      "gameSec": 86.533,
+      "counterWallSec": 87.963,
+      "menuSec": 10.152,
+      "activeSec": 98.115,
+      "served": 12,
+      "planned": 12,
+      "earned": 188,
+      "stars": 0,
+      "levelComplete": 44,
+      "wallet": 16318,
+      "sun": 37,
+      "playerMs": 55960,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6115
+        },
+        "read": {
+          "count": 12,
+          "ms": 11210
+        },
+        "tap": {
+          "count": 71,
+          "ms": 44750
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27167
+        },
+        "result": {
+          "count": 1,
+          "ms": 3968
+        }
+      },
+      "withWaitSec": 87.963,
+      "withoutInputWaitSec": 32.003,
+      "withoutWaitSec": 4.836
+    },
+    {
+      "id": "L45-S2",
+      "level": 45,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 80,
+      "retry": 0,
+      "started": "2027-01-01T22:15:54.964Z",
+      "ended": "2027-01-01T22:17:50.113Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 88,
+      "turns": 15,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 107,
+      "gameSec": 103.716,
+      "counterWallSec": 105.132,
+      "menuSec": 10.018,
+      "activeSec": 115.149,
+      "served": 14,
+      "planned": 14,
+      "earned": 262,
+      "stars": 0,
+      "levelComplete": 44,
+      "wallet": 16580,
+      "sun": 37,
+      "playerMs": 67180,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6139
+        },
+        "read": {
+          "count": 14,
+          "ms": 12344
+        },
+        "tap": {
+          "count": 88,
+          "ms": 54836
+        },
+        "bench": {
+          "count": 28,
+          "ms": 32227
+        },
+        "result": {
+          "count": 1,
+          "ms": 3827
+        }
+      },
+      "withWaitSec": 105.132,
+      "withoutInputWaitSec": 37.952,
+      "withoutWaitSec": 5.725
+    },
+    {
+      "id": "L45-S3",
+      "level": 45,
+      "part": 2,
+      "shop": "lake",
+      "attempt": 81,
+      "retry": 0,
+      "started": "2027-01-01T22:17:50.160Z",
+      "ended": "2027-01-01T22:19:58.013Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 99,
+      "turns": 20,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 120,
+      "gameSec": 115.7,
+      "counterWallSec": 117.119,
+      "menuSec": 10.734,
+      "activeSec": 127.853,
+      "served": 15,
+      "planned": 15,
+      "earned": 510,
+      "stars": 3,
+      "levelComplete": 45,
+      "wallet": 17090,
+      "sun": 41,
+      "playerMs": 76133,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6171
+        },
+        "read": {
+          "count": 15,
+          "ms": 13582
+        },
+        "tap": {
+          "count": 99,
+          "ms": 62551
+        },
+        "bench": {
+          "count": 30,
+          "ms": 34714
+        },
+        "result": {
+          "count": 1,
+          "ms": 4500
+        }
+      },
+      "withWaitSec": 117.119,
+      "withoutInputWaitSec": 40.986,
+      "withoutWaitSec": 6.272
+    },
+    {
+      "id": "L46-S1",
+      "level": 46,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 82,
+      "retry": 0,
+      "started": "2027-01-01T22:19:58.074Z",
+      "ended": "2027-01-01T22:21:58.192Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 93,
+      "turns": 17,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 109,
+      "gameSec": 108.2,
+      "counterWallSec": 109.619,
+      "menuSec": 10.499,
+      "activeSec": 120.118,
+      "served": 13,
+      "planned": 13,
+      "earned": 300,
+      "stars": 3,
+      "levelComplete": 46,
+      "wallet": 17390,
+      "sun": 41,
+      "playerMs": 70330,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6198
+        },
+        "read": {
+          "count": 13,
+          "ms": 12270
+        },
+        "tap": {
+          "count": 93,
+          "ms": 58060
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29709
+        },
+        "refill": {
+          "count": 1,
+          "ms": 3606
+        },
+        "result": {
+          "count": 1,
+          "ms": 4253
+        }
+      },
+      "withWaitSec": 109.619,
+      "withoutInputWaitSec": 39.289,
+      "withoutWaitSec": 5.974
+    },
+    {
+      "id": "L47-S1",
+      "level": 47,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 83,
+      "retry": 0,
+      "started": "2027-01-01T22:21:58.240Z",
+      "ended": "2027-01-01T22:23:41.531Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 79,
+      "turns": 14,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 98,
+      "gameSec": 91.65,
+      "counterWallSec": 93.076,
+      "menuSec": 10.215,
+      "activeSec": 103.291,
+      "served": 12,
+      "planned": 12,
+      "earned": 240,
+      "stars": 0,
+      "levelComplete": 46,
+      "wallet": 17630,
+      "sun": 41,
+      "playerMs": 60298,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6226
+        },
+        "read": {
+          "count": 12,
+          "ms": 10549
+        },
+        "tap": {
+          "count": 79,
+          "ms": 49749
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27236
+        },
+        "result": {
+          "count": 1,
+          "ms": 3942
+        }
+      },
+      "withWaitSec": 93.076,
+      "withoutInputWaitSec": 32.778,
+      "withoutWaitSec": 5.542
+    },
+    {
+      "id": "L47-S2",
+      "level": 47,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 84,
+      "retry": 0,
+      "started": "2027-01-01T22:23:41.593Z",
+      "ended": "2027-01-01T22:25:47.100Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 97,
+      "turns": 19,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 119,
+      "gameSec": 114.033,
+      "counterWallSec": 115.434,
+      "menuSec": 10.073,
+      "activeSec": 125.507,
+      "served": 14,
+      "planned": 14,
+      "earned": 570,
+      "stars": 3,
+      "levelComplete": 47,
+      "wallet": 18200,
+      "sun": 41,
+      "playerMs": 73328,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6257
+        },
+        "read": {
+          "count": 14,
+          "ms": 12625
+        },
+        "tap": {
+          "count": 97,
+          "ms": 60703
+        },
+        "bench": {
+          "count": 28,
+          "ms": 32229
+        },
+        "refill": {
+          "count": 1,
+          "ms": 3704
+        },
+        "result": {
+          "count": 1,
+          "ms": 3744
+        }
+      },
+      "withWaitSec": 115.434,
+      "withoutInputWaitSec": 42.106,
+      "withoutWaitSec": 6.173
+    },
+    {
+      "id": "L48-S1",
+      "level": 48,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 85,
+      "retry": 0,
+      "started": "2027-01-01T22:25:47.146Z",
+      "ended": "2027-01-01T22:27:37.411Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 84,
+      "turns": 15,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 98,
+      "gameSec": 98.4,
+      "counterWallSec": 99.843,
+      "menuSec": 10.422,
+      "activeSec": 110.265,
+      "served": 13,
+      "planned": 13,
+      "earned": 225,
+      "stars": 0,
+      "levelComplete": 47,
+      "wallet": 18425,
+      "sun": 41,
+      "playerMs": 64115,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6284
+        },
+        "read": {
+          "count": 13,
+          "ms": 11502
+        },
+        "tap": {
+          "count": 84,
+          "ms": 52613
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29688
+        },
+        "result": {
+          "count": 1,
+          "ms": 4079
+        }
+      },
+      "withWaitSec": 99.843,
+      "withoutInputWaitSec": 35.728,
+      "withoutWaitSec": 6.04
+    },
+    {
+      "id": "L48-S2",
+      "level": 48,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 86,
+      "retry": 0,
+      "started": "2027-01-01T22:27:37.493Z",
+      "ended": "2027-01-01T22:29:34.837Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 89,
+      "turns": 16,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 108,
+      "gameSec": 105.716,
+      "counterWallSec": 107.156,
+      "menuSec": 10.189,
+      "activeSec": 117.344,
+      "served": 14,
+      "planned": 14,
+      "earned": 315,
+      "stars": 0,
+      "levelComplete": 47,
+      "wallet": 18740,
+      "sun": 41,
+      "playerMs": 68078,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6329
+        },
+        "read": {
+          "count": 14,
+          "ms": 12825
+        },
+        "tap": {
+          "count": 89,
+          "ms": 55253
+        },
+        "bench": {
+          "count": 28,
+          "ms": 31968
+        },
+        "result": {
+          "count": 1,
+          "ms": 3774
+        }
+      },
+      "withWaitSec": 107.156,
+      "withoutInputWaitSec": 39.078,
+      "withoutWaitSec": 7.11
+    },
+    {
+      "id": "L48-S3",
+      "level": 48,
+      "part": 2,
+      "shop": "lake",
+      "attempt": 87,
+      "retry": 0,
+      "started": "2027-01-01T22:29:34.889Z",
+      "ended": "2027-01-01T22:31:44.999Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 103,
+      "turns": 23,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 121,
+      "gameSec": 117.983,
+      "counterWallSec": 119.537,
+      "menuSec": 10.574,
+      "activeSec": 130.11,
+      "served": 15,
+      "planned": 15,
+      "earned": 360,
+      "stars": 3,
+      "levelComplete": 48,
+      "wallet": 19100,
+      "sun": 41,
+      "playerMs": 78085,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6354
+        },
+        "read": {
+          "count": 15,
+          "ms": 13538
+        },
+        "tap": {
+          "count": 103,
+          "ms": 64547
+        },
+        "bench": {
+          "count": 30,
+          "ms": 34877
+        },
+        "result": {
+          "count": 1,
+          "ms": 4172
+        }
+      },
+      "withWaitSec": 119.537,
+      "withoutInputWaitSec": 41.452,
+      "withoutWaitSec": 6.575
+    },
+    {
+      "id": "L49-S1",
+      "level": 49,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 88,
+      "retry": 0,
+      "started": "2027-01-01T22:31:45.044Z",
+      "ended": "2027-01-01T22:33:36.847Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 85,
+      "turns": 17,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 98,
+      "gameSec": 100,
+      "counterWallSec": 100.972,
+      "menuSec": 10.831,
+      "activeSec": 111.803,
+      "served": 11,
+      "planned": 11,
+      "earned": 240,
+      "stars": 0,
+      "levelComplete": 48,
+      "wallet": 19340,
+      "sun": 41,
+      "playerMs": 63166,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6382
+        },
+        "read": {
+          "count": 11,
+          "ms": 10051
+        },
+        "tap": {
+          "count": 85,
+          "ms": 53115
+        },
+        "bench": {
+          "count": 22,
+          "ms": 26076
+        },
+        "refill": {
+          "count": 1,
+          "ms": 4227
+        },
+        "result": {
+          "count": 1,
+          "ms": 4392
+        }
+      },
+      "withWaitSec": 100.972,
+      "withoutInputWaitSec": 37.806,
+      "withoutWaitSec": 7.503
+    },
+    {
+      "id": "L49-S2",
+      "level": 49,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 89,
+      "retry": 0,
+      "started": "2027-01-01T22:33:36.987Z",
+      "ended": "2027-01-01T22:35:39.828Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 94,
+      "turns": 14,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 119,
+      "gameSec": 111.633,
+      "counterWallSec": 112.622,
+      "menuSec": 10.219,
+      "activeSec": 122.841,
+      "served": 13,
+      "planned": 13,
+      "earned": 570,
+      "stars": 3,
+      "levelComplete": 49,
+      "wallet": 19910,
+      "sun": 41,
+      "playerMs": 70338,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6419
+        },
+        "read": {
+          "count": 13,
+          "ms": 12192
+        },
+        "tap": {
+          "count": 94,
+          "ms": 58146
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29598
+        },
+        "refill": {
+          "count": 1,
+          "ms": 3538
+        },
+        "result": {
+          "count": 1,
+          "ms": 3683
+        }
+      },
+      "withWaitSec": 112.622,
+      "withoutInputWaitSec": 42.284,
+      "withoutWaitSec": 9.148
+    },
+    {
+      "id": "L50-S1",
+      "level": 50,
+      "part": 0,
+      "shop": "lake",
+      "attempt": 90,
+      "retry": 0,
+      "started": "2027-01-01T22:35:39.970Z",
+      "ended": "2027-01-01T22:37:47.735Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 94,
+      "turns": 15,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 120,
+      "gameSec": 115.833,
+      "counterWallSec": 116.84,
+      "menuSec": 10.925,
+      "activeSec": 127.765,
+      "served": 15,
+      "planned": 15,
+      "earned": 225,
+      "stars": 0,
+      "levelComplete": 49,
+      "wallet": 20135,
+      "sun": 41,
+      "playerMs": 72411,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6447
+        },
+        "read": {
+          "count": 15,
+          "ms": 13915
+        },
+        "tap": {
+          "count": 94,
+          "ms": 58496
+        },
+        "bench": {
+          "count": 30,
+          "ms": 34413
+        },
+        "result": {
+          "count": 1,
+          "ms": 4338
+        }
+      },
+      "withWaitSec": 116.84,
+      "withoutInputWaitSec": 44.429,
+      "withoutWaitSec": 10.016
+    },
+    {
+      "id": "L50-S2",
+      "level": 50,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 91,
+      "retry": 0,
+      "started": "2027-01-01T22:37:48.477Z",
+      "ended": "2027-01-02T06:44:35.065Z",
+      "resumes": 2,
+      "won": true,
+      "taps": 124,
+      "turns": 27,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 150,
+      "gameSec": 140.508,
+      "counterWallSec": 146.101,
+      "menuSec": 10.433,
+      "activeSec": 156.533,
+      "served": 18,
+      "planned": 18,
+      "earned": 315,
+      "stars": 0,
+      "levelComplete": 49,
+      "wallet": 20450,
+      "sun": 41,
+      "playerMs": 93937,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6468
+        },
+        "read": {
+          "count": 18,
+          "ms": 16192
+        },
+        "tap": {
+          "count": 124,
+          "ms": 77745
+        },
+        "bench": {
+          "count": 36,
+          "ms": 40681
+        },
+        "result": {
+          "count": 1,
+          "ms": 3848
+        }
+      },
+      "withWaitSec": 146.101,
+      "withoutInputWaitSec": 52.164,
+      "withoutWaitSec": 11.483
+    },
+    {
+      "id": "L50-S3",
+      "level": 50,
+      "part": 2,
+      "shop": "lake",
+      "attempt": 92,
+      "retry": 0,
+      "started": "2027-01-02T06:44:35.385Z",
+      "ended": "2027-01-02T06:46:56.688Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 104,
+      "turns": 18,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 120,
+      "gameSec": 121.667,
+      "counterWallSec": 123.072,
+      "menuSec": 18.231,
+      "activeSec": 141.303,
+      "served": 14,
+      "planned": 14,
+      "earned": 570,
+      "stars": 3,
+      "levelComplete": 50,
+      "wallet": 21020,
+      "sun": 71,
+      "playerMs": 77595,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6507
+        },
+        "read": {
+          "count": 14,
+          "ms": 12452
+        },
+        "tap": {
+          "count": 104,
+          "ms": 65143
+        },
+        "bench": {
+          "count": 28,
+          "ms": 32086
+        },
+        "refill": {
+          "count": 2,
+          "ms": 7984
+        },
+        "result": {
+          "count": 1,
+          "ms": 4107
+        },
+        "party": {
+          "count": 1,
+          "ms": 7292
+        }
+      },
+      "withWaitSec": 123.072,
+      "withoutInputWaitSec": 45.477,
+      "withoutWaitSec": 5.407
+    },
+    {
+      "id": "L51-S1",
+      "level": 51,
+      "part": 0,
+      "shop": "east",
+      "attempt": 93,
+      "retry": 0,
+      "started": "2027-01-02T06:46:57.389Z",
+      "ended": "2027-01-02T06:48:47.935Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 85,
+      "turns": 25,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 93,
+      "gameSec": 98.1,
+      "counterWallSec": 99.507,
+      "menuSec": 11.039,
+      "activeSec": 110.546,
+      "served": 13,
+      "planned": 13,
+      "earned": 178,
+      "stars": 3,
+      "levelComplete": 51,
+      "wallet": 21198,
+      "sun": 71,
+      "playerMs": 65134,
+      "pauses": {
+        "world": {
+          "count": 1,
+          "ms": 1601
+        },
+        "brief": {
+          "count": 1,
+          "ms": 5670
+        },
+        "read": {
+          "count": 13,
+          "ms": 12004
+        },
+        "tap": {
+          "count": 85,
+          "ms": 53130
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29665
+        },
+        "result": {
+          "count": 1,
+          "ms": 3711
+        }
+      },
+      "withWaitSec": 99.507,
+      "withoutInputWaitSec": 34.373,
+      "withoutWaitSec": 4.708
+    },
+    {
+      "id": "L52-S1",
+      "level": 52,
+      "part": 0,
+      "shop": "east",
+      "attempt": 94,
+      "retry": 0,
+      "started": "2027-01-02T06:48:47.991Z",
+      "ended": "2027-01-02T06:50:23.009Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 72,
+      "turns": 19,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 84,
+      "gameSec": 84.233,
+      "counterWallSec": 85.641,
+      "menuSec": 9.378,
+      "activeSec": 95.018,
+      "served": 11,
+      "planned": 11,
+      "earned": 142,
+      "stars": 0,
+      "levelComplete": 51,
+      "wallet": 21340,
+      "sun": 71,
+      "playerMs": 55140,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5171
+        },
+        "read": {
+          "count": 11,
+          "ms": 9919
+        },
+        "tap": {
+          "count": 72,
+          "ms": 45221
+        },
+        "bench": {
+          "count": 22,
+          "ms": 25993
+        },
+        "result": {
+          "count": 1,
+          "ms": 4155
+        }
+      },
+      "withWaitSec": 85.641,
+      "withoutInputWaitSec": 30.501,
+      "withoutWaitSec": 4.508
+    },
+    {
+      "id": "L52-S2",
+      "level": 52,
+      "part": 1,
+      "shop": "east",
+      "attempt": 95,
+      "retry": 0,
+      "started": "2027-01-02T06:50:23.055Z",
+      "ended": "2027-01-02T06:52:14.378Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 88,
+      "turns": 24,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 103,
+      "gameSec": 100.592,
+      "counterWallSec": 102.001,
+      "menuSec": 9.322,
+      "activeSec": 111.323,
+      "served": 13,
+      "planned": 13,
+      "earned": 214,
+      "stars": 3,
+      "levelComplete": 52,
+      "wallet": 21554,
+      "sun": 71,
+      "playerMs": 67380,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5196
+        },
+        "read": {
+          "count": 13,
+          "ms": 11414
+        },
+        "tap": {
+          "count": 88,
+          "ms": 55966
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29643
+        },
+        "result": {
+          "count": 1,
+          "ms": 4036
+        }
+      },
+      "withWaitSec": 102.001,
+      "withoutInputWaitSec": 34.621,
+      "withoutWaitSec": 4.978
+    },
+    {
+      "id": "L53-S1",
+      "level": 53,
+      "part": 0,
+      "shop": "east",
+      "attempt": 96,
+      "retry": 0,
+      "started": "2027-01-02T06:52:14.462Z",
+      "ended": "2027-01-02T06:53:55.735Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 79,
+      "turns": 20,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 93,
+      "gameSec": 90.866,
+      "counterWallSec": 92.298,
+      "menuSec": 8.975,
+      "activeSec": 101.273,
+      "served": 12,
+      "planned": 12,
+      "earned": 178,
+      "stars": 3,
+      "levelComplete": 53,
+      "wallet": 21732,
+      "sun": 71,
+      "playerMs": 60194,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5237
+        },
+        "read": {
+          "count": 12,
+          "ms": 10606
+        },
+        "tap": {
+          "count": 79,
+          "ms": 49588
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27136
+        },
+        "result": {
+          "count": 1,
+          "ms": 3670
+        }
+      },
+      "withWaitSec": 92.298,
+      "withoutInputWaitSec": 32.104,
+      "withoutWaitSec": 4.968
+    },
+    {
+      "id": "L54-S1",
+      "level": 54,
+      "part": 0,
+      "shop": "east",
+      "attempt": 97,
+      "retry": 0,
+      "started": "2027-01-02T06:53:55.788Z",
+      "ended": "2027-01-02T06:55:33.602Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 76,
+      "turns": 21,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 84,
+      "gameSec": 87.283,
+      "counterWallSec": 88.707,
+      "menuSec": 9.107,
+      "activeSec": 97.815,
+      "served": 11,
+      "planned": 11,
+      "earned": 142,
+      "stars": 0,
+      "levelComplete": 53,
+      "wallet": 21874,
+      "sun": 71,
+      "playerMs": 57497,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5257
+        },
+        "read": {
+          "count": 11,
+          "ms": 10023
+        },
+        "tap": {
+          "count": 76,
+          "ms": 47474
+        },
+        "bench": {
+          "count": 22,
+          "ms": 26048
+        },
+        "result": {
+          "count": 1,
+          "ms": 3797
+        }
+      },
+      "withWaitSec": 88.707,
+      "withoutInputWaitSec": 31.21,
+      "withoutWaitSec": 5.162
+    },
+    {
+      "id": "L54-S2",
+      "level": 54,
+      "part": 1,
+      "shop": "east",
+      "attempt": 98,
+      "retry": 0,
+      "started": "2027-01-02T06:55:33.652Z",
+      "ended": "2027-01-02T06:57:21.339Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 83,
+      "turns": 20,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 103,
+      "gameSec": 96.483,
+      "counterWallSec": 97.979,
+      "menuSec": 9.708,
+      "activeSec": 107.687,
+      "served": 13,
+      "planned": 13,
+      "earned": 213,
+      "stars": 3,
+      "levelComplete": 54,
+      "wallet": 22087,
+      "sun": 71,
+      "playerMs": 63312,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5293
+        },
+        "read": {
+          "count": 13,
+          "ms": 11664
+        },
+        "tap": {
+          "count": 83,
+          "ms": 51648
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29617
+        },
+        "result": {
+          "count": 1,
+          "ms": 4359
+        }
+      },
+      "withWaitSec": 97.979,
+      "withoutInputWaitSec": 34.667,
+      "withoutWaitSec": 5.05
+    },
+    {
+      "id": "L55-S1",
+      "level": 55,
+      "part": 0,
+      "shop": "east",
+      "attempt": 99,
+      "retry": 0,
+      "started": "2027-01-02T06:57:21.383Z",
+      "ended": "2027-01-02T06:58:57.983Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 75,
+      "turns": 20,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 84,
+      "gameSec": 85.991,
+      "counterWallSec": 87.39,
+      "menuSec": 9.21,
+      "activeSec": 96.6,
+      "served": 11,
+      "planned": 11,
+      "earned": 133,
+      "stars": 0,
+      "levelComplete": 54,
+      "wallet": 22220,
+      "sun": 71,
+      "playerMs": 56989,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5323
+        },
+        "read": {
+          "count": 11,
+          "ms": 10356
+        },
+        "tap": {
+          "count": 75,
+          "ms": 46633
+        },
+        "bench": {
+          "count": 22,
+          "ms": 26017
+        },
+        "result": {
+          "count": 1,
+          "ms": 3846
+        }
+      },
+      "withWaitSec": 87.39,
+      "withoutInputWaitSec": 30.401,
+      "withoutWaitSec": 4.384
+    },
+    {
+      "id": "L55-S2",
+      "level": 55,
+      "part": 1,
+      "shop": "east",
+      "attempt": 100,
+      "retry": 0,
+      "started": "2027-01-02T06:58:58.036Z",
+      "ended": "2027-01-02T07:00:38.799Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 79,
+      "turns": 20,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 92,
+      "gameSec": 90.275,
+      "counterWallSec": 91.67,
+      "menuSec": 9.093,
+      "activeSec": 100.763,
+      "served": 12,
+      "planned": 12,
+      "earned": 187,
+      "stars": 0,
+      "levelComplete": 54,
+      "wallet": 22407,
+      "sun": 71,
+      "playerMs": 60222,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5362
+        },
+        "read": {
+          "count": 12,
+          "ms": 11039
+        },
+        "tap": {
+          "count": 79,
+          "ms": 49183
+        },
+        "bench": {
+          "count": 24,
+          "ms": 27143
+        },
+        "result": {
+          "count": 1,
+          "ms": 3665
+        }
+      },
+      "withWaitSec": 91.67,
+      "withoutInputWaitSec": 31.448,
+      "withoutWaitSec": 4.305
+    },
+    {
+      "id": "L55-S3",
+      "level": 55,
+      "part": 2,
+      "shop": "east",
+      "attempt": 101,
+      "retry": 0,
+      "started": "2027-01-02T07:00:38.844Z",
+      "ended": "2027-01-02T07:02:27.910Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 85,
+      "turns": 21,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 104,
+      "gameSec": 98.408,
+      "counterWallSec": 99.79,
+      "menuSec": 9.275,
+      "activeSec": 109.065,
+      "served": 13,
+      "planned": 13,
+      "earned": 213,
+      "stars": 3,
+      "levelComplete": 55,
+      "wallet": 22620,
+      "sun": 76,
+      "playerMs": 65821,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5388
+        },
+        "read": {
+          "count": 13,
+          "ms": 11642
+        },
+        "tap": {
+          "count": 85,
+          "ms": 54179
+        },
+        "bench": {
+          "count": 26,
+          "ms": 29658
+        },
+        "result": {
+          "count": 1,
+          "ms": 3848
+        }
+      },
+      "withWaitSec": 99.79,
+      "withoutInputWaitSec": 33.969,
+      "withoutWaitSec": 4.311
+    },
+    {
+      "id": "L56-S1",
+      "level": 56,
+      "part": 0,
+      "shop": "east",
+      "attempt": 102,
+      "retry": 0,
+      "started": "2027-01-02T07:02:27.950Z",
+      "ended": "2027-01-02T07:04:10.917Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 78,
+      "turns": 12,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 102,
+      "gameSec": 91.967,
+      "counterWallSec": 93.347,
+      "menuSec": 9.62,
+      "activeSec": 102.967,
+      "served": 13,
+      "planned": 13,
+      "earned": 220,
+      "stars": 3,
+      "levelComplete": 56,
+      "wallet": 22840,
+      "sun": 76,
+      "playerMs": 60814,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5418
+        },
+        "read": {
+          "count": 13,
+          "ms": 11817
+        },
+        "tap": {
+          "count": 78,
+          "ms": 48997
+        },
+        "bench": {
+          "count": 25,
+          "ms": 28708
+        },
+        "result": {
+          "count": 1,
+          "ms": 4162
+        }
+      },
+      "withWaitSec": 93.347,
+      "withoutInputWaitSec": 32.533,
+      "withoutWaitSec": 3.825
+    },
+    {
+      "id": "L57-S1",
+      "level": 57,
+      "part": 0,
+      "shop": "east",
+      "attempt": 103,
+      "retry": 0,
+      "started": "2027-01-02T07:04:10.960Z",
+      "ended": "2027-01-02T07:05:48.411Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 79,
+      "turns": 20,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 92,
+      "gameSec": 86.883,
+      "counterWallSec": 88.273,
+      "menuSec": 9.178,
+      "activeSec": 97.45,
+      "served": 11,
+      "planned": 11,
+      "earned": 176,
+      "stars": 0,
+      "levelComplete": 56,
+      "wallet": 23016,
+      "sun": 76,
+      "playerMs": 59349,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5438
+        },
+        "read": {
+          "count": 11,
+          "ms": 9988
+        },
+        "tap": {
+          "count": 79,
+          "ms": 49361
+        },
+        "bench": {
+          "count": 21,
+          "ms": 25058
+        },
+        "result": {
+          "count": 1,
+          "ms": 3700
+        }
+      },
+      "withWaitSec": 88.273,
+      "withoutInputWaitSec": 28.924,
+      "withoutWaitSec": 3.866
+    },
+    {
+      "id": "L57-S2",
+      "level": 57,
+      "part": 1,
+      "shop": "east",
+      "attempt": 104,
+      "retry": 0,
+      "started": "2027-01-02T07:05:48.457Z",
+      "ended": "2027-01-02T07:07:52.340Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 95,
+      "turns": 19,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 112,
+      "gameSec": 112.6,
+      "counterWallSec": 114.008,
+      "menuSec": 9.874,
+      "activeSec": 123.883,
+      "served": 14,
+      "planned": 14,
+      "earned": 264,
+      "stars": 3,
+      "levelComplete": 57,
+      "wallet": 23280,
+      "sun": 76,
+      "playerMs": 72533,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5480
+        },
+        "read": {
+          "count": 14,
+          "ms": 12615
+        },
+        "tap": {
+          "count": 95,
+          "ms": 59918
+        },
+        "bench": {
+          "count": 27,
+          "ms": 31199
+        },
+        "refill": {
+          "count": 2,
+          "ms": 5336
+        },
+        "result": {
+          "count": 1,
+          "ms": 4357
+        }
+      },
+      "withWaitSec": 114.008,
+      "withoutInputWaitSec": 41.475,
+      "withoutWaitSec": 4.94
+    },
+    {
+      "id": "L58-S1",
+      "level": 58,
+      "part": 0,
+      "shop": "east",
+      "attempt": 105,
+      "retry": 0,
+      "started": "2027-01-02T07:07:52.389Z",
+      "ended": "2027-01-02T07:09:36.101Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 77,
+      "turns": 16,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 92,
+      "gameSec": 92.491,
+      "counterWallSec": 93.903,
+      "menuSec": 9.81,
+      "activeSec": 103.712,
+      "served": 11,
+      "planned": 11,
+      "earned": 176,
+      "stars": 0,
+      "levelComplete": 57,
+      "wallet": 23456,
+      "sun": 76,
+      "playerMs": 59059,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5511
+        },
+        "read": {
+          "count": 11,
+          "ms": 9964
+        },
+        "tap": {
+          "count": 77,
+          "ms": 49095
+        },
+        "bench": {
+          "count": 21,
+          "ms": 25001
+        },
+        "refill": {
+          "count": 1,
+          "ms": 5354
+        },
+        "result": {
+          "count": 1,
+          "ms": 4242
+        }
+      },
+      "withWaitSec": 93.903,
+      "withoutInputWaitSec": 34.844,
+      "withoutWaitSec": 4.489
+    },
+    {
+      "id": "L58-S2",
+      "level": 58,
+      "part": 1,
+      "shop": "east",
+      "attempt": 106,
+      "retry": 0,
+      "started": "2027-01-02T07:09:36.192Z",
+      "ended": "2027-01-02T07:11:37.918Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 94,
+      "turns": 22,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 112,
+      "gameSec": 109.637,
+      "counterWallSec": 111.844,
+      "menuSec": 9.882,
+      "activeSec": 121.726,
+      "served": 13,
+      "planned": 13,
+      "earned": 264,
+      "stars": 3,
+      "levelComplete": 58,
+      "wallet": 23720,
+      "sun": 76,
+      "playerMs": 70604,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5536
+        },
+        "read": {
+          "count": 13,
+          "ms": 11973
+        },
+        "tap": {
+          "count": 94,
+          "ms": 58631
+        },
+        "bench": {
+          "count": 25,
+          "ms": 29381
+        },
+        "result": {
+          "count": 1,
+          "ms": 4252
+        }
+      },
+      "withWaitSec": 111.844,
+      "withoutInputWaitSec": 41.24,
+      "withoutWaitSec": 11.859
+    },
+    {
+      "id": "L59-S1",
+      "level": 59,
+      "part": 0,
+      "shop": "east",
+      "attempt": 107,
+      "retry": 0,
+      "started": "2027-01-02T07:11:38.031Z",
+      "ended": "2027-01-02T07:13:44.533Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 91,
+      "turns": 17,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 92,
+      "gameSec": 109.538,
+      "counterWallSec": 116.701,
+      "menuSec": 9.801,
+      "activeSec": 126.502,
+      "served": 12,
+      "planned": 12,
+      "earned": 176,
+      "stars": 0,
+      "levelComplete": 58,
+      "wallet": 23896,
+      "sun": 76,
+      "playerMs": 67874,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5560
+        },
+        "read": {
+          "count": 12,
+          "ms": 10563
+        },
+        "tap": {
+          "count": 91,
+          "ms": 57311
+        },
+        "bench": {
+          "count": 23,
+          "ms": 28256
+        },
+        "result": {
+          "count": 1,
+          "ms": 4115
+        }
+      },
+      "withWaitSec": 116.701,
+      "withoutInputWaitSec": 48.827,
+      "withoutWaitSec": 20.571
+    },
+    {
+      "id": "L59-S2",
+      "level": 59,
+      "part": 1,
+      "shop": "east",
+      "attempt": 108,
+      "retry": 0,
+      "started": "2027-01-02T07:13:44.670Z",
+      "ended": "2027-01-02T07:16:19.352Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 116,
+      "turns": 26,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 112,
+      "gameSec": 136.543,
+      "counterWallSec": 144.586,
+      "menuSec": 10.096,
+      "activeSec": 154.681,
+      "served": 14,
+      "planned": 14,
+      "earned": 264,
+      "stars": 3,
+      "levelComplete": 59,
+      "wallet": 24160,
+      "sun": 76,
+      "playerMs": 85493,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5596
+        },
+        "read": {
+          "count": 14,
+          "ms": 12675
+        },
+        "tap": {
+          "count": 116,
+          "ms": 72818
+        },
+        "bench": {
+          "count": 27,
+          "ms": 33823
+        },
+        "refill": {
+          "count": 2,
+          "ms": 1284
+        },
+        "result": {
+          "count": 1,
+          "ms": 4343
+        }
+      },
+      "withWaitSec": 144.586,
+      "withoutInputWaitSec": 59.093,
+      "withoutWaitSec": 23.986
+    },
+    {
+      "id": "L60-S1",
+      "level": 60,
+      "part": 0,
+      "shop": "east",
+      "attempt": 109,
+      "retry": 0,
+      "started": "2027-01-02T07:16:19.510Z",
+      "ended": "2027-01-02T07:18:09.304Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 77,
+      "turns": 15,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 92,
+      "gameSec": 97.891,
+      "counterWallSec": 100.22,
+      "menuSec": 9.575,
+      "activeSec": 109.795,
+      "served": 11,
+      "planned": 11,
+      "earned": 165,
+      "stars": 0,
+      "levelComplete": 59,
+      "wallet": 24325,
+      "sun": 76,
+      "playerMs": 58483,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5624
+        },
+        "read": {
+          "count": 11,
+          "ms": 10118
+        },
+        "tap": {
+          "count": 77,
+          "ms": 48365
+        },
+        "bench": {
+          "count": 21,
+          "ms": 25861
+        },
+        "refill": {
+          "count": 1,
+          "ms": 5359
+        },
+        "result": {
+          "count": 1,
+          "ms": 3787
+        }
+      },
+      "withWaitSec": 100.22,
+      "withoutInputWaitSec": 41.737,
+      "withoutWaitSec": 10.517
+    },
+    {
+      "id": "L60-S2",
+      "level": 60,
+      "part": 1,
+      "shop": "east",
+      "attempt": 110,
+      "retry": 0,
+      "started": "2027-01-02T07:18:09.410Z",
+      "ended": "2027-01-02T07:20:02.095Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 88,
+      "turns": 21,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 101,
+      "gameSec": 100.889,
+      "counterWallSec": 102.622,
+      "menuSec": 10.062,
+      "activeSec": 112.685,
+      "served": 12,
+      "planned": 12,
+      "earned": 231,
+      "stars": 0,
+      "levelComplete": 59,
+      "wallet": 24556,
+      "sun": 76,
+      "playerMs": 66543,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5657
+        },
+        "read": {
+          "count": 12,
+          "ms": 10906
+        },
+        "tap": {
+          "count": 88,
+          "ms": 55637
+        },
+        "bench": {
+          "count": 23,
+          "ms": 26687
+        },
+        "result": {
+          "count": 1,
+          "ms": 4307
+        }
+      },
+      "withWaitSec": 102.622,
+      "withoutInputWaitSec": 36.079,
+      "withoutWaitSec": 9.392
+    },
+    {
+      "id": "L60-S3",
+      "level": 60,
+      "part": 2,
+      "shop": "east",
+      "attempt": 111,
+      "retry": 0,
+      "started": "2027-01-02T07:20:02.218Z",
+      "ended": "2027-01-02T07:22:09.962Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 100,
+      "turns": 24,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 113,
+      "gameSec": 116.255,
+      "counterWallSec": 118.204,
+      "menuSec": 9.54,
+      "activeSec": 127.744,
+      "served": 14,
+      "planned": 14,
+      "earned": 544,
+      "stars": 3,
+      "levelComplete": 60,
+      "wallet": 25100,
+      "sun": 81,
+      "playerMs": 75513,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5684
+        },
+        "read": {
+          "count": 14,
+          "ms": 12703
+        },
+        "tap": {
+          "count": 100,
+          "ms": 62810
+        },
+        "bench": {
+          "count": 27,
+          "ms": 31819
+        },
+        "result": {
+          "count": 1,
+          "ms": 3736
+        }
+      },
+      "withWaitSec": 118.204,
+      "withoutInputWaitSec": 42.691,
+      "withoutWaitSec": 10.872
+    },
+    {
+      "id": "L61-S1",
+      "level": 61,
+      "part": 0,
+      "shop": "east",
+      "attempt": 112,
+      "retry": 0,
+      "started": "2027-01-02T07:22:10.040Z",
+      "ended": "2027-01-02T07:24:17.083Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 101,
+      "turns": 24,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 114,
+      "gameSec": 115.924,
+      "counterWallSec": 117.432,
+      "menuSec": 9.611,
+      "activeSec": 127.043,
+      "served": 15,
+      "planned": 15,
+      "earned": 270,
+      "stars": 3,
+      "levelComplete": 61,
+      "wallet": 25370,
+      "sun": 81,
+      "playerMs": 76539,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5723
+        },
+        "read": {
+          "count": 15,
+          "ms": 13330
+        },
+        "tap": {
+          "count": 101,
+          "ms": 63209
+        },
+        "bench": {
+          "count": 29,
+          "ms": 33868
+        },
+        "result": {
+          "count": 1,
+          "ms": 3826
+        }
+      },
+      "withWaitSec": 117.432,
+      "withoutInputWaitSec": 40.893,
+      "withoutWaitSec": 7.025
+    },
+    {
+      "id": "L62-S1",
+      "level": 62,
+      "part": 0,
+      "shop": "east",
+      "attempt": 113,
+      "retry": 0,
+      "started": "2027-01-02T07:24:17.149Z",
+      "ended": "2027-01-02T07:26:09.710Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 86,
+      "turns": 21,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 103,
+      "gameSec": 101.323,
+      "counterWallSec": 102.761,
+      "menuSec": 9.799,
+      "activeSec": 112.561,
+      "served": 12,
+      "planned": 12,
+      "earned": 216,
+      "stars": 0,
+      "levelComplete": 61,
+      "wallet": 25586,
+      "sun": 81,
+      "playerMs": 64570,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5742
+        },
+        "read": {
+          "count": 12,
+          "ms": 10763
+        },
+        "tap": {
+          "count": 86,
+          "ms": 53807
+        },
+        "bench": {
+          "count": 23,
+          "ms": 26431
+        },
+        "refill": {
+          "count": 1,
+          "ms": 5336
+        },
+        "result": {
+          "count": 1,
+          "ms": 3991
+        }
+      },
+      "withWaitSec": 102.761,
+      "withoutInputWaitSec": 38.191,
+      "withoutWaitSec": 6.424
+    },
+    {
+      "id": "L62-S2",
+      "level": 62,
+      "part": 1,
+      "shop": "east",
+      "attempt": 114,
+      "retry": 0,
+      "started": "2027-01-02T07:26:09.767Z",
+      "ended": "2027-01-02T07:28:28.178Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 107,
+      "turns": 25,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 125,
+      "gameSec": 126.489,
+      "counterWallSec": 128.859,
+      "menuSec": 9.552,
+      "activeSec": 138.411,
+      "served": 15,
+      "planned": 15,
+      "earned": 604,
+      "stars": 3,
+      "levelComplete": 62,
+      "wallet": 26190,
+      "sun": 81,
+      "playerMs": 81138,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5776
+        },
+        "read": {
+          "count": 15,
+          "ms": 13649
+        },
+        "tap": {
+          "count": 107,
+          "ms": 67489
+        },
+        "bench": {
+          "count": 29,
+          "ms": 34807
+        },
+        "result": {
+          "count": 1,
+          "ms": 3711
+        }
+      },
+      "withWaitSec": 128.859,
+      "withoutInputWaitSec": 47.721,
+      "withoutWaitSec": 12.914
+    },
+    {
+      "id": "L63-S1",
+      "level": 63,
+      "part": 0,
+      "shop": "east",
+      "attempt": 115,
+      "retry": 0,
+      "started": "2027-01-02T07:28:28.256Z",
+      "ended": "2027-01-02T07:30:17.137Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 80,
+      "turns": 18,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 103,
+      "gameSec": 96.464,
+      "counterWallSec": 98.744,
+      "menuSec": 10.138,
+      "activeSec": 108.882,
+      "served": 12,
+      "planned": 12,
+      "earned": 203,
+      "stars": 0,
+      "levelComplete": 62,
+      "wallet": 26393,
+      "sun": 81,
+      "playerMs": 60837,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5806
+        },
+        "read": {
+          "count": 12,
+          "ms": 10825
+        },
+        "tap": {
+          "count": 80,
+          "ms": 50012
+        },
+        "bench": {
+          "count": 23,
+          "ms": 26855
+        },
+        "result": {
+          "count": 1,
+          "ms": 4246
+        }
+      },
+      "withWaitSec": 98.744,
+      "withoutInputWaitSec": 37.907,
+      "withoutWaitSec": 11.052
+    },
+    {
+      "id": "L63-S2",
+      "level": 63,
+      "part": 1,
+      "shop": "east",
+      "attempt": 116,
+      "retry": 0,
+      "started": "2027-01-02T07:30:17.206Z",
+      "ended": "2027-01-02T07:32:21.937Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 93,
+      "turns": 20,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 113,
+      "gameSec": 112.369,
+      "counterWallSec": 114.875,
+      "menuSec": 9.856,
+      "activeSec": 124.732,
+      "served": 14,
+      "planned": 14,
+      "earned": 283,
+      "stars": 0,
+      "levelComplete": 62,
+      "wallet": 26676,
+      "sun": 81,
+      "playerMs": 70550,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5838
+        },
+        "read": {
+          "count": 14,
+          "ms": 12564
+        },
+        "tap": {
+          "count": 93,
+          "ms": 57986
+        },
+        "bench": {
+          "count": 27,
+          "ms": 32004
+        },
+        "result": {
+          "count": 1,
+          "ms": 3940
+        }
+      },
+      "withWaitSec": 114.875,
+      "withoutInputWaitSec": 44.325,
+      "withoutWaitSec": 12.321
+    },
+    {
+      "id": "L63-S3",
+      "level": 63,
+      "part": 2,
+      "shop": "east",
+      "attempt": 117,
+      "retry": 0,
+      "started": "2027-01-02T07:32:22.022Z",
+      "ended": "2027-01-02T07:34:47.435Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 102,
+      "turns": 22,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 126,
+      "gameSec": 129.255,
+      "counterWallSec": 135.299,
+      "menuSec": 10.115,
+      "activeSec": 145.413,
+      "served": 15,
+      "planned": 15,
+      "earned": 324,
+      "stars": 3,
+      "levelComplete": 63,
+      "wallet": 27000,
+      "sun": 81,
+      "playerMs": 78021,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5869
+        },
+        "read": {
+          "count": 15,
+          "ms": 13939
+        },
+        "tap": {
+          "count": 102,
+          "ms": 64082
+        },
+        "bench": {
+          "count": 29,
+          "ms": 36536
+        },
+        "result": {
+          "count": 1,
+          "ms": 4169
+        }
+      },
+      "withWaitSec": 135.299,
+      "withoutInputWaitSec": 57.278,
+      "withoutWaitSec": 20.742
+    },
+    {
+      "id": "L64-S1",
+      "level": 64,
+      "part": 0,
+      "shop": "east",
+      "attempt": 118,
+      "retry": 0,
+      "started": "2027-01-02T07:34:47.553Z",
+      "ended": "2027-01-02T07:36:52.840Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 97,
+      "turns": 23,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 114,
+      "gameSec": 113.607,
+      "counterWallSec": 115.588,
+      "menuSec": 9.698,
+      "activeSec": 125.286,
+      "served": 14,
+      "planned": 14,
+      "earned": 550,
+      "stars": 3,
+      "levelComplete": 64,
+      "wallet": 27550,
+      "sun": 81,
+      "playerMs": 73898,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5906
+        },
+        "read": {
+          "count": 14,
+          "ms": 12321
+        },
+        "tap": {
+          "count": 97,
+          "ms": 61577
+        },
+        "bench": {
+          "count": 27,
+          "ms": 31592
+        },
+        "result": {
+          "count": 1,
+          "ms": 3662
+        }
+      },
+      "withWaitSec": 115.588,
+      "withoutInputWaitSec": 41.69,
+      "withoutWaitSec": 10.098
+    },
+    {
+      "id": "L65-S1",
+      "level": 65,
+      "part": 0,
+      "shop": "east",
+      "attempt": 119,
+      "retry": 0,
+      "started": "2027-01-02T07:36:52.924Z",
+      "ended": "2027-01-02T07:38:50.627Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 89,
+      "turns": 16,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 103,
+      "gameSec": 105.644,
+      "counterWallSec": 107.184,
+      "menuSec": 10.519,
+      "activeSec": 117.703,
+      "served": 11,
+      "planned": 11,
+      "earned": 203,
+      "stars": 0,
+      "levelComplete": 64,
+      "wallet": 27753,
+      "sun": 81,
+      "playerMs": 65902,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5926
+        },
+        "read": {
+          "count": 11,
+          "ms": 10041
+        },
+        "tap": {
+          "count": 89,
+          "ms": 55861
+        },
+        "bench": {
+          "count": 21,
+          "ms": 25592
+        },
+        "refill": {
+          "count": 1,
+          "ms": 4729
+        },
+        "result": {
+          "count": 1,
+          "ms": 4501
+        }
+      },
+      "withWaitSec": 107.184,
+      "withoutInputWaitSec": 41.282,
+      "withoutWaitSec": 10.961
+    },
+    {
+      "id": "L65-S2",
+      "level": 65,
+      "part": 1,
+      "shop": "east",
+      "attempt": 120,
+      "retry": 0,
+      "started": "2027-01-02T07:38:50.722Z",
+      "ended": "2027-01-02T07:40:47.621Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 89,
+      "turns": 14,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 113,
+      "gameSec": 103.381,
+      "counterWallSec": 106.315,
+      "menuSec": 10.584,
+      "activeSec": 116.899,
+      "served": 12,
+      "planned": 12,
+      "earned": 283,
+      "stars": 0,
+      "levelComplete": 64,
+      "wallet": 28036,
+      "sun": 81,
+      "playerMs": 66729,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5959
+        },
+        "read": {
+          "count": 12,
+          "ms": 10728
+        },
+        "tap": {
+          "count": 89,
+          "ms": 56001
+        },
+        "bench": {
+          "count": 23,
+          "ms": 27947
+        },
+        "refill": {
+          "count": 1,
+          "ms": 979
+        },
+        "result": {
+          "count": 1,
+          "ms": 4528
+        }
+      },
+      "withWaitSec": 106.315,
+      "withoutInputWaitSec": 39.586,
+      "withoutWaitSec": 10.66
+    },
+    {
+      "id": "L65-S3",
+      "level": 65,
+      "part": 2,
+      "shop": "east",
+      "attempt": 121,
+      "retry": 0,
+      "started": "2027-01-02T07:40:47.701Z",
+      "ended": "2027-01-02T07:43:09.376Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 116,
+      "turns": 22,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 126,
+      "gameSec": 129.665,
+      "counterWallSec": 131.321,
+      "menuSec": 10.355,
+      "activeSec": 141.676,
+      "served": 14,
+      "planned": 14,
+      "earned": 604,
+      "stars": 3,
+      "levelComplete": 65,
+      "wallet": 28640,
+      "sun": 86,
+      "playerMs": 86108,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5991
+        },
+        "read": {
+          "count": 14,
+          "ms": 12725
+        },
+        "tap": {
+          "count": 116,
+          "ms": 73383
+        },
+        "bench": {
+          "count": 27,
+          "ms": 32058
+        },
+        "result": {
+          "count": 1,
+          "ms": 4266
+        }
+      },
+      "withWaitSec": 131.321,
+      "withoutInputWaitSec": 45.213,
+      "withoutWaitSec": 13.155
+    },
+    {
+      "id": "L66-S1",
+      "level": 66,
+      "part": 0,
+      "shop": "east",
+      "attempt": 122,
+      "retry": 0,
+      "started": "2027-01-02T07:43:09.425Z",
+      "ended": "2027-01-02T07:45:15.473Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 98,
+      "turns": 21,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 115,
+      "gameSec": 114.699,
+      "counterWallSec": 116.128,
+      "menuSec": 9.92,
+      "activeSec": 126.048,
+      "served": 13,
+      "planned": 13,
+      "earned": 300,
+      "stars": 3,
+      "levelComplete": 66,
+      "wallet": 28940,
+      "sun": 86,
+      "playerMs": 73265,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6025
+        },
+        "read": {
+          "count": 13,
+          "ms": 11780
+        },
+        "tap": {
+          "count": 98,
+          "ms": 61485
+        },
+        "bench": {
+          "count": 25,
+          "ms": 28821
+        },
+        "refill": {
+          "count": 1,
+          "ms": 5324
+        },
+        "result": {
+          "count": 1,
+          "ms": 3841
+        }
+      },
+      "withWaitSec": 116.128,
+      "withoutInputWaitSec": 42.863,
+      "withoutWaitSec": 8.718
+    },
+    {
+      "id": "L67-S1",
+      "level": 67,
+      "part": 0,
+      "shop": "east",
+      "attempt": 123,
+      "retry": 0,
+      "started": "2027-01-02T07:45:15.530Z",
+      "ended": "2027-01-02T07:47:08.988Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 89,
+      "turns": 21,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 103,
+      "gameSec": 101.301,
+      "counterWallSec": 102.951,
+      "menuSec": 10.508,
+      "activeSec": 113.459,
+      "served": 13,
+      "planned": 13,
+      "earned": 240,
+      "stars": 0,
+      "levelComplete": 66,
+      "wallet": 29180,
+      "sun": 86,
+      "playerMs": 67395,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6052
+        },
+        "read": {
+          "count": 13,
+          "ms": 11804
+        },
+        "tap": {
+          "count": 89,
+          "ms": 55591
+        },
+        "bench": {
+          "count": 25,
+          "ms": 29245
+        },
+        "result": {
+          "count": 1,
+          "ms": 4404
+        }
+      },
+      "withWaitSec": 102.951,
+      "withoutInputWaitSec": 35.556,
+      "withoutWaitSec": 6.311
+    },
+    {
+      "id": "L67-S2",
+      "level": 67,
+      "part": 1,
+      "shop": "east",
+      "attempt": 124,
+      "retry": 0,
+      "started": "2027-01-02T07:47:09.034Z",
+      "ended": "2027-01-02T07:49:22.114Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 105,
+      "turns": 23,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 126,
+      "gameSec": 120.953,
+      "counterWallSec": 122.403,
+      "menuSec": 10.677,
+      "activeSec": 133.08,
+      "served": 15,
+      "planned": 15,
+      "earned": 640,
+      "stars": 3,
+      "levelComplete": 67,
+      "wallet": 29820,
+      "sun": 86,
+      "playerMs": 78911,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6084
+        },
+        "read": {
+          "count": 15,
+          "ms": 13877
+        },
+        "tap": {
+          "count": 105,
+          "ms": 65034
+        },
+        "bench": {
+          "count": 29,
+          "ms": 34185
+        },
+        "result": {
+          "count": 1,
+          "ms": 4536
+        }
+      },
+      "withWaitSec": 122.403,
+      "withoutInputWaitSec": 43.492,
+      "withoutWaitSec": 9.307
+    },
+    {
+      "id": "L68-S1",
+      "level": 68,
+      "part": 0,
+      "shop": "east",
+      "attempt": 125,
+      "retry": 0,
+      "started": "2027-01-02T07:49:22.212Z",
+      "ended": "2027-01-02T07:51:18.528Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 86,
+      "turns": 19,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 103,
+      "gameSec": 103.955,
+      "counterWallSec": 105.515,
+      "menuSec": 10.8,
+      "activeSec": 116.316,
+      "served": 13,
+      "planned": 13,
+      "earned": 225,
+      "stars": 0,
+      "levelComplete": 67,
+      "wallet": 30045,
+      "sun": 86,
+      "playerMs": 66118,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6117
+        },
+        "read": {
+          "count": 13,
+          "ms": 12133
+        },
+        "tap": {
+          "count": 86,
+          "ms": 53985
+        },
+        "bench": {
+          "count": 25,
+          "ms": 29387
+        },
+        "result": {
+          "count": 1,
+          "ms": 4595
+        }
+      },
+      "withWaitSec": 105.515,
+      "withoutInputWaitSec": 39.397,
+      "withoutWaitSec": 10.01
+    },
+    {
+      "id": "L68-S2",
+      "level": 68,
+      "part": 1,
+      "shop": "east",
+      "attempt": 126,
+      "retry": 0,
+      "started": "2027-01-02T07:51:18.607Z",
+      "ended": "2027-01-02T07:53:14.256Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 87,
+      "turns": 16,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 114,
+      "gameSec": 103.546,
+      "counterWallSec": 105.101,
+      "menuSec": 10.547,
+      "activeSec": 115.649,
+      "served": 13,
+      "planned": 13,
+      "earned": 315,
+      "stars": 0,
+      "levelComplete": 67,
+      "wallet": 30360,
+      "sun": 86,
+      "playerMs": 66855,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6148
+        },
+        "read": {
+          "count": 13,
+          "ms": 12066
+        },
+        "tap": {
+          "count": 87,
+          "ms": 54789
+        },
+        "bench": {
+          "count": 25,
+          "ms": 29199
+        },
+        "result": {
+          "count": 1,
+          "ms": 4312
+        }
+      },
+      "withWaitSec": 105.101,
+      "withoutInputWaitSec": 38.246,
+      "withoutWaitSec": 9.047
+    },
+    {
+      "id": "L68-S3",
+      "level": 68,
+      "part": 2,
+      "shop": "east",
+      "attempt": 127,
+      "retry": 0,
+      "started": "2027-01-02T07:53:14.415Z",
+      "ended": "2027-01-02T07:55:28.839Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 101,
+      "turns": 21,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 127,
+      "gameSec": 122.862,
+      "counterWallSec": 124.385,
+      "menuSec": 10.039,
+      "activeSec": 134.424,
+      "served": 15,
+      "planned": 15,
+      "earned": 360,
+      "stars": 3,
+      "levelComplete": 68,
+      "wallet": 30720,
+      "sun": 86,
+      "playerMs": 76587,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6180
+        },
+        "read": {
+          "count": 15,
+          "ms": 13298
+        },
+        "tap": {
+          "count": 101,
+          "ms": 63289
+        },
+        "bench": {
+          "count": 29,
+          "ms": 34270
+        },
+        "result": {
+          "count": 1,
+          "ms": 3679
+        }
+      },
+      "withWaitSec": 124.385,
+      "withoutInputWaitSec": 47.798,
+      "withoutWaitSec": 13.528
+    },
+    {
+      "id": "L69-S1",
+      "level": 69,
+      "part": 0,
+      "shop": "east",
+      "attempt": 128,
+      "retry": 0,
+      "started": "2027-01-02T07:55:28.988Z",
+      "ended": "2027-01-02T07:57:27.079Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 92,
+      "turns": 22,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 103,
+      "gameSec": 105.189,
+      "counterWallSec": 107.295,
+      "menuSec": 10.795,
+      "activeSec": 118.091,
+      "served": 11,
+      "planned": 11,
+      "earned": 240,
+      "stars": 0,
+      "levelComplete": 68,
+      "wallet": 30960,
+      "sun": 86,
+      "playerMs": 68274,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6210
+        },
+        "read": {
+          "count": 11,
+          "ms": 9980
+        },
+        "tap": {
+          "count": 92,
+          "ms": 58294
+        },
+        "bench": {
+          "count": 21,
+          "ms": 25853
+        },
+        "result": {
+          "count": 1,
+          "ms": 4457
+        }
+      },
+      "withWaitSec": 107.295,
+      "withoutInputWaitSec": 39.021,
+      "withoutWaitSec": 13.168
+    },
+    {
+      "id": "L69-S2",
+      "level": 69,
+      "part": 1,
+      "shop": "east",
+      "attempt": 129,
+      "retry": 0,
+      "started": "2027-01-02T07:57:27.190Z",
+      "ended": "2027-01-02T08:00:03.158Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 110,
+      "turns": 22,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 126,
+      "gameSec": 138.942,
+      "counterWallSec": 145.853,
+      "menuSec": 10.115,
+      "activeSec": 155.968,
+      "served": 14,
+      "planned": 14,
+      "earned": 640,
+      "stars": 3,
+      "levelComplete": 69,
+      "wallet": 31600,
+      "sun": 86,
+      "playerMs": 82132,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6240
+        },
+        "read": {
+          "count": 14,
+          "ms": 12693
+        },
+        "tap": {
+          "count": 110,
+          "ms": 69439
+        },
+        "bench": {
+          "count": 27,
+          "ms": 34022
+        },
+        "refill": {
+          "count": 1,
+          "ms": 4453
+        },
+        "result": {
+          "count": 1,
+          "ms": 3760
+        }
+      },
+      "withWaitSec": 145.853,
+      "withoutInputWaitSec": 63.721,
+      "withoutWaitSec": 25.246
+    },
+    {
+      "id": "L70-S1",
+      "level": 70,
+      "part": 0,
+      "shop": "east",
+      "attempt": 130,
+      "retry": 0,
+      "started": "2027-01-02T08:00:03.311Z",
+      "ended": "2027-01-02T08:05:14.442Z",
+      "resumes": 2,
+      "won": true,
+      "taps": 83,
+      "turns": 19,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 103,
+      "gameSec": 100.776,
+      "counterWallSec": 105.812,
+      "menuSec": 10.549,
+      "activeSec": 116.36,
+      "served": 12,
+      "planned": 12,
+      "earned": 225,
+      "stars": 0,
+      "levelComplete": 69,
+      "wallet": 31825,
+      "sun": 86,
+      "playerMs": 64159,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6260
+        },
+        "read": {
+          "count": 12,
+          "ms": 11099
+        },
+        "tap": {
+          "count": 83,
+          "ms": 53060
+        },
+        "bench": {
+          "count": 23,
+          "ms": 27426
+        },
+        "result": {
+          "count": 1,
+          "ms": 4151
+        }
+      },
+      "withWaitSec": 105.812,
+      "withoutInputWaitSec": 41.653,
+      "withoutWaitSec": 14.227
+    },
+    {
+      "id": "L70-S2",
+      "level": 70,
+      "part": 1,
+      "shop": "east",
+      "attempt": 131,
+      "retry": 0,
+      "started": "2027-01-02T08:05:14.507Z",
+      "ended": "2027-01-02T08:07:18.410Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 99,
+      "turns": 23,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 113,
+      "gameSec": 112.017,
+      "counterWallSec": 112.962,
+      "menuSec": 10.94,
+      "activeSec": 123.902,
+      "served": 14,
+      "planned": 14,
+      "earned": 315,
+      "stars": 0,
+      "levelComplete": 69,
+      "wallet": 32140,
+      "sun": 86,
+      "playerMs": 74466,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6302
+        },
+        "read": {
+          "count": 14,
+          "ms": 12687
+        },
+        "tap": {
+          "count": 99,
+          "ms": 61779
+        },
+        "bench": {
+          "count": 27,
+          "ms": 30959
+        },
+        "result": {
+          "count": 1,
+          "ms": 4413
+        }
+      },
+      "withWaitSec": 112.962,
+      "withoutInputWaitSec": 38.496,
+      "withoutWaitSec": 7.537
+    },
+    {
+      "id": "L70-S3",
+      "level": 70,
+      "part": 2,
+      "shop": "east",
+      "attempt": 132,
+      "retry": 0,
+      "started": "2027-01-02T08:07:18.485Z",
+      "ended": "2027-01-02T08:09:29.631Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 106,
+      "turns": 24,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 127,
+      "gameSec": 119.291,
+      "counterWallSec": 120.717,
+      "menuSec": 10.428,
+      "activeSec": 131.146,
+      "served": 15,
+      "planned": 15,
+      "earned": 640,
+      "stars": 3,
+      "levelComplete": 70,
+      "wallet": 32780,
+      "sun": 91,
+      "playerMs": 80095,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6319
+        },
+        "read": {
+          "count": 15,
+          "ms": 13217
+        },
+        "tap": {
+          "count": 106,
+          "ms": 66878
+        },
+        "bench": {
+          "count": 29,
+          "ms": 33692
+        },
+        "result": {
+          "count": 1,
+          "ms": 4018
+        }
+      },
+      "withWaitSec": 120.717,
+      "withoutInputWaitSec": 40.622,
+      "withoutWaitSec": 6.93
+    },
+    {
+      "id": "L71-S1",
+      "level": 71,
+      "part": 0,
+      "shop": "east",
+      "attempt": 133,
+      "retry": 0,
+      "started": "2027-01-02T08:09:29.708Z",
+      "ended": "2027-01-02T08:11:22.146Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 88,
+      "turns": 21,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 102,
+      "gameSec": 100.25,
+      "counterWallSec": 101.684,
+      "menuSec": 10.754,
+      "activeSec": 112.438,
+      "served": 11,
+      "planned": 11,
+      "earned": 280,
+      "stars": 0,
+      "levelComplete": 70,
+      "wallet": 33060,
+      "sun": 91,
+      "playerMs": 65870,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6350
+        },
+        "read": {
+          "count": 11,
+          "ms": 9817
+        },
+        "tap": {
+          "count": 88,
+          "ms": 56053
+        },
+        "bench": {
+          "count": 21,
+          "ms": 25007
+        },
+        "refill": {
+          "count": 1,
+          "ms": 5303
+        },
+        "result": {
+          "count": 1,
+          "ms": 4324
+        }
+      },
+      "withWaitSec": 101.684,
+      "withoutInputWaitSec": 35.814,
+      "withoutWaitSec": 5.504
+    },
+    {
+      "id": "L71-S2",
+      "level": 71,
+      "part": 1,
+      "shop": "east",
+      "attempt": 134,
+      "retry": 0,
+      "started": "2027-01-02T08:11:22.199Z",
+      "ended": "2027-01-02T08:13:27.737Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 104,
+      "turns": 18,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 125,
+      "gameSec": 113.825,
+      "counterWallSec": 115.266,
+      "menuSec": 10.272,
+      "activeSec": 125.537,
+      "served": 14,
+      "planned": 14,
+      "earned": 420,
+      "stars": 3,
+      "levelComplete": 71,
+      "wallet": 33480,
+      "sun": 91,
+      "playerMs": 77979,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6393
+        },
+        "read": {
+          "count": 14,
+          "ms": 12544
+        },
+        "tap": {
+          "count": 104,
+          "ms": 65435
+        },
+        "bench": {
+          "count": 27,
+          "ms": 31122
+        },
+        "result": {
+          "count": 1,
+          "ms": 3827
+        }
+      },
+      "withWaitSec": 115.266,
+      "withoutInputWaitSec": 37.287,
+      "withoutWaitSec": 6.165
+    },
+    {
+      "id": "L72-S1",
+      "level": 72,
+      "part": 0,
+      "shop": "east",
+      "attempt": 135,
+      "retry": 0,
+      "started": "2027-01-02T08:13:27.796Z",
+      "ended": "2027-01-02T08:15:11.927Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 82,
+      "turns": 19,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 102,
+      "gameSec": 92.058,
+      "counterWallSec": 93.996,
+      "menuSec": 10.135,
+      "activeSec": 104.131,
+      "served": 12,
+      "planned": 12,
+      "earned": 280,
+      "stars": 0,
+      "levelComplete": 71,
+      "wallet": 33760,
+      "sun": 91,
+      "playerMs": 61959,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6423
+        },
+        "read": {
+          "count": 12,
+          "ms": 10804
+        },
+        "tap": {
+          "count": 82,
+          "ms": 51155
+        },
+        "bench": {
+          "count": 23,
+          "ms": 26673
+        },
+        "result": {
+          "count": 1,
+          "ms": 3639
+        }
+      },
+      "withWaitSec": 93.996,
+      "withoutInputWaitSec": 32.037,
+      "withoutWaitSec": 5.364
+    },
+    {
+      "id": "L72-S2",
+      "level": 72,
+      "part": 1,
+      "shop": "east",
+      "attempt": 136,
+      "retry": 0,
+      "started": "2027-01-02T08:15:11.974Z",
+      "ended": "2027-01-02T08:17:28.437Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 110,
+      "turns": 27,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 125,
+      "gameSec": 124.641,
+      "counterWallSec": 126.038,
+      "menuSec": 10.425,
+      "activeSec": 136.463,
+      "served": 16,
+      "planned": 16,
+      "earned": 700,
+      "stars": 3,
+      "levelComplete": 72,
+      "wallet": 34460,
+      "sun": 91,
+      "playerMs": 84017,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6442
+        },
+        "read": {
+          "count": 16,
+          "ms": 14674
+        },
+        "tap": {
+          "count": 110,
+          "ms": 69343
+        },
+        "bench": {
+          "count": 30,
+          "ms": 35207
+        },
+        "result": {
+          "count": 1,
+          "ms": 3939
+        }
+      },
+      "withWaitSec": 126.038,
+      "withoutInputWaitSec": 42.021,
+      "withoutWaitSec": 6.814
+    },
+    {
+      "id": "L73-S1",
+      "level": 73,
+      "part": 0,
+      "shop": "east",
+      "attempt": 137,
+      "retry": 0,
+      "started": "2027-01-02T08:17:28.483Z",
+      "ended": "2027-01-02T08:19:20.312Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 94,
+      "turns": 19,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 102,
+      "gameSec": 99.375,
+      "counterWallSec": 101.15,
+      "menuSec": 10.678,
+      "activeSec": 111.829,
+      "served": 11,
+      "planned": 11,
+      "earned": 263,
+      "stars": 0,
+      "levelComplete": 72,
+      "wallet": 34723,
+      "sun": 91,
+      "playerMs": 69237,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 6487
+        },
+        "read": {
+          "count": 11,
+          "ms": 10171
+        },
+        "tap": {
+          "count": 94,
+          "ms": 59066
+        },
+        "bench": {
+          "count": 21,
+          "ms": 24993
+        },
+        "refill": {
+          "count": 1,
+          "ms": 1404
+        },
+        "result": {
+          "count": 1,
+          "ms": 4143
+        }
+      },
+      "withWaitSec": 101.15,
+      "withoutInputWaitSec": 31.913,
+      "withoutWaitSec": 5.516
+    },
+    {
+      "id": "L73-S2",
+      "level": 73,
+      "part": 1,
+      "shop": "east",
+      "attempt": 138,
+      "retry": 0,
+      "started": "2027-01-02T08:19:20.358Z",
+      "ended": "2027-01-02T08:21:19.216Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 101,
+      "turns": 20,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 112,
+      "gameSec": 107.983,
+      "counterWallSec": 109.388,
+      "menuSec": 9.471,
+      "activeSec": 118.859,
+      "served": 13,
+      "planned": 13,
+      "earned": 367,
+      "stars": 0,
+      "levelComplete": 72,
+      "wallet": 35090,
+      "sun": 91,
+      "playerMs": 75527,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5111
+        },
+        "read": {
+          "count": 13,
+          "ms": 11894
+        },
+        "tap": {
+          "count": 101,
+          "ms": 63633
+        },
+        "bench": {
+          "count": 25,
+          "ms": 28628
+        },
+        "result": {
+          "count": 1,
+          "ms": 4315
+        }
+      },
+      "withWaitSec": 109.388,
+      "withoutInputWaitSec": 33.861,
+      "withoutWaitSec": 5.233
+    },
+    {
+      "id": "L73-S3",
+      "level": 73,
+      "part": 2,
+      "shop": "east",
+      "attempt": 139,
+      "retry": 0,
+      "started": "2027-01-02T08:21:19.263Z",
+      "ended": "2027-01-02T08:23:28.691Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 115,
+      "turns": 24,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 126,
+      "gameSec": 119.05,
+      "counterWallSec": 120.433,
+      "menuSec": 8.995,
+      "activeSec": 129.428,
+      "served": 14,
+      "planned": 14,
+      "earned": 420,
+      "stars": 3,
+      "levelComplete": 73,
+      "wallet": 35510,
+      "sun": 91,
+      "playerMs": 83402,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5145
+        },
+        "read": {
+          "count": 14,
+          "ms": 12533
+        },
+        "tap": {
+          "count": 115,
+          "ms": 70869
+        },
+        "bench": {
+          "count": 27,
+          "ms": 31059
+        },
+        "result": {
+          "count": 1,
+          "ms": 3808
+        }
+      },
+      "withWaitSec": 120.433,
+      "withoutInputWaitSec": 37.031,
+      "withoutWaitSec": 5.972
+    },
+    {
+      "id": "L74-S1",
+      "level": 74,
+      "part": 0,
+      "shop": "east",
+      "attempt": 140,
+      "retry": 0,
+      "started": "2027-01-02T08:23:28.733Z",
+      "ended": "2027-01-02T08:25:20.771Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 88,
+      "turns": 19,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 102,
+      "gameSec": 101.6,
+      "counterWallSec": 102.982,
+      "menuSec": 9.057,
+      "activeSec": 112.038,
+      "served": 11,
+      "planned": 11,
+      "earned": 280,
+      "stars": 0,
+      "levelComplete": 73,
+      "wallet": 35790,
+      "sun": 91,
+      "playerMs": 65903,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5178
+        },
+        "read": {
+          "count": 11,
+          "ms": 10127
+        },
+        "tap": {
+          "count": 88,
+          "ms": 55776
+        },
+        "bench": {
+          "count": 21,
+          "ms": 25033
+        },
+        "refill": {
+          "count": 2,
+          "ms": 7449
+        },
+        "result": {
+          "count": 1,
+          "ms": 3838
+        }
+      },
+      "withWaitSec": 102.982,
+      "withoutInputWaitSec": 37.079,
+      "withoutWaitSec": 4.597
+    },
+    {
+      "id": "L74-S2",
+      "level": 74,
+      "part": 1,
+      "shop": "east",
+      "attempt": 141,
+      "retry": 0,
+      "started": "2027-01-02T08:25:20.813Z",
+      "ended": "2027-01-02T08:27:39.238Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 119,
+      "turns": 30,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 124,
+      "gameSec": 127.441,
+      "counterWallSec": 128.839,
+      "menuSec": 9.585,
+      "activeSec": 138.424,
+      "served": 14,
+      "planned": 14,
+      "earned": 700,
+      "stars": 3,
+      "levelComplete": 74,
+      "wallet": 36490,
+      "sun": 91,
+      "playerMs": 87247,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5206
+        },
+        "read": {
+          "count": 14,
+          "ms": 12815
+        },
+        "tap": {
+          "count": 119,
+          "ms": 74432
+        },
+        "bench": {
+          "count": 27,
+          "ms": 31091
+        },
+        "refill": {
+          "count": 2,
+          "ms": 4642
+        },
+        "result": {
+          "count": 1,
+          "ms": 4328
+        }
+      },
+      "withWaitSec": 128.839,
+      "withoutInputWaitSec": 41.592,
+      "withoutWaitSec": 5.859
+    },
+    {
+      "id": "L75-S1",
+      "level": 75,
+      "part": 0,
+      "shop": "forest",
+      "attempt": 142,
+      "retry": 0,
+      "started": "2027-01-02T08:27:39.286Z",
+      "ended": "2027-01-02T08:29:48.281Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 100,
+      "turns": 25,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 120,
+      "gameSec": 117.758,
+      "counterWallSec": 119.224,
+      "menuSec": 9.77,
+      "activeSec": 128.995,
+      "served": 14,
+      "planned": 14,
+      "earned": 263,
+      "stars": 0,
+      "levelComplete": 74,
+      "wallet": 36753,
+      "sun": 91,
+      "playerMs": 76678,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5244
+        },
+        "read": {
+          "count": 14,
+          "ms": 12920
+        },
+        "tap": {
+          "count": 100,
+          "ms": 63758
+        },
+        "bench": {
+          "count": 27,
+          "ms": 31147
+        },
+        "refill": {
+          "count": 2,
+          "ms": 5997
+        },
+        "result": {
+          "count": 1,
+          "ms": 4473
+        }
+      },
+      "withWaitSec": 119.224,
+      "withoutInputWaitSec": 42.546,
+      "withoutWaitSec": 5.402
+    },
+    {
+      "id": "L75-S2",
+      "level": 75,
+      "part": 1,
+      "shop": "lake",
+      "attempt": 143,
+      "retry": 0,
+      "started": "2027-01-02T08:29:48.626Z",
+      "ended": "2027-01-02T08:32:03.515Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 115,
+      "turns": 28,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 135,
+      "gameSec": 124.133,
+      "counterWallSec": 125.562,
+      "menuSec": 9.327,
+      "activeSec": 134.889,
+      "served": 15,
+      "planned": 15,
+      "earned": 367,
+      "stars": 0,
+      "levelComplete": 74,
+      "wallet": 37120,
+      "sun": 91,
+      "playerMs": 85444,
+      "pauses": {
+        "brief": {
+          "count": 1,
+          "ms": 5264
+        },
+        "read": {
+          "count": 15,
+          "ms": 13587
+        },
+        "tap": {
+          "count": 115,
+          "ms": 71857
+        },
+        "bench": {
+          "count": 29,
+          "ms": 33626
+        },
+        "result": {
+          "count": 1,
+          "ms": 4008
+        }
+      },
+      "withWaitSec": 125.562,
+      "withoutInputWaitSec": 40.118,
+      "withoutWaitSec": 6.492
+    },
+    {
+      "id": "L75-S3",
+      "level": 75,
+      "part": 2,
+      "shop": "east",
+      "attempt": 144,
+      "retry": 0,
+      "started": "2027-01-02T08:32:03.804Z",
+      "ended": "2027-01-02T08:35:00.493Z",
+      "resumes": 0,
+      "won": true,
+      "taps": 146,
+      "turns": 32,
+      "discarded": 0,
+      "lost": 0,
+      "mistakes": 0,
+      "failure": null,
+      "targetSec": 165,
+      "gameSec": 151.441,
+      "counterWallSec": 152.89,
+      "menuSec": 23.799,
+      "activeSec": 176.689,
+      "served": 18,
+      "planned": 18,
+      "earned": 700,
+      "stars": 3,
+      "levelComplete": 75,
+      "wallet": 37820,
+      "sun": 131,
+      "playerMs": 107506,
+      "pauses": {
+        "brief": {
+          "count": 2,
+          "ms": 11280
+        },
+        "tap": {
+          "count": 148,
+          "ms": 92302
+        },
+        "read": {
+          "count": 18,
+          "ms": 16430
+        },
+        "bench": {
+          "count": 34,
+          "ms": 38697
+        },
+        "result": {
+          "count": 1,
+          "ms": 4537
+        },
+        "party": {
+          "count": 1,
+          "ms": 6449
+        }
+      },
+      "withWaitSec": 152.89,
+      "withoutInputWaitSec": 45.384,
+      "withoutWaitSec": 6.687
+    }
+  ],
+  "goal": 144,
+  "interruptions": [
+    {
+      "at": "2027-01-01T20:14:05.699Z",
+      "reason": "locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#bloom>.screen:last-child').locator('[data-act=\"order\"][data-id=\"16\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button data-id=\"16\" type=\"button\" data-act=\"order\" class=\"sb-order sb-match\" title=\"Лея · Классика, 1 × Красный тюльпан, Бумага · Розовая, Лента · Красная\" aria-label=\"Лея · Классика, 1 × Красный тюльпан, Бумага · Розовая, Лента · Красная\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n",
+      "id": "L09-S1",
+      "attempt": 11
+    },
+    {
+      "at": "2027-01-01T20:35:27.342Z",
+      "reason": "locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#bloom>.screen:last-child').locator('[data-act=\"paper\"][data-id=\"pink\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-id=\"pink\" data-act=\"paper\" aria-pressed=\"false\" class=\"sb-pick sb-paper\" title=\"Бумага · Розовая\" aria-label=\"Бумага · Розовая\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n",
+      "id": "L15-S3",
+      "attempt": 24
+    },
+    {
+      "at": "2027-01-02T08:01:27.811Z",
+      "reason": "locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#bloom>.screen:last-child').locator('[data-act=\"prevMaterial\"][data-id=\"ribbon\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-id=\"ribbon\" class=\"round teal\" title=\"Лента · Назад\" data-act=\"prevMaterial\" aria-label=\"Лента · Назад\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n",
+      "id": "L70-S1",
+      "attempt": 130
+    },
+    {
+      "at": "2027-01-02T08:04:33.005Z",
+      "reason": "locator.click: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#bloom>.screen:last-child').locator('[data-act=\"order\"][data-id=\"16\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button data-id=\"16\" type=\"button\" data-act=\"order\" class=\"sb-order sb-match\" title=\"Флора · Классика, 1 × Розовый пион, 1 × Жёлтая хризантема, Бумага · Жемчужная, Лента · Серебряная, Брошь · Жемчуг\" aria-label=\"Флора · Классика, 1 × Розовый пион, 1 × Жёлтая хризантема, Бумага · Жемчужная, Лента · Серебряная, Брошь · Жемчуг\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for elem",
+      "id": "L70-S1",
+      "attempt": 130
+    }
+  ]
+}

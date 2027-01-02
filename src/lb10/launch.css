@@ -1,0 +1,83 @@
+/* Available before any request for the game's CSS, fonts or icon art. */
+#launch-error,
+html:lang(ru) #launch-error [lang='en'],
+html:lang(en) #launch-error [lang='ru'],
+html[data-launch-error='browser'] .requires-files,
+html[data-launch-error='files'] .requires-browser,
+html[data-launch-error] #rotate,
+html[data-launch-error] .loading-meter {
+  display: none;
+}
+html[data-launch-error] #loading,
+html[data-launch-error] .loading-scene {
+  visibility: visible;
+}
+html[data-launch-error] #launch-error {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 1.4em 5vw;
+  z-index: 110;
+  color: #532b18;
+  font:
+    800 16px/1.22 Nunito,
+    'Trebuchet MS',
+    Arial,
+    sans-serif;
+  font-size: clamp(16px, 3.6vmin, 25px);
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 25%, rgba(83, 67, 34, 0.2), rgba(32, 22, 5, 0.67));
+}
+#launch-error article {
+  box-sizing: border-box;
+  margin: auto;
+  padding: 0.9em 1.35em 1.16em;
+  width: 23em;
+  max-width: 100%;
+  border-radius: 1.8em;
+  background: radial-gradient(ellipse at 50% 28%, ivory, #ffedc8 80%, #ffc270);
+  border: 0.12em solid #944208;
+  box-shadow:
+    inset 0 0 0 0.15em #fff7ab,
+    inset 0 -0.32em 0 #f6a845,
+    0 0 0 0.16em #ffbe47,
+    0 0.42em 0 #863b09,
+    0 0.58em 1.35em #321506b3;
+}
+#launch-error h1 {
+  font: inherit;
+  font-size: 1.45em;
+  color: #075957;
+  margin: 0;
+}
+#launch-error p {
+  margin: 0.5em 0 0.8em;
+}
+#launch-retry {
+  display: inline-block;
+  cursor: pointer;
+  min-height: 46px;
+  min-width: 10em;
+  padding: 0.42em 1.2em;
+  border-radius: 2em;
+  border: 0.12em solid #874400;
+  font: inherit;
+  color: #fffef1;
+  background: linear-gradient(#98e5bd, #0ba8a5 21%, #007671 60%, #00605d);
+  text-shadow: 0 0.09em #073626;
+  box-shadow:
+    inset 0 0 0 0.1em #ffe174,
+    0 0.15em #74330c;
+}
+#launch-retry:focus-visible {
+  outline: 3px solid #00605d;
+  outline-offset: 4px;
+}
+#launch-retry:active {
+  transform: translateY(0.13em);
+}

@@ -1,0 +1,930 @@
+/* Garden navigation, collection albums and the fountain */
+.garden-menu,
+.grow-house {
+  width: min(88vw, 155dvh);
+}
+.garden-menu .panel-body,
+.grow-house .panel-body {
+  gap: 0.62em;
+  padding: 2.22em 1.65em 1.1em;
+}
+.garden-menu .price,
+.pair-tabs .price {
+  min-width: 5.25em;
+  justify-content: center;
+  gap: 0.45em;
+  padding: 0.35em 0.76em;
+}
+.garden-menu .tile {
+  color: #5d290b;
+}
+.garden-menu [data-land-art] {
+  display: block;
+  aspect-ratio: 1/1;
+}
+.garden-menu p,
+.grow-house p {
+  font-size: 0.88em;
+  text-wrap: balance;
+}
+.garden-links,
+.work-grid,
+.harmony-list,
+.harmony-samples,
+.trade-cards,
+.book-list {
+  display: grid;
+  width: 100%;
+  gap: 0.57em;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 0.18em;
+}
+.garden-links {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.garden-card,
+.work-card,
+.trade-card,
+.book-card,
+.harmony-card,
+.harmony-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.garden-menu :is(.garden-card, .work-card, .trade-card, .book-card),
+.bed-picture,
+.fount-sun {
+  background:
+    radial-gradient(ellipse at 33% 33%, #fffff8ab 9%, transparent 42%),
+    radial-gradient(ellipse 126% 54% at 50% 91%, #f7f868 0%, #a9d847 40%, #69bf53 69%, transparent 72%),
+    linear-gradient(#85e2ee 0%, #fff5ce 57%, #d1eb80 76%);
+  overflow: hidden;
+}
+.garden-menu :is(.garden-card, .trade-card, .work-card)::before,
+.bed-picture::before,
+.fount-sun::before {
+  content: '';
+  position: absolute;
+  inset: 1%;
+  background:
+    radial-gradient(ellipse 4% 2.4% at 9% 29%, #fff8c5 62%, transparent),
+    radial-gradient(ellipse 6% 3% at 86% 44%, #fffbee 56%, transparent),
+    radial-gradient(ellipse 3% 3% at 91% 11%, white 65%, transparent);
+  pointer-events: none;
+}
+.garden-card {
+  height: 7.02em;
+  justify-content: end;
+}
+.garden-card [data-land-art] {
+  width: 5.95em;
+  position: absolute;
+  bottom: 1.04em;
+  transition: scale 0.18s ease-out;
+}
+.garden-card:hover [data-land-art] {
+  scale: 1.06;
+}
+.garden-card strong,
+.bed-picture > strong,
+.bed-picture > span,
+.work-card > strong {
+  display: block;
+  position: relative;
+  border-radius: 1em;
+  padding: 0.09em 0.63em;
+  font-size: 0.87em;
+  text-shadow: 0 0.06em #fffce5;
+  white-space: nowrap;
+  margin-bottom: 0.23em;
+  color: #5f2d0b;
+  background: linear-gradient(#fff4c4, #ffc461);
+  box-shadow:
+    inset 0 0.11em 0.05em #fffcda,
+    0 0 0 0.077em #ae6224,
+    0 0.15em 0.16em #53321080;
+}
+.garden-card small,
+.work-card span,
+.harmony-card > i:first-of-type,
+.book-card strong {
+  position: absolute;
+  right: 0.4em;
+  top: 0.4em;
+  min-width: 2.5em;
+  background: var(--wood);
+  border-radius: 1.5em;
+  color: #fffbdb;
+  font-size: 0.73em;
+  padding: 0.16em 0.47em;
+  text-shadow: 0 0.12em 0.08em #7a2c02;
+  box-shadow:
+    0 0.06em 0.1em #98460082,
+    inset 0 0 0 0.07em #ffc44a;
+}
+.garden-card .alert-dot {
+  left: 0.32em;
+  top: 0.33em;
+}
+.garden-card.future [data-land-art],
+.work-card:has(.lock) [data-land-art] {
+  filter: brightness(0.93) saturate(0.52);
+}
+.garden-card .lock,
+.work-card .lock {
+  top: 0;
+  left: 2%;
+  right: auto;
+  font-size: 0.92em;
+  bottom: auto;
+}
+.work-card {
+  height: 5.34em;
+  justify-content: flex-end;
+}
+.work-card [data-land-art] {
+  width: 4.7em;
+  position: absolute;
+  left: 4%;
+  bottom: 0.44em;
+}
+.work-card span {
+  font-size: 0.79em;
+  right: 0.28em;
+  min-width: 2.4em;
+}
+.work-card > strong {
+  align-self: flex-end;
+  margin-right: 0.37em;
+}
+.garden-menu .book-card {
+  height: 12em;
+  background: radial-gradient(ellipse at 50% 38%, #ffffed, #fff4d5 54%, #edbb6f);
+}
+.book-cover {
+  width: 100%;
+  height: 7.15em;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.book-cover [data-land-art] {
+  width: 8em;
+  margin-top: -1em;
+}
+.book-cover .bloom {
+  position: absolute;
+  width: 58%;
+  height: auto;
+  max-height: 90%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.book-cover .bloom:first-child:not(:only-child) {
+  translate: -27% 10%;
+  rotate: -18deg;
+}
+.book-cover .bloom:nth-child(2) {
+  translate: 25% 7%;
+  rotate: 15deg;
+}
+.book-cover .bloom:nth-child(3) {
+  translate: 0 -16%;
+}
+.book-cover .lb-friend {
+  width: 4.62em;
+  align-self: end;
+}
+.book-card b {
+  position: relative;
+}
+.book-card b {
+  font-size: 1.23em;
+}
+.book-card strong {
+  position: relative;
+  inset: auto;
+  min-width: 5em;
+  font-size: 0.82em;
+}
+.book-line,
+.sun-fill {
+  position: relative;
+  width: 80%;
+  background: #874119;
+  border-radius: 1em;
+  box-shadow:
+    inset 0 0.09em 0.14em #4b1508,
+    0 0.08em #fffcda;
+}
+.book-line {
+  height: 0.42em;
+  margin: 0.31em 0;
+}
+.book-line i,
+.sun-fill i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(#fff477, #ffcb00, #ff8f00);
+  box-shadow: inset 0 0.06em 0.05em #fffa88;
+  border-radius: 2em;
+}
+.book-bonus,
+.book-bonus > span,
+.book-wishes {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  max-width: 100%;
+}
+.book-bonus {
+  font-size: 0.9em;
+  gap: 1.3em;
+}
+.book-bonus > span {
+  gap: 0.21em;
+}
+.book-bonus > .pic,
+.book-bonus > span > .pic {
+  width: 1.7em;
+  height: 1.7em;
+}
+.book-wishes {
+  padding: 0.27em;
+  overflow: auto;
+  white-space: nowrap;
+  touch-action: pan-x;
+}
+.book-wish {
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 50%;
+  flex: none;
+}
+.book-wish .bloom {
+  width: 100%;
+  height: 100%;
+}
+.fount-ledger,
+.bed-main {
+  display: grid;
+  gap: 1em;
+  grid-template-columns: 37% minmax(0, 1fr);
+  width: 100%;
+}
+.fount-sun,
+.bed-picture {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.15em;
+  box-shadow:
+    inset 0 0 0 0.1em #ba6527,
+    inset 0 0 0 0.19em #ffe098,
+    inset 0 0.34em 0.5em #88511985,
+    0 0.13em #fff8f1;
+}
+.fount-sun {
+  height: 11.5em;
+}
+.fount-sun [data-land-art] {
+  width: 10.1em;
+  margin: 0 0 1.48em;
+}
+.fount-sun .price {
+  position: absolute;
+  bottom: 0.22em;
+  padding: 0.24em 0.91em;
+  font-size: 0.9em;
+}
+.fount-stats {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7em;
+}
+.fount-stats h2 {
+  color: #8f400c;
+}
+.fount-level,
+.fount-row,
+.fount-row b,
+.fount-gain {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em;
+}
+.fount-row {
+  justify-content: space-evenly;
+}
+.fount-row .pic {
+  width: 1.56em;
+  height: 1.56em;
+}
+.fount-gain,
+.pair-answer {
+  background: linear-gradient(#fff8df, #ffdf98);
+  border-radius: 0.7em;
+  padding: 0.4em 0.8em;
+  box-shadow:
+    inset 0 0 0 0.055em #f6a442,
+    0 0.09em white;
+}
+.fount-gain {
+  font-size: 0.92em;
+  text-align: left;
+}
+.fount-gain b {
+  color: #317a15;
+  font-size: 1.25em;
+}
+.fount-note {
+  max-width: 38em;
+}
+.sun-fill {
+  height: 1.63em;
+}
+.sun-fill b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff6cd;
+  text-shadow:
+    0 0.08em 0.06em #642307,
+    0 0 0.19em #692806;
+  font-size: 0.97em;
+}
+.fount-sun::after {
+  content: '';
+  position: absolute;
+  top: 15%;
+  width: 18%;
+  aspect-ratio: 1;
+  filter: blur(0.12em);
+  border-radius: 50%;
+  background: #ffffb786;
+  box-shadow: 0 0 1.6em #fff990;
+  animation: sun-halo 2.5s ease-in-out infinite alternate;
+}
+@keyframes sun-halo {
+  from {
+    opacity: 0.13;
+    scale: 0.63;
+  }
+  to {
+    opacity: 0.95;
+    scale: 1.18;
+  }
+}
+/* Breeding workbench */
+.pair-table,
+.pair-tabs,
+.pair-rate,
+.pair-answer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8em;
+  width: 100%;
+}
+.pair-rate {
+  width: auto;
+  gap: 0.3em;
+  white-space: nowrap;
+}
+.pair-rate > .pic {
+  width: 1.6em;
+  height: 1.6em;
+}
+.pair-tabs .pill {
+  min-width: 11.2em;
+}
+.pair-tabs .price {
+  font-size: 0.95em;
+}
+.pair-answer {
+  justify-content: space-evenly;
+  font-size: 0.91em;
+  min-height: 2.6em;
+  text-wrap: balance;
+}
+.pair-table {
+  gap: 0.28em;
+  justify-content: space-around;
+}
+.pair-table > .round {
+  width: 2.25em;
+  height: 2.25em;
+  flex: none;
+}
+.pair-table > .round .icon {
+  width: 0.9em;
+  height: 0.9em;
+}
+.pair-table > .round .i-left {
+  translate: 23% -23%;
+}
+.pair-table > .round .i-right {
+  translate: -23% 23%;
+}
+.pair-table > .i-next {
+  font-size: 2em;
+  color: #33800d;
+  margin: 0 0.18em;
+}
+.grow-sample {
+  align-self: flex-start;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 0.4em;
+  flex: 1;
+}
+.grow-sample .tile {
+  width: 5.42em;
+  aspect-ratio: 1;
+}
+.grow-sample .tile > .bloom {
+  width: 93%;
+  height: 93%;
+  position: absolute;
+  inset: 3.5%;
+}
+.grow-sample strong {
+  font-size: 0.84em;
+  min-height: 1.26em;
+  line-height: 1.1;
+  max-width: 11.8em;
+  text-wrap: balance;
+}
+.grow-sample small {
+  font-size: 0.82em;
+  color: #9b520f;
+}
+.grow-sample .tile > b,
+.grow-sample .tile > i:not(.mark) {
+  display: grid;
+  place-items: center;
+}
+.grow-sample .tile > b {
+  width: 1.77em;
+  height: 1.77em;
+  position: absolute;
+  bottom: -0.17em;
+  right: -0.26em;
+  color: white;
+  border-radius: 50%;
+  background: linear-gradient(#43e5da, #017b88);
+  box-shadow:
+    inset 0 0.1em 0.12em #fff8b6,
+    0 0 0 0.09em #bb6321,
+    0 0.15em 0.2em #57240790;
+}
+.grow-sample .tile > i:not(.mark) {
+  font-size: 3.9em;
+  height: 100%;
+  font-style: normal;
+  color: #d99045;
+}
+.grow-sample.solution .tile {
+  background: radial-gradient(#fff8d0, #fce59f);
+}
+.grow-sample.solution .bloom {
+  animation: sprout 0.32s ease-out both;
+}
+@keyframes sprout {
+  from {
+    opacity: 0.45;
+    scale: 0.85;
+    rotate: 7deg;
+  }
+}
+/* Planters, flower slots and individual harmony pages */
+.bed-index {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.53em;
+  padding: 0.18em;
+}
+.bed-tab,
+.bed-tab span,
+.grow-slot,
+.grow-slot > b,
+.bed-summary,
+.harmony-title,
+.harmony-title > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.31em;
+}
+.bed-tab {
+  height: 2.16em;
+  padding: 0.12em 0.25em;
+}
+.bed-tab > b {
+  color: #fffce3;
+  text-shadow: 0 0.09em #5e1e04;
+  display: grid;
+  place-items: center;
+  width: 1.55em;
+  height: 1.55em;
+  border-radius: 50%;
+  background: var(--wood);
+  box-shadow:
+    0 0.067em #fff7cd,
+    inset 0 0 0.11em #8b3a17;
+}
+.bed-tab span {
+  font-size: 0.84em;
+  gap: 0.06em;
+}
+.bed-tab .pic {
+  width: 1.5em;
+  height: 1.5em;
+}
+.bed-tab.picked b {
+  background: linear-gradient(#1dd7ce, #00737f);
+}
+.bed-main {
+  grid-template-columns: 38% minmax(0, 1fr);
+  gap: 0.86em;
+}
+.bed-picture > [data-land-art] {
+  width: 11.2em;
+  position: absolute;
+  bottom: 0.49em;
+  max-width: 95%;
+}
+.bed-picture > strong,
+.bed-picture > span {
+  position: absolute;
+  margin: 0;
+}
+.bed-picture > strong {
+  z-index: 1;
+  top: 0.35em;
+  color: #ffffff;
+  background: linear-gradient(#13cec9, #007585);
+  text-shadow: 0 0.07em #014546;
+  padding: 0.24em 0.71em;
+}
+.bed-picture > span {
+  bottom: 0.31em;
+}
+.bed-plants {
+  display: grid;
+  gap: 0.47em;
+}
+.bed-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.54em;
+}
+.bed-slot .round {
+  flex: none;
+  width: 2.39em;
+  height: 2.39em;
+  font-size: 0.94em;
+}
+.grow-slot {
+  height: 3.26em;
+  flex: 1;
+  justify-content: flex-start;
+  padding: 0 0.61em 0 0.1em;
+}
+.grow-slot .bloom {
+  height: 3.12em;
+  width: 3.12em;
+  flex: none;
+}
+.grow-slot strong {
+  font-size: 0.86em;
+  text-align: left;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.grow-slot b {
+  margin-left: auto;
+  gap: 0.15em;
+}
+.grow-slot b > .pic {
+  width: 1.4em;
+  height: 1.4em;
+}
+.grow-slot.unplanted {
+  justify-content: center;
+  gap: 0.56em;
+  color: #ac5e23;
+  background: #ffe4b9;
+  border: 0.1em dashed #d7944c;
+  box-shadow: inset 0 0.14em 0.31em #ce722447;
+}
+.bed-summary {
+  font-size: 0.9em;
+  min-height: 1.44em;
+}
+.bed-relocate .bloom {
+  height: 3em;
+  width: 3em;
+}
+.trade-card {
+  height: 7.7em;
+  font-size: 0.97em;
+  color: white !important;
+  text-shadow:
+    0 0.09em 0.08em #70370e,
+    0 0 0.16em #60280d;
+}
+.trade-card > [data-land-art] {
+  width: 6.5em;
+  margin-top: -1.55em;
+  margin-bottom: -0.23em;
+}
+.harmony-title {
+  gap: 1.5em;
+  font-size: 0.9em;
+}
+.harmony-title .pic {
+  width: 1.55em;
+  height: 1.55em;
+}
+.harmony-list {
+  gap: 0.65em;
+}
+.harmony-card {
+  height: 6.9em;
+  padding: 0.26em 0.32em;
+}
+.harmony-card.logged {
+  background: radial-gradient(#fffdf1, #ffdf94);
+}
+.harmony-flowers {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 4.15em;
+  padding-top: 0.45em;
+}
+.harmony-flowers canvas {
+  width: 39%;
+  max-width: 4.01em;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.harmony-flowers canvas:first-child {
+  margin-right: -1.06em;
+  rotate: -13deg;
+}
+.harmony-flowers canvas:nth-child(2) {
+  z-index: 1;
+  translate: 0 -0.52em;
+}
+.harmony-flowers canvas:nth-child(3) {
+  margin-left: -1.06em;
+  rotate: 13deg;
+}
+.harmony-card b {
+  font-size: 0.94em;
+}
+.harmony-card small {
+  font-size: 0.72em;
+  line-height: 1.12;
+  min-height: 2.2em;
+  display: grid;
+  place-items: center;
+  text-wrap: balance;
+}
+.harmony-card .lock,
+.harmony-card > .mark,
+.harmony-choice > .mark,
+.harmony-choice > .lock {
+  position: absolute;
+  left: 0.12em;
+  top: 0.12em;
+  right: auto;
+  bottom: auto;
+  font-size: 0.85em;
+}
+.harmony-card > i:first-of-type:not(.mark) {
+  font-style: normal;
+  z-index: 2;
+  min-width: 2.16em;
+}
+.ready-dot {
+  position: absolute;
+  width: 0.75em;
+  height: 0.75em;
+  top: 0.42em;
+  left: 0.42em;
+  border-radius: 50%;
+  background: linear-gradient(#d3ff6a, #3a9d05);
+  box-shadow:
+    0 0 0 0.1em #fff6cf,
+    0 0.11em 0.13em #8f4210;
+}
+.harmony-choice {
+  height: 8.28em;
+  padding: 0.22em;
+}
+.harmony-choice .bloom {
+  width: 4.7em;
+  height: 4.7em;
+}
+.harmony-choice b {
+  display: grid;
+  place-items: center;
+  min-height: 2.23em;
+  font-size: 0.88em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.harmony-choice small {
+  font-size: 0.72em;
+  color: #a05422;
+}
+.bed-caption {
+  min-height: 2.35em;
+  display: grid;
+  place-items: center;
+}
+@media (min-aspect-ratio: 2/1), (max-height: 460px) {
+  .garden-menu,
+  .grow-house {
+    width: min(90vw, 175dvh);
+  }
+  .garden-card {
+    height: 6.92em;
+  }
+  .harmony-card {
+    height: 6.22em;
+  }
+  .harmony-menu .panel-body,
+  .grow-house .panel-body {
+    gap: 0.4em;
+  }
+  .harmony-flowers {
+    height: 3.34em;
+    padding-top: 0.29em;
+  }
+  .harmony-flowers canvas {
+    max-width: 3.2em;
+  }
+  .work-card {
+    height: 5.1em;
+  }
+  .harmony-choice {
+    height: 7.7em;
+  }
+  .harmony-choice .bloom {
+    width: 4.28em;
+    height: 4.28em;
+  }
+  .grow-house .pair-rate {
+    font-size: 0.94em;
+  }
+  .grow-house .grow-sample .tile {
+    width: 4.9em;
+  }
+  .pair-answer {
+    min-height: 2.17em;
+  }
+  .pair-rule {
+    max-width: 100%;
+  }
+  .fount-sun {
+    height: 11.56em;
+  }
+  .harmony-card small,
+  .harmony-choice small,
+  .garden-card small {
+    font-size: 0.815em;
+  }
+  .bed-tab {
+    height: 2.45em;
+  }
+  .garden-menu .panel-body,
+  .grow-house .panel-body {
+    gap: 0.52em;
+    padding: 2.3em 1.25em 1em;
+  }
+  .garden-menu .choices > .pill,
+  .grow-house .pill {
+    min-height: 2.72em;
+  }
+  .grow-sample .tile {
+    width: 5.38em;
+  }
+  .work-card [data-land-art] {
+    width: 5.2em;
+  }
+  .garden-menu .choices > .round,
+  .bed-slot .round {
+    width: 2.67em;
+    height: 2.67em;
+  }
+}
+@media (max-aspect-ratio: 3/2) {
+  .garden-menu,
+  .grow-house {
+    width: 90vw;
+  }
+  .garden-menu .panel-body,
+  .grow-house .panel-body {
+    gap: 0.95em;
+  }
+  .harmony-card {
+    height: 8.1em;
+  }
+  .garden-card {
+    height: 8em;
+  }
+  .garden-card [data-land-art] {
+    width: 6.92em;
+  }
+  .bed-main {
+    grid-template-columns: 36% minmax(0, 1fr);
+  }
+  .bed-picture > strong {
+    font-size: 0.8em;
+  }
+  .bed-tab {
+    height: 2.56em;
+  }
+}
+@media (min-aspect-ratio: 3/2) {
+  .grow-house .panel-body,
+  .harmony-menu .panel-body {
+    gap: 0.4em;
+  }
+  .work-grid {
+    gap: 0.47em;
+  }
+  .harmony-card small {
+    min-height: 1.83em;
+  }
+  .harmony-samples .harmony-choice {
+    height: 7.7em;
+  }
+  .harmony-samples .harmony-choice .bloom {
+    width: 4.27em;
+    height: 4.27em;
+  }
+}
+#bloom:has(> .decor:last-child) ~ #notice {
+  bottom: 1.4dvh;
+  max-width: 88vw;
+  padding: 0.32em 1.05em;
+}
+@media (max-height: 350px) {
+  .garden-menu,
+  .grow-house {
+    font-size: min(3.69dvh, 2.1vw);
+  }
+}
+.harmony-card small {
+  min-height: 2.28em;
+  flex: none;
+  line-height: 1.07;
+  text-wrap: balance;
+}
+.harmony-card b {
+  line-height: 1.09;
+}
+.harmony-card .harmony-flowers {
+  min-height: 0;
+}
+@media (min-aspect-ratio: 2/1), (max-height: 460px) {
+  .harmony-card .harmony-flowers canvas {
+    max-width: 2.92em;
+  }
+  .harmony-card .harmony-flowers canvas:nth-child(2) {
+    translate: 0 -0.34em;
+  }
+  .harmony-card small {
+    min-height: 2.25em;
+    font-size: 0.81em;
+  }
+}
+.garden-card strong,
+.work-card > strong {
+  line-height: 1.26;
+}
+@media (min-width: 1650px) and (min-height: 970px) {
+  .grow-sample strong,
+  .harmony-card small {
+    line-height: 1.23;
+  }
+  .harmony-card small {
+    min-height: 2.52em;
+  }
+}

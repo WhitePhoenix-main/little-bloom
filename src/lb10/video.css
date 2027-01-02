@@ -1,0 +1,90 @@
+.film-offer,
+.boost-video {
+  background: linear-gradient(#c192ff, #9763ee 23%, #6731c0 84%, #5526aa);
+  color: white;
+  text-shadow: 0 0.09em 0.08em #331176;
+}
+.film-play {
+  position: relative;
+  display: inline-block;
+  width: 1.55em;
+  height: 1.24em;
+  flex: none;
+  border-radius: 0.23em;
+  background: linear-gradient(#ffffef, #fff1bc);
+  box-shadow: 0 0.08em 0.06em #5e1a8b;
+}
+.film-play::before {
+  content: '';
+  position: absolute;
+  inset: 23% 27% 23% 36%;
+  background: #8037ba;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.extra-attempt,
+.double-coins {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.77em;
+  font-size: 0.95em;
+}
+.extra-attempt .pill,
+.double-coins .pill {
+  min-height: 2.52em;
+}
+.pay-panel:has(.double-coins) .panel-body {
+  gap: 0.38em;
+}
+.pay-panel:has(.double-coins) .star-line {
+  font-size: 0.8em;
+}
+#ad-break:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  background: #281527a8;
+  backdrop-filter: blur(0.28em);
+  touch-action: none;
+  cursor: progress;
+}
+#ad-break > div {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.54em;
+  min-width: 16.5em;
+  padding: 1.4em;
+  background: radial-gradient(ellipse at 50% 30%, #7156a7, #422c76);
+  border-radius: 1.5em;
+  box-shadow:
+    inset 0 0 0 0.11em #fff7b5,
+    inset 0 0 0 0.25em #e78e23,
+    0 0.24em 0.55em #31080a8a;
+  color: white;
+}
+#ad-break strong {
+  font-size: 1.25em;
+}
+#ad-break b {
+  font-size: 0.85em;
+  color: #ffe9b0;
+}
+#ad-break .pic {
+  width: 3.85em;
+  height: 3.85em;
+  animation: open-shop 0.4s ease-in-out infinite alternate;
+}
+@media (max-height: 490px) {
+  .pay-panel:has(.double-coins) .panel-body {
+    gap: 0.25em;
+    padding-top: 2em;
+    padding-bottom: 0.89em;
+  }
+  .extra-attempt .pill,
+  .double-coins .pill {
+    min-height: 2.56em;
+  }
+}

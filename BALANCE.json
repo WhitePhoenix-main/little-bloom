@@ -2007,5 +2007,5868 @@
     "autoPercent": 50,
     "shiftPercent": 5,
     "boostedShifts": 8
+  },
+  "bloom": {
+    "garden": {
+      "species": [
+        "daisy",
+        "tulip",
+        "lavender",
+        "lily",
+        "iris",
+        "forgetmenot",
+        "peony",
+        "chrysanthemum",
+        "camellia"
+      ],
+      "namesRu": [
+        "Ромашка",
+        "Тюльпан",
+        "Лаванда",
+        "Кувшинка",
+        "Ирис",
+        "Незабудка",
+        "Пион",
+        "Хризантема",
+        "Камелия"
+      ],
+      "unlockAtLevel": [
+        1,
+        3,
+        11,
+        26,
+        27,
+        31,
+        51,
+        52,
+        56
+      ],
+      "base": [
+        "white",
+        "red",
+        "violet",
+        "white",
+        "violet",
+        "blue",
+        "pink",
+        "yellow",
+        "red"
+      ],
+      "colors": [
+        "white",
+        "red",
+        "yellow",
+        "violet",
+        "pink",
+        "orange",
+        "lilac",
+        "blue",
+        "sky",
+        "peach",
+        "raspberry",
+        "coral"
+      ],
+      "paletteRu": [
+        "Белый",
+        "Красный",
+        "Жёлтый",
+        "Фиолетовый",
+        "Розовый",
+        "Оранжевый",
+        "Сиреневый",
+        "Синий",
+        "Голубой",
+        "Персиковый",
+        "Малиновый",
+        "Коралловый"
+      ],
+      "mix": {
+        "pink": [
+          "white",
+          "red"
+        ],
+        "orange": [
+          "red",
+          "yellow"
+        ],
+        "lilac": [
+          "white",
+          "violet"
+        ],
+        "sky": [
+          "white",
+          "blue"
+        ],
+        "peach": [
+          "orange",
+          "pink"
+        ],
+        "raspberry": [
+          "pink",
+          "violet"
+        ],
+        "coral": [
+          "peach",
+          "red"
+        ]
+      },
+      "mixShifts": {
+        "pink": 2,
+        "orange": 2,
+        "lilac": 2,
+        "sky": 2,
+        "peach": 3,
+        "raspberry": 3,
+        "coral": 5
+      },
+      "firstMixFree": true,
+      "transfer": [
+        1,
+        1
+      ],
+      "discoverCost": 3,
+      "mutation": [
+        6,
+        8
+      ],
+      "mutationParentsDraft": [
+        [
+          "peach",
+          "raspberry"
+        ],
+        [
+          "coral",
+          "sky"
+        ],
+        [
+          "coral",
+          "raspberry"
+        ]
+      ],
+      "potsAfter": [
+        5,
+        15,
+        25,
+        50
+      ],
+      "bedsAfter": [
+        5,
+        15,
+        30,
+        40,
+        55,
+        65
+      ],
+      "specialHarmony": [
+        "red orange yellow",
+        "red pink violet",
+        "white pink lilac",
+        "white blue sky",
+        "blue violet lilac",
+        "peach pink yellow",
+        "white pink coral",
+        "raspberry violet coral",
+        "legend legend legend"
+      ],
+      "varieties": [
+        {
+          "id": "daisy.white",
+          "chapter": 1,
+          "rarityDraft": 1,
+          "source": "base"
+        },
+        {
+          "id": "daisy.red",
+          "chapter": 1,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "daisy.yellow",
+          "chapter": 1,
+          "rarityDraft": 1,
+          "source": "gift"
+        },
+        {
+          "id": "daisy.violet",
+          "chapter": 1,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "daisy.pink",
+          "chapter": 1,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "daisy.orange",
+          "chapter": 1,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "daisy.lilac",
+          "chapter": 1,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "daisy.blue",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "daisy.sky",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "daisy.peach",
+          "chapter": 2,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "daisy.raspberry",
+          "chapter": 2,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "daisy.coral",
+          "chapter": 3,
+          "rarityDraft": 4,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "daisy.legend",
+          "chapter": 2,
+          "rarityDraft": 5,
+          "source": "mutation"
+        },
+        {
+          "id": "tulip.white",
+          "chapter": 1,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "tulip.red",
+          "chapter": 1,
+          "rarityDraft": 1,
+          "source": "base"
+        },
+        {
+          "id": "tulip.yellow",
+          "chapter": 1,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "tulip.violet",
+          "chapter": 1,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "tulip.pink",
+          "chapter": 1,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "tulip.orange",
+          "chapter": 1,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "tulip.lilac",
+          "chapter": 1,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "tulip.blue",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "tulip.sky",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "tulip.peach",
+          "chapter": 2,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "tulip.raspberry",
+          "chapter": 2,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "tulip.coral",
+          "chapter": 3,
+          "rarityDraft": 4,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "tulip.legend",
+          "chapter": 2,
+          "rarityDraft": 5,
+          "source": "mutation"
+        },
+        {
+          "id": "lavender.white",
+          "chapter": 1,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lavender.red",
+          "chapter": 1,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lavender.yellow",
+          "chapter": 1,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lavender.violet",
+          "chapter": 1,
+          "rarityDraft": 1,
+          "source": "base"
+        },
+        {
+          "id": "lavender.pink",
+          "chapter": 1,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lavender.orange",
+          "chapter": 1,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lavender.lilac",
+          "chapter": 1,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lavender.blue",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lavender.sky",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lavender.peach",
+          "chapter": 2,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lavender.raspberry",
+          "chapter": 2,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lavender.coral",
+          "chapter": 3,
+          "rarityDraft": 4,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lavender.legend",
+          "chapter": 2,
+          "rarityDraft": 5,
+          "source": "mutation"
+        },
+        {
+          "id": "lily.white",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "base"
+        },
+        {
+          "id": "lily.red",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lily.yellow",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lily.violet",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lily.pink",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lily.orange",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lily.lilac",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lily.blue",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lily.sky",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lily.peach",
+          "chapter": 2,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lily.raspberry",
+          "chapter": 2,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lily.coral",
+          "chapter": 3,
+          "rarityDraft": 4,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "lily.legend",
+          "chapter": 3,
+          "rarityDraft": 5,
+          "source": "mutation"
+        },
+        {
+          "id": "iris.white",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "iris.red",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "iris.yellow",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "iris.violet",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "base"
+        },
+        {
+          "id": "iris.pink",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "iris.orange",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "iris.lilac",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "iris.blue",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "iris.sky",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "iris.peach",
+          "chapter": 2,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "iris.raspberry",
+          "chapter": 2,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "iris.coral",
+          "chapter": 3,
+          "rarityDraft": 4,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "iris.legend",
+          "chapter": 3,
+          "rarityDraft": 5,
+          "source": "mutation"
+        },
+        {
+          "id": "forgetmenot.white",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "forgetmenot.red",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "forgetmenot.yellow",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "forgetmenot.violet",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "forgetmenot.pink",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "forgetmenot.orange",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "forgetmenot.lilac",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "forgetmenot.blue",
+          "chapter": 2,
+          "rarityDraft": 1,
+          "source": "base"
+        },
+        {
+          "id": "forgetmenot.sky",
+          "chapter": 2,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "forgetmenot.peach",
+          "chapter": 2,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "forgetmenot.raspberry",
+          "chapter": 2,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "forgetmenot.coral",
+          "chapter": 3,
+          "rarityDraft": 4,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "forgetmenot.legend",
+          "chapter": 3,
+          "rarityDraft": 5,
+          "source": "mutation"
+        },
+        {
+          "id": "peony.white",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "peony.red",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "peony.yellow",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "peony.violet",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "peony.pink",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "base"
+        },
+        {
+          "id": "peony.orange",
+          "chapter": 3,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "peony.lilac",
+          "chapter": 3,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "peony.blue",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "peony.sky",
+          "chapter": 3,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "peony.peach",
+          "chapter": 3,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "peony.raspberry",
+          "chapter": 3,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "peony.coral",
+          "chapter": 3,
+          "rarityDraft": 4,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "peony.legend",
+          "chapter": 3,
+          "rarityDraft": 5,
+          "source": "mutation"
+        },
+        {
+          "id": "chrysanthemum.white",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "chrysanthemum.red",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "chrysanthemum.yellow",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "base"
+        },
+        {
+          "id": "chrysanthemum.violet",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "chrysanthemum.pink",
+          "chapter": 3,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "chrysanthemum.orange",
+          "chapter": 3,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "chrysanthemum.lilac",
+          "chapter": 3,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "chrysanthemum.blue",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "chrysanthemum.sky",
+          "chapter": 3,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "chrysanthemum.peach",
+          "chapter": 3,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "chrysanthemum.raspberry",
+          "chapter": 3,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "chrysanthemum.coral",
+          "chapter": 3,
+          "rarityDraft": 4,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "chrysanthemum.legend",
+          "chapter": 3,
+          "rarityDraft": 5,
+          "source": "mutation"
+        },
+        {
+          "id": "camellia.white",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "camellia.red",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "base"
+        },
+        {
+          "id": "camellia.yellow",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "camellia.violet",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "camellia.pink",
+          "chapter": 3,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "camellia.orange",
+          "chapter": 3,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "camellia.lilac",
+          "chapter": 3,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "camellia.blue",
+          "chapter": 3,
+          "rarityDraft": 1,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "camellia.sky",
+          "chapter": 3,
+          "rarityDraft": 2,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "camellia.peach",
+          "chapter": 3,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "camellia.raspberry",
+          "chapter": 3,
+          "rarityDraft": 3,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "camellia.coral",
+          "chapter": 3,
+          "rarityDraft": 4,
+          "source": "mixOrTransfer"
+        },
+        {
+          "id": "camellia.legend",
+          "chapter": 3,
+          "rarityDraft": 5,
+          "source": "mutation"
+        }
+      ]
+    },
+    "bouquet": {
+      "canonical": {
+        "name": "Летнее утро",
+        "shape": "cloud",
+        "main": "lavender.violet",
+        "bySlot": [
+          "lavender.violet",
+          "tulip.red",
+          "tulip.red",
+          "daisy.white",
+          "daisy.white"
+        ],
+        "paper": "cream",
+        "ribbon": "red",
+        "charm": null
+      },
+      "recipeExample": [
+        "daisy.peach",
+        "tulip.red",
+        "daisy.coral"
+      ],
+      "templatesDraft": [
+        {
+          "shape": "classic",
+          "n": 1,
+          "anchor": [
+            50,
+            79
+          ],
+          "slots": [
+            [
+              50,
+              34,
+              0
+            ]
+          ],
+          "backToFront": [
+            0
+          ]
+        },
+        {
+          "shape": "classic",
+          "n": 2,
+          "anchor": [
+            50,
+            79
+          ],
+          "slots": [
+            [
+              32,
+              34,
+              -12
+            ],
+            [
+              68,
+              34,
+              12
+            ]
+          ],
+          "backToFront": [
+            0,
+            1
+          ]
+        },
+        {
+          "shape": "classic",
+          "n": 3,
+          "anchor": [
+            50,
+            79
+          ],
+          "slots": [
+            [
+              50,
+              19,
+              0
+            ],
+            [
+              29,
+              45,
+              -15
+            ],
+            [
+              71,
+              45,
+              15
+            ]
+          ],
+          "backToFront": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "shape": "classic",
+          "n": 4,
+          "anchor": [
+            50,
+            79
+          ],
+          "slots": [
+            [
+              36,
+              23,
+              -6
+            ],
+            [
+              64,
+              23,
+              6
+            ],
+            [
+              27,
+              49,
+              -18
+            ],
+            [
+              73,
+              49,
+              18
+            ]
+          ],
+          "backToFront": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "shape": "classic",
+          "n": 5,
+          "anchor": [
+            50,
+            79
+          ],
+          "slots": [
+            [
+              50,
+              43,
+              0
+            ],
+            [
+              33,
+              19,
+              -10
+            ],
+            [
+              67,
+              19,
+              10
+            ],
+            [
+              24,
+              46,
+              -18
+            ],
+            [
+              76,
+              46,
+              18
+            ]
+          ],
+          "backToFront": [
+            1,
+            2,
+            3,
+            4,
+            0
+          ]
+        },
+        {
+          "shape": "cloud",
+          "n": 3,
+          "anchor": [
+            50,
+            79
+          ],
+          "slots": [
+            [
+              50,
+              22,
+              0
+            ],
+            [
+              17,
+              43,
+              -35
+            ],
+            [
+              83,
+              43,
+              35
+            ]
+          ],
+          "backToFront": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "shape": "cloud",
+          "n": 4,
+          "anchor": [
+            50,
+            79
+          ],
+          "slots": [
+            [
+              43,
+              22,
+              -4
+            ],
+            [
+              57,
+              46,
+              5
+            ],
+            [
+              16,
+              38,
+              -33
+            ],
+            [
+              84,
+              38,
+              33
+            ]
+          ],
+          "backToFront": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "shape": "cloud",
+          "n": 5,
+          "anchor": [
+            50,
+            79
+          ],
+          "slots": [
+            [
+              50,
+              21,
+              0
+            ],
+            [
+              16,
+              38,
+              -36
+            ],
+            [
+              84,
+              38,
+              36
+            ],
+            [
+              37,
+              47,
+              -10
+            ],
+            [
+              63,
+              47,
+              10
+            ]
+          ],
+          "backToFront": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "shape": "waterfall",
+          "n": 3,
+          "anchor": [
+            50,
+            79
+          ],
+          "slots": [
+            [
+              25,
+              18,
+              -22
+            ],
+            [
+              49,
+              39,
+              4
+            ],
+            [
+              73,
+              59,
+              25
+            ]
+          ],
+          "backToFront": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "shape": "waterfall",
+          "n": 4,
+          "anchor": [
+            50,
+            79
+          ],
+          "slots": [
+            [
+              21,
+              14,
+              -23
+            ],
+            [
+              39,
+              31,
+              -12
+            ],
+            [
+              62,
+              47,
+              16
+            ],
+            [
+              78,
+              64,
+              26
+            ]
+          ],
+          "backToFront": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "shape": "waterfall",
+          "n": 5,
+          "anchor": [
+            50,
+            79
+          ],
+          "slots": [
+            [
+              20,
+              13,
+              -22
+            ],
+            [
+              32,
+              27,
+              -12
+            ],
+            [
+              67,
+              48,
+              18
+            ],
+            [
+              49,
+              37,
+              5
+            ],
+            [
+              79,
+              66,
+              33
+            ]
+          ],
+          "backToFront": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "shape": "crown",
+          "n": 3,
+          "anchor": [
+            50,
+            79
+          ],
+          "slots": [
+            [
+              50,
+              13,
+              0
+            ],
+            [
+              26,
+              47,
+              -16
+            ],
+            [
+              74,
+              47,
+              16
+            ]
+          ],
+          "backToFront": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "shape": "crown",
+          "n": 4,
+          "anchor": [
+            50,
+            79
+          ],
+          "slots": [
+            [
+              50,
+              13,
+              0
+            ],
+            [
+              22,
+              45,
+              -17
+            ],
+            [
+              78,
+              45,
+              17
+            ],
+            [
+              50,
+              48,
+              0
+            ]
+          ],
+          "backToFront": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "shape": "crown",
+          "n": 5,
+          "anchor": [
+            50,
+            79
+          ],
+          "slots": [
+            [
+              50,
+              11,
+              0
+            ],
+            [
+              36,
+              31,
+              -7
+            ],
+            [
+              64,
+              31,
+              7
+            ],
+            [
+              20,
+              51,
+              -19
+            ],
+            [
+              80,
+              51,
+              19
+            ]
+          ],
+          "backToFront": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    "balance": {
+      "upgradeCosts": [
+        {
+          "bucket": [
+            30,
+            80,
+            160,
+            240,
+            440
+          ],
+          "bed": [
+            60,
+            160,
+            240,
+            380
+          ],
+          "paper": [
+            120,
+            300,
+            600
+          ],
+          "bow": [
+            90,
+            240,
+            480
+          ],
+          "estate": [
+            0,
+            360,
+            840
+          ]
+        },
+        {
+          "bucket": [
+            0,
+            165,
+            240,
+            360,
+            660
+          ],
+          "bed": [
+            90,
+            240,
+            360,
+            570
+          ],
+          "paper": [
+            180,
+            450,
+            900
+          ],
+          "bow": [
+            135,
+            360,
+            720
+          ],
+          "estate": [
+            0,
+            540,
+            1260
+          ]
+        },
+        {
+          "bucket": [
+            0,
+            220,
+            320,
+            480,
+            880
+          ],
+          "bed": [
+            120,
+            320,
+            480,
+            760
+          ],
+          "paper": [
+            240,
+            600,
+            1200
+          ],
+          "bow": [
+            180,
+            480,
+            960
+          ],
+          "estate": [
+            0,
+            720,
+            1680
+          ]
+        }
+      ],
+      "bucketAfterLocal": [
+        1,
+        3,
+        8,
+        14,
+        20
+      ],
+      "bedAfterLocalDraft": [
+        2,
+        7,
+        12,
+        18
+      ],
+      "paperAfterLocalDraft": [
+        5,
+        11,
+        17
+      ],
+      "bowAfterLocalDraft": [
+        4,
+        9,
+        16
+      ],
+      "estateAfter": [
+        [
+          10,
+          15,
+          20
+        ],
+        [
+          35,
+          40,
+          45
+        ],
+        [
+          55,
+          62,
+          69
+        ]
+      ],
+      "bedSeconds": [
+        [
+          4,
+          3.5,
+          3,
+          2.5,
+          2
+        ],
+        [
+          5,
+          4.3,
+          3.7,
+          3.1,
+          2.5
+        ],
+        [
+          6,
+          5.2,
+          4.5,
+          3.8,
+          3
+        ]
+      ],
+      "paperSeconds": [
+        1.5,
+        1.2,
+        0.9,
+        0.6
+      ],
+      "bowSeconds": [
+        1,
+        0.8,
+        0.6,
+        0.4
+      ],
+      "starChest": [
+        140,
+        210,
+        280
+      ],
+      "chestThresholds": [
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75
+      ],
+      "bossSun": [
+        15,
+        30,
+        40
+      ],
+      "gardenSun": [
+        10,
+        15,
+        20
+      ],
+      "ownShopCosts": {
+        "display": [
+          500,
+          1000
+        ],
+        "decor": [
+          600,
+          1200
+        ],
+        "sets": [
+          400,
+          800
+        ]
+      },
+      "reputation": [
+        0,
+        50,
+        125,
+        225,
+        350,
+        500,
+        700,
+        950,
+        1250,
+        1600
+      ]
+    },
+    "campaign": [
+      {
+        "level": 1,
+        "chapter": 1,
+        "titleRu": "Букет для Зайки",
+        "focusRu": "Ромашка и выдача",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L01-S1",
+            "sequence": 1,
+            "shop": "forest",
+            "targetSeconds": 25,
+            "firstWinTargetCoins": 30
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "chapter": 1,
+        "titleRu": "Две ленты",
+        "focusRu": "Две ленты",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L02-S1",
+            "sequence": 2,
+            "shop": "forest",
+            "targetSeconds": 35,
+            "firstWinTargetCoins": 45
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "chapter": 1,
+        "titleRu": "Первые тюльпаны",
+        "focusRu": "Тюльпан",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L03-S1",
+            "sequence": 3,
+            "shop": "forest",
+            "targetSeconds": 45,
+            "firstWinTargetCoins": 60
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "chapter": 1,
+        "titleRu": "Первый дуэт",
+        "focusRu": "Смешанный букет",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L04-S1",
+            "sequence": 4,
+            "shop": "forest",
+            "targetSeconds": 55,
+            "firstWinTargetCoins": 100
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "chapter": 1,
+        "titleRu": "Утренний звон",
+        "focusRu": "Быстрая выдача",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L05-S1",
+            "sequence": 5,
+            "shop": "forest",
+            "targetSeconds": 60,
+            "firstWinTargetCoins": 52
+          },
+          {
+            "id": "L05-S2",
+            "sequence": 6,
+            "shop": "forest",
+            "targetSeconds": 80,
+            "firstWinTargetCoins": 78
+          }
+        ]
+      },
+      {
+        "level": 6,
+        "chapter": 1,
+        "titleRu": "Краски заката",
+        "focusRu": "Новая упаковка",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L06-S1",
+            "sequence": 7,
+            "shop": "forest",
+            "targetSeconds": 75,
+            "firstWinTargetCoins": 95
+          }
+        ]
+      },
+      {
+        "level": 7,
+        "chapter": 1,
+        "titleRu": "Полная охапка",
+        "focusRu": "Повтор вида",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L07-S1",
+            "sequence": 8,
+            "shop": "forest",
+            "targetSeconds": 68,
+            "firstWinTargetCoins": 64
+          },
+          {
+            "id": "L07-S2",
+            "sequence": 9,
+            "shop": "forest",
+            "targetSeconds": 83,
+            "firstWinTargetCoins": 96
+          }
+        ]
+      },
+      {
+        "level": 8,
+        "chapter": 1,
+        "titleRu": "Лист в подарок",
+        "focusRu": "Брошь",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L08-S1",
+            "sequence": 10,
+            "shop": "forest",
+            "targetSeconds": 75,
+            "firstWinTargetCoins": 152
+          }
+        ]
+      },
+      {
+        "level": 9,
+        "chapter": 1,
+        "titleRu": "Три соседа",
+        "focusRu": "Три гостя",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L09-S1",
+            "sequence": 11,
+            "shop": "forest",
+            "targetSeconds": 68,
+            "firstWinTargetCoins": 73
+          },
+          {
+            "id": "L09-S2",
+            "sequence": 12,
+            "shop": "forest",
+            "targetSeconds": 82,
+            "firstWinTargetCoins": 110
+          }
+        ]
+      },
+      {
+        "level": 10,
+        "chapter": 1,
+        "titleRu": "Чаепитие Зайки",
+        "focusRu": "Стол у яблони и подарки",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L10-S1",
+            "sequence": 13,
+            "shop": "forest",
+            "targetSeconds": 67,
+            "firstWinTargetCoins": 90
+          },
+          {
+            "id": "L10-S2",
+            "sequence": 14,
+            "shop": "forest",
+            "targetSeconds": 82,
+            "firstWinTargetCoins": 136
+          }
+        ]
+      },
+      {
+        "level": 11,
+        "chapter": 1,
+        "titleRu": "Запах лаванды",
+        "focusRu": "Лаванда",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L11-S1",
+            "sequence": 15,
+            "shop": "forest",
+            "targetSeconds": 90,
+            "firstWinTargetCoins": 147
+          }
+        ]
+      },
+      {
+        "level": 12,
+        "chapter": 1,
+        "titleRu": "Сиреневые пары",
+        "focusRu": "Две лаванды",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L12-S1",
+            "sequence": 16,
+            "shop": "forest",
+            "targetSeconds": 81,
+            "firstWinTargetCoins": 99
+          },
+          {
+            "id": "L12-S2",
+            "sequence": 17,
+            "shop": "forest",
+            "targetSeconds": 99,
+            "firstWinTargetCoins": 149
+          }
+        ]
+      },
+      {
+        "level": 13,
+        "chapter": 1,
+        "titleRu": "Три краски",
+        "focusRu": "Три вида",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L13-S1",
+            "sequence": 18,
+            "shop": "forest",
+            "targetSeconds": 81,
+            "firstWinTargetCoins": 120
+          },
+          {
+            "id": "L13-S2",
+            "sequence": 19,
+            "shop": "forest",
+            "targetSeconds": 99,
+            "firstWinTargetCoins": 180
+          }
+        ]
+      },
+      {
+        "level": 14,
+        "chapter": 1,
+        "titleRu": "Гости из рощи",
+        "focusRu": "Два букета гостю",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L14-S1",
+            "sequence": 20,
+            "shop": "forest",
+            "targetSeconds": 81,
+            "firstWinTargetCoins": 142
+          },
+          {
+            "id": "L14-S2",
+            "sequence": 21,
+            "shop": "forest",
+            "targetSeconds": 99,
+            "firstWinTargetCoins": 212
+          }
+        ]
+      },
+      {
+        "level": 15,
+        "chapter": 1,
+        "titleRu": "Конкурс флористов",
+        "focusRu": "Конкурс форм",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L15-S1",
+            "sequence": 22,
+            "shop": "forest",
+            "targetSeconds": 81,
+            "firstWinTargetCoins": 96
+          },
+          {
+            "id": "L15-S2",
+            "sequence": 23,
+            "shop": "forest",
+            "targetSeconds": 89,
+            "firstWinTargetCoins": 135
+          },
+          {
+            "id": "L15-S3",
+            "sequence": 24,
+            "shop": "forest",
+            "targetSeconds": 100,
+            "firstWinTargetCoins": 154
+          }
+        ]
+      },
+      {
+        "level": 16,
+        "chapter": 1,
+        "titleRu": "Зелёный штрих",
+        "focusRu": "Новый декор",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L16-S1",
+            "sequence": 25,
+            "shop": "forest",
+            "targetSeconds": 102,
+            "firstWinTargetCoins": 264
+          }
+        ]
+      },
+      {
+        "level": 17,
+        "chapter": 1,
+        "titleRu": "Три окошка",
+        "focusRu": "Три терпения",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L17-S1",
+            "sequence": 26,
+            "shop": "forest",
+            "targetSeconds": 92,
+            "firstWinTargetCoins": 112
+          },
+          {
+            "id": "L17-S2",
+            "sequence": 27,
+            "shop": "forest",
+            "targetSeconds": 112,
+            "firstWinTargetCoins": 168
+          }
+        ]
+      },
+      {
+        "level": 18,
+        "chapter": 1,
+        "titleRu": "Три курьера",
+        "focusRu": "Разделение выдач",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L18-S1",
+            "sequence": 28,
+            "shop": "forest",
+            "targetSeconds": 92,
+            "firstWinTargetCoins": 125
+          },
+          {
+            "id": "L18-S2",
+            "sequence": 29,
+            "shop": "forest",
+            "targetSeconds": 112,
+            "firstWinTargetCoins": 187
+          }
+        ]
+      },
+      {
+        "level": 19,
+        "chapter": 1,
+        "titleRu": "Пышные букеты",
+        "focusRu": "Четыре стебля",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L19-S1",
+            "sequence": 30,
+            "shop": "forest",
+            "targetSeconds": 92,
+            "firstWinTargetCoins": 200
+          },
+          {
+            "id": "L19-S2",
+            "sequence": 31,
+            "shop": "forest",
+            "targetSeconds": 112,
+            "firstWinTargetCoins": 300
+          }
+        ]
+      },
+      {
+        "level": 20,
+        "chapter": 1,
+        "titleRu": "Ярмарка Енота",
+        "focusRu": "Волны ярмарки",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L20-S1",
+            "sequence": 32,
+            "shop": "forest",
+            "targetSeconds": 92,
+            "firstWinTargetCoins": 119
+          },
+          {
+            "id": "L20-S2",
+            "sequence": 33,
+            "shop": "forest",
+            "targetSeconds": 101,
+            "firstWinTargetCoins": 167
+          },
+          {
+            "id": "L20-S3",
+            "sequence": 34,
+            "shop": "forest",
+            "targetSeconds": 113,
+            "firstWinTargetCoins": 190
+          }
+        ]
+      },
+      {
+        "level": 21,
+        "chapter": 1,
+        "titleRu": "Проба у арки",
+        "focusRu": "Передышка",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L21-S1",
+            "sequence": 35,
+            "shop": "forest",
+            "targetSeconds": 112,
+            "firstWinTargetCoins": 360
+          }
+        ]
+      },
+      {
+        "level": 22,
+        "chapter": 1,
+        "titleRu": "Парные подарки",
+        "focusRu": "Парные подарки",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L22-S1",
+            "sequence": 36,
+            "shop": "forest",
+            "targetSeconds": 100,
+            "firstWinTargetCoins": 208
+          },
+          {
+            "id": "L22-S2",
+            "sequence": 37,
+            "shop": "forest",
+            "targetSeconds": 123,
+            "firstWinTargetCoins": 312
+          }
+        ]
+      },
+      {
+        "level": 23,
+        "chapter": 1,
+        "titleRu": "Летний ливень",
+        "focusRu": "Запас и очередь",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L23-S1",
+            "sequence": 38,
+            "shop": "forest",
+            "targetSeconds": 100,
+            "firstWinTargetCoins": 109
+          },
+          {
+            "id": "L23-S2",
+            "sequence": 39,
+            "shop": "forest",
+            "targetSeconds": 110,
+            "firstWinTargetCoins": 153
+          },
+          {
+            "id": "L23-S3",
+            "sequence": 40,
+            "shop": "forest",
+            "targetSeconds": 124,
+            "firstWinTargetCoins": 175
+          }
+        ]
+      },
+      {
+        "level": 24,
+        "chapter": 1,
+        "titleRu": "Репетиция свадьбы",
+        "focusRu": "Пять стеблей, знакомство с финальным рецептом",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L24-S1",
+            "sequence": 41,
+            "shop": "forest",
+            "targetSeconds": 111,
+            "firstWinTargetCoins": 620
+          }
+        ]
+      },
+      {
+        "level": 25,
+        "chapter": 1,
+        "titleRu": "Лесная свадьба Марты",
+        "focusRu": "Гости, арка, невеста",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L25-S1",
+            "sequence": 42,
+            "shop": "forest",
+            "targetSeconds": 120,
+            "firstWinTargetCoins": 154
+          },
+          {
+            "id": "L25-S2",
+            "sequence": 43,
+            "shop": "forest",
+            "targetSeconds": 150,
+            "firstWinTargetCoins": 216
+          },
+          {
+            "id": "L25-S3",
+            "sequence": 44,
+            "shop": "forest",
+            "targetSeconds": 90,
+            "firstWinTargetCoins": 246
+          }
+        ]
+      },
+      {
+        "level": 26,
+        "chapter": 2,
+        "titleRu": "У воды",
+        "focusRu": "Кувшинка",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L26-S1",
+            "sequence": 45,
+            "shop": "lake",
+            "targetSeconds": 83,
+            "firstWinTargetCoins": 138
+          }
+        ]
+      },
+      {
+        "level": 27,
+        "chapter": 2,
+        "titleRu": "Первые лодочки",
+        "focusRu": "Ирис",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L27-S1",
+            "sequence": 46,
+            "shop": "lake",
+            "targetSeconds": 82,
+            "firstWinTargetCoins": 137
+          }
+        ]
+      },
+      {
+        "level": 28,
+        "chapter": 2,
+        "titleRu": "Речной ветер",
+        "focusRu": "Два вида",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L28-S1",
+            "sequence": 47,
+            "shop": "lake",
+            "targetSeconds": 74,
+            "firstWinTargetCoins": 110
+          },
+          {
+            "id": "L28-S2",
+            "sequence": 48,
+            "shop": "lake",
+            "targetSeconds": 91,
+            "firstWinTargetCoins": 165
+          }
+        ]
+      },
+      {
+        "level": 29,
+        "chapter": 2,
+        "titleRu": "Гости с берега",
+        "focusRu": "Парные заказы",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L29-S1",
+            "sequence": 49,
+            "shop": "lake",
+            "targetSeconds": 74,
+            "firstWinTargetCoins": 110
+          },
+          {
+            "id": "L29-S2",
+            "sequence": 50,
+            "shop": "lake",
+            "targetSeconds": 91,
+            "firstWinTargetCoins": 165
+          }
+        ]
+      },
+      {
+        "level": 30,
+        "chapter": 2,
+        "titleRu": "Встреча на причале",
+        "focusRu": "Прибытие гостей",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L30-S1",
+            "sequence": 51,
+            "shop": "lake",
+            "targetSeconds": 74,
+            "firstWinTargetCoins": 110
+          },
+          {
+            "id": "L30-S2",
+            "sequence": 52,
+            "shop": "lake",
+            "targetSeconds": 91,
+            "firstWinTargetCoins": 165
+          }
+        ]
+      },
+      {
+        "level": 31,
+        "chapter": 2,
+        "titleRu": "Голубая незабудка",
+        "focusRu": "Незабудка",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L31-S1",
+            "sequence": 53,
+            "shop": "lake",
+            "targetSeconds": 93,
+            "firstWinTargetCoins": 178
+          }
+        ]
+      },
+      {
+        "level": 32,
+        "chapter": 2,
+        "titleRu": "Речные подарки",
+        "focusRu": "Три вида",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L32-S1",
+            "sequence": 54,
+            "shop": "lake",
+            "targetSeconds": 84,
+            "firstWinTargetCoins": 142
+          },
+          {
+            "id": "L32-S2",
+            "sequence": 55,
+            "shop": "lake",
+            "targetSeconds": 103,
+            "firstWinTargetCoins": 214
+          }
+        ]
+      },
+      {
+        "level": 33,
+        "chapter": 2,
+        "titleRu": "Тихая заводь",
+        "focusRu": "Передышка",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L33-S1",
+            "sequence": 56,
+            "shop": "lake",
+            "targetSeconds": 93,
+            "firstWinTargetCoins": 178
+          }
+        ]
+      },
+      {
+        "level": 34,
+        "chapter": 2,
+        "titleRu": "Большая доставка",
+        "focusRu": "Три букета гостю",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L34-S1",
+            "sequence": 57,
+            "shop": "lake",
+            "targetSeconds": 84,
+            "firstWinTargetCoins": 142
+          },
+          {
+            "id": "L34-S2",
+            "sequence": 58,
+            "shop": "lake",
+            "targetSeconds": 103,
+            "firstWinTargetCoins": 213
+          }
+        ]
+      },
+      {
+        "level": 35,
+        "chapter": 2,
+        "titleRu": "Старая мельница",
+        "focusRu": "Контроль вёдер",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L35-S1",
+            "sequence": 59,
+            "shop": "lake",
+            "targetSeconds": 84,
+            "firstWinTargetCoins": 133
+          },
+          {
+            "id": "L35-S2",
+            "sequence": 60,
+            "shop": "lake",
+            "targetSeconds": 92,
+            "firstWinTargetCoins": 187
+          },
+          {
+            "id": "L35-S3",
+            "sequence": 61,
+            "shop": "lake",
+            "targetSeconds": 104,
+            "firstWinTargetCoins": 213
+          }
+        ]
+      },
+      {
+        "level": 36,
+        "chapter": 2,
+        "titleRu": "Живая вода",
+        "focusRu": "Дополнительный полив",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L36-S1",
+            "sequence": 62,
+            "shop": "lake",
+            "targetSeconds": 96,
+            "firstWinTargetCoins": 200
+          }
+        ]
+      },
+      {
+        "level": 37,
+        "chapter": 2,
+        "titleRu": "Водные узоры",
+        "focusRu": "Сложные сочетания",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L37-S1",
+            "sequence": 63,
+            "shop": "lake",
+            "targetSeconds": 86,
+            "firstWinTargetCoins": 160
+          },
+          {
+            "id": "L37-S2",
+            "sequence": 64,
+            "shop": "lake",
+            "targetSeconds": 106,
+            "firstWinTargetCoins": 240
+          }
+        ]
+      },
+      {
+        "level": 38,
+        "chapter": 2,
+        "titleRu": "Семейный праздник",
+        "focusRu": "Семейные заказы",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L38-S1",
+            "sequence": 65,
+            "shop": "lake",
+            "targetSeconds": 86,
+            "firstWinTargetCoins": 160
+          },
+          {
+            "id": "L38-S2",
+            "sequence": 66,
+            "shop": "lake",
+            "targetSeconds": 106,
+            "firstWinTargetCoins": 240
+          }
+        ]
+      },
+      {
+        "level": 39,
+        "chapter": 2,
+        "titleRu": "Лодки с подарками",
+        "focusRu": "Чередование объёмов",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L39-S1",
+            "sequence": 67,
+            "shop": "lake",
+            "targetSeconds": 86,
+            "firstWinTargetCoins": 160
+          },
+          {
+            "id": "L39-S2",
+            "sequence": 68,
+            "shop": "lake",
+            "targetSeconds": 106,
+            "firstWinTargetCoins": 240
+          }
+        ]
+      },
+      {
+        "level": 40,
+        "chapter": 2,
+        "titleRu": "Плавучий рынок",
+        "focusRu": "Группы и каскад",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L40-S1",
+            "sequence": 69,
+            "shop": "lake",
+            "targetSeconds": 86,
+            "firstWinTargetCoins": 150
+          },
+          {
+            "id": "L40-S2",
+            "sequence": 70,
+            "shop": "lake",
+            "targetSeconds": 95,
+            "firstWinTargetCoins": 210
+          },
+          {
+            "id": "L40-S3",
+            "sequence": 71,
+            "shop": "lake",
+            "targetSeconds": 107,
+            "firstWinTargetCoins": 240
+          }
+        ]
+      },
+      {
+        "level": 41,
+        "chapter": 2,
+        "titleRu": "Утро рыбака",
+        "focusRu": "Передышка",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L41-S1",
+            "sequence": 72,
+            "shop": "lake",
+            "targetSeconds": 108,
+            "firstWinTargetCoins": 250
+          }
+        ]
+      },
+      {
+        "level": 42,
+        "chapter": 2,
+        "titleRu": "Перламутровые ленты",
+        "focusRu": "Точность лент",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L42-S1",
+            "sequence": 73,
+            "shop": "lake",
+            "targetSeconds": 97,
+            "firstWinTargetCoins": 200
+          },
+          {
+            "id": "L42-S2",
+            "sequence": 74,
+            "shop": "lake",
+            "targetSeconds": 119,
+            "firstWinTargetCoins": 300
+          }
+        ]
+      },
+      {
+        "level": 43,
+        "chapter": 2,
+        "titleRu": "Гости с островов",
+        "focusRu": "До шести букетов",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L43-S1",
+            "sequence": 75,
+            "shop": "lake",
+            "targetSeconds": 97,
+            "firstWinTargetCoins": 188
+          },
+          {
+            "id": "L43-S2",
+            "sequence": 76,
+            "shop": "lake",
+            "targetSeconds": 107,
+            "firstWinTargetCoins": 262
+          },
+          {
+            "id": "L43-S3",
+            "sequence": 77,
+            "shop": "lake",
+            "targetSeconds": 120,
+            "firstWinTargetCoins": 300
+          }
+        ]
+      },
+      {
+        "level": 44,
+        "chapter": 2,
+        "titleRu": "Отражение луны",
+        "focusRu": "Авторский образец",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L44-S1",
+            "sequence": 78,
+            "shop": "lake",
+            "targetSeconds": 108,
+            "firstWinTargetCoins": 250
+          }
+        ]
+      },
+      {
+        "level": 45,
+        "chapter": 2,
+        "titleRu": "Большая регата",
+        "focusRu": "Волны регаты",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L45-S1",
+            "sequence": 79,
+            "shop": "lake",
+            "targetSeconds": 97,
+            "firstWinTargetCoins": 188
+          },
+          {
+            "id": "L45-S2",
+            "sequence": 80,
+            "shop": "lake",
+            "targetSeconds": 107,
+            "firstWinTargetCoins": 262
+          },
+          {
+            "id": "L45-S3",
+            "sequence": 81,
+            "shop": "lake",
+            "targetSeconds": 120,
+            "firstWinTargetCoins": 300
+          }
+        ]
+      },
+      {
+        "level": 46,
+        "chapter": 2,
+        "titleRu": "Тёплый вечер",
+        "focusRu": "Праздничные рецепты",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L46-S1",
+            "sequence": 82,
+            "shop": "lake",
+            "targetSeconds": 109,
+            "firstWinTargetCoins": 300
+          }
+        ]
+      },
+      {
+        "level": 47,
+        "chapter": 2,
+        "titleRu": "Бумажные огоньки",
+        "focusRu": "Броши",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L47-S1",
+            "sequence": 83,
+            "shop": "lake",
+            "targetSeconds": 98,
+            "firstWinTargetCoins": 240
+          },
+          {
+            "id": "L47-S2",
+            "sequence": 84,
+            "shop": "lake",
+            "targetSeconds": 119,
+            "firstWinTargetCoins": 360
+          }
+        ]
+      },
+      {
+        "level": 48,
+        "chapter": 2,
+        "titleRu": "Последняя лодка",
+        "focusRu": "Темп",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L48-S1",
+            "sequence": 85,
+            "shop": "lake",
+            "targetSeconds": 98,
+            "firstWinTargetCoins": 225
+          },
+          {
+            "id": "L48-S2",
+            "sequence": 86,
+            "shop": "lake",
+            "targetSeconds": 108,
+            "firstWinTargetCoins": 315
+          },
+          {
+            "id": "L48-S3",
+            "sequence": 87,
+            "shop": "lake",
+            "targetSeconds": 121,
+            "firstWinTargetCoins": 360
+          }
+        ]
+      },
+      {
+        "level": 49,
+        "chapter": 2,
+        "titleRu": "Свет на воде",
+        "focusRu": "Репетиция",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L49-S1",
+            "sequence": 88,
+            "shop": "lake",
+            "targetSeconds": 98,
+            "firstWinTargetCoins": 240
+          },
+          {
+            "id": "L49-S2",
+            "sequence": 89,
+            "shop": "lake",
+            "targetSeconds": 119,
+            "firstWinTargetCoins": 360
+          }
+        ]
+      },
+      {
+        "level": 50,
+        "chapter": 2,
+        "titleRu": "Праздник фонариков",
+        "focusRu": "Лодки, гости, центральная лодка",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L50-S1",
+            "sequence": 90,
+            "shop": "lake",
+            "targetSeconds": 120,
+            "firstWinTargetCoins": 225
+          },
+          {
+            "id": "L50-S2",
+            "sequence": 91,
+            "shop": "lake",
+            "targetSeconds": 150,
+            "firstWinTargetCoins": 315
+          },
+          {
+            "id": "L50-S3",
+            "sequence": 92,
+            "shop": "lake",
+            "targetSeconds": 120,
+            "firstWinTargetCoins": 360
+          }
+        ]
+      },
+      {
+        "level": 51,
+        "chapter": 3,
+        "titleRu": "Восточные ворота",
+        "focusRu": "Пион",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L51-S1",
+            "sequence": 93,
+            "shop": "east",
+            "targetSeconds": 93,
+            "firstWinTargetCoins": 178
+          }
+        ]
+      },
+      {
+        "level": 52,
+        "chapter": 3,
+        "titleRu": "Золотая хризантема",
+        "focusRu": "Хризантема",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L52-S1",
+            "sequence": 94,
+            "shop": "east",
+            "targetSeconds": 84,
+            "firstWinTargetCoins": 142
+          },
+          {
+            "id": "L52-S2",
+            "sequence": 95,
+            "shop": "east",
+            "targetSeconds": 103,
+            "firstWinTargetCoins": 214
+          }
+        ]
+      },
+      {
+        "level": 53,
+        "chapter": 3,
+        "titleRu": "Чайный домик",
+        "focusRu": "Новая упаковка",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L53-S1",
+            "sequence": 96,
+            "shop": "east",
+            "targetSeconds": 93,
+            "firstWinTargetCoins": 178
+          }
+        ]
+      },
+      {
+        "level": 54,
+        "chapter": 3,
+        "titleRu": "Шёлковые ленты",
+        "focusRu": "Сложные ленты",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L54-S1",
+            "sequence": 97,
+            "shop": "east",
+            "targetSeconds": 84,
+            "firstWinTargetCoins": 142
+          },
+          {
+            "id": "L54-S2",
+            "sequence": 98,
+            "shop": "east",
+            "targetSeconds": 103,
+            "firstWinTargetCoins": 213
+          }
+        ]
+      },
+      {
+        "level": 55,
+        "chapter": 3,
+        "titleRu": "Мастер флористики",
+        "focusRu": "Точность",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L55-S1",
+            "sequence": 99,
+            "shop": "east",
+            "targetSeconds": 84,
+            "firstWinTargetCoins": 133
+          },
+          {
+            "id": "L55-S2",
+            "sequence": 100,
+            "shop": "east",
+            "targetSeconds": 92,
+            "firstWinTargetCoins": 187
+          },
+          {
+            "id": "L55-S3",
+            "sequence": 101,
+            "shop": "east",
+            "targetSeconds": 104,
+            "firstWinTargetCoins": 213
+          }
+        ]
+      },
+      {
+        "level": 56,
+        "chapter": 3,
+        "titleRu": "Нежная камелия",
+        "focusRu": "Камелия",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L56-S1",
+            "sequence": 102,
+            "shop": "east",
+            "targetSeconds": 102,
+            "firstWinTargetCoins": 220
+          }
+        ]
+      },
+      {
+        "level": 57,
+        "chapter": 3,
+        "titleRu": "Утренний чай",
+        "focusRu": "Автооформление",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L57-S1",
+            "sequence": 103,
+            "shop": "east",
+            "targetSeconds": 92,
+            "firstWinTargetCoins": 176
+          },
+          {
+            "id": "L57-S2",
+            "sequence": 104,
+            "shop": "east",
+            "targetSeconds": 112,
+            "firstWinTargetCoins": 264
+          }
+        ]
+      },
+      {
+        "level": 58,
+        "chapter": 3,
+        "titleRu": "Шёлковые узоры",
+        "focusRu": "Украшения",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L58-S1",
+            "sequence": 105,
+            "shop": "east",
+            "targetSeconds": 92,
+            "firstWinTargetCoins": 176
+          },
+          {
+            "id": "L58-S2",
+            "sequence": 106,
+            "shop": "east",
+            "targetSeconds": 112,
+            "firstWinTargetCoins": 264
+          }
+        ]
+      },
+      {
+        "level": 59,
+        "chapter": 3,
+        "titleRu": "Парные композиции",
+        "focusRu": "Различия только в лентах",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L59-S1",
+            "sequence": 107,
+            "shop": "east",
+            "targetSeconds": 92,
+            "firstWinTargetCoins": 176
+          },
+          {
+            "id": "L59-S2",
+            "sequence": 108,
+            "shop": "east",
+            "targetSeconds": 112,
+            "firstWinTargetCoins": 264
+          }
+        ]
+      },
+      {
+        "level": 60,
+        "chapter": 3,
+        "titleRu": "Чайная церемония",
+        "focusRu": "Точность и серия",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L60-S1",
+            "sequence": 109,
+            "shop": "east",
+            "targetSeconds": 92,
+            "firstWinTargetCoins": 165
+          },
+          {
+            "id": "L60-S2",
+            "sequence": 110,
+            "shop": "east",
+            "targetSeconds": 101,
+            "firstWinTargetCoins": 231
+          },
+          {
+            "id": "L60-S3",
+            "sequence": 111,
+            "shop": "east",
+            "targetSeconds": 113,
+            "firstWinTargetCoins": 264
+          }
+        ]
+      },
+      {
+        "level": 61,
+        "chapter": 3,
+        "titleRu": "Дорожка из лепестков",
+        "focusRu": "Передышка",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L61-S1",
+            "sequence": 112,
+            "shop": "east",
+            "targetSeconds": 114,
+            "firstWinTargetCoins": 270
+          }
+        ]
+      },
+      {
+        "level": 62,
+        "chapter": 3,
+        "titleRu": "Дары дворца",
+        "focusRu": "Длинные заказы",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L62-S1",
+            "sequence": 113,
+            "shop": "east",
+            "targetSeconds": 103,
+            "firstWinTargetCoins": 216
+          },
+          {
+            "id": "L62-S2",
+            "sequence": 114,
+            "shop": "east",
+            "targetSeconds": 125,
+            "firstWinTargetCoins": 324
+          }
+        ]
+      },
+      {
+        "level": 63,
+        "chapter": 3,
+        "titleRu": "Посланники",
+        "focusRu": "Параллельные группы",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L63-S1",
+            "sequence": 115,
+            "shop": "east",
+            "targetSeconds": 103,
+            "firstWinTargetCoins": 203
+          },
+          {
+            "id": "L63-S2",
+            "sequence": 116,
+            "shop": "east",
+            "targetSeconds": 113,
+            "firstWinTargetCoins": 283
+          },
+          {
+            "id": "L63-S3",
+            "sequence": 117,
+            "shop": "east",
+            "targetSeconds": 126,
+            "firstWinTargetCoins": 324
+          }
+        ]
+      },
+      {
+        "level": 64,
+        "chapter": 3,
+        "titleRu": "У пруда",
+        "focusRu": "Тихая смена",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L64-S1",
+            "sequence": 118,
+            "shop": "east",
+            "targetSeconds": 114,
+            "firstWinTargetCoins": 270
+          }
+        ]
+      },
+      {
+        "level": 65,
+        "chapter": 3,
+        "titleRu": "Императорская выставка",
+        "focusRu": "Симметричная композиция",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L65-S1",
+            "sequence": 119,
+            "shop": "east",
+            "targetSeconds": 103,
+            "firstWinTargetCoins": 203
+          },
+          {
+            "id": "L65-S2",
+            "sequence": 120,
+            "shop": "east",
+            "targetSeconds": 113,
+            "firstWinTargetCoins": 283
+          },
+          {
+            "id": "L65-S3",
+            "sequence": 121,
+            "shop": "east",
+            "targetSeconds": 126,
+            "firstWinTargetCoins": 324
+          }
+        ]
+      },
+      {
+        "level": 66,
+        "chapter": 3,
+        "titleRu": "Золотые лепестки",
+        "focusRu": "Праздничное оформление",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L66-S1",
+            "sequence": 122,
+            "shop": "east",
+            "targetSeconds": 115,
+            "firstWinTargetCoins": 300
+          }
+        ]
+      },
+      {
+        "level": 67,
+        "chapter": 3,
+        "titleRu": "Красный мост",
+        "focusRu": "Группы на время",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L67-S1",
+            "sequence": 123,
+            "shop": "east",
+            "targetSeconds": 103,
+            "firstWinTargetCoins": 240
+          },
+          {
+            "id": "L67-S2",
+            "sequence": 124,
+            "shop": "east",
+            "targetSeconds": 126,
+            "firstWinTargetCoins": 360
+          }
+        ]
+      },
+      {
+        "level": 68,
+        "chapter": 3,
+        "titleRu": "Садовые гости",
+        "focusRu": "Старые друзья",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L68-S1",
+            "sequence": 125,
+            "shop": "east",
+            "targetSeconds": 103,
+            "firstWinTargetCoins": 225
+          },
+          {
+            "id": "L68-S2",
+            "sequence": 126,
+            "shop": "east",
+            "targetSeconds": 114,
+            "firstWinTargetCoins": 315
+          },
+          {
+            "id": "L68-S3",
+            "sequence": 127,
+            "shop": "east",
+            "targetSeconds": 127,
+            "firstWinTargetCoins": 360
+          }
+        ]
+      },
+      {
+        "level": 69,
+        "chapter": 3,
+        "titleRu": "Лунный павильон",
+        "focusRu": "Составные букеты",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L69-S1",
+            "sequence": 128,
+            "shop": "east",
+            "targetSeconds": 103,
+            "firstWinTargetCoins": 240
+          },
+          {
+            "id": "L69-S2",
+            "sequence": 129,
+            "shop": "east",
+            "targetSeconds": 126,
+            "firstWinTargetCoins": 360
+          }
+        ]
+      },
+      {
+        "level": 70,
+        "chapter": 3,
+        "titleRu": "Парад цветов",
+        "focusRu": "Парад",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L70-S1",
+            "sequence": 130,
+            "shop": "east",
+            "targetSeconds": 103,
+            "firstWinTargetCoins": 225
+          },
+          {
+            "id": "L70-S2",
+            "sequence": 131,
+            "shop": "east",
+            "targetSeconds": 113,
+            "firstWinTargetCoins": 315
+          },
+          {
+            "id": "L70-S3",
+            "sequence": 132,
+            "shop": "east",
+            "targetSeconds": 127,
+            "firstWinTargetCoins": 360
+          }
+        ]
+      },
+      {
+        "level": 71,
+        "chapter": 3,
+        "titleRu": "Письмо Марты",
+        "focusRu": "Просьбы Марты",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L71-S1",
+            "sequence": 133,
+            "shop": "east",
+            "targetSeconds": 102,
+            "firstWinTargetCoins": 280
+          },
+          {
+            "id": "L71-S2",
+            "sequence": 134,
+            "shop": "east",
+            "targetSeconds": 125,
+            "firstWinTargetCoins": 420
+          }
+        ]
+      },
+      {
+        "level": 72,
+        "chapter": 3,
+        "titleRu": "Старые друзья",
+        "focusRu": "Гости всех глав",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L72-S1",
+            "sequence": 135,
+            "shop": "east",
+            "targetSeconds": 102,
+            "firstWinTargetCoins": 280
+          },
+          {
+            "id": "L72-S2",
+            "sequence": 136,
+            "shop": "east",
+            "targetSeconds": 125,
+            "firstWinTargetCoins": 420
+          }
+        ]
+      },
+      {
+        "level": 73,
+        "chapter": 3,
+        "titleRu": "Тысяча лепестков",
+        "focusRu": "Пик сложности",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L73-S1",
+            "sequence": 137,
+            "shop": "east",
+            "targetSeconds": 102,
+            "firstWinTargetCoins": 263
+          },
+          {
+            "id": "L73-S2",
+            "sequence": 138,
+            "shop": "east",
+            "targetSeconds": 112,
+            "firstWinTargetCoins": 367
+          },
+          {
+            "id": "L73-S3",
+            "sequence": 139,
+            "shop": "east",
+            "targetSeconds": 126,
+            "firstWinTargetCoins": 420
+          }
+        ]
+      },
+      {
+        "level": 74,
+        "chapter": 3,
+        "titleRu": "Последняя репетиция",
+        "focusRu": "Пример финального букета",
+        "event": false,
+        "shifts": [
+          {
+            "id": "L74-S1",
+            "sequence": 140,
+            "shop": "east",
+            "targetSeconds": 102,
+            "firstWinTargetCoins": 280
+          },
+          {
+            "id": "L74-S2",
+            "sequence": 141,
+            "shop": "east",
+            "targetSeconds": 124,
+            "firstWinTargetCoins": 420
+          }
+        ]
+      },
+      {
+        "level": 75,
+        "chapter": 3,
+        "titleRu": "Праздник цветущего сада",
+        "focusRu": "Лес, озеро, восток и авторский букет",
+        "event": true,
+        "shifts": [
+          {
+            "id": "L75-S1",
+            "sequence": 142,
+            "shop": "forest",
+            "targetSeconds": 120,
+            "firstWinTargetCoins": 263
+          },
+          {
+            "id": "L75-S2",
+            "sequence": 143,
+            "shop": "lake",
+            "targetSeconds": 135,
+            "firstWinTargetCoins": 367
+          },
+          {
+            "id": "L75-S3",
+            "sequence": 144,
+            "shop": "east",
+            "targetSeconds": 165,
+            "firstWinTargetCoins": 420
+          }
+        ]
+      }
+    ],
+    "people": {
+      "visits": [
+        {
+          "level": 8,
+          "friend": "lea",
+          "request": "daisy.yellow",
+          "sun": 1
+        },
+        {
+          "level": 14,
+          "friend": "squirrel",
+          "request": "tulip.pink",
+          "sun": 1
+        },
+        {
+          "level": 22,
+          "friend": "flora",
+          "request": "daisy.orange",
+          "sun": 1
+        },
+        {
+          "level": 28,
+          "friend": "marta",
+          "request": "daisy.lilac",
+          "sun": 1
+        },
+        {
+          "level": 33,
+          "friend": "duck",
+          "request": "lily.sky",
+          "sun": 1
+        },
+        {
+          "level": 39,
+          "friend": "oli",
+          "request": "iris.peach",
+          "sun": 1
+        },
+        {
+          "level": 47,
+          "friend": "rik",
+          "request": "tulip.raspberry",
+          "sun": 1
+        },
+        {
+          "level": 53,
+          "friend": "lea",
+          "request": "lavender.sky",
+          "sun": 1
+        },
+        {
+          "level": 58,
+          "friend": "mei",
+          "request": "peony.pink",
+          "sun": 1
+        },
+        {
+          "level": 63,
+          "friend": "flora",
+          "request": "camellia.peach",
+          "sun": 1
+        },
+        {
+          "level": 68,
+          "friend": "oli",
+          "request": "lily.coral",
+          "sun": 1
+        },
+        {
+          "level": 73,
+          "friend": "marta",
+          "request": "chrysanthemum.coral",
+          "sun": 1
+        }
+      ],
+      "letters": [
+        {
+          "after": 10,
+          "friend": "lea",
+          "title": "Подарок для мамы",
+          "needs": [
+            "daisy.white",
+            "tulip.pink"
+          ],
+          "sun": 1
+        },
+        {
+          "after": 18,
+          "friend": "squirrel",
+          "title": "Осенний запас",
+          "needs": [
+            "daisy.yellow",
+            "tulip.orange",
+            "lavender.violet"
+          ],
+          "sun": 1
+        },
+        {
+          "after": 27,
+          "friend": "marta",
+          "title": "Воспоминания о свадьбе",
+          "needs": [
+            "daisy.white",
+            "tulip.pink",
+            "lavender.lilac"
+          ],
+          "sun": 2
+        },
+        {
+          "after": 36,
+          "friend": "duck",
+          "title": "Букет для маленькой уточки",
+          "needs": [
+            "lily.white",
+            "iris.sky",
+            "forgetmenot.blue"
+          ],
+          "sun": 2
+        },
+        {
+          "after": 44,
+          "friend": "oli",
+          "title": "Речной закат",
+          "needs": [
+            "lily.peach",
+            "tulip.orange",
+            "iris.raspberry"
+          ],
+          "sun": 2
+        },
+        {
+          "after": 54,
+          "friend": "mei",
+          "title": "Чай для друзей",
+          "needs": [
+            "peony.pink",
+            "chrysanthemum.white",
+            "forgetmenot.sky"
+          ],
+          "sun": 2
+        },
+        {
+          "after": 61,
+          "friend": "flora",
+          "title": "Цвета заката",
+          "needs": [
+            "camellia.peach",
+            "peony.raspberry",
+            "tulip.coral"
+          ],
+          "sun": 2
+        },
+        {
+          "after": 67,
+          "friend": "rik",
+          "title": "Редкая коллекция",
+          "needs": [
+            "daisy.legend",
+            "iris.coral",
+            "chrysanthemum.peach"
+          ],
+          "sun": 3
+        },
+        {
+          "after": 74,
+          "friend": "marta",
+          "title": "Букет дружбы",
+          "needs": [
+            "tulip.legend",
+            "lily.legend",
+            "camellia.legend"
+          ],
+          "sun": 3
+        }
+      ],
+      "boostsByLevel": {
+        "5": "clock 2",
+        "8": "cookie 2",
+        "10": "bee 2",
+        "15": "basket 2",
+        "20": "bee 1",
+        "24": "clock 1",
+        "30": "cookie 1",
+        "35": "dew 2",
+        "40": "basket 1",
+        "45": "dew 1",
+        "49": "bee 1",
+        "55": "magic 2",
+        "60": "cookie 1",
+        "65": "dew 1",
+        "70": "magic 1",
+        "74": "choice 2"
+      }
+    },
+    "rules": {
+      "chapterSize": 25,
+      "maxStems": 5,
+      "maxTypes": 3,
+      "maxName": 24,
+      "gardenAfter": 5,
+      "breedingAfter": 10,
+      "giftShifts": 1,
+      "speedups": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "maxSpeedCost": 5,
+      "harmonyPoints": [
+        1,
+        2,
+        3
+      ],
+      "sunPerBed": 1,
+      "energyPerSun": 150,
+      "freeEnergy": 0.25,
+      "albumStep": 10,
+      "albumSun": 3,
+      "albumCap": 110,
+      "firstFreeHue": "pink",
+      "huePriority": [
+        "tulip",
+        "daisy",
+        "lavender",
+        "forgetmenot",
+        "lily",
+        "iris",
+        "peony",
+        "chrysanthemum",
+        "camellia"
+      ]
+    },
+    "studio": {
+      "price": {
+        "flat": 8,
+        "stem": 4,
+        "charm": 3,
+        "signature": 20,
+        "festival": 15,
+        "harmony": [
+          0,
+          5,
+          10,
+          15
+        ]
+      },
+      "display": [
+        1,
+        3,
+        5
+      ],
+      "chance": [
+        10,
+        20,
+        30
+      ],
+      "sets": [
+        1,
+        3,
+        6
+      ],
+      "morphMs": 350,
+      "shapeAt": [
+        1,
+        15,
+        40,
+        65
+      ],
+      "paper": {
+        "cream": 1,
+        "pink": 6,
+        "sky": 3,
+        "lilac": 11,
+        "mint": 26,
+        "pearl": 32,
+        "wine": 51,
+        "peach": 53,
+        "sun": 65,
+        "signature": 75
+      },
+      "ribbon": {
+        "red": 1,
+        "pink": 2,
+        "gold": 20,
+        "blue": 6,
+        "green": 15,
+        "violet": 26,
+        "white": 40,
+        "silver": 55
+      },
+      "charm": {
+        "leaf": 8,
+        "heart": 16,
+        "pearl": 27,
+        "butterfly": 37,
+        "star": 52,
+        "emblem": 75
+      },
+      "rewardRank": {
+        "paper.signature": 5,
+        "charm.emblem": 10
+      }
+    },
+    "counter": {
+      "maxSeats": 3,
+      "maxOrders": 6,
+      "maxPerGuest": 3,
+      "maxCapacity": 6,
+      "quickFraction": 0.5,
+      "beeEvery": [
+        6,
+        4,
+        3
+      ],
+      "beeSeconds": 0.15,
+      "millEvery": [
+        8,
+        6,
+        4
+      ],
+      "atelierEvery": [
+        8,
+        6,
+        4
+      ],
+      "clockSeconds": 15,
+      "cookiePercent": 25,
+      "basketPercent": 30,
+      "activeSeconds": [
+        10,
+        12,
+        15
+      ],
+      "dewSeconds": [
+        0,
+        5,
+        10
+      ],
+      "dewPercent": 50,
+      "continueSeconds": 20,
+      "continueGuests": 3,
+      "continueMisses": 1
+    },
+    "shopView": {
+      "pageSize": 3,
+      "flyMs": 330,
+      "holdMs": 360,
+      "exitMs": 170,
+      "enterMs": 300,
+      "worktop": {
+        "angle": -77,
+        "tilt": 49,
+        "scale": 1.13
+      }
+    },
+    "service": {
+      "seed": 29317,
+      "meet": {
+        "lea": 1,
+        "duck": 1,
+        "squirrel": 1,
+        "rik": 9,
+        "marta": 12,
+        "flora": 15,
+        "oli": 26,
+        "mei": 51
+      },
+      "seatsAt": [
+        1,
+        3,
+        9
+      ],
+      "missAt": [
+        3,
+        17
+      ],
+      "maxSkipShare": 0.18,
+      "timedScale": 1.55,
+      "chapterPatience": [
+        1.15,
+        1.05,
+        1
+      ],
+      "orderPatience": 10.4,
+      "variation": 3,
+      "pace": {
+        "tutor": {
+          "base": 170,
+          "gaps": [
+            1
+          ],
+          "seats": 1
+        },
+        "trail": {
+          "base": 26,
+          "gaps": [
+            0.8,
+            0.65,
+            0.9,
+            0.45
+          ],
+          "seats": 3
+        },
+        "duet": {
+          "base": 22,
+          "gaps": [
+            0.1,
+            1.1
+          ],
+          "seats": 2
+        },
+        "tea": {
+          "base": 25,
+          "gaps": [
+            0.55,
+            0.8,
+            0.9
+          ],
+          "seats": 2
+        },
+        "quiet": {
+          "base": 35,
+          "gaps": [
+            0.85,
+            1.1,
+            0.9
+          ],
+          "seats": 2
+        },
+        "fair": {
+          "base": 19,
+          "gaps": [
+            0,
+            0.25,
+            1.55,
+            0.4,
+            0,
+            1.1
+          ],
+          "seats": 3
+        },
+        "tide": {
+          "base": 18,
+          "gaps": [
+            0.25,
+            0.5,
+            1.35,
+            0.35
+          ],
+          "seats": 3
+        },
+        "grand": {
+          "base": 21,
+          "gaps": [
+            0.4,
+            0.7,
+            0.75,
+            0.85
+          ],
+          "seats": 3
+        },
+        "rain": {
+          "base": 16,
+          "gaps": [
+            0.8,
+            0.25,
+            0.25,
+            0.45
+          ],
+          "seats": 3
+        },
+        "race": {
+          "base": 17,
+          "gaps": [
+            0.35,
+            0.45,
+            0.55,
+            0.65
+          ],
+          "seats": 3
+        }
+      },
+      "objectives": {
+        "time": 1.31,
+        "streak": 0.55,
+        "quick": 0.35,
+        "shape": 0.65,
+        "charm": 0.75,
+        "sales": 0.92
+      },
+      "charms": [
+        4,
+        3,
+        2
+      ],
+      "shapeEvery": 3,
+      "featured": {
+        "L24-S1": {
+          "paper": "cream",
+          "ribbon": "gold",
+          "charm": "heart",
+          "shape": "cloud",
+          "main": 2
+        },
+        "L25-S3": {
+          "paper": "cream",
+          "ribbon": "gold",
+          "charm": "heart",
+          "shape": "cloud",
+          "main": 2
+        },
+        "L44-S1": {
+          "paper": "pearl",
+          "ribbon": "white",
+          "charm": "butterfly",
+          "shape": "waterfall",
+          "main": 1
+        },
+        "L49-S2": {
+          "paper": "pearl",
+          "ribbon": "gold",
+          "charm": "pearl",
+          "shape": "waterfall",
+          "main": 0
+        },
+        "L50-S3": {
+          "paper": "pearl",
+          "ribbon": "gold",
+          "charm": "pearl",
+          "shape": "waterfall",
+          "main": 0
+        },
+        "L65-S3": {
+          "paper": "sun",
+          "ribbon": "gold",
+          "charm": "star",
+          "shape": "crown",
+          "main": 1
+        },
+        "L74-S2": {
+          "paper": "sun",
+          "ribbon": "silver",
+          "charm": "star",
+          "shape": "crown",
+          "main": 0
+        },
+        "L75-S3": {
+          "paper": "sun",
+          "ribbon": "silver",
+          "charm": "star",
+          "shape": "crown",
+          "main": 0
+        },
+        "L71-S1": {
+          "paper": "cream",
+          "ribbon": "gold",
+          "charm": "heart",
+          "shape": "cloud",
+          "main": 2
+        }
+      },
+      "ribbonPairsAt": 59,
+      "prices": [
+        [
+          5,
+          10,
+          19,
+          24,
+          29
+        ],
+        [
+          8,
+          15,
+          28,
+          36,
+          44
+        ],
+        [
+          10,
+          20,
+          38,
+          48,
+          58
+        ]
+      ],
+      "pin": [
+        3,
+        5,
+        6
+      ],
+      "salesShare": 0.93,
+      "replayShare": 0.5,
+      "gardenPrizes": {
+        "5": 2,
+        "10": 3,
+        "15": 2,
+        "20": 3,
+        "30": 3,
+        "35": 4,
+        "40": 4,
+        "45": 4,
+        "55": 5,
+        "60": 5,
+        "65": 5,
+        "70": 5
+      },
+      "recipes": {
+        "a": "0",
+        "b": "1",
+        "c": "2",
+        "A": "00",
+        "B": "11",
+        "C": "22",
+        "d": "01",
+        "e": "02",
+        "f": "12",
+        "g": "012",
+        "h": "001",
+        "i": "011",
+        "j": "112",
+        "k": "122",
+        "l": "022",
+        "m": "002",
+        "n": "0011",
+        "o": "0112",
+        "p": "0122",
+        "q": "0012",
+        "r": "1122",
+        "s": "0022",
+        "x": "00112",
+        "y": "00122",
+        "z": "01122",
+        "D": "000",
+        "E": "111",
+        "F": "222",
+        "G": "0001",
+        "H": "1112",
+        "I": "0222",
+        "K": "01112",
+        "L": "01222"
+      },
+      "reunions": {
+        "L68-S1": [
+          "squirrel",
+          "lea",
+          "rik",
+          "flora",
+          "duck",
+          "marta",
+          "oli",
+          "mei"
+        ],
+        "L68-S2": [
+          "marta",
+          "lea",
+          "squirrel",
+          "rik",
+          "flora",
+          "mei",
+          "duck",
+          "oli"
+        ],
+        "L68-S3": [
+          "duck",
+          "squirrel",
+          "oli",
+          "lea",
+          "rik",
+          "marta",
+          "mei",
+          "flora"
+        ],
+        "L72-S1": [
+          "lea",
+          "rik",
+          "marta",
+          "flora",
+          "oli",
+          "mei",
+          "duck",
+          "squirrel"
+        ],
+        "L72-S2": [
+          "rik",
+          "duck",
+          "oli",
+          "squirrel",
+          "lea",
+          "marta",
+          "flora",
+          "mei"
+        ],
+        "L75-S1": [
+          "lea",
+          "squirrel",
+          "rik",
+          "marta",
+          "flora",
+          "duck"
+        ],
+        "L75-S2": [
+          "oli",
+          "duck",
+          "rik",
+          "flora",
+          "marta",
+          "lea",
+          "squirrel"
+        ],
+        "L75-S3": [
+          "mei",
+          "lea",
+          "rik",
+          "marta",
+          "flora",
+          "oli",
+          "duck",
+          "squirrel"
+        ]
+      }
+    },
+    "queues": {
+      "L01-S1": {
+        "lead": "lea",
+        "pace": "tutor",
+        "goals": [
+          "streak",
+          "errors"
+        ],
+        "queue": "a a a"
+      },
+      "L02-S1": {
+        "lead": "lea",
+        "pace": "trail",
+        "goals": [
+          "errors",
+          "time"
+        ],
+        "queue": "a a a a a"
+      },
+      "L03-S1": {
+        "lead": "squirrel",
+        "pace": "trail",
+        "goals": [
+          "quick",
+          "streak"
+        ],
+        "queue": "b a b b a b a"
+      },
+      "L04-S1": {
+        "lead": "duck",
+        "pace": "duet",
+        "goals": [
+          "served",
+          "errors"
+        ],
+        "queue": "d a b d a d b d"
+      },
+      "L05-S1": {
+        "lead": "lea",
+        "pace": "race",
+        "goals": [
+          "quick"
+        ],
+        "queue": "a b d a d b a d a"
+      },
+      "L05-S2": {
+        "lead": "squirrel",
+        "pace": "race",
+        "goals": [
+          "streak"
+        ],
+        "queue": "d a b a d b d a b d a b"
+      },
+      "L06-S1": {
+        "lead": "lea",
+        "pace": "tea",
+        "goals": [
+          "errors",
+          "guests"
+        ],
+        "queue": "a d b d b a d a b d a"
+      },
+      "L07-S1": {
+        "lead": "squirrel",
+        "pace": "duet",
+        "goals": [
+          "streak"
+        ],
+        "queue": "A b d a B a b d A"
+      },
+      "L07-S2": {
+        "lead": "duck",
+        "pace": "rain",
+        "goals": [
+          "time"
+        ],
+        "queue": "B a b d A B d a b A d"
+      },
+      "L08-S1": {
+        "lead": "lea",
+        "pace": "trail",
+        "goals": [
+          "charm",
+          "errors"
+        ],
+        "queue": "d b d a d B d a b d"
+      },
+      "L09-S1": {
+        "lead": "rik",
+        "pace": "fair",
+        "goals": [
+          "quick"
+        ],
+        "queue": "b a d B a b d b d"
+      },
+      "L09-S2": {
+        "lead": "rik",
+        "pace": "tide",
+        "goals": [
+          "sales"
+        ],
+        "queue": "d A b d d a B a d b a"
+      },
+      "L10-S1": {
+        "lead": "lea",
+        "pace": "tea",
+        "goals": [
+          "guests"
+        ],
+        "queue": "b d a A b d b d a"
+      },
+      "L10-S2": {
+        "lead": "lea",
+        "pace": "fair",
+        "goals": [
+          "charm"
+        ],
+        "queue": "d a b B d a d A b a d"
+      },
+      "L11-S1": {
+        "lead": "squirrel",
+        "pace": "trail",
+        "goals": [
+          "errors",
+          "time"
+        ],
+        "queue": "c c b a c d f c e b c a d"
+      },
+      "L12-S1": {
+        "lead": "marta",
+        "pace": "duet",
+        "goals": [
+          "streak"
+        ],
+        "queue": "C a d c f e b C a c"
+      },
+      "L12-S2": {
+        "lead": "marta",
+        "pace": "rain",
+        "goals": [
+          "quick"
+        ],
+        "queue": "c e f b C a e f c d c C"
+      },
+      "L13-S1": {
+        "lead": "duck",
+        "pace": "tide",
+        "goals": [
+          "served"
+        ],
+        "queue": "g f a e b g c d a e g"
+      },
+      "L13-S2": {
+        "lead": "rik",
+        "pace": "trail",
+        "goals": [
+          "sales"
+        ],
+        "queue": "e g c d f g a c b g f e d"
+      },
+      "L14-S1": {
+        "lead": "squirrel",
+        "pace": "fair",
+        "goals": [
+          "guests"
+        ],
+        "queue": "ab d fc a b ec db"
+      },
+      "L14-S2": {
+        "lead": "lea",
+        "pace": "duet",
+        "goals": [
+          "errors"
+        ],
+        "queue": "de af g bc d g ca b fd"
+      },
+      "L15-S1": {
+        "lead": "flora",
+        "pace": "grand",
+        "goals": [
+          "shape"
+        ],
+        "queue": "g d b e g c f g a d"
+      },
+      "L15-S2": {
+        "lead": "flora",
+        "pace": "race",
+        "goals": [
+          "quick"
+        ],
+        "queue": "g a h f b g i c e g d"
+      },
+      "L15-S3": {
+        "lead": "flora",
+        "pace": "fair",
+        "goals": [
+          "streak"
+        ],
+        "queue": "f g d j a g b i e g c k"
+      },
+      "L16-S1": {
+        "lead": "flora",
+        "pace": "tea",
+        "goals": [
+          "charm",
+          "served"
+        ],
+        "queue": "g e d c m a f g b h e c g"
+      },
+      "L17-S1": {
+        "lead": "marta",
+        "pace": "tide",
+        "goals": [
+          "lost"
+        ],
+        "queue": "a d c f b g h e g i b d"
+      },
+      "L17-S2": {
+        "lead": "duck",
+        "pace": "rain",
+        "goals": [
+          "time"
+        ],
+        "queue": "g b f e k a d f g i c b g e"
+      },
+      "L18-S1": {
+        "lead": "rik",
+        "pace": "fair",
+        "goals": [
+          "sales"
+        ],
+        "queue": "ae b fg a c de g b c"
+      },
+      "L18-S2": {
+        "lead": "squirrel",
+        "pace": "tide",
+        "goals": [
+          "streak"
+        ],
+        "queue": "ga f d bg c e df a cg b d"
+      },
+      "L19-S1": {
+        "lead": "marta",
+        "pace": "trail",
+        "goals": [
+          "served"
+        ],
+        "queue": "q f o g p a m e n c"
+      },
+      "L19-S2": {
+        "lead": "flora",
+        "pace": "rain",
+        "goals": [
+          "quick"
+        ],
+        "queue": "p g e o d b s f q a g n e"
+      },
+      "L20-S1": {
+        "lead": "rik",
+        "pace": "fair",
+        "goals": [
+          "charm"
+        ],
+        "queue": "ab d g e cf g d a bg d"
+      },
+      "L20-S2": {
+        "lead": "rik",
+        "pace": "tide",
+        "goals": [
+          "guests"
+        ],
+        "queue": "g ac fd b g ef d a h cb"
+      },
+      "L20-S3": {
+        "lead": "rik",
+        "pace": "race",
+        "goals": [
+          "streak"
+        ],
+        "queue": "ad bg c g d fi a e gc o b"
+      },
+      "L21-S1": {
+        "lead": "marta",
+        "pace": "quiet",
+        "goals": [
+          "errors",
+          "lost"
+        ],
+        "queue": "a d b f c e g a b d e c g d a"
+      },
+      "L22-S1": {
+        "lead": "marta",
+        "pace": "duet",
+        "goals": [
+          "sales"
+        ],
+        "queue": "dd ge af eg df ab"
+      },
+      "L22-S2": {
+        "lead": "lea",
+        "pace": "duet",
+        "goals": [
+          "errors"
+        ],
+        "queue": "ge fb ah ef dg bg dc ig"
+      },
+      "L23-S1": {
+        "lead": "duck",
+        "pace": "rain",
+        "goals": [
+          "lost"
+        ],
+        "queue": "f e g c m d o a q b h g"
+      },
+      "L23-S2": {
+        "lead": "squirrel",
+        "pace": "tide",
+        "goals": [
+          "streak"
+        ],
+        "queue": "g ad e b fc g h b de q c"
+      },
+      "L23-S3": {
+        "lead": "flora",
+        "pace": "race",
+        "goals": [
+          "quick"
+        ],
+        "queue": "e g c d p f h d g a q b c i g"
+      },
+      "L24-S1": {
+        "lead": "marta",
+        "pace": "grand",
+        "goals": [
+          "shape",
+          "errors"
+        ],
+        "queue": "x g d h f o e i g q c x"
+      },
+      "L25-S1": {
+        "lead": "lea",
+        "pace": "fair",
+        "goals": [
+          "guests"
+        ],
+        "queue": "ae d g c f bg d c e af g b"
+      },
+      "L25-S2": {
+        "lead": "marta",
+        "pace": "grand",
+        "goals": [
+          "charm"
+        ],
+        "queue": "g d q h e g b x f c o d g i x a"
+      },
+      "L25-S3": {
+        "lead": "marta",
+        "pace": "tea",
+        "goals": [
+          "errors"
+        ],
+        "queue": "c f g e d q a g i x"
+      },
+      "L26-S1": {
+        "lead": "oli",
+        "pace": "trail",
+        "goals": [
+          "errors",
+          "quick"
+        ],
+        "queue": "a a a a aa a a A a a a"
+      },
+      "L27-S1": {
+        "lead": "duck",
+        "pace": "duet",
+        "goals": [
+          "charm",
+          "streak"
+        ],
+        "queue": "b a b a d b a b d a b"
+      },
+      "L28-S1": {
+        "lead": "marta",
+        "pace": "trail",
+        "goals": [
+          "served"
+        ],
+        "queue": "d b a d b d a d b a"
+      },
+      "L28-S2": {
+        "lead": "oli",
+        "pace": "rain",
+        "goals": [
+          "quick"
+        ],
+        "queue": "b d a d A b d a B a d b"
+      },
+      "L29-S1": {
+        "lead": "duck",
+        "pace": "duet",
+        "goals": [
+          "errors"
+        ],
+        "queue": "ad b db a d ab b"
+      },
+      "L29-S2": {
+        "lead": "oli",
+        "pace": "tide",
+        "goals": [
+          "guests"
+        ],
+        "queue": "db a ba d ab d bd a"
+      },
+      "L30-S1": {
+        "lead": "rik",
+        "pace": "fair",
+        "goals": [
+          "sales"
+        ],
+        "queue": "a d bd a d ab b d"
+      },
+      "L30-S2": {
+        "lead": "oli",
+        "pace": "race",
+        "goals": [
+          "time"
+        ],
+        "queue": "ad b d ab a b da b d"
+      },
+      "L31-S1": {
+        "lead": "oli",
+        "pace": "trail",
+        "goals": [
+          "served",
+          "errors"
+        ],
+        "queue": "c e a f c d b c f e d c b"
+      },
+      "L32-S1": {
+        "lead": "flora",
+        "pace": "duet",
+        "goals": [
+          "charm"
+        ],
+        "queue": "g c e d f g a b e d"
+      },
+      "L32-S2": {
+        "lead": "duck",
+        "pace": "tide",
+        "goals": [
+          "streak"
+        ],
+        "queue": "f g b ac g de f b g c d"
+      },
+      "L33-S1": {
+        "lead": "duck",
+        "pace": "quiet",
+        "goals": [
+          "quick",
+          "errors"
+        ],
+        "queue": "a e c g b f a d e c f b g"
+      },
+      "L34-S1": {
+        "lead": "rik",
+        "pace": "trail",
+        "goals": [
+          "guests"
+        ],
+        "queue": "adf b g c e bf ad"
+      },
+      "L34-S2": {
+        "lead": "squirrel",
+        "pace": "fair",
+        "goals": [
+          "sales"
+        ],
+        "queue": "bg e acf d b efg c g"
+      },
+      "L35-S1": {
+        "lead": "oli",
+        "pace": "rain",
+        "goals": [
+          "served"
+        ],
+        "queue": "a C b d A c f B e a g"
+      },
+      "L35-S2": {
+        "lead": "oli",
+        "pace": "tide",
+        "goals": [
+          "streak"
+        ],
+        "queue": "cf b a e g b fd c E a"
+      },
+      "L35-S3": {
+        "lead": "oli",
+        "pace": "race",
+        "goals": [
+          "quick"
+        ],
+        "queue": "g b e m d c f i g a b f g"
+      },
+      "L36-S1": {
+        "lead": "oli",
+        "pace": "trail",
+        "goals": [
+          "quick",
+          "streak"
+        ],
+        "queue": "g a e b f d g c D f e g"
+      },
+      "L37-S1": {
+        "lead": "flora",
+        "pace": "rain",
+        "goals": [
+          "charm"
+        ],
+        "queue": "d g h e i f g e j f"
+      },
+      "L37-S2": {
+        "lead": "marta",
+        "pace": "tide",
+        "goals": [
+          "errors"
+        ],
+        "queue": "F g f de i g b h c ge b"
+      },
+      "L38-S1": {
+        "lead": "marta",
+        "pace": "tea",
+        "goals": [
+          "guests"
+        ],
+        "queue": "ce b af d g ec ba"
+      },
+      "L38-S2": {
+        "lead": "lea",
+        "pace": "fair",
+        "goals": [
+          "sales"
+        ],
+        "queue": "acd f e g bg e c df ab"
+      },
+      "L39-S1": {
+        "lead": "duck",
+        "pace": "trail",
+        "goals": [
+          "streak"
+        ],
+        "queue": "b g c G d h f n a e"
+      },
+      "L39-S2": {
+        "lead": "rik",
+        "pace": "tide",
+        "goals": [
+          "quick"
+        ],
+        "queue": "a q c g b i a H c s d f"
+      },
+      "L40-S1": {
+        "lead": "oli",
+        "pace": "fair",
+        "goals": [
+          "shape"
+        ],
+        "queue": "g fd b ac g e f h"
+      },
+      "L40-S2": {
+        "lead": "flora",
+        "pace": "grand",
+        "goals": [
+          "charm"
+        ],
+        "queue": "i g e o f b F d g e h"
+      },
+      "L40-S3": {
+        "lead": "rik",
+        "pace": "tide",
+        "goals": [
+          "guests"
+        ],
+        "queue": "ag fc d e g bf h d g c"
+      },
+      "L41-S1": {
+        "lead": "oli",
+        "pace": "quiet",
+        "goals": [
+          "lost",
+          "time"
+        ],
+        "queue": "b f c a d g e b f g a d e c"
+      },
+      "L42-S1": {
+        "lead": "flora",
+        "pace": "trail",
+        "goals": [
+          "errors"
+        ],
+        "queue": "d e g f a g h e d c f g"
+      },
+      "L42-S2": {
+        "lead": "duck",
+        "pace": "rain",
+        "goals": [
+          "served"
+        ],
+        "queue": "e g c f i b d e g d f c g h"
+      },
+      "L43-S1": {
+        "lead": "squirrel",
+        "pace": "fair",
+        "goals": [
+          "guests"
+        ],
+        "queue": "eg a bgc f e d cf a"
+      },
+      "L43-S2": {
+        "lead": "rik",
+        "pace": "tide",
+        "goals": [
+          "quick"
+        ],
+        "queue": "bc d afg e g ad f c g e"
+      },
+      "L43-S3": {
+        "lead": "lea",
+        "pace": "rain",
+        "goals": [
+          "streak"
+        ],
+        "queue": "fg ed ca g f e bc F h d"
+      },
+      "L44-S1": {
+        "lead": "flora",
+        "pace": "tea",
+        "goals": [
+          "shape",
+          "errors"
+        ],
+        "queue": "g i f h d g E a e k g p"
+      },
+      "L45-S1": {
+        "lead": "oli",
+        "pace": "race",
+        "goals": [
+          "time"
+        ],
+        "queue": "a d cf g b f e ab g d"
+      },
+      "L45-S2": {
+        "lead": "rik",
+        "pace": "fair",
+        "goals": [
+          "sales"
+        ],
+        "queue": "g b e fc d ac g fb e d g"
+      },
+      "L45-S3": {
+        "lead": "duck",
+        "pace": "tide",
+        "goals": [
+          "guests"
+        ],
+        "queue": "edf c g b aef g d f g ea"
+      },
+      "L46-S1": {
+        "lead": "marta",
+        "pace": "tea",
+        "goals": [
+          "charm",
+          "lost"
+        ],
+        "queue": "e g h f c G e g b p f d a"
+      },
+      "L47-S1": {
+        "lead": "duck",
+        "pace": "trail",
+        "goals": [
+          "charm"
+        ],
+        "queue": "a e f g d c e h g f b c"
+      },
+      "L47-S2": {
+        "lead": "oli",
+        "pace": "rain",
+        "goals": [
+          "errors"
+        ],
+        "queue": "e g c f H d g b i f e d a g"
+      },
+      "L48-S1": {
+        "lead": "oli",
+        "pace": "race",
+        "goals": [
+          "quick"
+        ],
+        "queue": "g d c f g a h b e g d b a"
+      },
+      "L48-S2": {
+        "lead": "squirrel",
+        "pace": "tide",
+        "goals": [
+          "served"
+        ],
+        "queue": "cd f a g e b df g cf a g"
+      },
+      "L48-S3": {
+        "lead": "rik",
+        "pace": "race",
+        "goals": [
+          "streak"
+        ],
+        "queue": "a f c e g h f d b e g f b d g"
+      },
+      "L49-S1": {
+        "lead": "flora",
+        "pace": "grand",
+        "goals": [
+          "shape"
+        ],
+        "queue": "g j d f G e i g c g y"
+      },
+      "L49-S2": {
+        "lead": "oli",
+        "pace": "trail",
+        "goals": [
+          "errors"
+        ],
+        "queue": "g e I d c f h o g e d g y"
+      },
+      "L50-S1": {
+        "lead": "duck",
+        "pace": "fair",
+        "goals": [
+          "guests"
+        ],
+        "queue": "ad eg f e bd c g af e d g"
+      },
+      "L50-S2": {
+        "lead": "rik",
+        "pace": "tide",
+        "goals": [
+          "sales"
+        ],
+        "queue": "ge a d fc g b ef d g c e g df g"
+      },
+      "L50-S3": {
+        "lead": "oli",
+        "pace": "grand",
+        "goals": [
+          "streak"
+        ],
+        "queue": "g f G d g e i b g I f c g y"
+      },
+      "L51-S1": {
+        "lead": "mei",
+        "pace": "quiet",
+        "goals": [
+          "errors",
+          "guests"
+        ],
+        "queue": "a a a aa a a a A a a a a"
+      },
+      "L52-S1": {
+        "lead": "mei",
+        "pace": "trail",
+        "goals": [
+          "served"
+        ],
+        "queue": "b a d a b b d a b d a"
+      },
+      "L52-S2": {
+        "lead": "lea",
+        "pace": "duet",
+        "goals": [
+          "charm"
+        ],
+        "queue": "b a d b a d b d a A b d b"
+      },
+      "L53-S1": {
+        "lead": "mei",
+        "pace": "tea",
+        "goals": [
+          "errors",
+          "quick"
+        ],
+        "queue": "d a b d B a d b a b d a"
+      },
+      "L54-S1": {
+        "lead": "flora",
+        "pace": "trail",
+        "goals": [
+          "streak"
+        ],
+        "queue": "a d b A d a d b a d a"
+      },
+      "L54-S2": {
+        "lead": "rik",
+        "pace": "tide",
+        "goals": [
+          "lost"
+        ],
+        "queue": "ba d a b da a d b d ab"
+      },
+      "L55-S1": {
+        "lead": "mei",
+        "pace": "grand",
+        "goals": [
+          "errors"
+        ],
+        "queue": "d b a d b d a d b a d"
+      },
+      "L55-S2": {
+        "lead": "mei",
+        "pace": "tea",
+        "goals": [
+          "charm"
+        ],
+        "queue": "ad b d a bd a d b d a"
+      },
+      "L55-S3": {
+        "lead": "mei",
+        "pace": "race",
+        "goals": [
+          "time"
+        ],
+        "queue": "a d b d a b d b d a b d b"
+      },
+      "L56-S1": {
+        "lead": "mei",
+        "pace": "quiet",
+        "goals": [
+          "quick",
+          "served"
+        ],
+        "queue": "c e c f b e d c g a f e c"
+      },
+      "L57-S1": {
+        "lead": "lea",
+        "pace": "trail",
+        "goals": [
+          "streak"
+        ],
+        "queue": "d f b e g a d f c g e"
+      },
+      "L57-S2": {
+        "lead": "mei",
+        "pace": "tide",
+        "goals": [
+          "charm"
+        ],
+        "queue": "c f F d e b h c g f a d g e"
+      },
+      "L58-S1": {
+        "lead": "flora",
+        "pace": "tea",
+        "goals": [
+          "errors"
+        ],
+        "queue": "e d g f a h e b E c h"
+      },
+      "L58-S2": {
+        "lead": "marta",
+        "pace": "rain",
+        "goals": [
+          "charm"
+        ],
+        "queue": "g a d c f e g b h e d f g"
+      },
+      "L59-S1": {
+        "lead": "mei",
+        "pace": "duet",
+        "goals": [
+          "lost"
+        ],
+        "queue": "dd ee gg ff gg ee"
+      },
+      "L59-S2": {
+        "lead": "flora",
+        "pace": "duet",
+        "goals": [
+          "errors"
+        ],
+        "queue": "ee gg dd ff hh gg ii"
+      },
+      "L60-S1": {
+        "lead": "mei",
+        "pace": "tea",
+        "goals": [
+          "streak"
+        ],
+        "queue": "f g e d i c f D d g a"
+      },
+      "L60-S2": {
+        "lead": "mei",
+        "pace": "grand",
+        "goals": [
+          "errors"
+        ],
+        "queue": "g f b d g e f h c g d e"
+      },
+      "L60-S3": {
+        "lead": "mei",
+        "pace": "race",
+        "goals": [
+          "quick"
+        ],
+        "queue": "f g d b e c f g a d e h g b"
+      },
+      "L61-S1": {
+        "lead": "lea",
+        "pace": "quiet",
+        "goals": [
+          "time",
+          "guests"
+        ],
+        "queue": "a e d c f b g a d c e f g b a"
+      },
+      "L62-S1": {
+        "lead": "rik",
+        "pace": "trail",
+        "goals": [
+          "served"
+        ],
+        "queue": "afd g c eFb d f e g"
+      },
+      "L62-S2": {
+        "lead": "mei",
+        "pace": "tide",
+        "goals": [
+          "streak"
+        ],
+        "queue": "gcf b d egd f e g ab f g"
+      },
+      "L63-S1": {
+        "lead": "oli",
+        "pace": "fair",
+        "goals": [
+          "guests"
+        ],
+        "queue": "ge b fdc e g ab f c"
+      },
+      "L63-S2": {
+        "lead": "lea",
+        "pace": "tide",
+        "goals": [
+          "sales"
+        ],
+        "queue": "bf ce d g fa e dg c b f"
+      },
+      "L63-S3": {
+        "lead": "rik",
+        "pace": "rain",
+        "goals": [
+          "lost"
+        ],
+        "queue": "adg e c bf g d efg c f b"
+      },
+      "L64-S1": {
+        "lead": "mei",
+        "pace": "quiet",
+        "goals": [
+          "errors",
+          "charm"
+        ],
+        "queue": "e b g f c d a g c f h d e a"
+      },
+      "L65-S1": {
+        "lead": "mei",
+        "pace": "grand",
+        "goals": [
+          "shape"
+        ],
+        "queue": "q g o d h g f I e g x"
+      },
+      "L65-S2": {
+        "lead": "flora",
+        "pace": "tea",
+        "goals": [
+          "errors"
+        ],
+        "queue": "g f q e d g o c g b p z"
+      },
+      "L65-S3": {
+        "lead": "mei",
+        "pace": "grand",
+        "goals": [
+          "streak"
+        ],
+        "queue": "g o e x d g q f h g p d g y"
+      },
+      "L66-S1": {
+        "lead": "flora",
+        "pace": "trail",
+        "goals": [
+          "charm",
+          "served"
+        ],
+        "queue": "f g e E c d g f q b e g o"
+      },
+      "L67-S1": {
+        "lead": "oli",
+        "pace": "race",
+        "goals": [
+          "quick"
+        ],
+        "queue": "af d e gb c fd g ce b"
+      },
+      "L67-S2": {
+        "lead": "rik",
+        "pace": "race",
+        "goals": [
+          "time"
+        ],
+        "queue": "edf b g a cgf b d e g f g"
+      },
+      "L68-S1": {
+        "lead": "squirrel",
+        "pace": "fair",
+        "goals": [
+          "guests"
+        ],
+        "queue": "ag d bc f e g db c f a"
+      },
+      "L68-S2": {
+        "lead": "marta",
+        "pace": "tea",
+        "goals": [
+          "sales"
+        ],
+        "queue": "g e b h d g af c e g f a"
+      },
+      "L68-S3": {
+        "lead": "duck",
+        "pace": "tide",
+        "goals": [
+          "streak"
+        ],
+        "queue": "cde f g a bdf e g ce b g"
+      },
+      "L69-S1": {
+        "lead": "mei",
+        "pace": "rain",
+        "goals": [
+          "shape"
+        ],
+        "queue": "x d g e n c g s f h g"
+      },
+      "L69-S2": {
+        "lead": "flora",
+        "pace": "grand",
+        "goals": [
+          "errors"
+        ],
+        "queue": "g i q e L f g p d j c f b x"
+      },
+      "L70-S1": {
+        "lead": "rik",
+        "pace": "fair",
+        "goals": [
+          "guests"
+        ],
+        "queue": "eg b cda g f de b g"
+      },
+      "L70-S2": {
+        "lead": "mei",
+        "pace": "tide",
+        "goals": [
+          "charm"
+        ],
+        "queue": "g cd e f ga d b fe g c g"
+      },
+      "L70-S3": {
+        "lead": "oli",
+        "pace": "race",
+        "goals": [
+          "quick"
+        ],
+        "queue": "g d f a e c h f g b d e c g f"
+      },
+      "L71-S1": {
+        "lead": "marta",
+        "pace": "tea",
+        "goals": [
+          "lost"
+        ],
+        "queue": "e g d D c g p f a g x"
+      },
+      "L71-S2": {
+        "lead": "marta",
+        "pace": "grand",
+        "goals": [
+          "shape"
+        ],
+        "queue": "g d f x a g e q c f h g d x"
+      },
+      "L72-S1": {
+        "lead": "lea",
+        "pace": "fair",
+        "goals": [
+          "guests"
+        ],
+        "queue": "af be g dc f g b e d"
+      },
+      "L72-S2": {
+        "lead": "rik",
+        "pace": "tide",
+        "goals": [
+          "streak"
+        ],
+        "queue": "eg d a bcf g e cf d bg c e"
+      },
+      "L73-S1": {
+        "lead": "mei",
+        "pace": "rain",
+        "goals": [
+          "errors"
+        ],
+        "queue": "x g i d p f g y b o z"
+      },
+      "L73-S2": {
+        "lead": "flora",
+        "pace": "tide",
+        "goals": [
+          "shape"
+        ],
+        "queue": "gh e fq d g i gc f g x"
+      },
+      "L73-S3": {
+        "lead": "rik",
+        "pace": "race",
+        "goals": [
+          "time"
+        ],
+        "queue": "g o e x d g p f g q c h d z"
+      },
+      "L74-S1": {
+        "lead": "mei",
+        "pace": "grand",
+        "goals": [
+          "served"
+        ],
+        "queue": "g f h d q g e E b h y"
+      },
+      "L74-S2": {
+        "lead": "flora",
+        "pace": "tea",
+        "goals": [
+          "errors"
+        ],
+        "queue": "d g e K f i g q c h d g f z"
+      },
+      "L75-S1": {
+        "lead": "lea",
+        "pace": "fair",
+        "goals": [
+          "guests"
+        ],
+        "queue": "a d g c x f b e g d h c g b"
+      },
+      "L75-S2": {
+        "lead": "oli",
+        "pace": "tide",
+        "goals": [
+          "shape"
+        ],
+        "queue": "g f d y e g c f i g d p a e g"
+      },
+      "L75-S3": {
+        "lead": "mei",
+        "pace": "grand",
+        "goals": [
+          "streak"
+        ],
+        "queue": "g e q f x d g b p g e h g d c q g z"
+      }
+    },
+    "social": {
+      "visitPart": 0,
+      "arrival": [
+        20,
+        30
+      ],
+      "lettersAfter": 10,
+      "letterSlots": [
+        1,
+        2,
+        3
+      ],
+      "gardenCount": 3,
+      "landscapes": 3,
+      "bonuses": {
+        "lea": 5,
+        "rik": 5,
+        "marta": 3,
+        "flora": 5,
+        "oli": 5,
+        "mei": 5
+      },
+      "milestones": [
+        {
+          "at": 3,
+          "decor": "frame",
+          "boosters": []
+        },
+        {
+          "at": 6,
+          "decor": "",
+          "boosters": [
+            "cookie"
+          ]
+        },
+        {
+          "at": 9,
+          "decor": "garland",
+          "boosters": []
+        },
+        {
+          "at": 12,
+          "decor": "",
+          "boosters": [
+            "bee",
+            "basket"
+          ]
+        },
+        {
+          "at": 15,
+          "decor": "table",
+          "boosters": []
+        },
+        {
+          "at": 18,
+          "decor": "photo",
+          "boosters": []
+        }
+      ],
+      "letterDecor": [
+        "leaBasket",
+        "nuts",
+        "archFlowers",
+        "ducklings",
+        "lantern",
+        "teaSet",
+        "lanternString",
+        "goldFountain",
+        "keepsake"
+      ],
+      "repeat": {
+        "interval": 5,
+        "legendGap": 15,
+        "regular": [
+          30,
+          60
+        ],
+        "rare": [
+          80,
+          120
+        ],
+        "modes": [
+          "regular",
+          "rare",
+          "legend",
+          "booster"
+        ],
+        "sizes": {
+          "regular": 1,
+          "rare": 3,
+          "legend": 1,
+          "booster": 2
+        },
+        "premiumRarity": 3
+      }
+    },
+    "runtime": {
+      "autosaveSeconds": 4,
+      "maxFrameSeconds": 0.2,
+      "shopLoadMs": 12000,
+      "writerWaitMs": 3200,
+      "terrainWorkerMs": 8000
+    },
+    "boosters": {
+      "cost": 2,
+      "albumFirst": 5,
+      "albumStep": 10,
+      "albumFull": 3
+    },
+    "mail": {
+      "opensAt": 5,
+      "resetHour": 4,
+      "stampGoal": 4,
+      "taskCoins": [
+        20,
+        30,
+        40
+      ],
+      "taskSun": 1,
+      "calendar": [
+        {
+          "kind": "coins",
+          "amount": [
+            30,
+            45,
+            60
+          ]
+        },
+        {
+          "kind": "booster",
+          "id": "clock"
+        },
+        {
+          "kind": "coins",
+          "amount": [
+            60,
+            90,
+            120
+          ]
+        },
+        {
+          "kind": "booster",
+          "id": "cookie"
+        },
+        {
+          "kind": "coins",
+          "amount": [
+            90,
+            135,
+            180
+          ]
+        },
+        {
+          "kind": "choice"
+        },
+        {
+          "kind": "sun",
+          "amount": [
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "parcels": [
+        "sign",
+        "birdhouse",
+        "basket",
+        "garland",
+        "wateringCan",
+        "butterflies",
+        "statue",
+        "goldenPost"
+      ],
+      "parcelBoosters": [
+        "cookie",
+        "bee",
+        "basket",
+        "dew",
+        "magic",
+        "clock"
+      ],
+      "templates": {
+        "shop": {
+          "customers": [
+            12,
+            18,
+            24
+          ],
+          "shifts": [
+            2,
+            3,
+            3
+          ],
+          "deliveries": [
+            10,
+            16,
+            22
+          ],
+          "sales": [
+            70,
+            160,
+            240
+          ],
+          "mixed": [
+            3,
+            6,
+            8
+          ],
+          "cream": [
+            3,
+            4,
+            5
+          ],
+          "group": [
+            2,
+            3,
+            4
+          ],
+          "quick": [
+            5,
+            8,
+            12
+          ],
+          "charm": [
+            2,
+            3,
+            4
+          ],
+          "large": [
+            2,
+            3,
+            4
+          ]
+        },
+        "garden": {
+          "harvest": [
+            1,
+            1,
+            1
+          ],
+          "plant": [
+            1,
+            1,
+            1
+          ],
+          "working": [
+            1,
+            1,
+            1
+          ],
+          "bed": [
+            1,
+            1,
+            1
+          ],
+          "fullBed": [
+            1,
+            1,
+            1
+          ],
+          "harmony": [
+            1,
+            1,
+            1
+          ],
+          "stems": [
+            14,
+            24,
+            36
+          ],
+          "species": [
+            2,
+            3,
+            3
+          ],
+          "album": [
+            1,
+            1,
+            1
+          ],
+          "local": [
+            3,
+            4,
+            5
+          ]
+        },
+        "mastery": {
+          "streak": [
+            4,
+            6,
+            8
+          ],
+          "precision": [
+            1,
+            2,
+            2
+          ],
+          "hospitality": [
+            1,
+            2,
+            2
+          ],
+          "rush": [
+            3,
+            5,
+            6
+          ],
+          "papers": [
+            2,
+            3,
+            4
+          ],
+          "ribbons": [
+            2,
+            3,
+            4
+          ],
+          "shape": [
+            2,
+            3,
+            4
+          ],
+          "trio": [
+            2,
+            4,
+            5
+          ],
+          "goals": [
+            1,
+            2,
+            2
+          ],
+          "sizes": [
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "at": {
+        "group": 14,
+        "charm": 8,
+        "large": 19,
+        "shape": 15,
+        "trio": 13
+      },
+      "largeSize": 4
+    },
+    "world": {
+      "width": 2400,
+      "height": 1550,
+      "zoomMax": 2.55,
+      "zoneZoom": 1.88,
+      "step": 1.23,
+      "drag": 7,
+      "travelMs": 460,
+      "restorations": [
+        0,
+        10,
+        25,
+        35,
+        50,
+        55,
+        75
+      ],
+      "localSteps": 5,
+      "home": [
+        1200,
+        752
+      ],
+      "shops": [
+        [
+          422,
+          982
+        ],
+        [
+          2010,
+          800
+        ],
+        [
+          1070,
+          389
+        ]
+      ],
+      "beds": [
+        [
+          328,
+          1210
+        ],
+        [
+          514,
+          1218
+        ],
+        [
+          694,
+          1210
+        ],
+        [
+          1805,
+          1042
+        ],
+        [
+          1982,
+          1055
+        ],
+        [
+          2158,
+          1032
+        ],
+        [
+          672,
+          468
+        ],
+        [
+          1354,
+          384
+        ],
+        [
+          1527,
+          417
+        ]
+      ],
+      "decor": [
+        [
+          858,
+          855
+        ],
+        [
+          940,
+          1080
+        ],
+        [
+          1383,
+          1150
+        ],
+        [
+          1652,
+          866
+        ],
+        [
+          1111,
+          1227
+        ],
+        [
+          1610,
+          1230
+        ]
+      ],
+      "levelsZoom": 1.45,
+      "starRestoration": [
+        15,
+        30,
+        45,
+        60,
+        75,
+        90,
+        105,
+        120,
+        135,
+        150,
+        165,
+        180,
+        195,
+        210,
+        225
+      ],
+      "wheel": 0.0015,
+      "dragIgnoreMs": 390,
+      "extra": 824,
+      "framingHeight": 1450,
+      "shortScreen": [
+        345,
+        445
+      ],
+      "zoneOffset": 18,
+      "zoneOffsetX": 118,
+      "center": [
+        1200,
+        775
+      ],
+      "buildings": {
+        "glass": [
+          824,
+          707,
+          260
+        ],
+        "mill": [
+          1496,
+          709,
+          231
+        ],
+        "manor": [
+          1200,
+          750,
+          337
+        ],
+        "fountain": [
+          1200,
+          1003,
+          195
+        ],
+        "album": [
+          1015,
+          871,
+          127
+        ],
+        "notice": [
+          671,
+          980,
+          137
+        ],
+        "mail": [
+          1390,
+          870,
+          122
+        ],
+        "own": [
+          1580,
+          1103,
+          205
+        ]
+      },
+      "shopSize": [
+        331,
+        306,
+        291
+      ],
+      "starsRadius": 55,
+      "taskAfter": 10,
+      "visitors": {
+        "lea": [
+          786,
+          1093
+        ],
+        "rik": [
+          667,
+          836
+        ],
+        "marta": [
+          435,
+          694
+        ],
+        "flora": [
+          1416,
+          1028
+        ],
+        "oli": [
+          1736,
+          713
+        ],
+        "mei": [
+          840,
+          485
+        ]
+      },
+      "harmonyPage": 6,
+      "monuments": [
+        [
+          599,
+          704,
+          140
+        ],
+        [
+          2139,
+          514,
+          141
+        ],
+        [
+          1680,
+          257,
+          125
+        ]
+      ],
+      "minTap": 34,
+      "photo": [
+        1215,
+        1140,
+        98
+      ]
+    },
+    "ads": {
+      "fountainLevel": 10,
+      "fountainSun": 2,
+      "greenhouseShifts": 2,
+      "daily": {
+        "fountain": 3,
+        "greenhouse": 3,
+        "double": 5,
+        "boost": 3
+      },
+      "skipLevels": 5,
+      "firstSeconds": 600,
+      "afterShifts": [
+        3,
+        4
+      ],
+      "minGap": 150,
+      "crazyGap": 180,
+      "afterReward": 180,
+      "requestTimeoutMs": 30000,
+      "mockDelayMs": 750
+    },
+    "free": {
+      "seconds": [
+        120,
+        150,
+        180
+      ],
+      "seats": [
+        2,
+        3,
+        3
+      ],
+      "bouquets": [
+        [
+          10,
+          14
+        ],
+        [
+          16,
+          22
+        ],
+        [
+          24,
+          32
+        ]
+      ],
+      "minimum": [
+        4,
+        6,
+        8
+      ],
+      "patience": [
+        50,
+        0,
+        -15
+      ],
+      "points": [
+        10,
+        15,
+        20
+      ],
+      "bonus": 5,
+      "coverage": 90,
+      "signatures": 3,
+      "sunEvery": 3,
+      "sun": 2,
+      "eventEvery": 4,
+      "beeSpeed": 20,
+      "floraChance": 40,
+      "pacing": 0.82,
+      "supply": {
+        "secondsPerAction": 0.75,
+        "openingGoals": 1.5,
+        "regularBeforeHeavy": [
+          2,
+          2,
+          4
+        ]
+      },
+      "recipes": [
+        "abcABCdefghi",
+        "defghijklmgnopq",
+        "ghijklmgnopqrsxyz"
+      ],
+      "groups": [
+        [
+          1,
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          2,
+          3
+        ]
+      ]
+    }
   }
 }

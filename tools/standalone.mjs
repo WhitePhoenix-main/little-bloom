@@ -3,9 +3,9 @@ import { licenses } from './notices.mjs'
 
 // A separate HTML entry for file:// and the portals. Let Vite inline the
 // very same artwork and fonts without affecting the cacheable web build.
-function pack(bundle) {
-  const html = bundle['index.html'].source
-  delete bundle['index.html']
+function pack(bundle, entry) {
+  const html = bundle[entry].source
+  delete bundle[entry]
   const take = (pattern) => {
     const match = html.match(pattern)
     if (!match) throw new Error('Missing portable entry ' + pattern)
@@ -31,23 +31,29 @@ function pack(bundle) {
     .replace('</html>', () => notice + '\n</html>')
 }
 
-await build({
-  build: {
-    emptyOutDir: false,
-    assetsInlineLimit: () => true,
-    rolldownOptions: { output: { codeSplitting: false } },
-  },
-  plugins: [
-    {
-      name: 'portable-html',
-      enforce: 'post',
-      generateBundle: {
-        order: 'post',
-        handler(_, bundle) {
-          this.emitFile({ type: 'asset', fileName: 'Little-Bloom.html', source: pack(bundle) })
-          this.emitFile({ type: 'asset', fileName: 'NOTICE.txt', source: licenses })
+export async function buildStandalone({ entry = 'index.html', outDir = 'dist', plugins = [] } = {}) {
+  await build({
+    build: {
+      outDir,
+      emptyOutDir: false,
+      assetsInlineLimit: () => true,
+      rolldownOptions: { input: entry, output: { codeSplitting: false } },
+    },
+    plugins: [
+      ...plugins,
+      {
+        name: 'portable-html',
+        enforce: 'post',
+        generateBundle: {
+          order: 'post',
+          handler(_, bundle) {
+            this.emitFile({ type: 'asset', fileName: 'Little-Bloom.html', source: pack(bundle, entry) })
+            this.emitFile({ type: 'asset', fileName: 'NOTICE.txt', source: licenses })
+          },
         },
       },
-    },
-  ],
-})
+    ],
+  })
+}
+
+if (import.meta.main) await buildStandalone()

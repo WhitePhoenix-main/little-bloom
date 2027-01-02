@@ -63,8 +63,10 @@ const operations = {
 export const toolLabels = { ...operations, ...charms }
 export type ToolAction = keyof typeof toolLabels
 export type Tool = { name: string[]; action: ToolAction }
+// The historical decoration table is validated as soon as the module is
+// imported, even on a browser still showing the compatibility message.
 export const isCharm = (action: string): action is Charm =>
-  typeof action === 'string' && Object.hasOwn(charms, action)
+  typeof action === 'string' && Object.prototype.hasOwnProperty.call(charms, action)
 
 const sets = new Map<string, readonly Charm[]>()
 for (const [action, pins] of Object.entries(balance.counter.charmSets)) {

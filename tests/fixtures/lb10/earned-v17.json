@@ -1,0 +1,1404 @@
+{
+  "storage": {
+    "cookies": [],
+    "origins": [
+      {
+        "origin": "http://127.0.0.1:56533",
+        "localStorage": [
+          {
+            "name": "little-bloom:17:a",
+            "value": "{\"version\":17,\"revision\":11763,\"savedAt\":1798822071707,\"snapshot\":{\"version\":17,\"pavilion\":{\"name\":\"Little Bloom\",\"kinds\":[6,7,8],\"sets\":[],\"setsRank\":0,\"decor\":0,\"look\":{\"view\":\"own\",\"cloth\":\"own\",\"trim\":\"own\"}},\"ads\":{\"serial\":0,\"credited\":0,\"day\":null,\"used\":{\"fountain\":0,\"greenhouse\":0,\"double\":0,\"boost\":0},\"active\":6629.189139170587,\"cursor\":{\"attempt\":144,\"elapsed\":90.81124126975843},\"rewardAt\":null,\"prompt\":0,\"breaks\":0,\"lastBreak\":{\"wins\":0,\"active\":0}},\"mail\":{\"day\":20819,\"index\":0,\"claimed\":false,\"history\":[],\"tasks\":[{\"id\":\"shifts\",\"target\":2,\"progress\":2,\"seen\":[]},{\"id\":\"stems\",\"target\":14,\"progress\":14,\"seen\":[]},{\"id\":\"ribbons\",\"target\":2,\"progress\":2,\"seen\":[\"pink\",\"red\"]}],\"replaced\":false,\"activeDays\":1,\"cursor\":{\"attempt\":144,\"served\":18,\"quick\":18,\"guests\":18,\"won\":true,\"dayServed\":0,\"dayQuick\":0}},\"friends\":{\"visits\":[8,14,22,28,33,39,47,53,58,63,68,73],\"letters\":[10,18,27,36,44,54,61,67,74],\"active\":[],\"rewards\":[3,6,9,12,15,18],\"gallery\":\"\",\"landscape\":0,\"photo\":false,\"freeDays\":0,\"lastFreeAttempt\":0,\"lastDeliveryDay\":0,\"lastLegendDay\":0},\"boosters\":{\"clock\":3,\"cookie\":5,\"basket\":4,\"bee\":5,\"dew\":4,\"magic\":3},\"boosterChoices\":16,\"coins\":38363,\"sun\":55,\"cleared\":75,\"attempts\":144,\"wins\":144,\"marks\":{\"L01-S1\":{\"a\":true,\"b\":true,\"paid\":15,\"seconds\":10.54,\"bonus\":15},\"L02-S1\":{\"a\":true,\"b\":true,\"paid\":25,\"seconds\":18.560000000000002,\"bonus\":20},\"L03-S1\":{\"a\":true,\"b\":true,\"paid\":35,\"seconds\":19.130000000000003,\"bonus\":25},\"L04-S1\":{\"a\":true,\"b\":true,\"paid\":60,\"seconds\":27.610000000000014,\"bonus\":40},\"L05-S1\":{\"a\":true,\"b\":false,\"paid\":48,\"seconds\":30.130000000000017,\"bonus\":4},\"L05-S2\":{\"a\":true,\"b\":false,\"paid\":68,\"seconds\":37.690000000000005,\"bonus\":10},\"L06-S1\":{\"a\":true,\"b\":true,\"paid\":75,\"seconds\":39.640000000000015,\"bonus\":20},\"L07-S1\":{\"a\":true,\"b\":false,\"paid\":56,\"seconds\":37.690000000000005,\"bonus\":8},\"L07-S2\":{\"a\":true,\"b\":false,\"paid\":90,\"seconds\":48.22999999999998,\"bonus\":6},\"L08-S1\":{\"a\":true,\"b\":true,\"paid\":95,\"seconds\":49.18999999999999,\"bonus\":57},\"L09-S1\":{\"a\":true,\"b\":false,\"paid\":64,\"seconds\":35.17000000000001,\"bonus\":9},\"L09-S2\":{\"a\":true,\"b\":false,\"paid\":94,\"seconds\":43.19,\"bonus\":16},\"L10-S1\":{\"a\":true,\"b\":false,\"paid\":74,\"seconds\":35.63000000000001,\"bonus\":16},\"L10-S2\":{\"a\":true,\"b\":false,\"paid\":103,\"seconds\":44.68,\"bonus\":33,\"chest\":140},\"L11-S1\":{\"a\":true,\"b\":true,\"paid\":97,\"seconds\":40.209999999999994,\"bonus\":50},\"L12-S1\":{\"a\":true,\"b\":false,\"paid\":84,\"seconds\":36.660000000000004,\"bonus\":15},\"L12-S2\":{\"a\":true,\"b\":false,\"paid\":104,\"seconds\":49.399999999999984,\"bonus\":45,\"chest\":140},\"L13-S1\":{\"a\":true,\"b\":false,\"paid\":105,\"seconds\":38.150000000000006,\"bonus\":15},\"L13-S2\":{\"a\":true,\"b\":false,\"paid\":149,\"seconds\":44.68000000000001,\"bonus\":31},\"L14-S1\":{\"a\":true,\"b\":false,\"paid\":84,\"seconds\":40.35,\"bonus\":58},\"L14-S2\":{\"a\":true,\"b\":false,\"paid\":140,\"seconds\":46.169999999999995,\"bonus\":72,\"chest\":140},\"L15-S1\":{\"a\":true,\"b\":false,\"paid\":85,\"seconds\":37.120000000000005,\"bonus\":11},\"L15-S2\":{\"a\":true,\"b\":false,\"paid\":122,\"seconds\":49.15,\"bonus\":13},\"L15-S3\":{\"a\":true,\"b\":false,\"paid\":140,\"seconds\":52.839999999999996,\"bonus\":14,\"chest\":140},\"L16-S1\":{\"a\":true,\"b\":true,\"paid\":176,\"seconds\":51.349999999999994,\"bonus\":88},\"L17-S1\":{\"a\":true,\"b\":false,\"paid\":98,\"seconds\":48.83,\"bonus\":14},\"L17-S2\":{\"a\":true,\"b\":false,\"paid\":148,\"seconds\":55.219999999999985,\"bonus\":20,\"chest\":140},\"L18-S1\":{\"a\":true,\"b\":false,\"paid\":117,\"seconds\":38.290000000000006,\"bonus\":8},\"L18-S2\":{\"a\":true,\"b\":false,\"paid\":159,\"seconds\":51.21,\"bonus\":28},\"L19-S1\":{\"a\":true,\"b\":false,\"paid\":173,\"seconds\":54.19,\"bonus\":27},\"L19-S2\":{\"a\":true,\"b\":false,\"paid\":220,\"seconds\":64.86999999999999,\"bonus\":80,\"chest\":140},\"L20-S1\":{\"a\":true,\"b\":false,\"paid\":103,\"seconds\":47.66,\"bonus\":16},\"L20-S2\":{\"a\":true,\"b\":false,\"paid\":149,\"seconds\":53.15999999999999,\"bonus\":18},\"L20-S3\":{\"a\":true,\"b\":false,\"paid\":182,\"seconds\":60.71999999999999,\"bonus\":8,\"chest\":140},\"L21-S1\":{\"a\":true,\"b\":true,\"paid\":145,\"seconds\":54.19,\"bonus\":215},\"L22-S1\":{\"a\":true,\"b\":false,\"paid\":132,\"seconds\":47.349999999999994,\"bonus\":76},\"L22-S2\":{\"a\":true,\"b\":false,\"paid\":206,\"seconds\":64.72999999999998,\"bonus\":106,\"chest\":140},\"L23-S1\":{\"a\":true,\"b\":false,\"paid\":93,\"seconds\":55.359999999999985,\"bonus\":16},\"L23-S2\":{\"a\":true,\"b\":false,\"paid\":136,\"seconds\":55.21999999999999,\"bonus\":17},\"L23-S3\":{\"a\":true,\"b\":false,\"paid\":155,\"seconds\":64.86999999999999,\"bonus\":20},\"L24-S1\":{\"a\":true,\"b\":true,\"paid\":229,\"seconds\":72.89,\"bonus\":391,\"chest\":140},\"L25-S1\":{\"a\":true,\"b\":false,\"paid\":139,\"seconds\":51.669999999999995,\"bonus\":15},\"L25-S2\":{\"a\":true,\"b\":false,\"paid\":192,\"seconds\":86.27000000000002,\"bonus\":24},\"L25-S3\":{\"a\":true,\"b\":false,\"paid\":162,\"seconds\":53.15999999999999,\"bonus\":84,\"chest\":140},\"L26-S1\":{\"a\":true,\"b\":true,\"paid\":123,\"seconds\":56.18,\"bonus\":15},\"L27-S1\":{\"a\":true,\"b\":true,\"paid\":132,\"seconds\":27.650000000000013,\"bonus\":5},\"L28-S1\":{\"a\":true,\"b\":false,\"paid\":96,\"seconds\":39.349999999999994,\"bonus\":14},\"L28-S2\":{\"a\":true,\"b\":false,\"paid\":158,\"seconds\":41.220000000000006,\"bonus\":7},\"L29-S1\":{\"a\":true,\"b\":false,\"paid\":94,\"seconds\":30.050000000000015,\"bonus\":16},\"L29-S2\":{\"a\":true,\"b\":false,\"paid\":144,\"seconds\":33.7,\"bonus\":21},\"L30-S1\":{\"a\":true,\"b\":false,\"paid\":96,\"seconds\":30.090000000000018,\"bonus\":14},\"L30-S2\":{\"a\":true,\"b\":false,\"paid\":144,\"seconds\":33.70000000000001,\"bonus\":21},\"L31-S1\":{\"a\":true,\"b\":true,\"paid\":171,\"seconds\":33.74000000000001,\"bonus\":7},\"L32-S1\":{\"a\":true,\"b\":false,\"paid\":127,\"seconds\":27.570000000000014,\"bonus\":15},\"L32-S2\":{\"a\":true,\"b\":false,\"paid\":192,\"seconds\":37.53,\"bonus\":22},\"L33-S1\":{\"a\":true,\"b\":true,\"paid\":160,\"seconds\":44.589999999999996,\"bonus\":18},\"L34-S1\":{\"a\":true,\"b\":false,\"paid\":128,\"seconds\":30.090000000000018,\"bonus\":14},\"L34-S2\":{\"a\":true,\"b\":false,\"paid\":193,\"seconds\":40.050000000000004,\"bonus\":20},\"L35-S1\":{\"a\":true,\"b\":false,\"paid\":116,\"seconds\":31.350000000000016,\"bonus\":17},\"L35-S2\":{\"a\":true,\"b\":false,\"paid\":184,\"seconds\":31.340000000000014,\"bonus\":3},\"L35-S3\":{\"a\":true,\"b\":false,\"paid\":193,\"seconds\":46.26999999999999,\"bonus\":20,\"chest\":210},\"L36-S1\":{\"a\":true,\"b\":true,\"paid\":182,\"seconds\":33.79000000000001,\"bonus\":18},\"L37-S1\":{\"a\":true,\"b\":false,\"paid\":145,\"seconds\":42.58999999999999,\"bonus\":15},\"L37-S2\":{\"a\":true,\"b\":false,\"paid\":218,\"seconds\":46.239999999999995,\"bonus\":22,\"chest\":210},\"L38-S1\":{\"a\":true,\"b\":false,\"paid\":156,\"seconds\":27.690000000000012,\"bonus\":4},\"L38-S2\":{\"a\":true,\"b\":false,\"paid\":219,\"seconds\":36.34,\"bonus\":21},\"L39-S1\":{\"a\":true,\"b\":false,\"paid\":144,\"seconds\":46.169999999999995,\"bonus\":16},\"L39-S2\":{\"a\":true,\"b\":false,\"paid\":219,\"seconds\":43.79999999999999,\"bonus\":21,\"chest\":210},\"L40-S1\":{\"a\":true,\"b\":false,\"paid\":135,\"seconds\":27.620000000000015,\"bonus\":15},\"L40-S2\":{\"a\":true,\"b\":false,\"paid\":189,\"seconds\":50.05999999999999,\"bonus\":21},\"L40-S3\":{\"a\":true,\"b\":false,\"paid\":215,\"seconds\":38.79,\"bonus\":25,\"chest\":210},\"L41-S1\":{\"a\":true,\"b\":true,\"paid\":219,\"seconds\":40.18000000000001,\"bonus\":31},\"L42-S1\":{\"a\":true,\"b\":false,\"paid\":178,\"seconds\":41.25999999999999,\"bonus\":22},\"L42-S2\":{\"a\":true,\"b\":false,\"paid\":279,\"seconds\":45.14,\"bonus\":21,\"chest\":210},\"L43-S1\":{\"a\":true,\"b\":false,\"paid\":168,\"seconds\":31.340000000000014,\"bonus\":20},\"L43-S2\":{\"a\":true,\"b\":false,\"paid\":239,\"seconds\":40.18000000000001,\"bonus\":23},\"L43-S3\":{\"a\":true,\"b\":false,\"paid\":259,\"seconds\":42.66000000000001,\"bonus\":41},\"L44-S1\":{\"a\":true,\"b\":true,\"paid\":228,\"seconds\":61.22999999999998,\"bonus\":22,\"chest\":210},\"L45-S1\":{\"a\":true,\"b\":false,\"paid\":168,\"seconds\":30.987325000000013,\"bonus\":20},\"L45-S2\":{\"a\":true,\"b\":false,\"paid\":239,\"seconds\":35.722833750000014,\"bonus\":23},\"L45-S3\":{\"a\":true,\"b\":false,\"paid\":261,\"seconds\":40.8399,\"bonus\":39,\"chest\":210},\"L46-S1\":{\"a\":true,\"b\":true,\"paid\":290,\"seconds\":42.816205,\"bonus\":10},\"L47-S1\":{\"a\":true,\"b\":false,\"paid\":221,\"seconds\":44.40399999999999,\"bonus\":19},\"L47-S2\":{\"a\":true,\"b\":false,\"paid\":287,\"seconds\":50.93042569924998,\"bonus\":73,\"chest\":210},\"L48-S1\":{\"a\":true,\"b\":false,\"paid\":206,\"seconds\":36.98222499999999,\"bonus\":19},\"L48-S2\":{\"a\":true,\"b\":false,\"paid\":239,\"seconds\":36.48982500000001,\"bonus\":76},\"L48-S3\":{\"a\":true,\"b\":false,\"paid\":274,\"seconds\":48.1216999025,\"bonus\":86},\"L49-S1\":{\"a\":true,\"b\":false,\"paid\":220,\"seconds\":48.12634353680936,\"bonus\":20},\"L49-S2\":{\"a\":true,\"b\":false,\"paid\":336,\"seconds\":55.139862147838976,\"bonus\":24,\"chest\":210},\"L50-S1\":{\"a\":true,\"b\":false,\"paid\":206,\"seconds\":41.134330000000006,\"bonus\":19},\"L50-S2\":{\"a\":true,\"b\":false,\"paid\":286,\"seconds\":49.91123374999998,\"bonus\":29},\"L50-S3\":{\"a\":true,\"b\":false,\"paid\":326,\"seconds\":63.00927799874998,\"bonus\":34,\"chest\":210},\"L51-S1\":{\"a\":true,\"b\":true,\"paid\":161,\"seconds\":65.60627551125876,\"bonus\":17},\"L52-S1\":{\"a\":true,\"b\":false,\"paid\":129,\"seconds\":29.88560000000001,\"bonus\":13},\"L52-S2\":{\"a\":true,\"b\":false,\"paid\":191,\"seconds\":42.263999999999996,\"bonus\":23},\"L53-S1\":{\"a\":true,\"b\":true,\"paid\":160,\"seconds\":45.81149499999999,\"bonus\":18},\"L54-S1\":{\"a\":true,\"b\":false,\"paid\":125,\"seconds\":42.58597219999999,\"bonus\":17},\"L54-S2\":{\"a\":true,\"b\":false,\"paid\":212,\"seconds\":42.087388013124986,\"bonus\":1},\"L55-S1\":{\"a\":true,\"b\":false,\"paid\":120,\"seconds\":33.040065000000006,\"bonus\":13},\"L55-S2\":{\"a\":true,\"b\":false,\"paid\":166,\"seconds\":35.49564498749999,\"bonus\":21},\"L55-S3\":{\"a\":true,\"b\":false,\"paid\":191,\"seconds\":45.27373775062499,\"bonus\":22},\"L56-S1\":{\"a\":true,\"b\":true,\"paid\":196,\"seconds\":42.751091475624996,\"bonus\":24},\"L57-S1\":{\"a\":true,\"b\":false,\"paid\":158,\"seconds\":32.68003345062501,\"bonus\":18},\"L57-S2\":{\"a\":true,\"b\":false,\"paid\":237,\"seconds\":48.444091339968736,\"bonus\":27},\"L58-S1\":{\"a\":true,\"b\":false,\"paid\":158,\"seconds\":48.07325999999998,\"bonus\":18},\"L58-S2\":{\"a\":true,\"b\":false,\"paid\":241,\"seconds\":43.22109464285713,\"bonus\":23},\"L59-S1\":{\"a\":true,\"b\":false,\"paid\":160,\"seconds\":47.17110994940474,\"bonus\":16},\"L59-S2\":{\"a\":true,\"b\":false,\"paid\":240,\"seconds\":72.13861003176262,\"bonus\":24},\"L60-S1\":{\"a\":true,\"b\":false,\"paid\":143,\"seconds\":39.209613734961295,\"bonus\":22},\"L60-S2\":{\"a\":true,\"b\":false,\"paid\":210,\"seconds\":41.44409494065474,\"bonus\":21},\"L60-S3\":{\"a\":true,\"b\":false,\"paid\":240,\"seconds\":54.89048377380951,\"bonus\":24,\"chest\":280},\"L61-S1\":{\"a\":true,\"b\":true,\"paid\":239,\"seconds\":41.5143619047619,\"bonus\":31},\"L62-S1\":{\"a\":true,\"b\":false,\"paid\":195,\"seconds\":32.78651938440476,\"bonus\":21},\"L62-S2\":{\"a\":true,\"b\":false,\"paid\":289,\"seconds\":48.34091629288688,\"bonus\":35,\"chest\":280},\"L63-S1\":{\"a\":true,\"b\":false,\"paid\":183,\"seconds\":40.102404761904744,\"bonus\":20},\"L63-S2\":{\"a\":true,\"b\":false,\"paid\":258,\"seconds\":39.896893821309504,\"bonus\":25},\"L63-S3\":{\"a\":true,\"b\":false,\"paid\":295,\"seconds\":50.85313028288689,\"bonus\":29},\"L64-S1\":{\"a\":true,\"b\":true,\"paid\":245,\"seconds\":45.60912702380952,\"bonus\":25,\"chest\":280},\"L65-S1\":{\"a\":true,\"b\":false,\"paid\":181,\"seconds\":59.69661495256093,\"bonus\":22},\"L65-S2\":{\"a\":true,\"b\":false,\"paid\":257,\"seconds\":53.06948618690474,\"bonus\":26},\"L65-S3\":{\"a\":true,\"b\":false,\"paid\":294,\"seconds\":82.68846140751499,\"bonus\":30,\"chest\":280},\"L66-S1\":{\"a\":true,\"b\":true,\"paid\":269,\"seconds\":54.11760024632237,\"bonus\":31},\"L67-S1\":{\"a\":true,\"b\":false,\"paid\":218,\"seconds\":34.54643264285714,\"bonus\":22},\"L67-S2\":{\"a\":true,\"b\":false,\"paid\":324,\"seconds\":50.682759495199385,\"bonus\":36,\"chest\":280},\"L68-S1\":{\"a\":true,\"b\":false,\"paid\":205,\"seconds\":44.85735714285712,\"bonus\":20},\"L68-S2\":{\"a\":true,\"b\":false,\"paid\":288,\"seconds\":47.76696626785711,\"bonus\":27},\"L68-S3\":{\"a\":true,\"b\":false,\"paid\":352,\"seconds\":46.39903340476189,\"bonus\":8},\"L69-S1\":{\"a\":true,\"b\":false,\"paid\":217,\"seconds\":59.715008528455925,\"bonus\":23},\"L69-S2\":{\"a\":true,\"b\":false,\"paid\":330,\"seconds\":79.0514752597285,\"bonus\":30,\"chest\":280},\"L70-S1\":{\"a\":true,\"b\":false,\"paid\":203,\"seconds\":32.22387101190476,\"bonus\":22},\"L70-S2\":{\"a\":true,\"b\":false,\"paid\":287,\"seconds\":46.694454523809505,\"bonus\":28},\"L70-S3\":{\"a\":true,\"b\":false,\"paid\":324,\"seconds\":51.090823404761885,\"bonus\":36,\"chest\":280},\"L71-S1\":{\"a\":true,\"b\":false,\"paid\":256,\"seconds\":52.703805678711284,\"bonus\":24},\"L71-S2\":{\"a\":true,\"b\":false,\"paid\":386,\"seconds\":72.07541831174701,\"bonus\":34},\"L72-S1\":{\"a\":true,\"b\":false,\"paid\":272,\"seconds\":32.145480261904765,\"bonus\":8},\"L72-S2\":{\"a\":true,\"b\":false,\"paid\":362,\"seconds\":52.3012591489583,\"bonus\":58,\"chest\":280},\"L73-S1\":{\"a\":true,\"b\":false,\"paid\":239,\"seconds\":77.16016451033725,\"bonus\":24},\"L73-S2\":{\"a\":true,\"b\":false,\"paid\":335,\"seconds\":65.6416184610915,\"bonus\":32},\"L73-S3\":{\"a\":true,\"b\":false,\"paid\":383,\"seconds\":72.8961090325978,\"bonus\":37},\"L74-S1\":{\"a\":true,\"b\":false,\"paid\":253,\"seconds\":59.82279531387691,\"bonus\":27},\"L74-S2\":{\"a\":true,\"b\":false,\"paid\":380,\"seconds\":71.76657036785012,\"bonus\":40,\"chest\":280},\"L75-S1\":{\"a\":true,\"b\":false,\"paid\":182,\"seconds\":54.18428452380948,\"bonus\":81},\"L75-S2\":{\"a\":true,\"b\":false,\"paid\":351,\"seconds\":56.71754575476187,\"bonus\":16},\"L75-S3\":{\"a\":true,\"b\":false,\"paid\":381,\"seconds\":90.81124126975843,\"bonus\":39,\"chest\":280}},\"garden\":{\"known\":[\"daisy.white\",\"tulip.red\",\"daisy.yellow\",\"lavender.violet\",\"tulip.pink\",\"tulip.orange\",\"daisy.orange\",\"lavender.lilac\",\"daisy.lilac\",\"daisy.red\",\"daisy.violet\",\"daisy.pink\",\"tulip.white\",\"tulip.yellow\",\"tulip.violet\",\"tulip.lilac\",\"lavender.white\",\"lavender.red\",\"lavender.yellow\",\"lavender.pink\",\"lavender.orange\",\"lily.white\",\"iris.violet\",\"lily.red\",\"lily.yellow\",\"daisy.peach\",\"tulip.raspberry\",\"lily.violet\",\"iris.peach\",\"lily.peach\",\"iris.raspberry\",\"daisy.raspberry\",\"tulip.peach\",\"lavender.peach\",\"lavender.raspberry\",\"lily.pink\",\"lily.orange\",\"lily.lilac\",\"forgetmenot.blue\",\"lily.raspberry\",\"daisy.blue\",\"lily.sky\",\"tulip.blue\",\"iris.sky\",\"lavender.sky\",\"daisy.legend\",\"forgetmenot.sky\",\"daisy.sky\",\"tulip.sky\",\"lavender.blue\",\"lily.blue\",\"iris.white\",\"iris.red\",\"tulip.legend\",\"iris.yellow\",\"iris.pink\",\"iris.orange\",\"iris.lilac\",\"iris.blue\",\"forgetmenot.white\",\"forgetmenot.red\",\"forgetmenot.yellow\",\"forgetmenot.violet\",\"forgetmenot.pink\",\"forgetmenot.orange\",\"forgetmenot.lilac\",\"forgetmenot.peach\",\"forgetmenot.raspberry\",\"peony.pink\",\"chrysanthemum.yellow\",\"peony.raspberry\",\"peony.white\",\"chrysanthemum.white\",\"chrysanthemum.peach\",\"chrysanthemum.raspberry\",\"peony.red\",\"peony.yellow\",\"peony.violet\",\"daisy.coral\",\"peony.orange\",\"peony.lilac\",\"tulip.coral\",\"lily.coral\",\"iris.coral\",\"chrysanthemum.coral\",\"lavender.legend\",\"forgetmenot.coral\",\"camellia.red\",\"peony.coral\",\"camellia.peach\",\"camellia.coral\",\"camellia.raspberry\",\"lily.legend\",\"iris.legend\",\"lavender.coral\",\"peony.blue\",\"forgetmenot.legend\",\"peony.sky\",\"camellia.legend\",\"peony.peach\",\"chrysanthemum.red\",\"chrysanthemum.violet\",\"chrysanthemum.pink\",\"chrysanthemum.orange\",\"chrysanthemum.lilac\",\"chrysanthemum.blue\",\"chrysanthemum.sky\",\"peony.legend\",\"camellia.white\",\"camellia.yellow\",\"camellia.violet\",\"camellia.pink\",\"camellia.orange\",\"camellia.lilac\",\"camellia.blue\",\"camellia.sky\",\"chrysanthemum.legend\"],\"active\":[\"daisy.white\",\"tulip.red\",\"lavender.violet\",\"lily.white\",\"iris.violet\",\"forgetmenot.blue\",\"peony.pink\",\"chrysanthemum.yellow\",\"camellia.red\"],\"pots\":[],\"serial\":108,\"lastGrowth\":144,\"lastEnergy\":144,\"beds\":[[\"tulip.blue\",\"tulip.violet\",\"tulip.lilac\"],[\"daisy.peach\",\"lavender.pink\",\"tulip.yellow\"],[\"lavender.white\",\"lily.pink\",\"daisy.coral\"],[\"daisy.raspberry\",\"daisy.violet\",\"tulip.coral\"],[\"daisy.legend\",\"tulip.legend\",\"lavender.legend\"],[\"tulip.white\",\"daisy.blue\",\"daisy.sky\"]],\"harmonies\":[\"rainbow\",\"legend legend legend\",\"coral\",\"family\",\"white\",\"red\",\"yellow\",\"violet\",\"pink\",\"orange\",\"lilac\",\"blue\",\"sky\",\"peach\",\"raspberry\",\"red orange yellow\",\"red pink violet\",\"white pink lilac\",\"white blue sky\",\"blue violet lilac\",\"peach pink yellow\",\"white pink coral\",\"raspberry violet coral\"],\"filled\":[0,1,2,3,4,5],\"record\":96,\"energy\":91.85,\"wishes\":[]},\"display\":{\"entries\":[{\"bouquet\":{\"version\":1,\"id\":\"bouquet-1\",\"name\":\"Сад друзей\",\"stems\":[{\"id\":\"peony.pink\",\"count\":1},{\"id\":\"chrysanthemum.yellow\",\"count\":2},{\"id\":\"camellia.red\",\"count\":2}],\"main\":\"peony.pink\",\"shape\":\"cloud\",\"paper\":\"sun\",\"ribbon\":\"silver\",\"charm\":\"star\",\"bySlot\":[\"peony.pink\",\"camellia.red\",\"camellia.red\",\"chrysanthemum.yellow\",\"chrysanthemum.yellow\"]},\"sales\":0,\"revenue\":0}],\"featured\":\"bouquet-1\",\"rank\":0,\"serial\":1},\"reputation\":0,\"gear\":{\"bucket\":[1,1,1,2,2,2,2,2,2],\"bed\":[1,1,1,1,1,1,1,1,1],\"paper\":[1,1,1],\"bow\":[1,1,1],\"estate\":[1,1,1]},\"lastSettlement\":144,\"giftDeferred\":true,\"finale\":{\"version\":1,\"id\":\"\",\"name\":\"Сад друзей\",\"stems\":[{\"id\":\"peony.pink\",\"count\":1},{\"id\":\"chrysanthemum.yellow\",\"count\":2},{\"id\":\"camellia.red\",\"count\":2}],\"main\":\"peony.pink\",\"shape\":\"cloud\",\"paper\":\"sun\",\"ribbon\":\"silver\",\"charm\":\"star\",\"bySlot\":[\"peony.pink\",\"camellia.red\",\"camellia.red\",\"chrysanthemum.yellow\",\"chrysanthemum.yellow\"]}},\"checksum\":\"bb6ed044\"}"
+          },
+          {
+            "name": "little-bloom:17:b",
+            "value": "{\"version\":17,\"revision\":11764,\"savedAt\":1798822072842,\"snapshot\":{\"version\":17,\"pavilion\":{\"name\":\"Little Bloom\",\"kinds\":[6,7,8],\"sets\":[],\"setsRank\":0,\"decor\":0,\"look\":{\"view\":\"own\",\"cloth\":\"own\",\"trim\":\"own\"}},\"ads\":{\"serial\":0,\"credited\":0,\"day\":null,\"used\":{\"fountain\":0,\"greenhouse\":0,\"double\":0,\"boost\":0},\"active\":6629.189139170587,\"cursor\":{\"attempt\":144,\"elapsed\":90.81124126975843},\"rewardAt\":null,\"prompt\":0,\"breaks\":0,\"lastBreak\":{\"wins\":0,\"active\":0}},\"mail\":{\"day\":20819,\"index\":0,\"claimed\":false,\"history\":[],\"tasks\":[{\"id\":\"shifts\",\"target\":2,\"progress\":2,\"seen\":[]},{\"id\":\"stems\",\"target\":14,\"progress\":14,\"seen\":[]},{\"id\":\"ribbons\",\"target\":2,\"progress\":2,\"seen\":[\"pink\",\"red\"]}],\"replaced\":false,\"activeDays\":1,\"cursor\":{\"attempt\":144,\"served\":18,\"quick\":18,\"guests\":18,\"won\":true,\"dayServed\":0,\"dayQuick\":0}},\"friends\":{\"visits\":[8,14,22,28,33,39,47,53,58,63,68,73],\"letters\":[10,18,27,36,44,54,61,67,74],\"active\":[],\"rewards\":[3,6,9,12,15,18],\"gallery\":\"\",\"landscape\":0,\"photo\":true,\"freeDays\":0,\"lastFreeAttempt\":0,\"lastDeliveryDay\":0,\"lastLegendDay\":0},\"boosters\":{\"clock\":3,\"cookie\":5,\"basket\":4,\"bee\":5,\"dew\":4,\"magic\":3},\"boosterChoices\":16,\"coins\":38363,\"sun\":55,\"cleared\":75,\"attempts\":144,\"wins\":144,\"marks\":{\"L01-S1\":{\"a\":true,\"b\":true,\"paid\":15,\"seconds\":10.54,\"bonus\":15},\"L02-S1\":{\"a\":true,\"b\":true,\"paid\":25,\"seconds\":18.560000000000002,\"bonus\":20},\"L03-S1\":{\"a\":true,\"b\":true,\"paid\":35,\"seconds\":19.130000000000003,\"bonus\":25},\"L04-S1\":{\"a\":true,\"b\":true,\"paid\":60,\"seconds\":27.610000000000014,\"bonus\":40},\"L05-S1\":{\"a\":true,\"b\":false,\"paid\":48,\"seconds\":30.130000000000017,\"bonus\":4},\"L05-S2\":{\"a\":true,\"b\":false,\"paid\":68,\"seconds\":37.690000000000005,\"bonus\":10},\"L06-S1\":{\"a\":true,\"b\":true,\"paid\":75,\"seconds\":39.640000000000015,\"bonus\":20},\"L07-S1\":{\"a\":true,\"b\":false,\"paid\":56,\"seconds\":37.690000000000005,\"bonus\":8},\"L07-S2\":{\"a\":true,\"b\":false,\"paid\":90,\"seconds\":48.22999999999998,\"bonus\":6},\"L08-S1\":{\"a\":true,\"b\":true,\"paid\":95,\"seconds\":49.18999999999999,\"bonus\":57},\"L09-S1\":{\"a\":true,\"b\":false,\"paid\":64,\"seconds\":35.17000000000001,\"bonus\":9},\"L09-S2\":{\"a\":true,\"b\":false,\"paid\":94,\"seconds\":43.19,\"bonus\":16},\"L10-S1\":{\"a\":true,\"b\":false,\"paid\":74,\"seconds\":35.63000000000001,\"bonus\":16},\"L10-S2\":{\"a\":true,\"b\":false,\"paid\":103,\"seconds\":44.68,\"bonus\":33,\"chest\":140},\"L11-S1\":{\"a\":true,\"b\":true,\"paid\":97,\"seconds\":40.209999999999994,\"bonus\":50},\"L12-S1\":{\"a\":true,\"b\":false,\"paid\":84,\"seconds\":36.660000000000004,\"bonus\":15},\"L12-S2\":{\"a\":true,\"b\":false,\"paid\":104,\"seconds\":49.399999999999984,\"bonus\":45,\"chest\":140},\"L13-S1\":{\"a\":true,\"b\":false,\"paid\":105,\"seconds\":38.150000000000006,\"bonus\":15},\"L13-S2\":{\"a\":true,\"b\":false,\"paid\":149,\"seconds\":44.68000000000001,\"bonus\":31},\"L14-S1\":{\"a\":true,\"b\":false,\"paid\":84,\"seconds\":40.35,\"bonus\":58},\"L14-S2\":{\"a\":true,\"b\":false,\"paid\":140,\"seconds\":46.169999999999995,\"bonus\":72,\"chest\":140},\"L15-S1\":{\"a\":true,\"b\":false,\"paid\":85,\"seconds\":37.120000000000005,\"bonus\":11},\"L15-S2\":{\"a\":true,\"b\":false,\"paid\":122,\"seconds\":49.15,\"bonus\":13},\"L15-S3\":{\"a\":true,\"b\":false,\"paid\":140,\"seconds\":52.839999999999996,\"bonus\":14,\"chest\":140},\"L16-S1\":{\"a\":true,\"b\":true,\"paid\":176,\"seconds\":51.349999999999994,\"bonus\":88},\"L17-S1\":{\"a\":true,\"b\":false,\"paid\":98,\"seconds\":48.83,\"bonus\":14},\"L17-S2\":{\"a\":true,\"b\":false,\"paid\":148,\"seconds\":55.219999999999985,\"bonus\":20,\"chest\":140},\"L18-S1\":{\"a\":true,\"b\":false,\"paid\":117,\"seconds\":38.290000000000006,\"bonus\":8},\"L18-S2\":{\"a\":true,\"b\":false,\"paid\":159,\"seconds\":51.21,\"bonus\":28},\"L19-S1\":{\"a\":true,\"b\":false,\"paid\":173,\"seconds\":54.19,\"bonus\":27},\"L19-S2\":{\"a\":true,\"b\":false,\"paid\":220,\"seconds\":64.86999999999999,\"bonus\":80,\"chest\":140},\"L20-S1\":{\"a\":true,\"b\":false,\"paid\":103,\"seconds\":47.66,\"bonus\":16},\"L20-S2\":{\"a\":true,\"b\":false,\"paid\":149,\"seconds\":53.15999999999999,\"bonus\":18},\"L20-S3\":{\"a\":true,\"b\":false,\"paid\":182,\"seconds\":60.71999999999999,\"bonus\":8,\"chest\":140},\"L21-S1\":{\"a\":true,\"b\":true,\"paid\":145,\"seconds\":54.19,\"bonus\":215},\"L22-S1\":{\"a\":true,\"b\":false,\"paid\":132,\"seconds\":47.349999999999994,\"bonus\":76},\"L22-S2\":{\"a\":true,\"b\":false,\"paid\":206,\"seconds\":64.72999999999998,\"bonus\":106,\"chest\":140},\"L23-S1\":{\"a\":true,\"b\":false,\"paid\":93,\"seconds\":55.359999999999985,\"bonus\":16},\"L23-S2\":{\"a\":true,\"b\":false,\"paid\":136,\"seconds\":55.21999999999999,\"bonus\":17},\"L23-S3\":{\"a\":true,\"b\":false,\"paid\":155,\"seconds\":64.86999999999999,\"bonus\":20},\"L24-S1\":{\"a\":true,\"b\":true,\"paid\":229,\"seconds\":72.89,\"bonus\":391,\"chest\":140},\"L25-S1\":{\"a\":true,\"b\":false,\"paid\":139,\"seconds\":51.669999999999995,\"bonus\":15},\"L25-S2\":{\"a\":true,\"b\":false,\"paid\":192,\"seconds\":86.27000000000002,\"bonus\":24},\"L25-S3\":{\"a\":true,\"b\":false,\"paid\":162,\"seconds\":53.15999999999999,\"bonus\":84,\"chest\":140},\"L26-S1\":{\"a\":true,\"b\":true,\"paid\":123,\"seconds\":56.18,\"bonus\":15},\"L27-S1\":{\"a\":true,\"b\":true,\"paid\":132,\"seconds\":27.650000000000013,\"bonus\":5},\"L28-S1\":{\"a\":true,\"b\":false,\"paid\":96,\"seconds\":39.349999999999994,\"bonus\":14},\"L28-S2\":{\"a\":true,\"b\":false,\"paid\":158,\"seconds\":41.220000000000006,\"bonus\":7},\"L29-S1\":{\"a\":true,\"b\":false,\"paid\":94,\"seconds\":30.050000000000015,\"bonus\":16},\"L29-S2\":{\"a\":true,\"b\":false,\"paid\":144,\"seconds\":33.7,\"bonus\":21},\"L30-S1\":{\"a\":true,\"b\":false,\"paid\":96,\"seconds\":30.090000000000018,\"bonus\":14},\"L30-S2\":{\"a\":true,\"b\":false,\"paid\":144,\"seconds\":33.70000000000001,\"bonus\":21},\"L31-S1\":{\"a\":true,\"b\":true,\"paid\":171,\"seconds\":33.74000000000001,\"bonus\":7},\"L32-S1\":{\"a\":true,\"b\":false,\"paid\":127,\"seconds\":27.570000000000014,\"bonus\":15},\"L32-S2\":{\"a\":true,\"b\":false,\"paid\":192,\"seconds\":37.53,\"bonus\":22},\"L33-S1\":{\"a\":true,\"b\":true,\"paid\":160,\"seconds\":44.589999999999996,\"bonus\":18},\"L34-S1\":{\"a\":true,\"b\":false,\"paid\":128,\"seconds\":30.090000000000018,\"bonus\":14},\"L34-S2\":{\"a\":true,\"b\":false,\"paid\":193,\"seconds\":40.050000000000004,\"bonus\":20},\"L35-S1\":{\"a\":true,\"b\":false,\"paid\":116,\"seconds\":31.350000000000016,\"bonus\":17},\"L35-S2\":{\"a\":true,\"b\":false,\"paid\":184,\"seconds\":31.340000000000014,\"bonus\":3},\"L35-S3\":{\"a\":true,\"b\":false,\"paid\":193,\"seconds\":46.26999999999999,\"bonus\":20,\"chest\":210},\"L36-S1\":{\"a\":true,\"b\":true,\"paid\":182,\"seconds\":33.79000000000001,\"bonus\":18},\"L37-S1\":{\"a\":true,\"b\":false,\"paid\":145,\"seconds\":42.58999999999999,\"bonus\":15},\"L37-S2\":{\"a\":true,\"b\":false,\"paid\":218,\"seconds\":46.239999999999995,\"bonus\":22,\"chest\":210},\"L38-S1\":{\"a\":true,\"b\":false,\"paid\":156,\"seconds\":27.690000000000012,\"bonus\":4},\"L38-S2\":{\"a\":true,\"b\":false,\"paid\":219,\"seconds\":36.34,\"bonus\":21},\"L39-S1\":{\"a\":true,\"b\":false,\"paid\":144,\"seconds\":46.169999999999995,\"bonus\":16},\"L39-S2\":{\"a\":true,\"b\":false,\"paid\":219,\"seconds\":43.79999999999999,\"bonus\":21,\"chest\":210},\"L40-S1\":{\"a\":true,\"b\":false,\"paid\":135,\"seconds\":27.620000000000015,\"bonus\":15},\"L40-S2\":{\"a\":true,\"b\":false,\"paid\":189,\"seconds\":50.05999999999999,\"bonus\":21},\"L40-S3\":{\"a\":true,\"b\":false,\"paid\":215,\"seconds\":38.79,\"bonus\":25,\"chest\":210},\"L41-S1\":{\"a\":true,\"b\":true,\"paid\":219,\"seconds\":40.18000000000001,\"bonus\":31},\"L42-S1\":{\"a\":true,\"b\":false,\"paid\":178,\"seconds\":41.25999999999999,\"bonus\":22},\"L42-S2\":{\"a\":true,\"b\":false,\"paid\":279,\"seconds\":45.14,\"bonus\":21,\"chest\":210},\"L43-S1\":{\"a\":true,\"b\":false,\"paid\":168,\"seconds\":31.340000000000014,\"bonus\":20},\"L43-S2\":{\"a\":true,\"b\":false,\"paid\":239,\"seconds\":40.18000000000001,\"bonus\":23},\"L43-S3\":{\"a\":true,\"b\":false,\"paid\":259,\"seconds\":42.66000000000001,\"bonus\":41},\"L44-S1\":{\"a\":true,\"b\":true,\"paid\":228,\"seconds\":61.22999999999998,\"bonus\":22,\"chest\":210},\"L45-S1\":{\"a\":true,\"b\":false,\"paid\":168,\"seconds\":30.987325000000013,\"bonus\":20},\"L45-S2\":{\"a\":true,\"b\":false,\"paid\":239,\"seconds\":35.722833750000014,\"bonus\":23},\"L45-S3\":{\"a\":true,\"b\":false,\"paid\":261,\"seconds\":40.8399,\"bonus\":39,\"chest\":210},\"L46-S1\":{\"a\":true,\"b\":true,\"paid\":290,\"seconds\":42.816205,\"bonus\":10},\"L47-S1\":{\"a\":true,\"b\":false,\"paid\":221,\"seconds\":44.40399999999999,\"bonus\":19},\"L47-S2\":{\"a\":true,\"b\":false,\"paid\":287,\"seconds\":50.93042569924998,\"bonus\":73,\"chest\":210},\"L48-S1\":{\"a\":true,\"b\":false,\"paid\":206,\"seconds\":36.98222499999999,\"bonus\":19},\"L48-S2\":{\"a\":true,\"b\":false,\"paid\":239,\"seconds\":36.48982500000001,\"bonus\":76},\"L48-S3\":{\"a\":true,\"b\":false,\"paid\":274,\"seconds\":48.1216999025,\"bonus\":86},\"L49-S1\":{\"a\":true,\"b\":false,\"paid\":220,\"seconds\":48.12634353680936,\"bonus\":20},\"L49-S2\":{\"a\":true,\"b\":false,\"paid\":336,\"seconds\":55.139862147838976,\"bonus\":24,\"chest\":210},\"L50-S1\":{\"a\":true,\"b\":false,\"paid\":206,\"seconds\":41.134330000000006,\"bonus\":19},\"L50-S2\":{\"a\":true,\"b\":false,\"paid\":286,\"seconds\":49.91123374999998,\"bonus\":29},\"L50-S3\":{\"a\":true,\"b\":false,\"paid\":326,\"seconds\":63.00927799874998,\"bonus\":34,\"chest\":210},\"L51-S1\":{\"a\":true,\"b\":true,\"paid\":161,\"seconds\":65.60627551125876,\"bonus\":17},\"L52-S1\":{\"a\":true,\"b\":false,\"paid\":129,\"seconds\":29.88560000000001,\"bonus\":13},\"L52-S2\":{\"a\":true,\"b\":false,\"paid\":191,\"seconds\":42.263999999999996,\"bonus\":23},\"L53-S1\":{\"a\":true,\"b\":true,\"paid\":160,\"seconds\":45.81149499999999,\"bonus\":18},\"L54-S1\":{\"a\":true,\"b\":false,\"paid\":125,\"seconds\":42.58597219999999,\"bonus\":17},\"L54-S2\":{\"a\":true,\"b\":false,\"paid\":212,\"seconds\":42.087388013124986,\"bonus\":1},\"L55-S1\":{\"a\":true,\"b\":false,\"paid\":120,\"seconds\":33.040065000000006,\"bonus\":13},\"L55-S2\":{\"a\":true,\"b\":false,\"paid\":166,\"seconds\":35.49564498749999,\"bonus\":21},\"L55-S3\":{\"a\":true,\"b\":false,\"paid\":191,\"seconds\":45.27373775062499,\"bonus\":22},\"L56-S1\":{\"a\":true,\"b\":true,\"paid\":196,\"seconds\":42.751091475624996,\"bonus\":24},\"L57-S1\":{\"a\":true,\"b\":false,\"paid\":158,\"seconds\":32.68003345062501,\"bonus\":18},\"L57-S2\":{\"a\":true,\"b\":false,\"paid\":237,\"seconds\":48.444091339968736,\"bonus\":27},\"L58-S1\":{\"a\":true,\"b\":false,\"paid\":158,\"seconds\":48.07325999999998,\"bonus\":18},\"L58-S2\":{\"a\":true,\"b\":false,\"paid\":241,\"seconds\":43.22109464285713,\"bonus\":23},\"L59-S1\":{\"a\":true,\"b\":false,\"paid\":160,\"seconds\":47.17110994940474,\"bonus\":16},\"L59-S2\":{\"a\":true,\"b\":false,\"paid\":240,\"seconds\":72.13861003176262,\"bonus\":24},\"L60-S1\":{\"a\":true,\"b\":false,\"paid\":143,\"seconds\":39.209613734961295,\"bonus\":22},\"L60-S2\":{\"a\":true,\"b\":false,\"paid\":210,\"seconds\":41.44409494065474,\"bonus\":21},\"L60-S3\":{\"a\":true,\"b\":false,\"paid\":240,\"seconds\":54.89048377380951,\"bonus\":24,\"chest\":280},\"L61-S1\":{\"a\":true,\"b\":true,\"paid\":239,\"seconds\":41.5143619047619,\"bonus\":31},\"L62-S1\":{\"a\":true,\"b\":false,\"paid\":195,\"seconds\":32.78651938440476,\"bonus\":21},\"L62-S2\":{\"a\":true,\"b\":false,\"paid\":289,\"seconds\":48.34091629288688,\"bonus\":35,\"chest\":280},\"L63-S1\":{\"a\":true,\"b\":false,\"paid\":183,\"seconds\":40.102404761904744,\"bonus\":20},\"L63-S2\":{\"a\":true,\"b\":false,\"paid\":258,\"seconds\":39.896893821309504,\"bonus\":25},\"L63-S3\":{\"a\":true,\"b\":false,\"paid\":295,\"seconds\":50.85313028288689,\"bonus\":29},\"L64-S1\":{\"a\":true,\"b\":true,\"paid\":245,\"seconds\":45.60912702380952,\"bonus\":25,\"chest\":280},\"L65-S1\":{\"a\":true,\"b\":false,\"paid\":181,\"seconds\":59.69661495256093,\"bonus\":22},\"L65-S2\":{\"a\":true,\"b\":false,\"paid\":257,\"seconds\":53.06948618690474,\"bonus\":26},\"L65-S3\":{\"a\":true,\"b\":false,\"paid\":294,\"seconds\":82.68846140751499,\"bonus\":30,\"chest\":280},\"L66-S1\":{\"a\":true,\"b\":true,\"paid\":269,\"seconds\":54.11760024632237,\"bonus\":31},\"L67-S1\":{\"a\":true,\"b\":false,\"paid\":218,\"seconds\":34.54643264285714,\"bonus\":22},\"L67-S2\":{\"a\":true,\"b\":false,\"paid\":324,\"seconds\":50.682759495199385,\"bonus\":36,\"chest\":280},\"L68-S1\":{\"a\":true,\"b\":false,\"paid\":205,\"seconds\":44.85735714285712,\"bonus\":20},\"L68-S2\":{\"a\":true,\"b\":false,\"paid\":288,\"seconds\":47.76696626785711,\"bonus\":27},\"L68-S3\":{\"a\":true,\"b\":false,\"paid\":352,\"seconds\":46.39903340476189,\"bonus\":8},\"L69-S1\":{\"a\":true,\"b\":false,\"paid\":217,\"seconds\":59.715008528455925,\"bonus\":23},\"L69-S2\":{\"a\":true,\"b\":false,\"paid\":330,\"seconds\":79.0514752597285,\"bonus\":30,\"chest\":280},\"L70-S1\":{\"a\":true,\"b\":false,\"paid\":203,\"seconds\":32.22387101190476,\"bonus\":22},\"L70-S2\":{\"a\":true,\"b\":false,\"paid\":287,\"seconds\":46.694454523809505,\"bonus\":28},\"L70-S3\":{\"a\":true,\"b\":false,\"paid\":324,\"seconds\":51.090823404761885,\"bonus\":36,\"chest\":280},\"L71-S1\":{\"a\":true,\"b\":false,\"paid\":256,\"seconds\":52.703805678711284,\"bonus\":24},\"L71-S2\":{\"a\":true,\"b\":false,\"paid\":386,\"seconds\":72.07541831174701,\"bonus\":34},\"L72-S1\":{\"a\":true,\"b\":false,\"paid\":272,\"seconds\":32.145480261904765,\"bonus\":8},\"L72-S2\":{\"a\":true,\"b\":false,\"paid\":362,\"seconds\":52.3012591489583,\"bonus\":58,\"chest\":280},\"L73-S1\":{\"a\":true,\"b\":false,\"paid\":239,\"seconds\":77.16016451033725,\"bonus\":24},\"L73-S2\":{\"a\":true,\"b\":false,\"paid\":335,\"seconds\":65.6416184610915,\"bonus\":32},\"L73-S3\":{\"a\":true,\"b\":false,\"paid\":383,\"seconds\":72.8961090325978,\"bonus\":37},\"L74-S1\":{\"a\":true,\"b\":false,\"paid\":253,\"seconds\":59.82279531387691,\"bonus\":27},\"L74-S2\":{\"a\":true,\"b\":false,\"paid\":380,\"seconds\":71.76657036785012,\"bonus\":40,\"chest\":280},\"L75-S1\":{\"a\":true,\"b\":false,\"paid\":182,\"seconds\":54.18428452380948,\"bonus\":81},\"L75-S2\":{\"a\":true,\"b\":false,\"paid\":351,\"seconds\":56.71754575476187,\"bonus\":16},\"L75-S3\":{\"a\":true,\"b\":false,\"paid\":381,\"seconds\":90.81124126975843,\"bonus\":39,\"chest\":280}},\"garden\":{\"known\":[\"daisy.white\",\"tulip.red\",\"daisy.yellow\",\"lavender.violet\",\"tulip.pink\",\"tulip.orange\",\"daisy.orange\",\"lavender.lilac\",\"daisy.lilac\",\"daisy.red\",\"daisy.violet\",\"daisy.pink\",\"tulip.white\",\"tulip.yellow\",\"tulip.violet\",\"tulip.lilac\",\"lavender.white\",\"lavender.red\",\"lavender.yellow\",\"lavender.pink\",\"lavender.orange\",\"lily.white\",\"iris.violet\",\"lily.red\",\"lily.yellow\",\"daisy.peach\",\"tulip.raspberry\",\"lily.violet\",\"iris.peach\",\"lily.peach\",\"iris.raspberry\",\"daisy.raspberry\",\"tulip.peach\",\"lavender.peach\",\"lavender.raspberry\",\"lily.pink\",\"lily.orange\",\"lily.lilac\",\"forgetmenot.blue\",\"lily.raspberry\",\"daisy.blue\",\"lily.sky\",\"tulip.blue\",\"iris.sky\",\"lavender.sky\",\"daisy.legend\",\"forgetmenot.sky\",\"daisy.sky\",\"tulip.sky\",\"lavender.blue\",\"lily.blue\",\"iris.white\",\"iris.red\",\"tulip.legend\",\"iris.yellow\",\"iris.pink\",\"iris.orange\",\"iris.lilac\",\"iris.blue\",\"forgetmenot.white\",\"forgetmenot.red\",\"forgetmenot.yellow\",\"forgetmenot.violet\",\"forgetmenot.pink\",\"forgetmenot.orange\",\"forgetmenot.lilac\",\"forgetmenot.peach\",\"forgetmenot.raspberry\",\"peony.pink\",\"chrysanthemum.yellow\",\"peony.raspberry\",\"peony.white\",\"chrysanthemum.white\",\"chrysanthemum.peach\",\"chrysanthemum.raspberry\",\"peony.red\",\"peony.yellow\",\"peony.violet\",\"daisy.coral\",\"peony.orange\",\"peony.lilac\",\"tulip.coral\",\"lily.coral\",\"iris.coral\",\"chrysanthemum.coral\",\"lavender.legend\",\"forgetmenot.coral\",\"camellia.red\",\"peony.coral\",\"camellia.peach\",\"camellia.coral\",\"camellia.raspberry\",\"lily.legend\",\"iris.legend\",\"lavender.coral\",\"peony.blue\",\"forgetmenot.legend\",\"peony.sky\",\"camellia.legend\",\"peony.peach\",\"chrysanthemum.red\",\"chrysanthemum.violet\",\"chrysanthemum.pink\",\"chrysanthemum.orange\",\"chrysanthemum.lilac\",\"chrysanthemum.blue\",\"chrysanthemum.sky\",\"peony.legend\",\"camellia.white\",\"camellia.yellow\",\"camellia.violet\",\"camellia.pink\",\"camellia.orange\",\"camellia.lilac\",\"camellia.blue\",\"camellia.sky\",\"chrysanthemum.legend\"],\"active\":[\"daisy.white\",\"tulip.red\",\"lavender.violet\",\"lily.white\",\"iris.violet\",\"forgetmenot.blue\",\"peony.pink\",\"chrysanthemum.yellow\",\"camellia.red\"],\"pots\":[],\"serial\":108,\"lastGrowth\":144,\"lastEnergy\":144,\"beds\":[[\"tulip.blue\",\"tulip.violet\",\"tulip.lilac\"],[\"daisy.peach\",\"lavender.pink\",\"tulip.yellow\"],[\"lavender.white\",\"lily.pink\",\"daisy.coral\"],[\"daisy.raspberry\",\"daisy.violet\",\"tulip.coral\"],[\"daisy.legend\",\"tulip.legend\",\"lavender.legend\"],[\"tulip.white\",\"daisy.blue\",\"daisy.sky\"]],\"harmonies\":[\"rainbow\",\"legend legend legend\",\"coral\",\"family\",\"white\",\"red\",\"yellow\",\"violet\",\"pink\",\"orange\",\"lilac\",\"blue\",\"sky\",\"peach\",\"raspberry\",\"red orange yellow\",\"red pink violet\",\"white pink lilac\",\"white blue sky\",\"blue violet lilac\",\"peach pink yellow\",\"white pink coral\",\"raspberry violet coral\"],\"filled\":[0,1,2,3,4,5],\"record\":96,\"energy\":91.85,\"wishes\":[]},\"display\":{\"entries\":[{\"bouquet\":{\"version\":1,\"id\":\"bouquet-1\",\"name\":\"Сад друзей\",\"stems\":[{\"id\":\"peony.pink\",\"count\":1},{\"id\":\"chrysanthemum.yellow\",\"count\":2},{\"id\":\"camellia.red\",\"count\":2}],\"main\":\"peony.pink\",\"shape\":\"cloud\",\"paper\":\"sun\",\"ribbon\":\"silver\",\"charm\":\"star\",\"bySlot\":[\"peony.pink\",\"camellia.red\",\"camellia.red\",\"chrysanthemum.yellow\",\"chrysanthemum.yellow\"]},\"sales\":0,\"revenue\":0}],\"featured\":\"bouquet-1\",\"rank\":0,\"serial\":1},\"reputation\":0,\"gear\":{\"bucket\":[1,1,1,2,2,2,2,2,2],\"bed\":[1,1,1,1,1,1,1,1,1],\"paper\":[1,1,1],\"bow\":[1,1,1],\"estate\":[1,1,1]},\"lastSettlement\":144,\"giftDeferred\":true,\"finale\":{\"version\":1,\"id\":\"\",\"name\":\"Сад друзей\",\"stems\":[{\"id\":\"peony.pink\",\"count\":1},{\"id\":\"chrysanthemum.yellow\",\"count\":2},{\"id\":\"camellia.red\",\"count\":2}],\"main\":\"peony.pink\",\"shape\":\"cloud\",\"paper\":\"sun\",\"ribbon\":\"silver\",\"charm\":\"star\",\"bySlot\":[\"peony.pink\",\"camellia.red\",\"camellia.red\",\"chrysanthemum.yellow\",\"chrysanthemum.yellow\"]}},\"checksum\":\"7e839325\"}"
+          }
+        ]
+      }
+    ]
+  },
+  "proof": {
+    "attempts": 144,
+    "cleared": 75,
+    "wins": 144,
+    "coins": 38363,
+    "sun": 55,
+    "marks": {
+      "L01-S1": {
+        "a": true,
+        "b": true,
+        "paid": 15,
+        "seconds": 10.54,
+        "bonus": 15
+      },
+      "L02-S1": {
+        "a": true,
+        "b": true,
+        "paid": 25,
+        "seconds": 18.560000000000002,
+        "bonus": 20
+      },
+      "L03-S1": {
+        "a": true,
+        "b": true,
+        "paid": 35,
+        "seconds": 19.130000000000003,
+        "bonus": 25
+      },
+      "L04-S1": {
+        "a": true,
+        "b": true,
+        "paid": 60,
+        "seconds": 27.610000000000014,
+        "bonus": 40
+      },
+      "L05-S1": {
+        "a": true,
+        "b": false,
+        "paid": 48,
+        "seconds": 30.130000000000017,
+        "bonus": 4
+      },
+      "L05-S2": {
+        "a": true,
+        "b": false,
+        "paid": 68,
+        "seconds": 37.690000000000005,
+        "bonus": 10
+      },
+      "L06-S1": {
+        "a": true,
+        "b": true,
+        "paid": 75,
+        "seconds": 39.640000000000015,
+        "bonus": 20
+      },
+      "L07-S1": {
+        "a": true,
+        "b": false,
+        "paid": 56,
+        "seconds": 37.690000000000005,
+        "bonus": 8
+      },
+      "L07-S2": {
+        "a": true,
+        "b": false,
+        "paid": 90,
+        "seconds": 48.22999999999998,
+        "bonus": 6
+      },
+      "L08-S1": {
+        "a": true,
+        "b": true,
+        "paid": 95,
+        "seconds": 49.18999999999999,
+        "bonus": 57
+      },
+      "L09-S1": {
+        "a": true,
+        "b": false,
+        "paid": 64,
+        "seconds": 35.17000000000001,
+        "bonus": 9
+      },
+      "L09-S2": {
+        "a": true,
+        "b": false,
+        "paid": 94,
+        "seconds": 43.19,
+        "bonus": 16
+      },
+      "L10-S1": {
+        "a": true,
+        "b": false,
+        "paid": 74,
+        "seconds": 35.63000000000001,
+        "bonus": 16
+      },
+      "L10-S2": {
+        "a": true,
+        "b": false,
+        "paid": 103,
+        "seconds": 44.68,
+        "bonus": 33,
+        "chest": 140
+      },
+      "L11-S1": {
+        "a": true,
+        "b": true,
+        "paid": 97,
+        "seconds": 40.209999999999994,
+        "bonus": 50
+      },
+      "L12-S1": {
+        "a": true,
+        "b": false,
+        "paid": 84,
+        "seconds": 36.660000000000004,
+        "bonus": 15
+      },
+      "L12-S2": {
+        "a": true,
+        "b": false,
+        "paid": 104,
+        "seconds": 49.399999999999984,
+        "bonus": 45,
+        "chest": 140
+      },
+      "L13-S1": {
+        "a": true,
+        "b": false,
+        "paid": 105,
+        "seconds": 38.150000000000006,
+        "bonus": 15
+      },
+      "L13-S2": {
+        "a": true,
+        "b": false,
+        "paid": 149,
+        "seconds": 44.68000000000001,
+        "bonus": 31
+      },
+      "L14-S1": {
+        "a": true,
+        "b": false,
+        "paid": 84,
+        "seconds": 40.35,
+        "bonus": 58
+      },
+      "L14-S2": {
+        "a": true,
+        "b": false,
+        "paid": 140,
+        "seconds": 46.169999999999995,
+        "bonus": 72,
+        "chest": 140
+      },
+      "L15-S1": {
+        "a": true,
+        "b": false,
+        "paid": 85,
+        "seconds": 37.120000000000005,
+        "bonus": 11
+      },
+      "L15-S2": {
+        "a": true,
+        "b": false,
+        "paid": 122,
+        "seconds": 49.15,
+        "bonus": 13
+      },
+      "L15-S3": {
+        "a": true,
+        "b": false,
+        "paid": 140,
+        "seconds": 52.839999999999996,
+        "bonus": 14,
+        "chest": 140
+      },
+      "L16-S1": {
+        "a": true,
+        "b": true,
+        "paid": 176,
+        "seconds": 51.349999999999994,
+        "bonus": 88
+      },
+      "L17-S1": {
+        "a": true,
+        "b": false,
+        "paid": 98,
+        "seconds": 48.83,
+        "bonus": 14
+      },
+      "L17-S2": {
+        "a": true,
+        "b": false,
+        "paid": 148,
+        "seconds": 55.219999999999985,
+        "bonus": 20,
+        "chest": 140
+      },
+      "L18-S1": {
+        "a": true,
+        "b": false,
+        "paid": 117,
+        "seconds": 38.290000000000006,
+        "bonus": 8
+      },
+      "L18-S2": {
+        "a": true,
+        "b": false,
+        "paid": 159,
+        "seconds": 51.21,
+        "bonus": 28
+      },
+      "L19-S1": {
+        "a": true,
+        "b": false,
+        "paid": 173,
+        "seconds": 54.19,
+        "bonus": 27
+      },
+      "L19-S2": {
+        "a": true,
+        "b": false,
+        "paid": 220,
+        "seconds": 64.86999999999999,
+        "bonus": 80,
+        "chest": 140
+      },
+      "L20-S1": {
+        "a": true,
+        "b": false,
+        "paid": 103,
+        "seconds": 47.66,
+        "bonus": 16
+      },
+      "L20-S2": {
+        "a": true,
+        "b": false,
+        "paid": 149,
+        "seconds": 53.15999999999999,
+        "bonus": 18
+      },
+      "L20-S3": {
+        "a": true,
+        "b": false,
+        "paid": 182,
+        "seconds": 60.71999999999999,
+        "bonus": 8,
+        "chest": 140
+      },
+      "L21-S1": {
+        "a": true,
+        "b": true,
+        "paid": 145,
+        "seconds": 54.19,
+        "bonus": 215
+      },
+      "L22-S1": {
+        "a": true,
+        "b": false,
+        "paid": 132,
+        "seconds": 47.349999999999994,
+        "bonus": 76
+      },
+      "L22-S2": {
+        "a": true,
+        "b": false,
+        "paid": 206,
+        "seconds": 64.72999999999998,
+        "bonus": 106,
+        "chest": 140
+      },
+      "L23-S1": {
+        "a": true,
+        "b": false,
+        "paid": 93,
+        "seconds": 55.359999999999985,
+        "bonus": 16
+      },
+      "L23-S2": {
+        "a": true,
+        "b": false,
+        "paid": 136,
+        "seconds": 55.21999999999999,
+        "bonus": 17
+      },
+      "L23-S3": {
+        "a": true,
+        "b": false,
+        "paid": 155,
+        "seconds": 64.86999999999999,
+        "bonus": 20
+      },
+      "L24-S1": {
+        "a": true,
+        "b": true,
+        "paid": 229,
+        "seconds": 72.89,
+        "bonus": 391,
+        "chest": 140
+      },
+      "L25-S1": {
+        "a": true,
+        "b": false,
+        "paid": 139,
+        "seconds": 51.669999999999995,
+        "bonus": 15
+      },
+      "L25-S2": {
+        "a": true,
+        "b": false,
+        "paid": 192,
+        "seconds": 86.27000000000002,
+        "bonus": 24
+      },
+      "L25-S3": {
+        "a": true,
+        "b": false,
+        "paid": 162,
+        "seconds": 53.15999999999999,
+        "bonus": 84,
+        "chest": 140
+      },
+      "L26-S1": {
+        "a": true,
+        "b": true,
+        "paid": 123,
+        "seconds": 56.18,
+        "bonus": 15
+      },
+      "L27-S1": {
+        "a": true,
+        "b": true,
+        "paid": 132,
+        "seconds": 27.650000000000013,
+        "bonus": 5
+      },
+      "L28-S1": {
+        "a": true,
+        "b": false,
+        "paid": 96,
+        "seconds": 39.349999999999994,
+        "bonus": 14
+      },
+      "L28-S2": {
+        "a": true,
+        "b": false,
+        "paid": 158,
+        "seconds": 41.220000000000006,
+        "bonus": 7
+      },
+      "L29-S1": {
+        "a": true,
+        "b": false,
+        "paid": 94,
+        "seconds": 30.050000000000015,
+        "bonus": 16
+      },
+      "L29-S2": {
+        "a": true,
+        "b": false,
+        "paid": 144,
+        "seconds": 33.7,
+        "bonus": 21
+      },
+      "L30-S1": {
+        "a": true,
+        "b": false,
+        "paid": 96,
+        "seconds": 30.090000000000018,
+        "bonus": 14
+      },
+      "L30-S2": {
+        "a": true,
+        "b": false,
+        "paid": 144,
+        "seconds": 33.70000000000001,
+        "bonus": 21
+      },
+      "L31-S1": {
+        "a": true,
+        "b": true,
+        "paid": 171,
+        "seconds": 33.74000000000001,
+        "bonus": 7
+      },
+      "L32-S1": {
+        "a": true,
+        "b": false,
+        "paid": 127,
+        "seconds": 27.570000000000014,
+        "bonus": 15
+      },
+      "L32-S2": {
+        "a": true,
+        "b": false,
+        "paid": 192,
+        "seconds": 37.53,
+        "bonus": 22
+      },
+      "L33-S1": {
+        "a": true,
+        "b": true,
+        "paid": 160,
+        "seconds": 44.589999999999996,
+        "bonus": 18
+      },
+      "L34-S1": {
+        "a": true,
+        "b": false,
+        "paid": 128,
+        "seconds": 30.090000000000018,
+        "bonus": 14
+      },
+      "L34-S2": {
+        "a": true,
+        "b": false,
+        "paid": 193,
+        "seconds": 40.050000000000004,
+        "bonus": 20
+      },
+      "L35-S1": {
+        "a": true,
+        "b": false,
+        "paid": 116,
+        "seconds": 31.350000000000016,
+        "bonus": 17
+      },
+      "L35-S2": {
+        "a": true,
+        "b": false,
+        "paid": 184,
+        "seconds": 31.340000000000014,
+        "bonus": 3
+      },
+      "L35-S3": {
+        "a": true,
+        "b": false,
+        "paid": 193,
+        "seconds": 46.26999999999999,
+        "bonus": 20,
+        "chest": 210
+      },
+      "L36-S1": {
+        "a": true,
+        "b": true,
+        "paid": 182,
+        "seconds": 33.79000000000001,
+        "bonus": 18
+      },
+      "L37-S1": {
+        "a": true,
+        "b": false,
+        "paid": 145,
+        "seconds": 42.58999999999999,
+        "bonus": 15
+      },
+      "L37-S2": {
+        "a": true,
+        "b": false,
+        "paid": 218,
+        "seconds": 46.239999999999995,
+        "bonus": 22,
+        "chest": 210
+      },
+      "L38-S1": {
+        "a": true,
+        "b": false,
+        "paid": 156,
+        "seconds": 27.690000000000012,
+        "bonus": 4
+      },
+      "L38-S2": {
+        "a": true,
+        "b": false,
+        "paid": 219,
+        "seconds": 36.34,
+        "bonus": 21
+      },
+      "L39-S1": {
+        "a": true,
+        "b": false,
+        "paid": 144,
+        "seconds": 46.169999999999995,
+        "bonus": 16
+      },
+      "L39-S2": {
+        "a": true,
+        "b": false,
+        "paid": 219,
+        "seconds": 43.79999999999999,
+        "bonus": 21,
+        "chest": 210
+      },
+      "L40-S1": {
+        "a": true,
+        "b": false,
+        "paid": 135,
+        "seconds": 27.620000000000015,
+        "bonus": 15
+      },
+      "L40-S2": {
+        "a": true,
+        "b": false,
+        "paid": 189,
+        "seconds": 50.05999999999999,
+        "bonus": 21
+      },
+      "L40-S3": {
+        "a": true,
+        "b": false,
+        "paid": 215,
+        "seconds": 38.79,
+        "bonus": 25,
+        "chest": 210
+      },
+      "L41-S1": {
+        "a": true,
+        "b": true,
+        "paid": 219,
+        "seconds": 40.18000000000001,
+        "bonus": 31
+      },
+      "L42-S1": {
+        "a": true,
+        "b": false,
+        "paid": 178,
+        "seconds": 41.25999999999999,
+        "bonus": 22
+      },
+      "L42-S2": {
+        "a": true,
+        "b": false,
+        "paid": 279,
+        "seconds": 45.14,
+        "bonus": 21,
+        "chest": 210
+      },
+      "L43-S1": {
+        "a": true,
+        "b": false,
+        "paid": 168,
+        "seconds": 31.340000000000014,
+        "bonus": 20
+      },
+      "L43-S2": {
+        "a": true,
+        "b": false,
+        "paid": 239,
+        "seconds": 40.18000000000001,
+        "bonus": 23
+      },
+      "L43-S3": {
+        "a": true,
+        "b": false,
+        "paid": 259,
+        "seconds": 42.66000000000001,
+        "bonus": 41
+      },
+      "L44-S1": {
+        "a": true,
+        "b": true,
+        "paid": 228,
+        "seconds": 61.22999999999998,
+        "bonus": 22,
+        "chest": 210
+      },
+      "L45-S1": {
+        "a": true,
+        "b": false,
+        "paid": 168,
+        "seconds": 30.987325000000013,
+        "bonus": 20
+      },
+      "L45-S2": {
+        "a": true,
+        "b": false,
+        "paid": 239,
+        "seconds": 35.722833750000014,
+        "bonus": 23
+      },
+      "L45-S3": {
+        "a": true,
+        "b": false,
+        "paid": 261,
+        "seconds": 40.8399,
+        "bonus": 39,
+        "chest": 210
+      },
+      "L46-S1": {
+        "a": true,
+        "b": true,
+        "paid": 290,
+        "seconds": 42.816205,
+        "bonus": 10
+      },
+      "L47-S1": {
+        "a": true,
+        "b": false,
+        "paid": 221,
+        "seconds": 44.40399999999999,
+        "bonus": 19
+      },
+      "L47-S2": {
+        "a": true,
+        "b": false,
+        "paid": 287,
+        "seconds": 50.93042569924998,
+        "bonus": 73,
+        "chest": 210
+      },
+      "L48-S1": {
+        "a": true,
+        "b": false,
+        "paid": 206,
+        "seconds": 36.98222499999999,
+        "bonus": 19
+      },
+      "L48-S2": {
+        "a": true,
+        "b": false,
+        "paid": 239,
+        "seconds": 36.48982500000001,
+        "bonus": 76
+      },
+      "L48-S3": {
+        "a": true,
+        "b": false,
+        "paid": 274,
+        "seconds": 48.1216999025,
+        "bonus": 86
+      },
+      "L49-S1": {
+        "a": true,
+        "b": false,
+        "paid": 220,
+        "seconds": 48.12634353680936,
+        "bonus": 20
+      },
+      "L49-S2": {
+        "a": true,
+        "b": false,
+        "paid": 336,
+        "seconds": 55.139862147838976,
+        "bonus": 24,
+        "chest": 210
+      },
+      "L50-S1": {
+        "a": true,
+        "b": false,
+        "paid": 206,
+        "seconds": 41.134330000000006,
+        "bonus": 19
+      },
+      "L50-S2": {
+        "a": true,
+        "b": false,
+        "paid": 286,
+        "seconds": 49.91123374999998,
+        "bonus": 29
+      },
+      "L50-S3": {
+        "a": true,
+        "b": false,
+        "paid": 326,
+        "seconds": 63.00927799874998,
+        "bonus": 34,
+        "chest": 210
+      },
+      "L51-S1": {
+        "a": true,
+        "b": true,
+        "paid": 161,
+        "seconds": 65.60627551125876,
+        "bonus": 17
+      },
+      "L52-S1": {
+        "a": true,
+        "b": false,
+        "paid": 129,
+        "seconds": 29.88560000000001,
+        "bonus": 13
+      },
+      "L52-S2": {
+        "a": true,
+        "b": false,
+        "paid": 191,
+        "seconds": 42.263999999999996,
+        "bonus": 23
+      },
+      "L53-S1": {
+        "a": true,
+        "b": true,
+        "paid": 160,
+        "seconds": 45.81149499999999,
+        "bonus": 18
+      },
+      "L54-S1": {
+        "a": true,
+        "b": false,
+        "paid": 125,
+        "seconds": 42.58597219999999,
+        "bonus": 17
+      },
+      "L54-S2": {
+        "a": true,
+        "b": false,
+        "paid": 212,
+        "seconds": 42.087388013124986,
+        "bonus": 1
+      },
+      "L55-S1": {
+        "a": true,
+        "b": false,
+        "paid": 120,
+        "seconds": 33.040065000000006,
+        "bonus": 13
+      },
+      "L55-S2": {
+        "a": true,
+        "b": false,
+        "paid": 166,
+        "seconds": 35.49564498749999,
+        "bonus": 21
+      },
+      "L55-S3": {
+        "a": true,
+        "b": false,
+        "paid": 191,
+        "seconds": 45.27373775062499,
+        "bonus": 22
+      },
+      "L56-S1": {
+        "a": true,
+        "b": true,
+        "paid": 196,
+        "seconds": 42.751091475624996,
+        "bonus": 24
+      },
+      "L57-S1": {
+        "a": true,
+        "b": false,
+        "paid": 158,
+        "seconds": 32.68003345062501,
+        "bonus": 18
+      },
+      "L57-S2": {
+        "a": true,
+        "b": false,
+        "paid": 237,
+        "seconds": 48.444091339968736,
+        "bonus": 27
+      },
+      "L58-S1": {
+        "a": true,
+        "b": false,
+        "paid": 158,
+        "seconds": 48.07325999999998,
+        "bonus": 18
+      },
+      "L58-S2": {
+        "a": true,
+        "b": false,
+        "paid": 241,
+        "seconds": 43.22109464285713,
+        "bonus": 23
+      },
+      "L59-S1": {
+        "a": true,
+        "b": false,
+        "paid": 160,
+        "seconds": 47.17110994940474,
+        "bonus": 16
+      },
+      "L59-S2": {
+        "a": true,
+        "b": false,
+        "paid": 240,
+        "seconds": 72.13861003176262,
+        "bonus": 24
+      },
+      "L60-S1": {
+        "a": true,
+        "b": false,
+        "paid": 143,
+        "seconds": 39.209613734961295,
+        "bonus": 22
+      },
+      "L60-S2": {
+        "a": true,
+        "b": false,
+        "paid": 210,
+        "seconds": 41.44409494065474,
+        "bonus": 21
+      },
+      "L60-S3": {
+        "a": true,
+        "b": false,
+        "paid": 240,
+        "seconds": 54.89048377380951,
+        "bonus": 24,
+        "chest": 280
+      },
+      "L61-S1": {
+        "a": true,
+        "b": true,
+        "paid": 239,
+        "seconds": 41.5143619047619,
+        "bonus": 31
+      },
+      "L62-S1": {
+        "a": true,
+        "b": false,
+        "paid": 195,
+        "seconds": 32.78651938440476,
+        "bonus": 21
+      },
+      "L62-S2": {
+        "a": true,
+        "b": false,
+        "paid": 289,
+        "seconds": 48.34091629288688,
+        "bonus": 35,
+        "chest": 280
+      },
+      "L63-S1": {
+        "a": true,
+        "b": false,
+        "paid": 183,
+        "seconds": 40.102404761904744,
+        "bonus": 20
+      },
+      "L63-S2": {
+        "a": true,
+        "b": false,
+        "paid": 258,
+        "seconds": 39.896893821309504,
+        "bonus": 25
+      },
+      "L63-S3": {
+        "a": true,
+        "b": false,
+        "paid": 295,
+        "seconds": 50.85313028288689,
+        "bonus": 29
+      },
+      "L64-S1": {
+        "a": true,
+        "b": true,
+        "paid": 245,
+        "seconds": 45.60912702380952,
+        "bonus": 25,
+        "chest": 280
+      },
+      "L65-S1": {
+        "a": true,
+        "b": false,
+        "paid": 181,
+        "seconds": 59.69661495256093,
+        "bonus": 22
+      },
+      "L65-S2": {
+        "a": true,
+        "b": false,
+        "paid": 257,
+        "seconds": 53.06948618690474,
+        "bonus": 26
+      },
+      "L65-S3": {
+        "a": true,
+        "b": false,
+        "paid": 294,
+        "seconds": 82.68846140751499,
+        "bonus": 30,
+        "chest": 280
+      },
+      "L66-S1": {
+        "a": true,
+        "b": true,
+        "paid": 269,
+        "seconds": 54.11760024632237,
+        "bonus": 31
+      },
+      "L67-S1": {
+        "a": true,
+        "b": false,
+        "paid": 218,
+        "seconds": 34.54643264285714,
+        "bonus": 22
+      },
+      "L67-S2": {
+        "a": true,
+        "b": false,
+        "paid": 324,
+        "seconds": 50.682759495199385,
+        "bonus": 36,
+        "chest": 280
+      },
+      "L68-S1": {
+        "a": true,
+        "b": false,
+        "paid": 205,
+        "seconds": 44.85735714285712,
+        "bonus": 20
+      },
+      "L68-S2": {
+        "a": true,
+        "b": false,
+        "paid": 288,
+        "seconds": 47.76696626785711,
+        "bonus": 27
+      },
+      "L68-S3": {
+        "a": true,
+        "b": false,
+        "paid": 352,
+        "seconds": 46.39903340476189,
+        "bonus": 8
+      },
+      "L69-S1": {
+        "a": true,
+        "b": false,
+        "paid": 217,
+        "seconds": 59.715008528455925,
+        "bonus": 23
+      },
+      "L69-S2": {
+        "a": true,
+        "b": false,
+        "paid": 330,
+        "seconds": 79.0514752597285,
+        "bonus": 30,
+        "chest": 280
+      },
+      "L70-S1": {
+        "a": true,
+        "b": false,
+        "paid": 203,
+        "seconds": 32.22387101190476,
+        "bonus": 22
+      },
+      "L70-S2": {
+        "a": true,
+        "b": false,
+        "paid": 287,
+        "seconds": 46.694454523809505,
+        "bonus": 28
+      },
+      "L70-S3": {
+        "a": true,
+        "b": false,
+        "paid": 324,
+        "seconds": 51.090823404761885,
+        "bonus": 36,
+        "chest": 280
+      },
+      "L71-S1": {
+        "a": true,
+        "b": false,
+        "paid": 256,
+        "seconds": 52.703805678711284,
+        "bonus": 24
+      },
+      "L71-S2": {
+        "a": true,
+        "b": false,
+        "paid": 386,
+        "seconds": 72.07541831174701,
+        "bonus": 34
+      },
+      "L72-S1": {
+        "a": true,
+        "b": false,
+        "paid": 272,
+        "seconds": 32.145480261904765,
+        "bonus": 8
+      },
+      "L72-S2": {
+        "a": true,
+        "b": false,
+        "paid": 362,
+        "seconds": 52.3012591489583,
+        "bonus": 58,
+        "chest": 280
+      },
+      "L73-S1": {
+        "a": true,
+        "b": false,
+        "paid": 239,
+        "seconds": 77.16016451033725,
+        "bonus": 24
+      },
+      "L73-S2": {
+        "a": true,
+        "b": false,
+        "paid": 335,
+        "seconds": 65.6416184610915,
+        "bonus": 32
+      },
+      "L73-S3": {
+        "a": true,
+        "b": false,
+        "paid": 383,
+        "seconds": 72.8961090325978,
+        "bonus": 37
+      },
+      "L74-S1": {
+        "a": true,
+        "b": false,
+        "paid": 253,
+        "seconds": 59.82279531387691,
+        "bonus": 27
+      },
+      "L74-S2": {
+        "a": true,
+        "b": false,
+        "paid": 380,
+        "seconds": 71.76657036785012,
+        "bonus": 40,
+        "chest": 280
+      },
+      "L75-S1": {
+        "a": true,
+        "b": false,
+        "paid": 182,
+        "seconds": 54.18428452380948,
+        "bonus": 81
+      },
+      "L75-S2": {
+        "a": true,
+        "b": false,
+        "paid": 351,
+        "seconds": 56.71754575476187,
+        "bonus": 16
+      },
+      "L75-S3": {
+        "a": true,
+        "b": false,
+        "paid": 381,
+        "seconds": 90.81124126975843,
+        "bonus": 39,
+        "chest": 280
+      }
+    },
+    "garden": {
+      "known": [
+        "daisy.white",
+        "tulip.red",
+        "daisy.yellow",
+        "lavender.violet",
+        "tulip.pink",
+        "tulip.orange",
+        "daisy.orange",
+        "lavender.lilac",
+        "daisy.lilac",
+        "daisy.red",
+        "daisy.violet",
+        "daisy.pink",
+        "tulip.white",
+        "tulip.yellow",
+        "tulip.violet",
+        "tulip.lilac",
+        "lavender.white",
+        "lavender.red",
+        "lavender.yellow",
+        "lavender.pink",
+        "lavender.orange",
+        "lily.white",
+        "iris.violet",
+        "lily.red",
+        "lily.yellow",
+        "daisy.peach",
+        "tulip.raspberry",
+        "lily.violet",
+        "iris.peach",
+        "lily.peach",
+        "iris.raspberry",
+        "daisy.raspberry",
+        "tulip.peach",
+        "lavender.peach",
+        "lavender.raspberry",
+        "lily.pink",
+        "lily.orange",
+        "lily.lilac",
+        "forgetmenot.blue",
+        "lily.raspberry",
+        "daisy.blue",
+        "lily.sky",
+        "tulip.blue",
+        "iris.sky",
+        "lavender.sky",
+        "daisy.legend",
+        "forgetmenot.sky",
+        "daisy.sky",
+        "tulip.sky",
+        "lavender.blue",
+        "lily.blue",
+        "iris.white",
+        "iris.red",
+        "tulip.legend",
+        "iris.yellow",
+        "iris.pink",
+        "iris.orange",
+        "iris.lilac",
+        "iris.blue",
+        "forgetmenot.white",
+        "forgetmenot.red",
+        "forgetmenot.yellow",
+        "forgetmenot.violet",
+        "forgetmenot.pink",
+        "forgetmenot.orange",
+        "forgetmenot.lilac",
+        "forgetmenot.peach",
+        "forgetmenot.raspberry",
+        "peony.pink",
+        "chrysanthemum.yellow",
+        "peony.raspberry",
+        "peony.white",
+        "chrysanthemum.white",
+        "chrysanthemum.peach",
+        "chrysanthemum.raspberry",
+        "peony.red",
+        "peony.yellow",
+        "peony.violet",
+        "daisy.coral",
+        "peony.orange",
+        "peony.lilac",
+        "tulip.coral",
+        "lily.coral",
+        "iris.coral",
+        "chrysanthemum.coral",
+        "lavender.legend",
+        "forgetmenot.coral",
+        "camellia.red",
+        "peony.coral",
+        "camellia.peach",
+        "camellia.coral",
+        "camellia.raspberry",
+        "lily.legend",
+        "iris.legend",
+        "lavender.coral",
+        "peony.blue",
+        "forgetmenot.legend",
+        "peony.sky",
+        "camellia.legend",
+        "peony.peach",
+        "chrysanthemum.red",
+        "chrysanthemum.violet",
+        "chrysanthemum.pink",
+        "chrysanthemum.orange",
+        "chrysanthemum.lilac",
+        "chrysanthemum.blue",
+        "chrysanthemum.sky",
+        "peony.legend",
+        "camellia.white",
+        "camellia.yellow",
+        "camellia.violet",
+        "camellia.pink",
+        "camellia.orange",
+        "camellia.lilac",
+        "camellia.blue",
+        "camellia.sky",
+        "chrysanthemum.legend"
+      ],
+      "active": [
+        "daisy.white",
+        "tulip.red",
+        "lavender.violet",
+        "lily.white",
+        "iris.violet",
+        "forgetmenot.blue",
+        "peony.pink",
+        "chrysanthemum.yellow",
+        "camellia.red"
+      ],
+      "pots": [],
+      "serial": 108,
+      "lastGrowth": 144,
+      "lastEnergy": 144,
+      "beds": [
+        [
+          "tulip.blue",
+          "tulip.violet",
+          "tulip.lilac"
+        ],
+        [
+          "daisy.peach",
+          "lavender.pink",
+          "tulip.yellow"
+        ],
+        [
+          "lavender.white",
+          "lily.pink",
+          "daisy.coral"
+        ],
+        [
+          "daisy.raspberry",
+          "daisy.violet",
+          "tulip.coral"
+        ],
+        [
+          "daisy.legend",
+          "tulip.legend",
+          "lavender.legend"
+        ],
+        [
+          "tulip.white",
+          "daisy.blue",
+          "daisy.sky"
+        ]
+      ],
+      "harmonies": [
+        "rainbow",
+        "legend legend legend",
+        "coral",
+        "family",
+        "white",
+        "red",
+        "yellow",
+        "violet",
+        "pink",
+        "orange",
+        "lilac",
+        "blue",
+        "sky",
+        "peach",
+        "raspberry",
+        "red orange yellow",
+        "red pink violet",
+        "white pink lilac",
+        "white blue sky",
+        "blue violet lilac",
+        "peach pink yellow",
+        "white pink coral",
+        "raspberry violet coral"
+      ],
+      "filled": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "record": 96,
+      "energy": 91.85,
+      "wishes": []
+    },
+    "friends": {
+      "visits": [
+        8,
+        14,
+        22,
+        28,
+        33,
+        39,
+        47,
+        53,
+        58,
+        63,
+        68,
+        73
+      ],
+      "letters": [
+        10,
+        18,
+        27,
+        36,
+        44,
+        54,
+        61,
+        67,
+        74
+      ],
+      "active": [],
+      "rewards": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18
+      ],
+      "gallery": "",
+      "landscape": 0,
+      "photo": true,
+      "freeDays": 0,
+      "lastFreeAttempt": 0,
+      "lastDeliveryDay": 0,
+      "lastLegendDay": 0
+    },
+    "gear": {
+      "bucket": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "bed": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "paper": [
+        1,
+        1,
+        1
+      ],
+      "bow": [
+        1,
+        1,
+        1
+      ],
+      "estate": [
+        1,
+        1,
+        1
+      ]
+    },
+    "boosters": {
+      "clock": 3,
+      "cookie": 5,
+      "basket": 4,
+      "bee": 5,
+      "dew": 4,
+      "magic": 3
+    },
+    "boosterChoices": 16,
+    "display": {
+      "entries": [
+        {
+          "bouquet": {
+            "version": 1,
+            "id": "bouquet-1",
+            "name": "Сад друзей",
+            "stems": [
+              {
+                "id": "peony.pink",
+                "count": 1
+              },
+              {
+                "id": "chrysanthemum.yellow",
+                "count": 2
+              },
+              {
+                "id": "camellia.red",
+                "count": 2
+              }
+            ],
+            "main": "peony.pink",
+            "shape": "cloud",
+            "paper": "sun",
+            "ribbon": "silver",
+            "charm": "star",
+            "bySlot": [
+              "peony.pink",
+              "camellia.red",
+              "camellia.red",
+              "chrysanthemum.yellow",
+              "chrysanthemum.yellow"
+            ]
+          },
+          "sales": 0,
+          "revenue": 0
+        }
+      ],
+      "featured": "bouquet-1",
+      "rank": 0,
+      "serial": 1
+    }
+  }
+}

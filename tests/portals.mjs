@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { unzipSync } from 'fflate'
 import { chromium } from 'playwright-core'
+import { classicDist } from './legacy-server.mjs'
 import { pressHud } from './hud.mjs'
 import { arrangeOrder, tieOrder } from './assemble.mjs'
 import balance from '../BALANCE.json' with { type: 'json' }
@@ -483,7 +484,7 @@ try {
   browser = await chromium.launch({ channel: 'chrome', headless: true })
   report.browser = browser.version()
   for (const target of Object.keys(sdkURLs)) {
-    const archive = await readFile('dist/Little-Bloom-' + target + '.zip')
+    const archive = await readFile(classicDist + '/Little-Bloom-' + target + '.zip')
     const members = unzipSync(archive)
     assert.deepEqual(Object.keys(members), ['index.html'])
     report.archives.push({

@@ -1,0 +1,99 @@
+.save-shade {
+  position: absolute;
+  inset: 0;
+  background: #37150051;
+}
+.save-panel {
+  width: min(85vw, 126dvh);
+  max-height: 83%;
+}
+.save-panel .panel-body {
+  padding: max(32px, 2.1em) min(3.6vw, 5dvh) min(3vw, 4.7dvh);
+  gap: 0.88em;
+}
+.save-state,
+.save-message {
+  max-width: 46em;
+  font-size: 0.86em;
+  line-height: 1.28;
+}
+.save-message {
+  color: #825010;
+  font-size: 0.78em;
+}
+.save-card {
+  display: flex;
+  align-items: center;
+  gap: 0.76em;
+  width: 100%;
+  padding: 0.68em 0.9em;
+  text-align: left;
+}
+.save-card > .pic {
+  width: 2.6em;
+  height: 2.6em;
+  filter: drop-shadow(0 0.08em 0.06em #6b380e54);
+}
+.save-card > div:first-of-type {
+  min-width: 0;
+  flex: 1;
+}
+.save-card h2 {
+  font-size: 0.96em;
+}
+.save-card p {
+  margin-top: 0.22em;
+  font-size: 0.74em;
+  color: #894715;
+}
+.save-wallet {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 0.83em;
+  gap: 0.18em;
+}
+.save-card + .save-card {
+  background: linear-gradient(160deg, #fffde4, #d6f4ce);
+}
+.save-panel .choices {
+  gap: 0.68em;
+}
+.save-panel .choices .pill {
+  font-size: 0.8em;
+}
+.save-backup .choices {
+  width: 100%;
+}
+.save-backup .choices > .pill {
+  min-height: max(44px, 2.75em);
+  padding-inline: 1em;
+}
+.save-backup .save-state {
+  text-wrap: balance;
+}
+@media (max-height: 460px), (max-width: 800px) {
+  .save-panel {
+    width: min(90vw, 140dvh);
+  }
+  .save-panel .panel-body {
+    gap: 0.76em;
+    padding: 26px 4.5dvh 20px;
+  }
+  .save-panel .choices .pill {
+    font-size: max(0.84em, 13px);
+  }
+  .save-card p,
+  .save-message {
+    font-size: max(0.75em, 12px);
+  }
+  .save-state {
+    font-size: max(0.88em, 13px);
+  }
+  .save-backup .choices {
+    gap: 0.56em;
+  }
+  .save-backup .choices > .pill {
+    padding-inline: 0.8em;
+  }
+}

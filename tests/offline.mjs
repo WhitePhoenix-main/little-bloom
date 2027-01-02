@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core'
+import { classicDist } from './legacy-server.mjs'
 import { pressHud } from './hud.mjs'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
@@ -28,7 +29,7 @@ try {
     assert.equal(await page.textContent('#forest-power b'), String(gift.sun))
     assert.equal(await page.textContent('#dew span'), gift.dew + '×' + balance.dew.multiplier)
   }
-  await page.goto(pathToFileURL('dist/Little-Bloom.html').href)
+  await page.goto(pathToFileURL(classicDist + '/Little-Bloom.html').href)
   await loaded()
   assert.equal(await page.evaluate(() => typeof window.qa), 'undefined')
   await page.locator('#rotate:modal').waitFor()

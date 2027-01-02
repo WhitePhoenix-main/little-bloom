@@ -1,5 +1,6 @@
 node_modules/
 dist/
+release/
 .env*
 .idea/
 *.log
@@ -11,3 +12,8 @@ qa/**/*.png
 qa/**/*.jpg
 qa/**/*.mp4
 qa/**/*.json
+!qa/lb10/review-campaign-goals.json
+!qa/lb10/review-duration.json
+qa/lb10/classic-dist/
+qa/lb10/polish/
+qa/lb10/standalone-*/

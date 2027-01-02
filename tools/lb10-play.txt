@@ -1,0 +1,28 @@
+Little Bloom 1.0
+
+ПЕРВЫЕ ЦВЕТЫ
+
+Распакуйте архив в постоянную папку и откройте Little-Bloom.html в браузере. Для игры не нужны сеть, установка и учётная запись. Если окно узкое, разверните его по горизонтали.
+
+Начните с зелёной кнопки на карте. На прилавке можно взять любой заказ. Пока поднос пуст, нажмите на билет. Время остановится, и вы сможете рассмотреть букет. Нажмите на нужные цветы внизу, выберите бумагу справа и ленту слева. Добавьте украшение, если его попросили. Колокольчик подскажет следующий шаг. Для выдачи нажмите на подходящий билет или перетащите готовый букет к гостю.
+
+Когда появятся новые материалы, листайте полки стрелками или смахиванием. Номер нужной страницы виден в открытом заказе. Если стебли уже на подносе, колокольчик покажет подходящую страницу. Сам колокольчик материалы не выбирает.
+
+После пятого уровня загляните в теплицу за подарком. Между сменами сажайте новые сорта. После каждой победы все ростки продвигаются на один шаг. Открытый сорт навсегда остаётся в альбоме. Его можно использовать в любом количестве букетов.
+
+Игра записывает прогресс в браузере. В настройках можно скачать копию и перенести её на другой компьютер. Сделайте это до смены браузера, очистки данных или переноса HTML в другую папку. В приватном окне прогресс может исчезнуть при закрытии. Если открыто несколько вкладок, продолжайте в одной.
+
+FIRST FLOWERS
+
+Extract the archive to a permanent folder and open Little-Bloom.html in your browser. The game works offline in landscape. You can change the language in Settings.
+
+Press the green button on the map. Start with any order. Tap a ticket while the tray is empty to pause the clock and get a closer look. Pick the flowers, then paper on the right, ribbon on the left and a charm if requested. Tap the bell for a hint. Tap a matching ticket or drag the bouquet to a customer.
+
+When new materials arrive, swipe a shelf or use its arrows. Open an order to see which page you need. Once the stems are on the tray, the bell can turn the page for you. The bell won’t select materials for you.
+
+Visit the greenhouse after level 5 for a gift. Plant between shifts. Each shift you win advances all your seedlings by one step. Unlocked varieties stay in your album and can be used in as many bouquets as you like.
+
+Progress is saved in this browser. Download a backup in Settings before moving the file, clearing site data or switching browsers. A private window may discard progress when closed. Keep one game tab active at a time.
+
+NOTICE.txt содержит лицензии использованных библиотек и шрифта.
+See NOTICE.txt for software and font licenses.

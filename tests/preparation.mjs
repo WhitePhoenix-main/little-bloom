@@ -4,7 +4,7 @@ import { pressHud } from './hud.mjs'
 import assert from 'node:assert/strict'
 import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
-import { createServer } from 'vite'
+import { createServer } from './legacy-server.mjs'
 import balance from '../BALANCE.json' with { type: 'json' }
 
 const dir = 'qa/preparation/'

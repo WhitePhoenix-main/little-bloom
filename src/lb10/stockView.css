@@ -1,0 +1,235 @@
+.stock-sheet,
+.set-book {
+  width: min(92%, 177dvh);
+  height: min(86%, 55vw);
+  margin-top: 4dvh;
+  display: grid;
+  padding: calc(4.5 * var(--unit)) 2.45% calc(2.15 * var(--unit));
+  grid-template-rows: 14% minmax(0, 1fr) 17%;
+  gap: 3%;
+}
+.stock-cards,
+.set-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3%;
+}
+.stock-row,
+.stock-level,
+.set-top,
+.set-bottom,
+.compare-set,
+.stock-fixed,
+.station-times,
+.stock-controls,
+.stock-level span,
+.stock-explain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+}
+.stock-explain {
+  flex-direction: column;
+  gap: 0.12em;
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+.stock-explain p {
+  color: #833f13;
+}
+.stock-card {
+  display: grid;
+  grid-template-rows: 77% minmax(0, 1fr);
+  overflow: hidden;
+}
+.stock-swap,
+.from-recipe {
+  display: grid;
+  min-height: 0;
+  grid-template-rows: 50% 20% minmax(0, 1fr);
+  place-items: center;
+}
+.stock-swap i,
+.from-recipe i {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.stock-swap .bloom,
+.from-recipe .bloom {
+  height: 112%;
+  filter: drop-shadow(0 0.13em 0.14em #79340961);
+}
+.stock-swap b,
+.from-recipe b {
+  font-size: 0.9em;
+}
+.stock-swap .pill {
+  height: 91%;
+  font-size: 0.79em;
+}
+.stock-level {
+  gap: 1.05em;
+  align-self: stretch;
+  font-size: 0.85em;
+  margin-top: 0.35em;
+  color: #7f3814;
+  background: linear-gradient(to bottom, #edb26970, #ffdd9c7a 20%, #fff5cc80);
+  border-top: var(--s) solid #d38b4e88;
+}
+.stock-level span {
+  gap: 0.22em;
+}
+.stock-level .pic {
+  width: 1.76em;
+  height: 1.76em;
+  object-fit: contain;
+}
+.stock-fixed {
+  color: #387026;
+  gap: 0.25em;
+}
+.stock-fixed .icon {
+  color: #58b729;
+}
+.station-times canvas {
+  width: 2.5em;
+  height: 2.5em;
+}
+.station-times canvas:nth-child(2) {
+  margin-left: 0.5em;
+}
+.stock-controls,
+.set-bottom {
+  gap: 2em;
+}
+.stock-controls .pill,
+.set-bottom .pill,
+.set-top .pill {
+  height: 95%;
+  font-size: 0.97em;
+}
+.set-book {
+  grid-template-rows: 18% minmax(0, 1fr) 16%;
+  gap: 4%;
+}
+.set-slots {
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 7% 3%;
+}
+.set-slots[data-slots='1'] {
+  grid-template-columns: 48%;
+  justify-content: center;
+}
+.set-top,
+.set-bottom {
+  justify-content: space-between;
+  padding-inline: 1.5%;
+}
+.set-top {
+  justify-content: center;
+  gap: 1.2em;
+}
+.set-top .stock-row {
+  height: 100%;
+}
+.stock-row {
+  height: 3.1em;
+  gap: 0.05em;
+}
+.stock-row canvas {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0.12em 0.12em #7434096b);
+}
+.book-set {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 78% 22%;
+  place-items: center;
+}
+.set-thumb {
+  position: relative;
+  display: grid;
+  grid-template-rows: 36% minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  min-height: 0;
+  font-size: 0.87em;
+}
+.set-thumb .stock-row {
+  width: 100%;
+  height: 100%;
+  padding-bottom: 5%;
+}
+.set-thumb .stock-row canvas {
+  max-width: 31%;
+}
+.set-thumb .mark {
+  position: absolute;
+  top: -0.45em;
+  left: -0.45em;
+  right: auto;
+}
+.book-set > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  height: 100%;
+}
+.book-set .round {
+  width: max(34px, 2.1em);
+  height: auto;
+}
+.blank-set {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25em;
+  color: #99602c;
+  background: linear-gradient(#e9b47459, #ffeabb66);
+  outline: var(--s) dashed #c7854490;
+  outline-offset: -0.36em;
+}
+.blank-set.waiting {
+  color: #965d2e;
+  background: linear-gradient(175deg, #c07b3118, #fff5d5);
+  box-shadow: inset 0 0.11em 0.27em #a4673054;
+}
+.blank-set .icon {
+  font-size: 1.6em;
+  color: #179c8d;
+}
+.compare-set .stock-row {
+  height: 2.8em;
+}
+.compare-set > .icon {
+  font-size: 1.4em;
+  color: #985517;
+}
+@media (max-height: 430px) {
+  .stock-sheet,
+  .set-book {
+    height: 88%;
+    margin-top: 5dvh;
+  }
+  .stock-swap b,
+  .from-recipe b {
+    font-size: 0.95em;
+  }
+  .stock-level {
+    font-size: 0.88em;
+  }
+  .book-set .round {
+    width: 32px;
+  }
+  .set-thumb {
+    font-size: 0.94em;
+  }
+}

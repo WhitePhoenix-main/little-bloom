@@ -1,5 +1,5 @@
 import { chromium } from 'playwright-core'
-import { createServer } from 'vite'
+import { createServer } from '../tests/legacy-server.mjs'
 import { mkdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 

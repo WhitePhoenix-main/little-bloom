@@ -1,0 +1,117 @@
+{
+  "calendar-ru-844.png": {
+    "width": 844,
+    "height": 390,
+    "sha256": "c98752413fedd6ec17dcc3cb1293f4cba07f417c7f76756721a7a6d96405a49a"
+  },
+  "festival-photo.png": {
+    "width": 1440,
+    "height": 810,
+    "sha256": "7410a1f6856cee7fa1cbd52b2475d9b3f25048ef4204e50ba4af152c24056670"
+  },
+  "festival-ru-844x390.png": {
+    "width": 844,
+    "height": 390,
+    "sha256": "097cd1fe49274635aef2c36c9a4cfaf1d9f5564e638128e63abca2e088fbbf39"
+  },
+  "final-first-ru-mobile.png": {
+    "width": 844,
+    "height": 390,
+    "sha256": "7a49cbaadba8bffe7ec2f40bd6146f7efe8eed75d1b23ad0c43c8e0be03af2a9"
+  },
+  "goal-clock-brief-en-mobile.png": {
+    "width": 844,
+    "height": 390,
+    "sha256": "d9506c2dd40d0d9ac9ceb8de1ac07a6028a08b9a06f4e73947c9c0457f6f7748"
+  },
+  "initial-844.png": {
+    "width": 844,
+    "height": 390,
+    "sha256": "0d8003a24f74f871e8eb75931ab555e52dbbc7a5adb53fa1982310b7dbc2101f"
+  },
+  "lanterns-ru-844.png": {
+    "width": 844,
+    "height": 390,
+    "sha256": "4caa1c8df46704da99cc9362521751ba3871c4d6a28065eebd72987b92ff375f"
+  },
+  "opening-ru-844.png": {
+    "width": 844,
+    "height": 390,
+    "sha256": "7c0ac7742bc8f8449bd08ff11a1212949d27efb7627ef33c487b912bdf75aff2"
+  },
+  "pair-options-ru.png": {
+    "width": 568,
+    "height": 320,
+    "sha256": "d8ae4de8b7acaac99c241331ecdb46123c3bd0c2dc5874ad2e69c19cebb61ba0"
+  },
+  "story-flora.png": {
+    "width": 844,
+    "height": 390,
+    "sha256": "208d5ef1f69274c50ecb05cff00ac8e479018dd2aab7dbd380f6eb6349950232"
+  },
+  "story-mei.png": {
+    "width": 844,
+    "height": 390,
+    "sha256": "0ed457e3b1a249fb8e2308b8acf5c571135327aac803ed39311f4878937ac70f"
+  },
+  "story-oli.png": {
+    "width": 844,
+    "height": 390,
+    "sha256": "75d4235f5a329fd4cc08bd7dcc46b76f41df5ee812d8758f47bdacd454e2eefa"
+  },
+  "thanks-letter-18.png": {
+    "width": 1440,
+    "height": 810,
+    "sha256": "9b9204a9ed1f6db29318a2ea528db5217772d88a250d4ba536f1dead8ae4bc2c"
+  },
+  "thanks-letter-36.png": {
+    "width": 1440,
+    "height": 810,
+    "sha256": "13fca51a3581f8836a69528da8501d1fef0b51f249142b6e71a48859ba8f03e7"
+  },
+  "thanks-letter-44.png": {
+    "width": 1440,
+    "height": 810,
+    "sha256": "5d1434f78d7ac40e55b69253a98e25b445221ed0027600e451cbd14d5d588979"
+  },
+  "thanks-letter-54.png": {
+    "width": 1440,
+    "height": 810,
+    "sha256": "edded14db5b45a3ca8c5c3a18d308d1fe62b06497bc444e2a9454d7d90e375a7"
+  },
+  "thanks-letter-61.png": {
+    "width": 1440,
+    "height": 810,
+    "sha256": "44f9db64c4c7935d6b52155ff6b01324c92fe7a9ce5bf5add6fdb14635303f55"
+  },
+  "third-paper-ru.png": {
+    "width": 844,
+    "height": 390,
+    "sha256": "15f08adb7ca326da2ab3781454e15a8ebca0ed79f1883409f57416e104638d72"
+  },
+  "timer-45-1440-ru.png": {
+    "width": 1440,
+    "height": 810,
+    "sha256": "4f1d28a4d6d75ee06f1d9400e26f9af8b7c28c4a42adbb3943cdf532df838ef8"
+  },
+  "timer-45-844-ru.png": {
+    "width": 844,
+    "height": 390,
+    "sha256": "a04e399d386e49d6a18a5574368606864cceb7bee2115fe29f67d355a2f3d3c7"
+  },
+  "touch-568.png": {
+    "width": 568,
+    "height": 320,
+    "sha256": "d304fcb31f3000d075b9bbb82570fe7a338376a9357507de6783c176d590f680"
+  },
+  "touch-844.png": {
+    "width": 844,
+    "height": 390,
+    "sha256": "5343f5cf0020d1897cbde381df3c65c943abd1f49de5ef5726826a503e4f51bd"
+  },
+  "wedding-ru-844.png": {
+    "width": 844,
+    "height": 390,
+    "sha256": "3c2242c8d2087163a97af98b44cc43aa0442b0da9035a648d45807ca2bc10ae7"
+  }
+}

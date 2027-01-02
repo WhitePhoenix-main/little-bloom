@@ -1,0 +1,82 @@
+/* Enlarged contact zones have no visual fill. */
+.sb-pager button::before,
+.sb-detail :is(.sb-close, .sb-browse)::before,
+.sb-pause::before,
+.sb-undo::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 45%;
+  pointer-events: auto;
+}
+.sb-undo {
+  z-index: 1;
+}
+.sb-shelf[data-shelf='charm'] .sb-pager::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100% + 18px);
+  height: 24px;
+  translate: -50%;
+  border-radius: 0 0 16px 16px;
+}
+@media (max-height: 460px), (max-width: 800px) {
+  .sb-shelf[data-shelf='charm'] .sb-pager {
+    top: max(75.3%, calc(68.6% + 24px)) !important;
+    left: 31.35% !important;
+    translate: -50% -50%;
+  }
+}
+@media (max-width: 780px) {
+  .sb-shelf:not([data-shelf='charm']) .sb-pager {
+    top: 44.4% !important;
+  }
+}
+@media (max-height: 367px) {
+  .sb-ticket {
+    bottom: 0;
+    top: auto;
+    height: max(98%, min(35dvh, 113px));
+  }
+  .sb-ticket .sb-strip[data-size='3'] {
+    inset-block: 0.6%;
+  }
+  .sb-strip[data-size='3'] .sb-parts b {
+    font-size: 10px;
+  }
+  .sb-status {
+    height: 81%;
+  }
+}
+
+@media (max-height: 460px), (max-width: 800px) {
+  .sb-pick::before,
+  .sb-bell::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    width: 38px;
+    height: 38px;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    border-radius: 50%;
+    pointer-events: auto;
+  }
+  .sb-shelf[data-shelf='charm'] .sb-slot:first-child .sb-pick::before {
+    top: max(50%, 19px);
+    left: 59%;
+  }
+  .sb-shelf[data-shelf='charm'] .sb-slot:nth-child(2) .sb-pick::before {
+    top: 52%;
+    left: 44%;
+    width: 36px;
+    height: 36px;
+  }
+}

@@ -1,0 +1,252 @@
+.screen.party {
+  background: #69ac81;
+  --cp: var(--unit);
+}
+.cp-plane {
+  position: absolute;
+  height: 100%;
+  width: 200dvh;
+  left: 50%;
+  translate: -50%;
+  top: 0;
+  isolation: isolate;
+}
+.cp-wide,
+.cp-guest,
+.cp-plane canvas,
+.cp-journey,
+.cp-tap,
+.cp-name {
+  position: absolute;
+}
+.cp-plane .cp-wide,
+.cp-plane .cp-sparks {
+  left: -20%;
+  top: 0;
+  width: 140%;
+  height: 100%;
+  max-width: none;
+}
+.cp-journey,
+.cp-tap {
+  inset: 0;
+}
+.screen.party .cp-tap {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  outline-offset: calc(-1 * var(--unit));
+}
+.screen.party .cp-note {
+  z-index: 3;
+}
+.screen.party > .close {
+  z-index: 4;
+}
+.cp-plane .cp-sparks {
+  z-index: 9;
+  pointer-events: none;
+}
+.cp-guest,
+.cp-award,
+.cp-hull,
+.cp-wreath,
+.cp-pair {
+  --crowd: 0.05555556%;
+  translate: -50%;
+  left: calc(50% + (var(--x) - 900) * var(--crowd));
+  width: calc(var(--cw) * var(--crowd));
+}
+.cp-party-1 .cp-guest:not(.cp-marta),
+.cp-party-3 .cp-guest {
+  --crowd: min(0.05555556%, 100vw/1314);
+}
+.cp-party-2 > .cp-guest {
+  --crowd: min(0.05555556%, 100vw/1170);
+}
+.cp-wide[data-party-layer='front'] {
+  z-index: 7;
+}
+.cp-plane .cp-guest canvas {
+  position: static;
+}
+.cp-guest {
+  filter: drop-shadow(0 0.18em 0.19em #40120469);
+  transform: scaleX(var(--flip));
+}
+.cp-journey {
+  z-index: 4;
+}
+.cp-award {
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0.13em 0.14em #4a190971);
+}
+.cp-plane .cp-name {
+  bottom: 23%;
+  left: 50%;
+  translate: -50%;
+  z-index: 8;
+  font-size: calc(1.75 * var(--cp));
+  white-space: normal;
+  width: max-content;
+  display: block;
+  text-wrap: balance;
+  text-align: center;
+  max-width: 23%;
+  overflow-wrap: anywhere;
+  padding: 0.14em 0.62em;
+  line-height: 1.04;
+}
+.screen.party > .plaque {
+  top: 3%;
+  translate: -50%;
+}
+.screen.party > .close {
+  top: 3.3%;
+  right: 2%;
+}
+.cp-note {
+  display: grid;
+  width: min(92%, 158dvh);
+  height: 17%;
+  position: absolute;
+  bottom: 2.7%;
+  grid-template-columns: 66% minmax(0, 1fr);
+  grid-template-rows: 35% minmax(0, 1fr);
+  column-gap: 3%;
+  align-items: center;
+  text-align: left;
+  padding: 1.5dvh 4dvh;
+  font-size: calc(1.81 * var(--cp));
+}
+.cp-note p {
+  grid-row: 2;
+  grid-column: 1;
+  font-size: 1em;
+  line-height: 1.05;
+  text-wrap: pretty;
+}
+.cp-note strong {
+  color: #bb480d;
+  font-size: 1.12em;
+}
+.cp-note > div {
+  color: #40660b;
+  font-size: 0.81em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24em;
+}
+.cp-note .pill {
+  font-size: 1.04em;
+  padding: 0.35em;
+}
+.cp-note .icon,
+.screen.party > h1 {
+  pointer-events: none;
+}
+.cp-guest > .lb-friend {
+  --blink-delay: var(--sway);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cp-guest > .lb-friend,
+  .cp-pair,
+  .cp-wreath {
+    transform-origin: 50% 93%;
+    animation: cp-dance 3.2s ease-in-out var(--sway, 0s) infinite;
+  }
+  .cp-wreath {
+    transform-origin: 49% 260%;
+  }
+  .cp-pair {
+    --sway: -1.6s;
+  }
+  .cp-journey {
+    transform-origin: 50% 69%;
+    animation: cp-drift 6s ease-in-out infinite;
+  }
+  .cp-award {
+    transform-origin: 50% 86%;
+    animation: cp-present 0.86s cubic-bezier(0.15, 0.83, 0.44, 1.25) both;
+  }
+  .cp-party-3 .cp-award {
+    animation:
+      cp-present 0.9s cubic-bezier(0.15, 0.83, 0.44, 1.25) both,
+      cp-glint 3.4s ease-in-out infinite;
+  }
+  .cp-note {
+    animation: cp-note-up 0.35s ease-out both;
+  }
+  .cp-plane {
+    animation: cp-enter 0.7s ease-out both;
+  }
+  .screen.party[inert] *,
+  .screen.party:has([inert]) *,
+  [inert] .screen.party * {
+    animation-play-state: paused;
+  }
+}
+@keyframes cp-dance {
+  0%,
+  100% {
+    rotate: -1.6deg;
+    scale: 1;
+  }
+  53% {
+    rotate: 1.9deg;
+    scale: 0.99 1.032;
+  }
+}
+@keyframes cp-drift {
+  0%,
+  100% {
+    translate: -0.65% -0.9%;
+    rotate: -0.52deg;
+  }
+  35% {
+    translate: 0.22% 0.35%;
+    rotate: 0.45deg;
+  }
+  58% {
+    translate: 0.62% -0.65%;
+    rotate: 0.62deg;
+  }
+  80% {
+    translate: 0 0.28%;
+    rotate: -0.24deg;
+  }
+}
+@keyframes cp-present {
+  0% {
+    scale: 0.71;
+    rotate: -15deg;
+  }
+  70% {
+    rotate: 4deg;
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes cp-glint {
+  0%,
+  100% {
+    filter: drop-shadow(0 0.21em 0.24em #540f097d);
+  }
+  51% {
+    filter: drop-shadow(0 0.1em 0.14em #fff5a8) drop-shadow(0 0.14em 0.11em #7d2509af);
+  }
+}
+@keyframes cp-note-up {
+  from {
+    translate: 0 10%;
+  }
+}
+@keyframes cp-enter {
+  from {
+    scale: 1.08;
+    filter: brightness(0.91);
+  }
+}

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { pathToFileURL } from 'node:url'
 import { mkdir } from 'node:fs/promises'
 import { chromium } from 'playwright-core'
-import { createServer } from 'vite'
+import { createServer, classicDist } from './legacy-server.mjs'
 import { finishLocation } from './finish-location.mjs'
 import balance from '../BALANCE.json' with { type: 'json' }
 
@@ -230,7 +230,7 @@ try {
   await ready()
   const offline = await browser.newPage({ offline: true, viewport: phone, locale: 'ru-RU' })
   offline.on('pageerror', (e) => errors.push(e.message))
-  await offline.goto(pathToFileURL('dist/Little-Bloom.html').href)
+  await offline.goto(pathToFileURL(classicDist + '/Little-Bloom.html').href)
   await deferGift(offline)
   await offline.locator('#wallet').click()
   await offline.locator('#save-file').setInputFiles(file)

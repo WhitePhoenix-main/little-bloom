@@ -1,0 +1,225 @@
+.boost-bar,
+.boost-slot,
+.boost-head,
+.boost-tabs,
+.boost-tab,
+.boost-actions,
+.boost-foot,
+.boost-blocked,
+.boost-slot small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.boost-bar {
+  gap: 0.47em;
+}
+.boost-slot {
+  flex: 1 1 0;
+  gap: 0.32em;
+  min-height: 2.41em;
+  padding: 0.16em 0.4em;
+  border-radius: 1em;
+}
+.boost-slot > .icon {
+  height: 1.04em;
+  width: 1.04em;
+}
+.boost-slot > .booster-art {
+  width: 1.83em;
+  height: 1.83em;
+  filter: drop-shadow(0 0.08em 0.06em #5e15088a);
+}
+.boost-slot small {
+  font-size: 0.67em;
+  color: #fff4af;
+}
+.boost-slot b {
+  font-size: 0.79em;
+}
+.boost-slot small .currency {
+  font-size: 1.01em;
+  line-height: 1em;
+}
+.boost-slot small .pic {
+  width: 1.16em;
+  height: 1.16em;
+}
+.boost-sheet {
+  display: grid;
+  font-size: min(2.15vw, 4dvh);
+  margin-top: min(3.2vw, 4dvh);
+  padding: 1.78em 1.22em 0.92em;
+  gap: 0.75em;
+  width: min(87vw, 165dvh);
+  height: min(46vw, 82dvh);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.boost-head,
+.boost-foot {
+  justify-content: space-between;
+  gap: 0.84em;
+}
+.boost-tabs {
+  background: linear-gradient(#eeac57, #f7bd78 54%, #edbb77);
+  border-radius: 2em;
+  box-shadow:
+    inset 0 0.13em 0.28em #9c3d0f9f,
+    0 0.1em 0.12em #fff7db;
+  padding: 0.12em;
+  gap: 0.08em;
+  width: 65%;
+}
+.boost-tab {
+  flex: 1;
+  gap: 0.28em;
+  height: 2.18em;
+  border-radius: 1.65em;
+  white-space: nowrap;
+  font-size: 0.96em;
+  text-shadow: 0 0.06em 0.04em #ffe6ad;
+}
+.boost-tab.is-current {
+  color: #fffbee;
+  text-shadow: 0 0.1em 0.06em #25482b;
+  background: linear-gradient(#14d0dd, #019faa 52%, #008490);
+  box-shadow:
+    inset 0 0.11em 0.13em #fffdd1b5,
+    inset 0 0 0 0.075em #198080,
+    0 0.11em 0.13em #6c28086b;
+}
+.boost-tab:not(.is-current) > .icon {
+  color: #4d800c;
+}
+.boost-head > .price {
+  font-size: 0.91em;
+  gap: 0.31em;
+  padding: 0.2em 0.73em;
+  margin-right: 0.32em;
+}
+.boost-head > .price > .currency {
+  margin-left: 0.22em;
+}
+.boost-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  min-height: 0;
+  gap: 0.83em;
+}
+.boost-card {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  justify-items: center;
+  padding: 0.41em 0.43em 0.65em;
+  gap: 0.24em;
+}
+.boost-card h3 {
+  font-size: 1.02em;
+  line-height: 1.23;
+}
+.boost-picture {
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.boost-picture .booster-art {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+.boost-picture .count {
+  position: absolute;
+  right: 0.21em;
+  top: 0.12em;
+  font-size: 0.81em;
+  min-width: 2.15em;
+  padding-inline: 0.35em;
+}
+.boost-card.inactive .booster-art {
+  filter: saturate(0.6);
+  opacity: 0.69;
+}
+.boost-card p {
+  font-size: 0.82em;
+  line-height: 1.1;
+  display: flex;
+  align-items: center;
+  min-height: 2.38em;
+}
+.boost-actions {
+  width: 100%;
+  gap: 0.41em;
+  height: 2.2em;
+}
+.boost-actions > .pill {
+  font-size: 0.92em;
+  min-height: 2.38em;
+  padding: 0.14em 0.62em;
+  min-width: 7.5em;
+}
+.boost-actions:has(.boost-video) > .pill {
+  min-width: 0;
+  font-size: 0.83em;
+  min-height: 2.63em;
+  padding: 0.12em 0.53em;
+  flex: 1 0 auto;
+}
+.boost-actions .boost-video {
+  --fill: linear-gradient(#c981ff, #ac44ef 36%, #7833ca 73%, #572599);
+  flex: 0 1 auto;
+}
+.boost-film {
+  width: 1.29em;
+  height: 0.97em;
+  border-radius: 0.23em;
+  display: grid;
+  place-items: center;
+  background: #fff8df;
+  filter: drop-shadow(0 0.07em 0.05em #3408277f);
+}
+.boost-film::before {
+  content: '';
+  width: 0.5em;
+  height: 0.62em;
+  background: #a142dc;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.boost-blocked {
+  font-size: 0.87em;
+  gap: 0.26em;
+  color: #784612;
+  line-height: 1.14;
+}
+.boost-poor {
+  --fill: linear-gradient(#e29950, #bd5f13 55%, #a53913);
+}
+.boost-foot {
+  padding-inline: 0.38em;
+}
+.boost-foot p {
+  text-align: left;
+  font-size: 0.89em;
+  line-height: 1.27;
+}
+.boost-foot > .pill {
+  min-width: 8.38em;
+  min-height: 2.34em;
+  font-size: 1.04em;
+}
+@media (max-height: 360px) {
+  .boost-sheet {
+    height: min(53vw, 87dvh);
+    gap: 0.5em;
+    padding-inline: 1em;
+  }
+  .boost-actions {
+    height: 34px;
+  }
+  .boost-card {
+    padding-inline: 0.28em;
+  }
+}

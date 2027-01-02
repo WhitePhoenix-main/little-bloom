@@ -1,7 +1,7 @@
 import { touchPointer } from './touch-drag.mjs'
 import { arrangeOrder, tieOrder } from './assemble.mjs'
 import { chromium } from 'playwright-core'
-import { createServer } from 'vite'
+import { createServer } from './legacy-server.mjs'
 import { mkdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import balance from '../BALANCE.json' with { type: 'json' }
@@ -65,6 +65,11 @@ try {
   }
   const resize = async (width, height) => {
     await page.setViewportSize({ width, height })
+    // The browser delivers resize on a rendering frame. Drag intentionally
+    // cancels on that event, so let it settle before pressing the next item.
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    )
     await step(0)
   }
   await page.goto('http://127.0.0.1:' + server.httpServer.address().port + '/?qa&preview=garden')

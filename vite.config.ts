@@ -46,8 +46,9 @@ export default defineConfig({
             'drift-time': loading.driftMs,
           }
           return html
-            .replace(/\/\* (rotate\.css|loading(?:-drift)?\.css|loading-motion\.js) \*\//g, (_, file) =>
-              readFileSync(new URL('./src/' + file, import.meta.url), 'utf8'),
+            .replace(
+              /\/\* (rotate\.css|loading(?:-drift)?\.css|loading-motion\.js|lb10\/launch\.(?:css|js)) \*\//g,
+              (_, file) => readFileSync(new URL('./src/' + file, import.meta.url), 'utf8'),
             )
             .replace(/<!-- ((?:loading-[a-z]+|rotate)\.svg) -->/g, (_, file) =>
               readFileSync(new URL('./src/art/' + file, import.meta.url), 'utf8'),
@@ -82,7 +83,14 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         codeSplitting: {
-          groups: [{ name: 'three', test: /[\\/]node_modules[\\/]three[\\/]/ }],
+          groups: [
+            { name: 'three', test: /[\\/]node_modules[\\/]three[\\/]/ },
+            // Tuning the game need not evict the terrain renderer or UI.
+            { name: 'balance', test: /[\\/]BALANCE\.json$/ },
+            // These fixed rules validate older local saves. Cache them
+            // independently from both the live game and its balance data.
+            { name: 'archive', test: /[\\/]lb10[\\/]legacy-(?:early-|pilot\.json)/ },
+          ],
         },
       },
     },

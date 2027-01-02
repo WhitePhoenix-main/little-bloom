@@ -1,7 +1,7 @@
 import { filmDrags } from './drag-video.mjs'
 import balance from '../BALANCE.json' with { type: 'json' }
 import { chromium } from 'playwright-core'
-import { createServer } from 'vite'
+import { createServer } from './legacy-server.mjs'
 import { mkdir } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'

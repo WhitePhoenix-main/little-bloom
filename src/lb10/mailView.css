@@ -1,0 +1,551 @@
+.post-landmark {
+  position: absolute;
+  display: block;
+  translate: -50% -100%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 4px #4b1f1b6b);
+}
+.post-landmark .postal-art {
+  width: 100%;
+  height: 100%;
+}
+
+.estate-canvas:has(.post-goldenPost) .estate-token [data-land-art='mail'] {
+  visibility: hidden;
+}
+.post-goldenPost {
+  translate: -50% -90.6%;
+}
+.post-garland {
+  animation: swag 5s ease-in-out infinite alternate;
+}
+@keyframes swag {
+  to {
+    rotate: 1.75deg;
+    scale: 1 1.06;
+  }
+}
+.post-sheet {
+  display: grid;
+  min-height: 0;
+  font-size: min(2.16vw, 4dvh);
+  margin-top: min(3.2vw, 4dvh);
+  padding: 1.79em 1.25em 1em;
+  gap: 0.69em;
+  width: min(88vw, 166dvh);
+  height: min(47vw, 83dvh);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.post-head,
+.post-tabs,
+.post-tab,
+.post-claim,
+.post-collected,
+.post-bottom,
+.post-picks,
+.post-kind,
+.post-stages,
+.post-stage,
+.post-extra,
+.post-stamps > div,
+.post-prizes,
+.post-spotlight {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.post-head {
+  justify-content: space-between;
+  gap: 0.84em;
+}
+.post-tabs {
+  background: linear-gradient(#eeac57, #f7bd78 54%, #edbb77);
+  border-radius: 2em;
+  box-shadow:
+    inset 0 0.13em 0.28em #9c3d0f9f,
+    0 0.1em 0.12em #fff7db;
+  padding: 0.12em;
+  gap: 0.08em;
+  width: 67%;
+}
+.post-tab {
+  flex: 1;
+  gap: 0.22em;
+  height: 2.22em;
+  border-radius: 1.65em;
+  white-space: nowrap;
+  font-size: 0.94em;
+  text-shadow: 0 0.06em 0.04em #ffe6ad;
+}
+.post-tab.current {
+  color: #fffbee;
+  text-shadow: 0 0.1em 0.06em #25482b;
+  background: linear-gradient(#14d0dd, #019faa 52%, #008490);
+  box-shadow:
+    inset 0 0.11em 0.13em #fffdd1b5,
+    inset 0 0 0 0.075em #198080,
+    0 0.11em 0.13em #6c28086b;
+}
+.post-notice {
+  position: absolute;
+  right: 0.43em;
+  top: 0.2em;
+  width: 0.68em;
+  height: 0.68em;
+  border-radius: 50%;
+  border: 0.08em solid #fff4ad;
+  background: radial-gradient(circle at 35% 20%, #fffab1, #ff6d22 36%, #ce1c05);
+  box-shadow: 0 0.08em 0.11em #6d1008b5;
+}
+.post-head > .price {
+  font-size: 0.87em;
+  gap: 0.64em;
+  padding: 0.2em 0.75em;
+  margin-right: 0.21em;
+}
+.post-icon,
+.post-art,
+.post-sender,
+.post-picture {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: block;
+}
+.post-icon > *,
+.post-art > *,
+.post-picks .tile > .booster-art,
+.post-object > .postal-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.post-calendar,
+.post-tasks,
+.post-parcels {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 0.84fr) auto;
+  min-height: 0;
+  min-width: 0;
+  gap: 0.65em;
+}
+.post-letter,
+.post-preview {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: 20% minmax(0, 1fr) 25%;
+  align-items: center;
+  gap: 0.62em;
+  padding: 0.32em 0.74em 0.32em 0.36em;
+  border-radius: 1.2em;
+  background: linear-gradient(150deg, #fffdfa, #fff4d6);
+  border: 0.08em solid #f3bb75;
+  box-shadow:
+    inset 0 0 0.27em #fffbdb,
+    0 0.12em 0.18em #c570303d;
+}
+.post-letter::before,
+.post-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0.19em;
+  pointer-events: none;
+  border: 0.08em dashed #eda65380;
+  border-radius: 0.98em;
+}
+.post-sender {
+  height: 100%;
+}
+.post-sender .lb-friend {
+  position: absolute;
+  bottom: 2%;
+  height: 97%;
+  width: auto;
+  left: 43%;
+  translate: -50% 0;
+  filter: drop-shadow(0.08em 0.12em 0.13em #71371178);
+}
+.post-sender .postal-art {
+  position: absolute;
+  right: 2%;
+  bottom: 1%;
+  width: 46%;
+  height: 48%;
+  rotate: 9deg;
+  filter: drop-shadow(0.08em 0.12em 0.13em #71371178);
+}
+.post-message {
+  text-align: left;
+  min-width: 0;
+}
+.post-message h2,
+.post-spotlight h2 {
+  font-size: 1.02em;
+  color: #9e3b09;
+  margin-bottom: 0.19em;
+  line-height: 1.14;
+}
+.post-message p {
+  font-size: 0.88em;
+  line-height: 1.16;
+  text-wrap: pretty;
+}
+.post-picks {
+  gap: 0.29em;
+  justify-content: flex-start;
+}
+.post-picks .tile {
+  width: 2.74em;
+  height: 2.74em;
+  border-radius: 0.61em;
+  min-height: 0;
+  min-width: 0;
+}
+.post-picks .tile > .booster-art {
+  width: 94%;
+  height: 94%;
+  inset: 3%;
+}
+.post-picks .mark {
+  font-size: 0.67em;
+  right: 0;
+  bottom: 0;
+}
+.post-claim .pill {
+  min-width: 7.8em;
+  padding: 0.44em 0.57em;
+  min-height: 2.45em;
+  font-size: 1em;
+}
+.post-collected {
+  color: #347600;
+  gap: 0.39em;
+  font-size: 0.98em;
+  filter: drop-shadow(0 0.07em #feffe7);
+}
+.post-week {
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5em;
+}
+.post-day {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  padding: 0.32em 0.21em 0.28em;
+  gap: 0.1em;
+}
+.post-day b {
+  font-size: 0.76em;
+  white-space: nowrap;
+  color: #924413;
+}
+.post-day strong {
+  font-size: 0.79em;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.post-day.was-claimed:not(.chosen) {
+  background: linear-gradient(120deg, #fbd7ab, #f8cc94);
+}
+.post-day.was-claimed:not(.chosen) .post-icon {
+  filter: saturate(0.6);
+  opacity: 0.73;
+}
+.post-day .mark {
+  font-size: 0.77em;
+  right: -0.14em;
+  bottom: -0.05em;
+}
+.post-day.post-earned .post-icon {
+  animation: stamp-award 0.58s ease-in-out;
+}
+@keyframes stamp-award {
+  30% {
+    scale: 1.18;
+    translate: 0 -0.13em;
+    rotate: -7deg;
+  }
+  69% {
+    rotate: 5deg;
+    scale: 1.07;
+  }
+}
+.post-bottom {
+  justify-content: space-between;
+  padding-inline: 0.39em;
+  line-height: 1.28;
+  font-size: 0.81em;
+  color: #804012;
+}
+.post-bottom b {
+  color: #804012;
+  letter-spacing: -0.01em;
+}
+.post-tasks {
+  grid-template-rows: minmax(0, 1fr) auto auto;
+}
+.post-task-list {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  min-height: 0;
+  gap: 0.44em;
+}
+.post-task {
+  display: grid;
+  grid-template-columns: 8.44em minmax(0, 1fr) 6.42em max(2.45em, 34px);
+  align-items: center;
+  min-height: 0;
+  padding: 0.17em 0.39em;
+  gap: 0.52em;
+  font-size: 0.92em;
+}
+.post-task.completed {
+  background: linear-gradient(120deg, #f0ffd7, #faffd8 63%, #e0f9b9);
+}
+.post-kind {
+  justify-content: flex-start;
+  gap: 0.27em;
+  padding-left: 0.16em;
+}
+.post-kind .pic {
+  width: 1.99em;
+  height: 2em;
+}
+.post-kind b {
+  font-size: 0.93em;
+  color: #7a320b;
+}
+.post-title {
+  text-align: left;
+  font-size: 0.94em;
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+.post-meter {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 1.47em;
+  background: #a75d2e;
+  border-radius: 2em;
+  box-shadow:
+    inset 0 0.16em 0.21em #58270f91,
+    0 0.08em #fffcf0;
+}
+.post-meter i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  border-radius: 2em;
+  background: linear-gradient(#a6ed00, #4ca308 63%, #377400);
+  box-shadow: inset 0 0.08em 0.07em #d6ff3d;
+}
+.post-meter b {
+  position: relative;
+  font-size: 0.93em;
+  color: #fff9dd;
+  text-shadow:
+    0 0.09em 0.07em #601c02,
+    0 0 0.08em #471904;
+}
+.post-swap {
+  display: grid;
+  place-items: center;
+}
+.post-swap .round {
+  height: max(2.12em, 32px);
+  width: max(2.12em, 32px);
+}
+.post-refresh {
+  position: relative;
+  display: block;
+  width: 1.05em;
+  height: 1.05em;
+  border: 0.19em solid #fff7e2;
+  border-right-color: transparent;
+  border-radius: 50%;
+  filter: drop-shadow(0 0.06em 0.04em #63220968);
+}
+.post-refresh::before {
+  content: '';
+  position: absolute;
+  right: -0.37em;
+  top: -0.28em;
+  width: 0.6em;
+  height: 0.55em;
+  background: #fff7e2;
+  clip-path: polygon(0 70%, 99% 0, 87% 100%);
+}
+.post-done {
+  display: grid;
+  place-items: center;
+  height: 1.55em;
+  width: 1.55em;
+  border-radius: 50%;
+  color: white;
+  background: linear-gradient(#a6ed00, #4ca308);
+  box-shadow: 0 0.08em #639719;
+}
+.post-stages {
+  height: 2.31em;
+  background: linear-gradient(90deg, #f9c665, #ffdb8d 42%, #ffd984);
+  padding: 0.26em 0.4em;
+  border-radius: 0.84em;
+  box-shadow:
+    inset 0 0 0.15em 0.04em #d17b2c,
+    0 0.07em 0.05em #ee9b51;
+  justify-content: space-between;
+}
+.post-stage {
+  flex: 1;
+  gap: 0.36em;
+  font-size: 0.95em;
+}
+.post-stage:not(:last-child) {
+  border-right: 0.08em solid #b76120;
+}
+.post-stage > b {
+  display: grid;
+  place-items: center;
+  min-width: 1.61em;
+  min-height: 1.61em;
+  border-radius: 50%;
+  background: #a95719;
+  color: #fff4d1;
+  text-shadow: 0 0.09em 0.06em #6d1c01;
+}
+.post-stage.earned > b {
+  background: #479005;
+}
+.post-stage > .icon {
+  font-size: 0.78em;
+  color: #a75615;
+}
+.post-stage > .postal-art {
+  width: 1.75em;
+  height: 1.71em;
+}
+.post-parcels {
+  grid-template-rows: minmax(0, 1fr) minmax(0, 0.69fr) auto;
+}
+.post-preview {
+  grid-template-columns: minmax(0, 1fr) 42%;
+  gap: 0.53em;
+}
+.post-spotlight {
+  height: 100%;
+  gap: 0.25em;
+  text-align: left;
+  justify-content: flex-start;
+}
+.post-art {
+  height: 96%;
+  width: 43%;
+}
+.post-spotlight small,
+.post-stamps small {
+  display: block;
+  color: #9a4f15;
+  font-size: 0.75em;
+  line-height: 1.36;
+}
+.post-spotlight h2 {
+  color: #552508;
+  margin-block: 0.21em;
+  font-size: 1.06em;
+}
+.post-extra {
+  justify-content: flex-start;
+  gap: 0.21em;
+  font-size: 0.84em;
+  color: #387700;
+}
+.post-extra > .icon {
+  font-size: 0.74em;
+}
+.post-extra > .booster-art {
+  height: 1.72em;
+  width: 1.72em;
+}
+.post-stamps {
+  border-left: 0.07em dashed #e6a054;
+  padding-left: 0.73em;
+}
+.post-stamps > span {
+  display: block;
+  color: #89390d;
+}
+.post-stamps > div {
+  gap: 0.17em;
+  margin: 0.22em 0;
+}
+.post-stamp {
+  position: relative;
+  width: 2.28em;
+  height: 2.28em;
+  border-radius: 50%;
+  background: #ebd2b7;
+  box-shadow: inset 0 0.11em 0.18em #ac532373;
+}
+.post-stamp canvas {
+  width: 100%;
+  height: 100%;
+  filter: sepia(1);
+  opacity: 0.26;
+}
+.post-stamp.stamped {
+  background: #ffdf91;
+}
+.post-stamp.stamped canvas {
+  opacity: 1;
+  filter: none;
+  scale: 1.12;
+}
+.post-box {
+  position: relative;
+  width: 3.33em;
+  height: 3.33em;
+}
+.post-box canvas {
+  height: 100%;
+  width: 100%;
+}
+.post-prizes {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.55em;
+  min-height: 0;
+}
+.post-object {
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+}
+.post-object .postal-art {
+  width: 94%;
+  height: 94%;
+  inset: 3%;
+}
+.post-object .mark {
+  font-size: 0.69em;
+}
+@media (max-height: 360px) {
+  .post-sheet {
+    height: min(53vw, 87dvh);
+    gap: 0.5em;
+    padding-inline: 1em;
+  }
+  .post-task {
+    font-size: 0.86em;
+  }
+}

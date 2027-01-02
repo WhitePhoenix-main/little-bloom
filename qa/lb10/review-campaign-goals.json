@@ -1,0 +1,5 @@
+[
+  { "id": "L25-S3", "before": ["shape"], "after": ["errors"] },
+  { "id": "L31-S1", "before": ["served", "lost"], "after": ["served", "errors"] },
+  { "id": "L50-S3", "before": ["shape"], "after": ["streak"] }
+]

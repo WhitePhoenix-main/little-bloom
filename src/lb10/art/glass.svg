@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 108" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <radialGradient id="shade">
+      <stop stop-color="#411603" stop-opacity=".85"/>
+      <stop offset=".76" stop-color="#3b1a04" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#401707" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="roof" x2=".28" y2="1">
+      <stop stop-color="#eaffef"/>
+      <stop offset=".24" stop-color="#77fffb"/>
+      <stop offset=".48" stop-color="#19d7dc"/>
+      <stop offset=".83" stop-color="#0497af"/>
+      <stop offset="1" stop-color="#095c77"/>
+    </linearGradient>
+    <radialGradient id="dome" cx=".43" cy=".87" r=".92">
+      <stop stop-color="#b3fff9"/>
+      <stop offset=".38" stop-color="#46e9e9"/>
+      <stop offset=".8" stop-color="#078b9f"/>
+      <stop offset="1" stop-color="#175471"/>
+    </radialGradient>
+    <linearGradient id="wall" x2=".09" y2="1">
+      <stop stop-color="#087b8c"/>
+      <stop offset=".17" stop-color="#63d9de"/>
+      <stop offset=".5" stop-color="#b3f6e0"/>
+      <stop offset=".74" stop-color="#96cd61"/>
+      <stop offset="1" stop-color="#205e36"/>
+    </linearGradient>
+    <linearGradient id="door" x2="0" y2="1">
+      <stop stop-color="#074f65"/>
+      <stop offset=".2" stop-color="#29a9ad"/>
+      <stop offset=".48" stop-color="#8ae3cc"/>
+      <stop offset="1" stop-color="#135531"/>
+    </linearGradient>
+    <linearGradient id="rail" x2="0" y2="1">
+      <stop stop-color="#fffab1"/>
+      <stop offset=".28" stop-color="#ffdc40"/>
+      <stop offset=".6" stop-color="#ffab18"/>
+      <stop offset="1" stop-color="#bc510a"/>
+    </linearGradient>
+    <linearGradient id="post">
+      <stop stop-color="#ff9d13"/>
+      <stop offset=".24" stop-color="#ffffbd"/>
+      <stop offset=".55" stop-color="#ffd33d"/>
+      <stop offset="1" stop-color="#e87512"/>
+    </linearGradient>
+    <radialGradient id="brass" cx=".35" cy=".23" r=".76">
+      <stop stop-color="#fffde1"/>
+      <stop offset=".45" stop-color="#ffdb24"/>
+      <stop offset=".8" stop-color="#f98c00"/>
+      <stop offset="1" stop-color="#aa4007"/>
+    </radialGradient>
+    <radialGradient id="leaf" cx=".37" cy=".19" r=".84">
+      <stop stop-color="#d5ef35"/>
+      <stop offset=".34" stop-color="#83c62b"/>
+      <stop offset=".7" stop-color="#3d840b"/>
+      <stop offset="1" stop-color="#15551a"/>
+    </radialGradient>
+    <linearGradient id="rose" x2=".16" y2="1">
+      <stop stop-color="#fff4e7"/>
+      <stop offset=".23" stop-color="#ff9da7"/>
+      <stop offset=".64" stop-color="#ff3262"/>
+      <stop offset="1" stop-color="#aa1432"/>
+    </linearGradient>
+    <linearGradient id="gleam" x2="0" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#fbffec" stop-opacity="0"/>
+    </linearGradient>
+
+    <path id="blade" d="M0 0C-8-4-10-12-5-20Q7-16 0 0Z" fill="url(#leaf)" stroke="#315213" stroke-width=".8"/>
+    <g id="spray">
+      <use href="#blade" transform="rotate(-45)"/>
+      <use href="#blade" transform="rotate(74)"/>
+      <use href="#blade" transform="rotate(26) scale(1.05 1.17)"/>
+      <path d="M-1-2Q1-12 8-18M-2-2L-10-8" stroke="#faff71" stroke-width=".9" fill="none" opacity=".66"/>
+    </g>
+    <ellipse id="petal" rx="3.3" ry="5.6" cy="-4.5"/>
+    <g id="petals" stroke-width=".55">
+      <use href="#petal"/>
+      <use href="#petal" transform="rotate(60)"/>
+      <use href="#petal" transform="rotate(120)"/>
+      <use href="#petal" transform="rotate(180)"/>
+      <use href="#petal" transform="rotate(240)"/>
+      <use href="#petal" transform="rotate(300)"/>
+      <circle r="3.9" fill="url(#brass)" stroke="#c34a00"/>
+    </g>
+    <use id="flower" href="#petals" fill="url(#rose)" stroke="#a31440"/>
+    <g id="bush">
+      <path d="M-18 2Q-22-9-13-11C-14-26 4-25 7-16Q20-17 18-4Q24 6 6 8Q-12 11-18 2Z" fill="#326409" stroke="#543407" stroke-width="1.6"/>
+      <use href="#spray" transform="translate(-4 -2) rotate(-17)"/>
+      <use href="#spray" transform="translate(6 1) rotate(25) scale(.93)"/>
+      <path d="M-18-3Q-7-10-1 5Q-16 9-18-3Z M0 6Q6-8 17-3Q14 9 0 6Z" fill="url(#leaf)" stroke="#275515"/>
+    </g>
+    <path id="star" d="M0-6Q.7-1 5 0Q.8 .8 0 6Q-.8 .8-5 0Q-.8-.8 0-6Z" fill="#fffef0"/>
+    <rect id="column" x="-2.5" y="-1" width="5" height="48" rx="1" fill="url(#post)" stroke="#8c3d0b" stroke-width="1.4"/>
+    <path id="glass" d="M19 45Q22 20 53 13L99 9C120 14 136 29 138 46V91L61 97L19 88Z"/>
+    <path id="arches" d="M19 45Q22 20 53 13L99 9M40 47Q42 22 76 11M61 49C63 28 81 16 99 9C120 14 136 29 138 46"/>
+    <path id="portal" d="M80 94V67C80 45 116 44 116 65V92"/>
+    <clipPath id="inside">
+      <use href="#glass"/>
+    </clipPath>
+  </defs>
+
+  <ellipse cx="80" cy="96.5" rx="79" ry="11" fill="url(#shade)"/>
+  <use href="#glass" fill="url(#roof)" stroke="#652e0b" stroke-width="4"/>
+
+  <!-- Separate curved panes, and a planted shelf behind the glass. -->
+  <g clip-path="url(#inside)">
+    <path d="M61 49C63 28 81 16 99 9C120 14 136 29 138 46Z" fill="url(#dome)"/>
+    <path d="M57 16Q40 23 30 39L67 14ZM74 15Q53 25 48 41Q58 29 85 12Z" fill="url(#gleam)" opacity=".8"/>
+    <path d="M67 43Q71 27 94 16L74 43M106 20Q124 27 131 42L120 40Z" fill="#c4ffff" opacity=".48"/>
+    <path d="M19 44L61 48L139 45V98H17Z" fill="url(#wall)"/>
+    <path d="M19 45L61 49V97L20 89Z" fill="#035584" opacity=".33"/>
+    <use href="#portal" fill="url(#door)" stroke="#12585d" stroke-width="6"/>
+
+    <path d="M15 90Q22 63 48 83T79 81Q89 71 99 84Q113 73 127 79L143 68V98H14Z" fill="#196938"/>
+    <use href="#spray" transform="translate(30 82) scale(.91)"/>
+    <use href="#flower" transform="translate(29 66) scale(.56)"/>
+    <use href="#spray" transform="translate(49 91)"/>
+    <use href="#spray" transform="translate(72 87) scale(.88)"/>
+    <use href="#flower" transform="translate(70 72) scale(.53)"/>
+    <use href="#spray" transform="translate(94 97) scale(.88)"/>
+    <use href="#spray" transform="translate(108 97) scale(.86)"/>
+    <use href="#spray" transform="translate(131 85)"/>
+    <use href="#flower" transform="translate(126 67) scale(.55)"/>
+    <path d="M16 46L61 47L140 44V89L61 98L17 91Z" fill="#c3ffdf" opacity=".23"/>
+    <path d="M15 61L26 48H34L16 76ZM20 80L40 53V58L20 85ZM41 64L54 50H65L41 82ZM63 54L69 48H78L63 70ZM81 67L96 50L108 51L81 80ZM119 61L133 45H140L117 76Z" fill="url(#gleam)" opacity=".7"/>
+    <path d="M48 79L58 65M89 71L100 58M124 75L139 55" stroke="#fafff7" stroke-width="1.7" opacity=".62"/>
+    <path d="M19 50L61 54L139 51M63 53V96M119 60V92" stroke="#103f46" stroke-width="4" opacity=".42" fill="none"/>
+  </g>
+
+  <!-- Slender bronze ribs and a sunburst window with a white daisy. -->
+  <g fill="none">
+    <path d="M24 30L67 32M99 10V36M74 25L89 40M124 22L109 39" stroke="#734108" stroke-width="3.5"/>
+    <path d="M24 29L67 31M98.5 10V36M74 24L89 39M124 21L109 38" stroke="#ffda59" stroke-width="2"/>
+    <path d="M84 47C86 28 111 27 114 47" stroke="#8e4709" stroke-width="4"/>
+    <path d="M84 46C86 27 111 26 114 46" stroke="#ffdf5a" stroke-width="2.2"/>
+    <use href="#arches" stroke="#874110" stroke-width="6"/>
+    <use href="#arches" stroke="url(#rail)" stroke-width="4.3"/>
+    <path d="M19 44Q23 20 53 13L99 8M40 43Q45 21 75 11M61 44C67 22 87 13 99 8Q124 16 134 34" stroke="#fff7a4" stroke-width="1.5"/>
+  </g>
+  <circle cx="99" cy="7" r="5.1" fill="url(#brass)" stroke="#994808" stroke-width="1.3"/>
+
+  <use href="#column" transform="translate(19 46) scale(1 .91)"/>
+  <use href="#column" transform="translate(40 48) scale(.82 .97)"/>
+  <use href="#column" transform="translate(61 48) scale(1.12 1)"/>
+  <use href="#column" transform="translate(138 46) scale(1.1 .96)"/>
+  <path d="M16 43L61 46L141 43V49L61 52L16 49Z" fill="url(#rail)" stroke="#86400e" stroke-width="1.4"/>
+  <path d="M18 44L61 47L139 44" fill="none" stroke="#ffffc2" stroke-width="1.4"/>
+  <path d="M16 84L61 90L142 85V94L61 100L16 92Z" fill="url(#rail)" stroke="#7b340b" stroke-width="1.8"/>
+  <path d="M18 85L61 91L140 86" fill="none" stroke="#fff4a8" stroke-width="1.6"/>
+  <path d="M19 90L61 98L140 92" fill="none" stroke="#ac4207" stroke-width="2"/>
+
+  <!-- A recessed pair of doors. -->
+  <path d="M80 91L116 89V95L80 97Z" fill="#397343"/>
+  <path d="M98 51V94M80 74L115 72" fill="none" stroke="#954314" stroke-width="5"/>
+  <path d="M97.5 51V94M80 73.5L115 71.5" fill="none" stroke="#ffca37" stroke-width="2.7"/>
+  <g fill="none">
+    <use href="#portal" stroke="#853607" stroke-width="7.5"/>
+    <use href="#portal" stroke="#ffb01c" stroke-width="5"/>
+    <use href="#portal" stroke="#fff49e" stroke-width="1.9" transform="translate(-.9 -1)"/>
+  </g>
+  <circle cx="93.8" cy="78" r="2.25" fill="url(#brass)" stroke="#a44402"/>
+  <path d="M79 94L117 91L121 97L75 101Z" stroke="#993b08" stroke-width="1.5" fill="url(#rail)"/>
+  <path d="M80 95L116 92" stroke="#fff8b6" stroke-width="1.5"/>
+  <use href="#petals" fill="#fffdf1" stroke="#ac6919" transform="translate(99 40) rotate(-17) scale(.84)"/>
+  <use href="#star" transform="translate(57 23)"/>
+  <use href="#star" transform="translate(79 31) scale(.67)"/>
+  <use href="#star" transform="translate(127 56) scale(.74)"/>
+
+  <!-- Two flower beds frame the doorway without hiding its silhouette. -->
+  <use href="#bush" transform="translate(25 87) scale(.91)"/>
+  <use href="#bush" transform="translate(44 93) scale(1.04)"/>
+  <use href="#spray" transform="translate(60 101) rotate(-9) scale(.75)"/>
+  <use href="#bush" transform="translate(134 90) scale(.91)"/>
+  <use href="#spray" transform="translate(124 99) rotate(12) scale(.65)"/>
+  <use href="#flower" transform="translate(18 78) rotate(-12) scale(.72)"/>
+  <use href="#flower" transform="translate(32 87) rotate(19) scale(.72)"/>
+  <use href="#flower" transform="translate(44 76) rotate(-15) scale(1.04)"/>
+  <use href="#flower" transform="translate(133 83) rotate(18) scale(.9)"/>
+  <use href="#flower" transform="translate(144 76) rotate(-3) scale(.56)"/>
+  <circle cx="56" cy="90" r="3.6" stroke="#a44402" fill="url(#brass)"/>
+  <circle cx="11" cy="87" r="2.3" stroke="#a44402" fill="url(#brass)"/>
+</svg>

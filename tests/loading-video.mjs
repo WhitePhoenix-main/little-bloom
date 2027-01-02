@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core'
+import { classicDist, preview } from './legacy-server.mjs'
 import { mkdir } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import { spawn } from 'node:child_process'
@@ -35,7 +36,7 @@ async function capture(browser, name, width, height, preview) {
   }
   cdp.on('Page.screencastFrame', onFrame)
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 94 })
-  await page.goto(preview?.resolvedUrls.local[0] ?? pathToFileURL('dist/Little-Bloom.html').href)
+  await page.goto(preview?.resolvedUrls.local[0] ?? pathToFileURL(classicDist + '/Little-Bloom.html').href)
   await page.locator('#loading').waitFor({ state: 'hidden' })
   const firstPaint = await page.evaluate(() =>
     (performance.timeOrigin + performance.getEntriesByName('first-contentful-paint')[0].startTime) / 1000,
@@ -99,7 +100,6 @@ const browser = await chromium.launch({ channel: 'chrome' })
 let server
 try {
   if (sway) {
-    const { preview } = await import('vite')
     server = await preview({ preview: { host: '127.0.0.1', port: 0, open: false } })
     await capture(browser, 'sway', 1440, 810, server)
   } else {

@@ -1,6 +1,6 @@
 import { touchPointer } from './touch-drag.mjs'
 import { chromium } from 'playwright-core'
-import { createServer } from 'vite'
+import { createServer } from './legacy-server.mjs'
 import { mkdir } from 'node:fs/promises'
 import assert from 'node:assert/strict'
 import balance from '../BALANCE.json' with { type: 'json' }

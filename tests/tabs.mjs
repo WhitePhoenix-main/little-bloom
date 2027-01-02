@@ -1,4 +1,4 @@
-import { createServer } from 'vite'
+import { createServer } from './legacy-server.mjs'
 import { spawn } from 'node:child_process'
 import { mkdtemp, rm } from 'node:fs/promises'
 import balance from '../BALANCE.json' with { type: 'json' }

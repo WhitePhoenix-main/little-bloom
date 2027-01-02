@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core'
+import { classicDist } from './legacy-server.mjs'
 import { pathToFileURL } from 'node:url'
 import { mkdir } from 'node:fs/promises'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
@@ -16,7 +17,7 @@ try {
     offline: true,
     reducedMotion: 'no-preference',
   })
-  await page.goto(pathToFileURL('dist/Little-Bloom.html').href)
+  await page.goto(pathToFileURL(classicDist + '/Little-Bloom.html').href)
   await page.locator('#loading').waitFor({ state: 'hidden' })
   await page.locator('#welcome[open]').waitFor()
   await page.keyboard.press('Escape')
